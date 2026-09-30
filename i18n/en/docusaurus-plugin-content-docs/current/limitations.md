@@ -14,13 +14,13 @@ MingToon is a public open beta. Only the Built-in pipeline (BRP) is distributed.
 
 Check the current version in `StudioRaming > MingToon > Update`. Changes by version are in the [changelog](/changelog).
 
-The stable 0.1.12 and 0.1.12-preview.1 documents are pre-release drafts. Preview and stable releases use separate feeds. Stable publication follows new-install, existing-project update, compile, and Manager-screen acceptance. Editing these documents does not complete publication or installation acceptance. → [Stable draft](/changelog/0.1.12#v0112) · [Preview draft](/changelog/0.1.12-preview.1#v0112-preview1)
+The stable 0.1.12 document is a pre-release draft; the 0.1.12-preview.1 document describes the published preview and its current validation status. Preview and stable releases use separate feeds. Stable 0.1.11 remains current. Stable publication follows new-install, existing-project update, compile, and Manager-screen acceptance. Editing these documents does not complete installation acceptance. → [Stable draft](/changelog/0.1.12#v0112) · [Published preview notes](/changelog/0.1.12-preview.1#v0112-preview1)
 
 ## What to know before you ship
 
 | Item | Current state |
 |---|---|
-| **Preview (0.1.12-preview.1)** | A development candidate, not a stable release. This draft does not mean publication is complete. The preview feed is tested first |
+| **Preview (0.1.12-preview.1)** | A public development candidate in the preview feed, not a stable release. New-install, update, and real-avatar validation are in progress; this does not mean stable publication or acceptance is complete |
 | **Separate products** | Ming Light Controller (MLC), Face SDF Studio and Mask Maker are separate products and are not included in this release |
 | **Performance figures** | There are no validated GPU ms or SetPass improvement figures. We make no performance claims. Manager's `Current load` is an estimate, not GPU time. This preview has no feature that measures GPU time |
 | **VRChat PC** | The main target. Verification is manual and release certification is not finished |
