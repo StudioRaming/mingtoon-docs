@@ -123,8 +123,8 @@ Turn on **Remove depth light on build** under `4. Build & upload automation` in 
 Built-in VRChat avatars can use Light Volumes. Indirect light, specular and point light shadows come in.
 
 - The required variant is turned on automatically during avatar upload.
-- It also reads the legacy v2 buffer published by VRC Light Volumes 3 worlds. This is basic indirect and point-data compatibility.
-- Native v3 shadows, clustering and per-light shading are not used yet.
+- The 0.1.12 development build distinguishes the legacy v2 buffer and the native v3 path. Matching shadows in every v3 world are not guaranteed.
+- Outlines follow only the volume's base color and brightness. Point, spot, and area lights inside a volume do not affect outlines.
 - In worlds without Light Volumes it falls back to Unity light probes.
 - **VRC Light Volumes (Test)** in the inspector is for checking in the editor.
 - The world's volume data determines the final result.
@@ -132,7 +132,9 @@ Built-in VRChat avatars can use Light Volumes. Indirect light, specular and poin
 
 ## Using it with other build tools
 
-MingToon's hooks run late. They analyze the final state after Modular Avatar or VRCFury has processed materials and Animators. After uploading, check the Console errors and the build clone again.
+MingToon isolates input ownership before MA and prepares build-copy meshes and textures after MA and before AAO. Material/Animator dependencies and shaders are analyzed after the final transformations. Preparation is not concentrated entirely before MA or after AAO. Check Console errors and the build clone after upload.
+
+A basic MA+AAO case was verified in an isolated BRP SDK build. This does not cover every avatar combination, actual upload, or client rendering.
 
 ## Assume you cannot control the lighting
 

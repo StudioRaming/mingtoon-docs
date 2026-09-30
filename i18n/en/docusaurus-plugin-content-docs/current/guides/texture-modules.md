@@ -9,12 +9,13 @@ sidebar_position: 11
 > This page is a reference. There is no set reading order.
 > Every texture slot in MingToon uses the same layout. Learn it once here.
 
-One slot is four blocks from top to bottom.
+Textures and masks have separate cards. Their headers show the preview, assigned texture, and color or strength controls.
+**View** only changes preview channels; it does not change material values.
+Each card's **Details** row is indented and connected to that card. Opening mask details expands only that mask's settings.
 
-1. The map row — texture, color, tiling and offset
-2. **Texture Adjustments** — channels and color correction
-3. **UV & Motion** — which UV to read and how to move it
-4. The mask row and **Mask Details**
+Supported color adjustment, effects, placement, UV and channel controls appear inside Details.
+Mask channel, inversion, remap and boundary controls are separate from texture color adjustments.
+Simple shows representative slots in compact rows; Full provides the cards and their details.
 
 ![One expanded texture slot with its four blocks numbered in the inspector](/img/placeholder.png)
 <!-- CAPTURE: guides/texture-modules-01-slot-anatomy.png | 노멀 레이어 슬롯 하나를 전부 펼친 인스펙터 + 맵 행/텍스처 세부 설정/UV·움직임/마스크 네 덩어리에 1~4 번호 콜아웃 | 1200x700 -->
@@ -24,7 +25,7 @@ One slot is four blocks from top to bottom.
 | Inspector label | Type | What it does |
 |---|---|---|
 | **Color** | Color | The color multiplied into this map |
-| **Unassigned** | — | Shows the map is empty |
+| **Empty** | — | Shows the map is empty |
 | **Clear Texture** | — | Clears this slot's map |
 | **UV · Tiling · Offset** | — | Expands the UV transform for this map only |
 
@@ -33,15 +34,15 @@ The two do not change together automatically.
 You can repeat a surface map 30 times while placing the mask only once.
 :::
 
-## Texture Adjustments
+## Color Adjust and Effects
 
 ### Channel Source {#채널-소스}
 
 | Inspector label | Type | Values | What it does |
 |---|---|---|---|
-| **Channel Source** | Enum | R / G / B / A | Reads only one when you packed several kinds of information into one image |
-| **Invert Source Colors** | Toggle | — | Flips the color that was read |
-| **Apply Tint After HSVG** | Toggle | — | Sets whether the color is multiplied before or after color correction |
+| **Extract Channel** | Enum | R / G / B / A | Reads only one when you packed several kinds of information into one image |
+| **Invert** | Toggle | — | Flips the color that was read |
+| **Tint After HSVG** | Toggle | — | Sets whether the color is multiplied before or after color correction |
 | **Use Grayscale** | Toggle | — | Skips saturation adjustment on this matcap |
 
 ### HSVG {#hsvg}

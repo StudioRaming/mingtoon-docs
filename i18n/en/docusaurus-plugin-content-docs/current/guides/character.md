@@ -14,7 +14,7 @@ sidebar_position: 8
 A face has real curvature at the nose and the eye sockets.
 Using the same shadow settings as the body almost always looks messy.
 
-In 0.1.11 the **Face / Hair Shading** tab runs Face Area → Face Shading → Shadow Mode → Reference and Proxy → Advanced.
+In Full, **Face & Outlines → Face / Hair Shading** runs Face Area → Face Shading → Shadow Mode → Reference and Proxy → Advanced.
 The face proxy and SDF also work on hair materials, and dead status folds were removed.
 
 ![A face with a nose shadow next to one cleaned up with face shading](/img/placeholder.png)

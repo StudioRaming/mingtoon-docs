@@ -20,8 +20,8 @@
 // two i18n trees) and are read back off disk untouched; only the tables and the
 // section headings are generated.
 //
-// Re-runnable. Prints per-locale row counts and three checks that must read 0:
-// mid-word truncations, duplicate labels inside one table, and leftover "2D".
+// Re-runnable. Prints per-locale row counts, truncation checks and source-owned
+// duplicate labels. Property ids disambiguate repeated live UI labels.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,6 +36,7 @@ import {
   firstLiteral,
   readTextCatalogue,
   readUiTextTriples,
+  readKoreanLabelNormalizer,
 } from './lib-inspector-order.mjs';
 
 // fileURLToPath, not URL.pathname: the latter leaves %20 in place, so a path
@@ -59,91 +60,15 @@ for (const [label, dir] of [['MINGTOON_ROOT', ROOT], ['site root', SITE]]) {
 
 const LANGS = ['ko', 'en', 'ja'];
 
-// ------------------------------------------------------------- rename rule
-// Every "2D" in this inspector names a camera-depth effect, so it reads 뎁스 /
-// Depth / デプス. Translucency is the one exception and becomes SSSSS. Rules run
-// in order, most specific first, and are idempotent: a string the glossary has
-// already rewritten passes through unchanged.
-const RENAME = {
-  ko: [
-    ['2D 투과광', 'SSSSS (실험적)'],
-    ['Inner 2D Edge', 'Inner Depth Edge'],
-    ['내부 2D 경계', '내부 뎁스 경계'],
-    ['2D 투영 그림자', '뎁스 투영 그림자'],
-    ['2D 깊이 효과', '뎁스 효과'],
-    ['2D 림라이트', '뎁스 림라이트'],
-    ['2D 그림자', '뎁스 그림자'],
-    ['2D 섀도우', '뎁스 그림자'],
-    ['2D 실루엣', '뎁스 실루엣'],
-    ['2D 경계', '뎁스 경계'],
-    ['2D 효과', '뎁스 효과'],
-    ['2D 설정', '뎁스 설정'],
-    ['2D 림', '뎁스 림'],
-    ['2D·', '뎁스·'],
-    ['·2D ', '·뎁스 '],
-  ],
-  en: [
-    ['2D Translucency', 'SSSSS (Experimental)'],
-    ['2D translucency', 'SSSSS (Experimental)'],
-    ['Inner 2D Edge', 'Inner Depth Edge'],
-    ['inner 2D edge', 'inner depth edge'],
-    ['2D Rim Light', 'Depth Rim Light'],
-    ['2D Rim', 'Depth Rim'],
-    ['2D rim', 'depth rim'],
-    ['2D-rim', 'depth-rim'],
-    ['2D Projected Shadow', 'Depth Projected Shadow'],
-    ['2D projected-shadow', 'depth projected-shadow'],
-    ['2D projected shadow', 'depth projected shadow'],
-    ['2D Silhouette', 'Depth Silhouette'],
-    ['2D silhouette', 'depth silhouette'],
-    ['2D Shadow', 'Depth Shadow'],
-    ['2D shadow', 'depth shadow'],
-    ['2D depth effects', 'depth effects'],
-    ['2D-effect', 'depth-effect'],
-    ['2D Effect', 'Depth Effect'],
-    ['2D effect', 'depth effect'],
-    ['2D Setting', 'Depth Setting'],
-    ['2D setting', 'depth setting'],
-    ['2D Edge', 'Depth Edge'],
-    ['2D edge', 'depth edge'],
-    ['2D and cast shadows', 'depth and cast shadows'],
-    [', 2D,', ', depth,'],
-    ['and 2D shadows', 'and depth shadows'],
-    ['or 2D shadows', 'or depth shadows'],
-  ],
-  ja: [
-    ['2D透過光', 'SSSSS（実験的）'],
-    ['Inner 2D Edge', 'Inner Depth Edge'],
-    ['2D投影シャドウ', 'デプス投影シャドウ'],
-    ['2D投影影', 'デプス投影影'],
-    ['2Dリムライト', 'デプスリムライト'],
-    ['2Dリム', 'デプスリム'],
-    ['2Dシルエット', 'デプスシルエット'],
-    ['2Dシャドウ', 'デプスシャドウ'],
-    ['内側2Dエッジ', '内側デプスエッジ'],
-    ['2Dエッジ', 'デプスエッジ'],
-    ['2Dエフェクト', 'デプスエフェクト'],
-    ['2Dの深度エフェクト', 'デプスエフェクト'],
-    ['2D効果', 'デプス効果'],
-    ['2D設定', 'デプス設定'],
-    ['2D影', 'デプス影'],
-    ['2Dの各シャドウ', 'デプスの各シャドウ'],
-    ['2D・', 'デプス・'],
-    ['・2D', '・デプス'],
-  ],
-};
-
-function rename(value, lang) {
-  if (!value) return '';
-  let out = value;
-  for (const [from, to] of RENAME[lang]) out = out.split(from).join(to);
-  return out;
-}
+// Catalogue labels use the current runtime Korean normalization. Tooltips
+// returned by GetTooltip keep their separately registered wording.
+const normalizeKoreanLabel = readKoreanLabelNormalizer(ROOT);
 
 // A label or tooltip in all three languages.
 function triple(ko, en, ja) {
-  return { ko: rename(ko || '', 'ko'), en: rename(en || '', 'en'), ja: rename(ja || '', 'ja') };
+  return { ko: ko || '', en: en || '', ja: ja || '' };
 }
+const labelTriple = (ko, en, ja) => triple(normalizeKoreanLabel(ko), en, ja);
 const hasText = (t) => Boolean(t && (t.ko || t.en || t.ja));
 
 // ------------------------------------------------------------- text catalogue
@@ -151,15 +76,20 @@ const hasText = (t) => Boolean(t && (t.ko || t.en || t.ja));
 // ones the editor compiles. No exported snapshot to keep in sync.
 const { entries: CATALOGUE, skipped: catalogueSkipped } = readTextCatalogue(ROOT);
 const UI_TEXT = readUiTextTriples(ROOT);
+const ENUM_KEYS = new Map();
+for (const name of fs.readdirSync(path.join(ROOT, 'Editor/InspectorUx')).filter((n) => /^MingInspectorText(?:\.[^.]+)?\.cs$/.test(n))) {
+  const text = fs.readFileSync(path.join(ROOT, 'Editor/InspectorUx', name), 'utf8');
+  for (const m of text.matchAll(/AddEnumKey\(keys,\s*"([^"]+)",\s*"([^"]+)"\)/g)) ENUM_KEYS.set(m[1], m[2]);
+}
 
 function catalogueLabel(key) {
-  const r = key && CATALOGUE.get(key);
+  const r = key && (CATALOGUE.get(key) || CATALOGUE.get(key.replace(/\d\d$/, '')));
   if (!r) return null;
-  const t = triple(r.ko, r.en, r.ja);
+  const t = labelTriple(r.ko, r.en, r.ja);
   return hasText(t) ? t : null;
 }
 function catalogueTooltip(key) {
-  const r = key && CATALOGUE.get(key);
+  const r = key && (CATALOGUE.get(key) || CATALOGUE.get(key.replace(/\d\d$/, '')));
   if (!r) return null;
   const t = triple(r.tooltip_ko, r.tooltip_en, r.tooltip_ja);
   return hasText(t) ? t : null;
@@ -167,7 +97,7 @@ function catalogueTooltip(key) {
 function uiLabel(english) {
   const r = english && UI_TEXT.get(english);
   if (!r) return null;
-  const t = triple(r.ko, r.en, r.ja);
+  const t = labelTriple(r.ko, r.en, r.ja);
   return hasText(t) ? t : null;
 }
 
@@ -177,6 +107,7 @@ const shaderProps = readShaderProperties(path.join(ROOT, 'Shaders/MingToonBRP.sh
 // suffix ("_MatcapRotation" + "01"), so the base name has no declaration of its
 // own. Layer 01 carries the type, range and default for the whole family.
 function shaderProp(name) {
+  name = name.replace(/\.[xyzw]$/, '');
   if (shaderProps.has(name)) return { decl: shaderProps.get(name) };
   if (shaderProps.has(name + '01')) return { decl: shaderProps.get(name + '01') };
   return null;
@@ -252,8 +183,9 @@ function describeType(decl) {
     const hit = opts.find((o) => o.value === d);
     return {
       kind: TYPE_WORDS.enum,
-      range: opts.map((o) => o.name).join(' / '),
-      def: hit ? hit.name : String(decl.rawDefault),
+      range: Object.fromEntries(LANGS.map((lang) => [lang, opts.map((o) =>
+        pick(catalogueLabel(ENUM_KEYS.get(o.name)), lang) || o.name).join(' / ')])),
+      def: hit ? catalogueLabel(ENUM_KEYS.get(hit.name)) || hit.name : String(decl.rawDefault),
     };
   }
   if (/^(2D|Cube|3D)$/.test(type)) return { kind: TYPE_WORDS.texture, range: '-', def: WORD.none };
@@ -352,7 +284,7 @@ function labelSources(callText, localStrings) {
     if (c.name === 'LocalLabel' && c.args.length === 3) {
       const en = firstLiteral(c.args[1].raw);
       const ja = firstLiteral(c.args[2].raw);
-      found.push({ at: c.at, t: triple(a0, en, ja) });
+      found.push({ at: c.at, t: labelTriple(a0, en, ja) });
     } else if (c.name === 'LocalUiText') {
       const t = uiLabel(a0);
       if (t) found.push({ at: c.at, t });
@@ -363,6 +295,12 @@ function labelSources(callText, localStrings) {
       const t = catalogueTooltip(a0);
       if (t) found.push({ at: c.at, t });
     }
+  }
+  // Some drawers receive a catalogue key as a string parameter and resolve
+  // it inside the helper (for example a height-vector component label).
+  for (const s of stringLiterals(callText)) {
+    if (/^(height\.gradient\.)/.test(s.value) && CATALOGUE.has(s.value))
+      found.push({ at: s.at, t: catalogueLabel(s.value), tip: catalogueTooltip(s.value) });
   }
   if (localStrings && localStrings.size) {
     const masked = maskLiteralsAndComments(callText);
@@ -405,7 +343,7 @@ function rowsInBody(body) {
       if (a0 === null) continue;
       let t = null;
       if (fn === 'LocalLabel' && parsed.args.length === 3) {
-        t = triple(a0, firstLiteral(parsed.args[1].raw), firstLiteral(parsed.args[2].raw));
+        t = labelTriple(a0, firstLiteral(parsed.args[1].raw), firstLiteral(parsed.args[2].raw));
       } else if (fn === 'LocalUiText') t = uiLabel(a0);
       else if (fn === 'GetLabel') t = catalogueLabel(a0);
       if (hasText(t)) localStrings.set(m[1], t);
@@ -483,7 +421,7 @@ function sectionRows(callText, maxDepth = 6) {
       for (const c of callsIn(body)) {
         const n = c.name;
         if (seen.has(n) || LOOKUP_CALLS.has(n)) continue;
-        if (/^Draw(Master|Simple)Section$|^DrawWorkflowGroupHeader$|^DrawFullInspector$|^DrawSimpleInspector$/.test(n)) continue;
+        if (/^Draw(Master|Simple)Section$|^DrawWorkflowGroupHeader$|^DrawFullInspector$|^DrawSimpleInspector$|^DrawModuleBody$|^DrawModuleLayerBody$/.test(n)) continue;
         if (isSharedSlotHelper(n)) continue;
         if (!SRC.methodBody(n)) continue;
         events.push({ at: c.at, helper: n });
@@ -536,7 +474,7 @@ function readOrder() {
     const masked = maskLiteralsAndComments(text);
     const region = masked.slice(start, end);
     const events = [];
-    const re = /(?<![A-Za-z0-9_.])(DrawWorkflowGroupHeader|DrawMasterSection|DrawSimpleSection|Draw[A-Za-z0-9_]*WorkflowSections?)\s*\(/g;
+    const re = /(?<![A-Za-z0-9_.])(DrawWorkflowGroupHeader|DrawMasterSection|DrawSimpleSection|DrawFullSwitchModule|Draw[A-Za-z0-9_]*WorkflowSections?)\s*\(/g;
     let m;
     while ((m = re.exec(region)) !== null) events.push({ at: start + m.index, name: m[1] });
     for (const ev of events) {
@@ -545,10 +483,11 @@ function readOrder() {
       if (!parsed) continue;
       const a = parsed.args;
       if (ev.name === 'DrawWorkflowGroupHeader') continue;
-      if (ev.name === 'DrawMasterSection' || ev.name === 'DrawSimpleSection') {
+      if (['DrawMasterSection', 'DrawSimpleSection', 'DrawFullSwitchModule'].includes(ev.name)) {
         const key = firstLiteral(a[0].raw);
         if (!key || order.some((o) => o.key === key)) continue;
-        const master = ev.name === 'DrawMasterSection' && a[5] ? firstLiteral(a[5].raw) : null;
+        const master = ev.name === 'DrawFullSwitchModule' && key === 'all_effects' ? '_AllEffectsEnabled'
+          : ev.name === 'DrawMasterSection' && a[5] ? firstLiteral(a[5].raw) : null;
         const countProp = ev.name === 'DrawMasterSection' && a[6] ? firstLiteral(a[6].raw) : null;
         order.push({
           key,
@@ -556,6 +495,7 @@ function readOrder() {
           master,
           countProp,
           callText: text.slice(open, parsed.close + 1),
+          source: `${path.relative(ROOT, file).replaceAll('\\', '/')}:${text.slice(0, ev.at).split('\n').length}`,
         });
         continue;
       }
@@ -567,15 +507,226 @@ function readOrder() {
   }
   const full = (SRC.METHODS.get('DrawFullInspector') || []).find((d) => d.file === UX);
   if (!full) throw new Error('DrawFullInspector not found');
+  // Since 0.1.12 Full is driven by GroupTable and DrawFullModule. Read the
+  // dispatcher's section calls, then retain only the modules the live layout
+  // actually places. A registered but unplaced module is not a top-level tab.
+  const dispatcher = (SRC.METHODS.get('DrawFullModule') || []).find((d) => d.file === UX);
+  if (dispatcher) {
+    walk(UX, dispatcher.start, dispatcher.end, 0);
+    const layoutFile = path.join(ROOT, 'Editor/InspectorUx/MingFullInspectorLayout.cs');
+    const layout = SRC.src(layoutFile);
+    const constants = new Map([...layout.matchAll(/const string (\w+)\s*=\s*"([^"]+)"/g)].map((m) => [m[1], m[2]]));
+    const groupRegion = layout.slice(layout.indexOf('GroupTable ='), layout.indexOf('DepthDependentTable ='));
+    const keys = [];
+    for (const m of groupRegion.matchAll(/Modules\s*=\s*new\[\]\s*\{([^}]+)\}/g)) {
+      for (const part of m[1].split(',')) {
+        const value = firstLiteral(part) || constants.get(part.trim());
+        if (value) keys.push(value);
+      }
+    }
+    const byKey = new Map(order.map((s) => [s.key, s]));
+    return keys.filter((k) => byKey.has(k) && k !== 'technical').map((k) => byKey.get(k));
+  }
   walk(UX, full.start, full.end, 0);
   return order;
 }
 
+const sourceLocation = (file, text, at) =>
+  `${path.relative(ROOT, file).replaceAll('\\', '/')}:${text.slice(0, at).split('\n').length}`;
+
+// Read the same row registries as DrawModuleBody. The properties list gives
+// ownership and environment gates even when a drawer consumes row.Properties
+// or is passed as a delegate rather than called by name.
+function readBodyTables() {
+  const tables = new Map();
+  for (const file of SRC.files.filter((f) => /^MingFullModuleBody(?:\.[^.]+)?\.cs$/.test(path.basename(f)))) {
+    const text = SRC.src(file), masked = maskLiteralsAndComments(text);
+    const re = /table\s*\[\s*"([^"]+)"\s*\]\s*=\s*new\[\]\s*\{/g;
+    let m;
+    while ((m = re.exec(text))) {
+      const open = text.indexOf('{', m.index), start = open + 1;
+      let depth = 1, end = start;
+      while (end < masked.length && depth) {
+        if (masked[end] === '{') depth++;
+        if (masked[end] === '}') depth--;
+        end++;
+      }
+      const body = text.slice(start, end - 1), rows = [];
+      let claimedTo = -1;
+      for (const c of callsIn(body)) {
+        if (!['R', 'G', 'D', 'Gated'].includes(c.name) || c.at < claimedTo) continue;
+        claimedTo = c.close + 1;
+        const outer = c;
+        const inner = c.name === 'Gated'
+          ? callsIn(c.args[1].raw).find((x) => ['R', 'G', 'D'].includes(x.name)) : c;
+        if (!inner) continue;
+        const a = inner.args, offset = inner.name === 'G' ? 1 : 0;
+        const id = firstLiteral(a[offset].raw);
+        const propStart = inner.name === 'D' ? 1 : offset + 2;
+        const props = a.slice(propStart).map((x) => firstLiteral(x.raw)).filter(Boolean);
+        const gateRaw = outer.name === 'Gated' ? outer.args[0].raw.trim() : null;
+        const gate = gateRaw && (firstLiteral(gateRaw) || ({ GateMlc: 'mlc', GateLightVolumes: 'light_volumes', GateUnifiedShadowOff: 'unified_shadow_off' })[gateRaw] || gateRaw);
+        rows.push({ id, props, gate, group: inner.name === 'G' ? firstLiteral(a[0].raw) : null,
+          role: inner.name === 'D' ? 'Detail' : a[offset + 1].raw.trim().split('.').pop(),
+          source: sourceLocation(file, text, start + c.at) });
+      }
+      tables.set(m[1], rows);
+    }
+  }
+  // The NMS partial prepends a child module inside Normal and appends two
+  // per-layer influences. Read its rows.Add expressions, not copied UI names.
+  const file = path.join(ROOT, 'Editor/InspectorUx/MingFullModuleBody.NormalMapShadow.cs');
+  if (fs.existsSync(file)) {
+    const text = SRC.src(file);
+    for (const c of callsIn(text).filter((x) => x.name === 'R')) {
+      const id = firstLiteral(c.args[0].raw);
+      if (!['normal_map_shadow_settings', 'normal_shadow_influence'].includes(id)) continue;
+      const row = { id, props: c.args.slice(2).map((a) => firstLiteral(a.raw)).filter(Boolean),
+        gate: id === 'normal_shadow_influence' ? '_NormalMapShadowEnabled' : null,
+        group: null, role: 'Response', source: sourceLocation(file, text, c.at) };
+      const key = id === 'normal_shadow_influence' ? 'normal_layers.layer' : 'normal_layers';
+      const rows = tables.get(key) || [];
+      if (id === 'normal_shadow_influence') rows.push(row); else rows.unshift(row);
+      tables.set(key, rows);
+    }
+  }
+  return tables;
+}
+const BODY_TABLES = readBodyTables();
+
+const PURPOSE_SECTIONS = (() => {
+  const sections = new Map();
+  for (const file of SRC.files.filter((f) => /^MingFullBodySections\.[^.]+\.cs$/.test(path.basename(f)))) {
+    const text = SRC.src(file);
+    const assignments = [...text.matchAll(/table\["([^"]+)"\]\s*=\s*new\[\]/g)];
+    assignments.forEach((m, i) => {
+      const body = text.slice(m.index, assignments[i + 1]?.index || text.length);
+      sections.set(m[1], callsIn(body).filter((c) => c.name === 'Section').map((c) => ({
+        key: firstLiteral(c.args[0].raw),
+        label: labelTriple(...c.args.slice(1, 4).map((a) => firstLiteral(a.raw))),
+        rows: stringLiterals(c.args[5]?.raw || '').map((s) => s.value),
+        alwaysRows: c.args.slice(6).flatMap((a) => stringLiterals(a.raw).map((s) => s.value)),
+        alwaysVisible: c.args[4]?.raw.trim() === 'true', source: sourceLocation(file, text, m.index + c.at),
+      })));
+    });
+  }
+  const exposedFile = path.join(ROOT, 'Editor/InspectorUx/MingFullBodySections.cs');
+  const exposedBody = SRC.src(exposedFile).match(/ExposedMaskRows\s*=\s*\{([\s\S]*?)\}/)?.[1] || '';
+  const exposed = new Set(stringLiterals(exposedBody).map((s) => s.value));
+  for (const list of sections.values()) for (const section of list) {
+    section.alwaysRows = [...new Set([...section.alwaysRows, ...section.rows.filter((id) => exposed.has(id))])];
+    if (section.alwaysRows.length === section.rows.length) section.alwaysVisible = true;
+  }
+  return sections;
+})();
+
+const PROPERTY_OWNERS = new Map();
+for (const [key, rows] of BODY_TABLES) for (const row of rows) for (const prop of row.props)
+  PROPERTY_OWNERS.set(prop.replaceAll('##', '01'), key.replace(/\.layer$/, ''));
+
+const canonicalProp = (prop) => !shaderProps.has(prop) && shaderProps.has(prop + '01') ? prop + '01' : prop;
+
+const MASK_TOGGLES = (() => {
+  const file = path.join(ROOT, 'Editor/InspectorUx/MingMaskToggleCatalog.cs');
+  const text = SRC.src(file), map = new Map();
+  const fixed = text.match(/foreach \(string texture in new\[\]\s*\{([\s\S]*?)\}/)?.[1] || '';
+  for (const s of stringLiterals(fixed)) map.set(s.value, s.value + 'Enabled');
+  for (const m of text.matchAll(/result\.Add\("([^"]+)",\s*"([^"]+)"\)/g)) map.set(m[1], m[2]);
+  const families = text.match(/foreach \(string family in new\[\]\s*\{([^}]+)\}/)?.[1] || '';
+  for (const s of stringLiterals(families)) map.set(s.value + 'Mask01', s.value + 'MaskEnabled01');
+  return { map, source: sourceLocation(file, text, text.indexOf('private static Dictionary')) };
+})();
+
+function drawPropertyLocation(prop) {
+  const needle = `"${prop}"`;
+  for (const file of SRC.files.filter((f) => /^MingToonShaderGUI.*\.cs$/.test(path.basename(f)))) {
+    const text = SRC.src(file), at = text.indexOf(needle);
+    if (at !== -1) return sourceLocation(file, text, at);
+  }
+  return null;
+}
+
+const DRAWER_CASES = new Map();
+for (const [name, defs] of SRC.METHODS) {
+  if (!/BodyRow$/.test(name)) continue;
+  for (const def of defs) {
+    const fullText = SRC.src(def.file), body = fullText.slice(def.start, def.end);
+    const cases = [...body.matchAll(/case\s+"([^"]+)"\s*:/g)];
+    for (let i = 0; i < cases.length; i++) {
+      const from = cases[i].index + cases[i][0].length;
+      let j = i + 1;
+      while (j < cases.length && !maskLiteralsAndComments(body.slice(from, cases[j].index)).trim()) j++;
+      const to = j < cases.length ? cases[j].index : body.indexOf('default:', from) > -1 ? body.indexOf('default:', from) : body.length;
+      if (!DRAWER_CASES.has(cases[i][1])) DRAWER_CASES.set(cases[i][1], {
+        body: body.slice(from, to), source: sourceLocation(def.file, fullText, def.start + from) });
+    }
+  }
+}
+
+const SIMPLE_NAMES = (() => {
+  const names = new Map();
+  const file = path.join(ROOT, 'Editor/InspectorUx/MingSimpleInspectorLayout.cs');
+  for (const c of callsIn(SRC.src(file))) {
+    if (c.name !== 'Module' || c.args.length < 4) continue;
+    const easy = firstLiteral(c.args[1].raw), master = firstLiteral(c.args[3].raw);
+    if (easy && master && !names.has(master)) names.set(master, catalogueLabel(easy));
+  }
+  return names;
+})();
+
+function tableRows(key) {
+  const rows = [];
+  for (const tableKey of [key, `${key}.layer`]) {
+    const registryRows = (BODY_TABLES.get(tableKey) || []).flatMap((r) => r.id === 'normal_map_shadow_settings'
+      ? [{ ...r, props: ['_NormalMapShadowEnabled'] }, ...(BODY_TABLES.get('normal_map_shadow') || [])] : [r]);
+    for (const r of registryRows) {
+      let props = r.props.map((p) => p.replaceAll('##', '01'));
+      // These two input rows deliberately use the shared slot drawer rather
+      // than a literal properties list. Layer 01 is the representative row.
+      if (tableKey === 'normal_layers.layer' && r.id === 'normal_map') props = ['_BumpMap', '_BumpScale'];
+      if (tableKey === 'normal_layers.layer' && r.id === 'normal_mask') props = ['_NormalMask01'];
+      const drawer = DRAWER_CASES.get(r.id);
+      const drawn = drawer ? sectionRows(drawer.body).map((x) => ({ ...x, prop: canonicalProp(x.prop) })) : [];
+      if (!props.length) props = drawn.map((x) => x.prop);
+      const direct = new Map(drawn.map((x) => [x.prop, x]));
+      if (drawer) {
+        for (const c of callsIn(drawer.body).filter((c) => c.name === 'DrawCharacterHeightComponent')) {
+          const prop = firstLiteral(c.args[1].raw.match(/Optional\(([\s\S]*)/)?.[1] || '');
+          const component = Number(c.args[2].raw), textKey = firstLiteral(c.args[3].raw);
+          const decl = shaderProp(prop)?.decl;
+          if (!decl) continue;
+          rows.push({ prop: `${prop}.${'xyzw'[component]}`, label: catalogueLabel(textKey), tooltip: catalogueTooltip(textKey),
+            source: drawer.source, rowId: r.id, gate: r.gate, role: r.role, tableKey,
+            typeOverride: { kind: TYPE_WORDS.float, range: `${Number(c.args[4].raw.replace(/f$/, ''))} ~ ${Number(c.args[5].raw.replace(/f$/, ''))}`,
+              def: vectorText(decl.rawDefault).split(', ')[component] }, group: null });
+          props = props.filter((p) => p !== prop);
+        }
+      }
+      for (const prop of props) {
+        const label = catalogueLabel('prop.' + prop)
+          || (prop === '_StackTexture01' ? uiLabel('Layer Texture')
+            : /_(Normal|Stack|Matcap)Mask01$/.test(prop) ? catalogueLabel('texture_module.mask.map') : null);
+        const purpose = (PURPOSE_SECTIONS.get(key) || []).find((s) => s.rows.includes(r.id));
+        rows.push({ prop, label: direct.get(prop)?.label || label, tooltip: direct.get(prop)?.tooltip || catalogueTooltip('prop.' + prop), group: null,
+          rowId: r.id, gate: r.gate, role: r.role, source: r.source, tableKey,
+          purposeKey: purpose?.key || null, purposeLabel: purpose?.label || null });
+        const maskToggle = MASK_TOGGLES.map.get(prop);
+        if (maskToggle && shaderProp(maskToggle)) rows.push({ prop: maskToggle,
+          label: catalogueLabel('prop.' + maskToggle) || label,
+          tooltip: catalogueTooltip('prop.' + maskToggle), source: MASK_TOGGLES.source,
+          rowId: r.id, gate: r.gate, role: r.role, tableKey,
+          purposeKey: purpose?.key || null, purposeLabel: purpose?.label || null, group: null });
+      }
+    }
+  }
+  return rows;
+}
+
 // -------------------------------------------------------------- page layout
 const PAGES = [
-  { file: 'reference/basics.md', sections: ['surface', 'surface_rendering', 'surface_alpha', 'stencil', 'rendering', 'technical'] },
-  { file: 'reference/light-and-shadow.md', sections: ['master_adjust', 'lighting', 'form_shadow', 'cast_shadow', 'shadow_color', 'shadow_pattern'] },
-  { file: 'reference/rim.md', sections: ['rim_shade', 'fresnel_rim', 'front_light', 'backlight', 'shadow_reflection'] },
+  { file: 'reference/basics.md', sections: ['surface', 'surface_rendering', 'surface_alpha', 'stencil', 'rendering', 'technical', 'all_effects', 'render_disable'] },
+  { file: 'reference/light-and-shadow.md', sections: ['master_adjust', 'lighting', 'form_shadow', 'cast_shadow', 'shadow_pattern'] },
+  { file: 'reference/rim.md', sections: ['rim_shade', 'fresnel_rim', 'edge_rim', 'front_light', 'backlight', 'shadow_reflection'] },
   { file: 'reference/depth-effects.md', sections: ['depth', 'rim', 'depth_shadow', 'ssao', 'inner_outline', 'translucency'] },
   { file: 'reference/detail-maps.md', sections: ['stack', 'normal_layers', 'matcap_layers', 'pbr', 'reflection', 'toon_specular', 'emission', 'occlusion', 'glitter'] },
   { file: 'reference/character.md', sections: ['face', 'character_height'] },
@@ -586,7 +737,7 @@ const PAGES = [
 const LAYERED = {
   stack: { count: 10, noun: { ko: '표면 레이어', en: 'surface layers', ja: 'サーフェスレイヤー' } },
   normal_layers: { count: 5, noun: { ko: '노멀 레이어', en: 'normal layers', ja: 'ノーマルレイヤー' } },
-  matcap_layers: { count: 5, noun: { ko: '맷캡 레이어', en: 'matcap layers', ja: 'マットキャップレイヤー' } },
+  matcap_layers: { count: 5, noun: { ko: '매트캡 레이어', en: 'matcap layers', ja: 'マットキャップレイヤー' } },
 };
 const layeredNote = {
   ko: (n, c) => `${n}는 최대 ${c}장입니다. 레이어를 늘리면 아래 항목이 장마다 같은 모양으로 반복됩니다.`,
@@ -624,41 +775,8 @@ function isBoilerplate(s, lang) {
   return left.length === 0;
 }
 
-// The product's English strings are written in British spelling ("colour",
-// "metres", "centre"). The docs site is American, so generated English cells
-// are normalised on the way out. The lookbehind keeps compound identifiers out
-// of it - "MonoBehaviour" in a validator message must stay as it is spelled in
-// the tool. Case is preserved because every rule reuses the matched text.
-const ISE_STEMS =
-  'normal|optim|custom|initial|priorit|minim|maxim|emphas|synchron|visual|organ|' +
-  'quant|raster|modern|neutral|standard|serial|categor|special|final|equal|stabil|util';
-const EN_SPELLING = [
-  [/(?<![A-Za-z])([Cc])olour/g, (m, a) => `${a}olor`],
-  [/(?<![A-Za-z])([Bb])ehaviour/g, (m, a) => `${a}ehavior`],
-  [/(?<![A-Za-z])([Cc])entre/g, (m, a) => `${a}enter`],
-  [/(?<![A-Za-z])([Cc])entred/g, (m, a) => `${a}entered`],
-  [/(?<![A-Za-z])([Mm])etre/g, (m, a) => `${a}eter`],
-  [/(?<![A-Za-z])([Gg])rey/g, (m, a) => `${a}ray`],
-  [/(?<![A-Za-z])([Aa])rtefact/g, (m, a) => `${a}rtifact`],
-  [/(?<![A-Za-z])([Cc])atalogue/g, (m, a) => `${a}atalog`],
-  [/(?<![A-Za-z])([Dd])ialogue/g, (m, a) => `${a}ialog`],
-  [/(?<![A-Za-z])([Ll])icence/g, (m, a) => `${a}icense`],
-  [/(?<![A-Za-z])([Aa])nalys(e|es|ed|ing)/g, (m, a, b) => `${a}nalyz${b}`],
-  // -ise / -isation only on a known stem, so "precise" and "emphasis" are safe.
-  [new RegExp(`(?<![A-Za-z])((?:${ISE_STEMS}))is(e|es|ed|ing|ation|ations)`, 'gi'),
-    (m, a, b) => `${a}iz${b}`],
-];
-let spellingHits = 0;
-function americanize(s) {
-  let out = String(s == null ? '' : s);
-  for (const [re, fn] of EN_SPELLING) {
-    out = out.replace(re, (...args) => { spellingHits++; return fn(...args); });
-  }
-  return out;
-}
-// Locale text for a generated cell. English is normalised, the other two are
-// taken as the product writes them.
-const loc = (v, lang) => (lang === 'en' ? americanize(pick(v, lang)) : pick(v, lang));
+// Preserve labels and tooltip wording exactly as registered by the product.
+const loc = (v, lang) => pick(v, lang);
 
 // Sentence enders: "...다." and "." need whitespace or end after them, "。" does
 // not, because Japanese does not space its sentences.
@@ -752,7 +870,44 @@ function pageShell(abs) {
   return {
     head: lines.slice(0, firstSection).join('\n').trimEnd(),
     tail: lines.slice(tailStart).join('\n').trim(),
+    anchors: lines.slice(firstSection, tailStart).filter((l) => /^## /.test(l))
+      .flatMap((l) => [...l.matchAll(/\{#([^}]+)\}/g)].map((m) => m[1])),
   };
+}
+
+// Existing Korean ids are a public link contract, independent of current UI
+// wording. Keep the old ids for renamed sections and add aliases for merged
+// shadow controls instead of deleting incoming links.
+const LEGACY_ANCHORS = {
+  surface: '기본-표면', surface_rendering: '표면-렌더링', surface_alpha: '알파와-컷아웃', stencil: '스텐실-설정',
+  master_adjust: '마스터-조정', lighting: '라이팅', form_shadow: '형태-그림자', cast_shadow: '그림자-투영',
+  shadow_pattern: '그림자-패턴-스크린톤', rim_shade: '림-셰이드', fresnel_rim: '림-라이트',
+  front_light: '프런트-라이트', edge_rim: '엣지-림', backlight: '백라이트', shadow_reflection: '그림자-내부-반사',
+  depth: '깊이-효과-마스터', rim: '뎁스-림라이트', depth_shadow: '뎁스-그림자', ssao: 'ssao-화면-공간-차폐',
+  inner_outline: '이너-아웃라인', translucency: 'sssss-실험적', stack: '추가-텍스처-최대-10장',
+  normal_layers: '노말맵-최대-5장', matcap_layers: '매트캡-최대-5장', pbr: 'pbr-표면', reflection: '반사',
+  toon_specular: '툰-스페큘러', emission: '이미션', occlusion: '오클루전', glitter: '글리터',
+  face: '페이스헤어-셰이딩', character_height: '캐릭터-높이-그라데이션', normal_outline: '노멀-아웃라인',
+};
+
+function sectionTitle(sec, lang) {
+  const full = pick(sec.label, lang), simple = pick(sec.simple, lang);
+  return simple && simple !== full ? `${simple} (${full})` : full;
+}
+
+const GATE_NOTES = {
+  mlc: triple('Ming Light Controller를 설치했을 때 표시됩니다.', 'Shown when Ming Light Controller is installed.', 'Ming Light Controllerをインストールすると表示されます。'),
+  light_volumes: triple('BRP 또는 URP 재질에서 표시됩니다.', 'Shown for BRP or URP materials.', 'BRPまたはURPマテリアルで表示されます。'),
+  unified_shadow_off: triple('통합 그림자 사용을 껐을 때 표시됩니다.', 'Shown while Unified Shadow is off.', '統合シャドウがオフの場合に表示されます。'),
+};
+
+function rowCondition(gate, lang) {
+  if (!gate) return '';
+  const note = GATE_NOTES[gate] || (gate.startsWith('_') && catalogueLabel('prop.' + gate)
+    ? triple(`${catalogueLabel('prop.' + gate).ko}: 켜졌을 때 표시됩니다.`,
+      `Shown when ${catalogueLabel('prop.' + gate).en} is on.`,
+      `${catalogueLabel('prop.' + gate).ja}をオンにすると表示されます。`) : null);
+  return note ? `${{ ko: '표시 조건: ', en: 'Visibility: ', ja: '表示条件：' }[lang]}${pick(note, lang)}` : '';
 }
 
 function run() {
@@ -760,8 +915,14 @@ function run() {
   const orderByKey = new Map(order.map((o) => [o.key, o]));
   const report = {
     locales: {}, excluded: [], unmapped: [], noSummary: [], ambiguous: [],
-    hardCuts: [], overLong: [], missingShell: [], legacyCuts: {}, ellipsis: {},
+    hardCuts: [], overLong: [], missingShell: [], legacyCuts: {}, ellipsis: {}, sourceMap: [], unplaced: [],
   };
+  report.bodySections = Object.fromEntries(PURPOSE_SECTIONS);
+  report.layerOwnedTables = [...BODY_TABLES.keys()].filter((key) => key.endsWith('.layer'));
+  report.conditionalRows = [{ row: 'normal_map_shadow_highlight',
+    condition: '_NormalMapShadowMode missing, mixed, or < 0.5; Light-based mode only',
+    source: 'Editor/InspectorUx/MingToonShaderGUI.ModuleBody.cs:1288',
+    conditionSource: 'Editor/InspectorUx/MingToonShaderGUI.NormalMapShadow.cs:18' }];
 
   const mapped = new Set(PAGES.flatMap((p) => p.sections));
   for (const o of order) if (!mapped.has(o.key)) report.unmapped.push(o.key);
@@ -770,7 +931,7 @@ function run() {
   const built = [];
   for (const page of PAGES) {
     const sections = [];
-    for (const key of page.sections) {
+    for (const key of page.sections.slice().sort((a, b) => order.findIndex((o) => o.key === a) - order.findIndex((o) => o.key === b))) {
       const sec = orderByKey.get(key);
       if (!sec) { report.excluded.push({ prop: '(section)', why: `section ${key}: not in DrawFullInspector` }); continue; }
       const label = catalogueLabel(sec.textKey) || triple(key, key, key);
@@ -780,47 +941,58 @@ function run() {
       for (const head of [sec.master, sec.countProp]) {
         if (!head) continue;
         const sp = shaderProp(head);
-        if (!sp || isHidden(sp.decl)) continue;
-        const l = catalogueLabel('prop.' + head);
+        if (!sp) continue;
+        const l = catalogueLabel('prop.' + head) || label;
         if (!l) continue;
         seen.add(head);
-        rows.push({ prop: head, label: l, tooltip: catalogueTooltip('prop.' + head), group: null });
+        rows.push({ prop: head, label: l, tooltip: catalogueTooltip('prop.' + head), group: null, source: sec.source });
       }
-      for (const r of sectionRows(sec.callText)) {
+      const drawRows = sectionRows(sec.callText).map((r) => ({ ...r, prop: canonicalProp(r.prop) }))
+        .filter((r) => !PROPERTY_OWNERS.has(r.prop) || PROPERTY_OWNERS.get(r.prop) === key);
+      const table = tableRows(key);
+      const direct = new Map(drawRows.map((r) => [r.prop, r]));
+      for (const r of [...table.map((r) => ({ ...r, ...(direct.get(r.prop) || {}) })), ...drawRows]) {
         if (seen.has(r.prop)) continue;
         if (/HSVG(\d\d)?$/.test(r.prop)) { report.excluded.push({ prop: r.prop, why: 'shared texture-slot HSVG' }); continue; }
         const sp = shaderProp(r.prop);
         if (!sp) { report.excluded.push({ prop: r.prop, why: 'not declared in shader Properties' }); continue; }
-        if (isHidden(sp.decl)) { report.excluded.push({ prop: r.prop, why: '[HideInInspector]' }); continue; }
         if (!hasText(r.label)) { report.excluded.push({ prop: r.prop, why: 'no localized label' }); continue; }
         seen.add(r.prop);
+        // The stock shader still declares the old per-color blend opacity,
+        // but Base Surface now draws its whole-map opacity instead.
+      if (key === 'surface' && r.prop === '_ColorBlendOpacity') {
+          report.excluded.push({ prop: r.prop, why: 'declared compatibility value; current Base Surface drawer omits it' }); continue;
+        }
         rows.push(r);
       }
-      if (rows.length === 0) continue;
+      for (const r of rows) report.sourceMap.push({ page: page.file, section: key, prop: r.prop,
+        label: r.label, rowId: r.rowId || null, gate: r.gate || null, role: r.role || null,
+        source: r.source || ((CATALOGUE.get('prop.' + r.prop) || CATALOGUE.get(('prop.' + r.prop).replace(/\d\d$/, ''))) || {}).source || drawPropertyLocation(r.prop) });
+      if (rows.length === 0 && !['rendering', 'render_disable'].includes(key)) continue;
+      const purposeRows = (PURPOSE_SECTIONS.get(key) || []).flatMap((p) => p.rows);
+      if (purposeRows.length) rows.sort((a, b) => {
+        const rank = (r) => r.prop === sec.master || r.prop === sec.countProp ? -1
+          : purposeRows.includes(r.rowId) ? purposeRows.indexOf(r.rowId) : purposeRows.length;
+        return rank(a) - rank(b);
+      });
 
       // Two rows with the same label in one table cannot be told apart. The
       // inspector separates them with a group heading, so the heading goes in
       // front of the repeated label. Korean decides, and all three locales get
       // the same treatment so the tables stay row-for-row aligned.
-      const count = new Map();
-      for (const r of rows) count.set(r.label.ko, (count.get(r.label.ko) || 0) + 1);
-      for (const r of rows) {
-        if (count.get(r.label.ko) > 1 && r.group && r.group.ko !== r.label.ko) {
-          r.label = {
-            ko: `${r.group.ko} · ${r.label.ko}`,
-            en: `${r.group.en} · ${r.label.en}`,
-            ja: `${r.group.ja}・${r.label.ja}`,
-          };
-        }
-      }
+      // Keep literal UI labels even where different controls share a name.
+      // The property column disambiguates them without inventing a label.
       const after = new Map();
       for (const r of rows) after.set(r.label.ko, (after.get(r.label.ko) || 0) + 1);
-      for (const [l, n] of after) if (n > 1) report.ambiguous.push(`${page.file} ${key} ${l}`);
+      for (const [l, n] of after) if (n > 1) report.ambiguous.push(`${page.file} ${key} ${l} (${n} distinct properties; Property column disambiguates)`);
 
-      sections.push({ key, label, rows, layered: LAYERED[key] || null });
+      sections.push({ key, label, simple: SIMPLE_NAMES.get(sec.master), rows, layered: LAYERED[key] || null });
     }
     built.push({ page, sections });
   }
+
+  if (!built.some((p) => p.sections.some((s) => s.rows.length)))
+    throw new Error('No current Inspector property rows collected; refusing to overwrite reference pages');
 
   // ---- render per locale
   for (const lang of LANGS) {
@@ -834,13 +1006,37 @@ function run() {
       let rowTotal = 0;
       const perSection = [];
       for (const sec of sections) {
-        out.push(`## ${loc(sec.label, lang)} {#${anchor(sec.label.ko)}}`, '');
+        out.push(`## ${sectionTitle(sec, lang)} {#${LEGACY_ANCHORS[sec.key] || anchor(sec.label.ko)}}`, '');
+        if (sec.key === 'form_shadow') out.push('<span id="그림자-색상"></span>', '');
+        if (sec.key === 'render_disable') out.push(pick(triple(
+          '재질의 렌더 패스를 켜고 끄는 설정입니다. 셰이더 숫자 프로퍼티가 아닌 재질의 패스 상태로 저장됩니다.',
+          'Toggles the material render passes. It is stored as material pass state, not a shader numeric property.',
+          'マテリアルの描画パスを切り替えます。シェーダーの数値プロパティではなく、マテリアルのパス状態として保存されます。'), lang), '');
+        if (sec.key === 'rendering') out.push(pick(triple(
+          'Unity 재질의 GPU Instancing과 Double Sided Global Illumination 설정이 표시됩니다.',
+          'Shows the Unity material GPU Instancing and Double Sided Global Illumination settings.',
+          'UnityマテリアルのGPU InstancingとDouble Sided Global Illumination設定を表示します。'), lang), '');
+        if (sec.key === 'normal_layers') out.push(pick(triple(
+          '노멀맵 그림자는 이 노멀맵 설정 안에서 켭니다. 돌출부 밝게는 빛 기준 방식에서만 표시되며, 레이어의 두 영향 항목은 노멀맵 그림자를 켰을 때 표시됩니다.',
+          'Enable Normal Map Shadow inside these normal-map settings. Brighten Raised Relief appears only in Light mode; the two layer influence fields appear when Normal Map Shadow is enabled.',
+          'ノーマルマップの影はこのノーマルマップ設定内で有効にします。突出部を明るくは光基準方式でのみ表示され、レイヤーの2つの影響項目はノーマルマップの影がオンの場合に表示されます。'), lang), '');
+        if (sec.key === 'normal_outline') out.push(pick(triple(
+          '기존 아웃라인 호환 게이트가 꺼져 있으면 아웃라인 호환 게이트 켜기로 복구한 뒤 굵기를 조절합니다.',
+          'If the legacy outline compatibility gate is off, use Enable Outline Compatibility Gate before adjusting the width.',
+          '以前のアウトライン互換ゲートがオフなら、「アウトライン互換ゲートを有効化」で戻してから幅を調整します。'), lang), '');
         if (sec.layered) {
           out.push(layeredNote[lang](pick(sec.layered.noun, lang), sec.layered.count), '');
         }
-        out.push(HEADERS[lang], '|---|---|---|---|---|');
+        let previousPurpose = null;
+        const propertyHeader = HEADERS[lang].replace(' |', ` | ${{ ko: '프로퍼티', en: 'Property', ja: 'プロパティ' }[lang]} |`);
+        if (sec.rows.length && !sec.rows[0].purposeKey) out.push(propertyHeader, '|---|---|---|---|---|---|');
         for (const r of sec.rows) {
-          const t = describeType(shaderProp(r.prop).decl);
+          if (r.purposeKey && r.purposeKey !== previousPurpose) {
+            out.push('', `### ${pick(r.purposeLabel, lang)} {#${LEGACY_ANCHORS[sec.key] || anchor(sec.label.ko)}-${r.purposeKey}}`, '',
+              propertyHeader, '|---|---|---|---|---|---|');
+            previousPurpose = r.purposeKey;
+          }
+          const t = r.typeOverride || describeType(shaderProp(r.prop).decl);
           const does = summarize(
             r.tooltip,
             lang,
@@ -852,13 +1048,32 @@ function run() {
           if (does === '-' && lang === 'ko') {
             report.noSummary.push(`${page.file} ${sec.key} ${r.prop} (${r.label.ko})`);
           }
+          // A gate is owned by this row, never by every row of its module.
+          const condition = rowCondition(r.gate, lang);
+          const description = condition ? `${does === '-' ? '' : does + ' '}${condition}` : does;
           out.push(
-            `| **${cell(loc(r.label, lang))}** | ${pick(t.kind, lang)} | ${cell(pick(t.range, lang))} | ${cell(pick(t.def, lang))} | ${cell(does)} |`,
+            `| **${cell(loc(r.label, lang))}** | \`${r.prop}\` | ${pick(t.kind, lang)} | ${cell(pick(t.range, lang))} | ${cell(pick(t.def, lang))} | ${cell(description)} |`,
           );
         }
         out.push('');
         rowTotal += sec.rows.length;
         perSection.push({ key: sec.key, rows: sec.rows.length });
+      }
+      const emitted = new Set(sections.map((s) => LEGACY_ANCHORS[s.key] || anchor(s.label.ko)));
+      emitted.add('그림자-색상');
+      if (page.file === 'reference/detail-maps.md') emitted.add('마스크-팩');
+      for (const id of shell.anchors) if (!emitted.has(id)) out.push(`<span id="${id}"></span>`, '');
+      if (page.file === 'reference/detail-maps.md') {
+        const file = path.join(ROOT, 'Editor/MingAuthoringMaskPacks.cs'), text = SRC.src(file);
+        const packs = callsIn(text).filter((c) => c.name === 'Pack' && /^_Ming/.test(firstLiteral(c.args[0]?.raw || '') || ''));
+        out.push(`## ${pick(triple('마스크 팩', 'Mask Packs', 'マスクパック'), lang)} {#마스크-팩}`, '',
+          pick(triple('레이어·뎁스·림의 27개 마스크 슬롯은 최대 9개의 RGB 팩에 저장됩니다. A 채널은 사용하지 않습니다. 편집용 셰이더와 베이크된 셰이더가 같은 팩을 읽으며, 활성 입력이 없는 팩은 만들지 않습니다. 팩은 PNG로 저장하고 BC7·밉맵 설정으로 임포트합니다.',
+            'The 27 layer, depth and rim mask slots are stored in up to nine RGB packs, without an alpha channel. Editable and baked shaders read the same packs; packs with no active input are not generated. Packs are saved as PNG and imported as BC7 with mipmaps.',
+            'レイヤー・デプス・リムの27マスクスロットを最大9つのRGBパックに保存し、Aチャンネルは使いません。編集用とベイク済みシェーダーは同じパックを読み、有効な入力のないパックは生成しません。PNGで保存し、BC7・ミップマップ設定でインポートします。'), lang), '',
+          `| ${{ ko: '팩', en: 'Pack', ja: 'パック' }[lang]} | R | G | B |`, '|---|---|---|---|');
+        for (const c of packs) out.push(`| ${c.args.map((a) => `\`${firstLiteral(a.raw)}\``).join(' | ')} |`);
+        out.push('');
+        report.maskPacks = packs.map((c) => ({ property: firstLiteral(c.args[0].raw), slots: c.args.slice(1).map((a) => firstLiteral(a.raw)), source: sourceLocation(file, text, c.at) }));
       }
       out.push(shell.tail, '');
 
@@ -866,6 +1081,23 @@ function run() {
       pages.push({ file: page.file, rows: rowTotal, lines: out.length, sections: perSection });
     }
     report.locales[lang] = pages;
+  }
+
+  const placed = new Set(report.sourceMap.map((r) => r.prop.replace(/\.[xyzw]$/, '')));
+  for (const [prop, decl] of shaderProps) {
+    if (placed.has(prop)) continue;
+    const representative = /^_NormalMap0[2-5]$/.test(prop) ? '_BumpMap'
+      : /^_NormalStrength0[2-5]$/.test(prop) ? '_BumpScale'
+      : /\d\d$/.test(prop) ? prop.replace(/\d\d$/, '01') : prop;
+    const why = placed.has(representative) ? 'repeated layer represented by 01'
+      : /HSVG(\d\d)?$|_UVMode$|_ScrollRotate$|_Atlas(Animation|SubParam)$|Mask(Channel|Invert|RemapStart|RemapEnd|Feather|Gradient.*|Strength)?(\d\d)?$|(?:ChannelMode|Invert|HueColorSpace|TintAfterAdjust|Gradient\w*|Grayscale|Contrast)(\d\d)?$|^_StackTexture\d\d(?:Is|Should)|^_StackAlphaMode\d\d$/.test(prop) ? 'shared texture/mask slot controls'
+      : isHidden(decl) ? 'hidden backing/provider/compatibility property'
+      : prop === '_ColorBlendOpacity' ? 'compatibility declaration; current Base Surface drawer omits it'
+      : /^_Matcap(?:ProjectionParams|UV1Blend|SurfaceParams)\d\d$/.test(prop) ? 'conversion/bake compatibility storage; absent from current Full row registry'
+      : /^_Outline(?:Enabled|LitThreshold|LitSoftness|LitColorBlendMode|LitColorBlendOpacity|PatternEnabled)$/.test(prop) ? 'legacy outline gate or legacy look storage; current Full rows omit numeric editor'
+      : prop === '_DepthShadowDepthCueEnabled' ? 'declaration retained; no current Full row or Inspector drawer'
+      : 'not collected from current module rows; review drawer';
+    report.unplaced.push({ prop, why });
   }
 
   // ---- leftover "2D" check, excluding shader enum option names
@@ -884,9 +1116,8 @@ function run() {
     }
   }
 
-  // ---- British spelling left in the generated English tables. The lead and
-  // the tail belong to the translator and are not touched, so only the rows
-  // and the section headings are looked at.
+  // ---- Source-owned English spelling, informational only. The site must not
+  // silently rename a live UI label for a different spelling convention.
   const britishLeft = [];
   for (const p of PAGES) {
     const abs = path.join(DOCS_DIR.en, p.file);
@@ -932,13 +1163,12 @@ function run() {
   // whole, because cutting it would land inside a word.
   console.log(`kept whole, over the limit (no breaker): ${report.overLong.length}`);
   for (const x of report.overLong) console.log('  ' + x);
-  console.log(`CHECK duplicate labels in one table: ${report.ambiguous.length}`);
+  console.log(`INFO repeated live UI labels (distinct Property ids): ${report.ambiguous.length}`);
   for (const x of report.ambiguous) console.log('  ' + x);
-  console.log(`CHECK leftover "2D" outside the Range column: ${leftover2D.length}`);
+  console.log(`INFO source-owned "2D" strings outside the Range column: ${leftover2D.length}`);
   for (const x of leftover2D) console.log('  ' + x);
-  console.log(`CHECK British spelling in the generated EN tables: ${britishLeft.length}`);
+  console.log(`INFO source-owned British spelling in generated EN tables: ${britishLeft.length}`);
   for (const x of britishLeft) console.log('  ' + x);
-  console.log(`  (spelling replacements applied while reading EN strings: ${spellingHits})`);
   console.log(`\nKO cells with no tooltip (-): ${report.noSummary.length}`);
   for (const x of report.noSummary) console.log('  ' + x);
 

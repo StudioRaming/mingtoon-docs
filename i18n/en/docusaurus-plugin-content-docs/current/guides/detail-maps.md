@@ -90,7 +90,7 @@ Every channel and invert setting below is ignored.
 Only the metallic and smoothness slider values are used.
 :::
 
-### Toon Specular {#툰-스페큘러}
+### Gloss (Toon Specular) {#툰-스페큘러}
 
 This adds only a light-direction highlight without turning on all of PBR.
 
@@ -157,6 +157,27 @@ You can always edit them without the paid add-on.
 The boundary is the two values multiplied, and beyond it only basic shading remains.
 
 The rest of the Master Adjust rows come from Ming Light Controller.
+
+## Normal Map Shadow {#노멀맵-그림자}
+
+Find this inside **Material & Gloss → Normal Maps** in Full. Normal layers must be enabled.
+Use it to control relief shading separately from the form-shadow boundary.
+
+1. Enable a normal layer, assign a map and set its strength.
+2. Enable **Normal Map Shadow Enabled** inside the normal-map settings.
+3. Choose Light or Light-independent (Cavity) for **Shading Mode**.
+4. **Shade Strength** controls amount and sensitivity together in lit areas and shadows. **Softness** sets the boundary.
+
+**Brighten Raised Relief** lifts relief raised toward the main light toward the lit color in Light mode.
+It applies in both lit areas and shadows; already fully lit areas stay unchanged.
+It runs in the main-light composition path, so BRP does not apply it again for each additional light.
+Shade Strength 0 removes both relief shading and brightening.
+
+Per-layer **Main Shadow Influence** controls the form-shadow boundary, while **Normal Map Shadow Influence** controls relief shading.
+Both sliders are hidden while the module is off, with their saved values preserved.
+**Keep Normal Maps Out of the Form Shadow (Recommended)** sets Main Shadow Influence to 0 on layers 01–05 once.
+It is not automatic and can be undone.
+With Custom Shade Color off, shading follows the first or unified shadow color. Shadow color must also be enabled.
 
 ## Common problems
 

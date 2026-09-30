@@ -20,6 +20,8 @@ Building the shader look is MingToon's job. Choosing what the wearer can change 
 | **MingToon BRP core** | Material rendering, the inspector and manager, build optimization |
 | **Ming Light Controller** | Per-avatar control settings and in-game expression menu generation |
 
+In the Manager, expand **Start → Control lighting in game** to find the MLC installation/setup entry. MLC authoring controls become available when the separate add-on is installed.
+
 ## Before you start
 
 - An avatar with MingToon materials

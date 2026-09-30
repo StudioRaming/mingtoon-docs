@@ -49,14 +49,19 @@ VRC SDK のアップロードや WARUDO モードのビルドを実行すると�
 
 ## インスペクターのグループと文書
 
+詳細のグループは次の順番です。簡易で始める方法は[インスペクターの使い方](/guides/inspector)を参照してください。
+
 | インスペクターのグループ | 文書 |
 |---|---|
-| 基本色と透明度 | [基本設定ガイド](/guides/basics) · [基本設定リファレンス](/reference/basics) |
+| 基本設定 | [基本設定](/guides/basics) · [リファレンス](/reference/basics) |
+| 基本色と透明度 | [基本設定](/guides/basics) · [リファレンス](/reference/basics) |
 | 影 | [ライティングとシャドウ](/guides/light-and-shadow) · [リファレンス](/reference/light-and-shadow) |
+| 発光と特殊効果 | [ディテールマップ](/guides/detail-maps) · [リファレンス](/reference/detail-maps) |
+| 質感と光沢 | [ディテールマップ](/guides/detail-maps) · [リファレンス](/reference/detail-maps) |
 | リムと補助光 | [リム](/guides/rim) · [リファレンス](/reference/rim) |
-| スクリーン空間エフェクト | [深度ベースエフェクト](/guides/depth-effects) · [リファレンス](/reference/depth-effects) |
-| 発光と特殊効果 · 質感と光沢 | [ディテールマップ](/guides/detail-maps) · [リファレンス](/reference/detail-maps) |
 | 顔とアウトライン | [キャラクター表現](/guides/character) · [アウトライン](/guides/outline) |
+| スクリーン空間エフェクト | [深度エフェクト](/guides/depth-effects) · [リファレンス](/reference/depth-effects) |
+| 高度な描画設定 | [インスペクターの使い方](/guides/inspector) · [リファレンス](/reference/basics) |
 
 :::info[現在の配布は BRP オープンベータです]
 Built-in Render Pipeline 本体のみを配布します。
@@ -75,6 +80,6 @@ VRChat クライアントでの動作と実際のアップロードはまだ検�
 
 1. Unity のバージョンと対象プラットフォーム (VRChat PC / Warudo / 一般 Unity)
 2. レンダーパイプライン (BRP / URP 12.x)
-3. MingToon のバージョン (Manager のはじめにタブの**更新設定**の表示値)
+3. MingToon のバージョン (Managerヘッダーのバージョン表示)
 4. Console ログの全文
 5. 再現手順

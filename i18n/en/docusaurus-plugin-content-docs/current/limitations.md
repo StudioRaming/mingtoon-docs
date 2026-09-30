@@ -12,20 +12,24 @@ sidebar_position: 91
 
 MingToon is a public open beta. Only the Built-in pipeline (BRP) is distributed.
 
-Check the current version under `Update settings` in MingToon Manager. Changes by version are in the [changelog](/changelog).
+Check the current version in `StudioRaming > MingToon > Update`. Changes by version are in the [changelog](/changelog).
+
+The stable 0.1.12 and 0.1.12-preview.1 documents are pre-release drafts. Preview and stable releases use separate feeds. Stable publication follows new-install, existing-project update, compile, and Manager-screen acceptance. Editing these documents does not complete publication or installation acceptance. → [Stable draft](/changelog/0.1.12#v0112) · [Preview draft](/changelog/0.1.12-preview.1#v0112-preview1)
 
 ## What to know before you ship
 
 | Item | Current state |
 |---|---|
-| **Performance figures** | There are no validated GPU ms or SetPass improvement figures. We make no performance claims |
+| **Preview (0.1.12-preview.1)** | A development candidate, not a stable release. This draft does not mean publication is complete. The preview feed is tested first |
+| **Separate products** | Ming Light Controller (MLC), Face SDF Studio and Mask Maker are separate products and are not included in this release |
+| **Performance figures** | There are no validated GPU ms or SetPass improvement figures. We make no performance claims. Manager's `Current load` is an estimate, not GPU time. This preview has no feature that measures GPU time |
 | **VRChat PC** | The main target. Verification is manual and release certification is not finished |
 | **VRChat Quest** | It does not run the MingToon shader directly |
-| **WARUDO** | Waiting for verification on real hardware |
+| **WARUDO** | BRP development installation and preset application were checked. Mod-build and runtime rendering checks for the current release are separate |
 | **URP** | Not included in this BRP open beta |
 | **Depth effects** | Visible only when the host provides camera depth |
 | **lilToon conversion** | An interoperability tool. It does not clone another shader's result |
-| **VRC Light Volumes 3** | Legacy v2 buffer compatibility only. Native v3 shadows, clustering and per-light shading are not supported |
+| **VRC Light Volumes 3** | The stable 0.1.11 is compatible with the legacy v2 buffer only. The 0.1.12 preview contains a native v3 path, but it has not been confirmed that every v3 world's shadow scene looks the same as v2 |
 | **Light Volume cast shadows** | Still look different from 0.1.10 in v2 and v3 worlds |
 
 → [Supported Environments](/platforms/compatibility) · [How far depth effects are guaranteed](/platforms/vrchat#깊이-효과가-어디까지-보장되나)
@@ -34,7 +38,7 @@ Check the current version under `Update settings` in MingToon Manager. Changes b
 
 The BRP core installed through VCC is a source package. The BOOTH installer is a DLL distribution route.
 
-Both routes point at the same BRP core version.
+Both routes point at the same BRP core version. A preview version does not change the stable version on these two routes; it is distributed only through a separate preview feed.
 
 ## What to check yourself before shipping
 
@@ -66,7 +70,7 @@ Including the following makes reproduction faster.
 
 1. Unity version and target platform (VRChat PC / WARUDO / general Unity)
 2. Render pipeline (BRP / URP 12.x)
-3. MingToon version
+3. MingToon version (for a preview, the full form such as `0.1.12-preview.1`)
 4. The full Console log
 5. Steps to reproduce
 

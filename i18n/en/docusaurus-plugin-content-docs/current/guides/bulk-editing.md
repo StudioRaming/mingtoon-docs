@@ -24,8 +24,8 @@ Bulk Settings gathers the materials that match your filters and writes values to
 
 ## Turn it on in 30 seconds
 
-1. Select the MingToon Manager.
-2. Change the inspector view to **Bulk Settings**.
+1. Select MingToon materials with the Manager's material-selection buttons.
+2. Switch the **material inspector** to **Bulk**.
 3. Set **Scope** to `MingToon Manager`.
 4. Check that **Preview Material Count** is greater than 1.
 

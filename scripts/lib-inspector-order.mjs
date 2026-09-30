@@ -202,6 +202,20 @@ export function readShaderProperties(shaderFile) {
 }
 
 // ----------------------------------------------------------- text catalogue
+// GetLabel and LocalLabel apply this ordered replacement chain at runtime.
+// Read it from the current product, rather than restoring a docs-only glossary.
+export function readKoreanLabelNormalizer(root) {
+  const file = path.join(root, 'Editor/InspectorUx/MingInspectorText.cs');
+  const text = fs.readFileSync(file, 'utf8');
+  const from = text.indexOf('internal static string NormalizeKoreanLabel(');
+  const to = text.indexOf('KoreanLabelCache[label] = result;', from);
+  if (from < 0 || to < 0) throw new Error('Current NormalizeKoreanLabel method not found');
+  const replacements = [...text.slice(from, to).matchAll(/\.Replace\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*\)/g)]
+    .map((m) => m.slice(1).map((s) => literalValue(`"${s}"`, 0, s.length + 2)));
+  if (!replacements.length) throw new Error('Current Korean label normalization chain is empty');
+  return (label) => replacements.reduce((out, [before, after]) => out.split(before).join(after), label || '');
+}
+
 // MingInspectorText.cs registers every inspector string as
 //   Add(entries, "key", ko, en, ja, tooltipKo, tooltipEn, tooltipJa)
 //   AddLabel(entries, "key", ko, en, ja)
@@ -309,11 +323,18 @@ function devOnlyRanges(text) {
 }
 
 export function readTextCatalogue(root) {
-  const file = path.join(root, 'Editor/InspectorUx/MingInspectorText.cs');
+  const dir = path.join(root, 'Editor/InspectorUx');
+  const files = fs.readdirSync(dir)
+    .filter((n) => /^MingInspectorText(?:\.[^.]+)?\.cs$/.test(n))
+    .sort((a, b) => (a === 'MingInspectorText.cs' ? -1 : b === 'MingInspectorText.cs' ? 1 : a.localeCompare(b)));
+  const entries = new Map();
+  let skipped = 0;
+  for (const name of files) {
+  const file = path.join(dir, name);
   const text = fs.readFileSync(file, 'utf8');
 
   // `const string NAME = "value";` anywhere in this file.
-  const consts = Object.create(null);
+  const consts = Object.assign(Object.create(null), { suffix: '' });
   {
     const masked = maskLiteralsAndComments(text);
     const re = /\bconst\s+string\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*/g;
@@ -330,8 +351,6 @@ export function readTextCatalogue(root) {
   const dev = devOnlyRanges(text);
   const isDev = (i) => dev.some(([a, b]) => i >= a && i < b);
 
-  const entries = new Map();
-  let skipped = 0;
   for (const [fn, arity] of [['Add', 8], ['AddLabel', 5]]) {
     for (const call of findCalls(text, fn)) {
       const a = call.args;
@@ -344,9 +363,11 @@ export function readTextCatalogue(root) {
       if (vals.some((v) => v === null)) { skipped++; continue; }
       const [key, ko, en, ja, ttKo = '', ttEn = '', ttJa = ''] = vals;
       if (!entries.has(key)) {
-        entries.set(key, { ko, en, ja, tooltip_ko: ttKo, tooltip_en: ttEn, tooltip_ja: ttJa });
+        entries.set(key, { ko, en, ja, tooltip_ko: ttKo, tooltip_en: ttEn, tooltip_ja: ttJa,
+          source: `${path.relative(root, file).replaceAll('\\', '/')}:${text.slice(0, call.at).split('\n').length}` });
       }
     }
+  }
   }
   return { entries, skipped };
 }

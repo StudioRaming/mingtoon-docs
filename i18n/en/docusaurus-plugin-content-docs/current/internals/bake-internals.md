@@ -21,9 +21,11 @@ It goes through three stages.
 2. Keep only what does not move, and settle the **code shape**.
 3. Materials with the same code shape **share one shader**.
 
-Stage 3 is why materials with different textures and colors still use the same shader.
-The code shape holds only the surface mode, cull mode, module on/off, layer count, blend mode and whether it is a face.
-Numbers and textures are deliberately left out.
+**FastUpload (Recommended)** groups materials in the current build by render state and required passes. Only common values safe from external access are folded into constants; differing values remain material data. Textures and colors can differ while materials in one group share a shader.
+
+**Legacy GPU Precision Optimization** is a separate path that folds per-material constants more precisely. Manual Bake and upload each have their own mode selection. → [Optimization modes](/workflow/build-optimization)
+
+This does not guarantee one shader across separately uploaded avatars or GPU savings proportional to crowd size.
 
 ### Stage 1 — finding what moves {#1단계--애니메이션-의존성-분석}
 

@@ -67,7 +67,7 @@ At 1 in Screen, the size you set up close is kept at a distance.
 
 With Mesh space on a Skinned Mesh, the pattern slides over the skin.
 You must bake a rest pose anchor so it stays attached during animation.
-Baking turns authoring settings into upload settings, and you cannot change the values afterwards.
+The anchor stores reference mesh positions. Rebake if the reference mesh changes; material settings such as pattern color and density remain editable.
 
 1. Select MingToon Manager.
 2. Press the **Bake Rest Pose Anchor** button the inspector shows.

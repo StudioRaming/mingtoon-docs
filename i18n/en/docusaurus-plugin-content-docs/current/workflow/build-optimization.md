@@ -14,6 +14,8 @@ Automatic optimization is on by default. There is nothing for you to do.
 
 It makes the upload and build copy lighter, and returns your working materials to an editable state.
 
+This applies unchanged to the MingToon copy the [Setup Wizard](/workflow/setup-wizard) makes. There is nothing to switch on at the end of the wizard, and what you upload is the copy, not the original.
+
 ## Confirming it applied {#제대로-걸렸는지-확인하기}
 
 1. Get the C# and shader errors in the Console to zero.
@@ -24,25 +26,31 @@ It makes the upload and build copy lighter, and returns your working materials t
 
 In a VRChat project, `[MingToon] VRChat build hook compiled and registered.` appears in the Console once per session.
 
-![The MingToon Manager's Optimize tab showing the automatic upload optimization settings group](/img/placeholder.png)
-<!-- CAPTURE: workflow/build-optimization-01-optimize-tab.png | 밍툰 매니저 「최적화」 탭의 「업로드 자동 최적화 설정」 그룹 전체. 토글 3개가 보이는 상태 | 1200x700 -->
+![The MingToon Manager's Optimize tab showing the automatic upload optimization settings card](/img/placeholder.png)
+<!-- CAPTURE: workflow/build-optimization-01-optimize-tab.png | MingToon Manager 「가볍게」 탭의 「업로드 자동 최적화 설정」 카드 전체. 토글 3개가 보이는 상태 | 1200x700 -->
 
 ## Where to turn it on and off
 
-All three are under **Automatic upload optimization** in the MingToon Manager's `Optimize` tab. The top toggle also appears under `4. Build & upload automation` in the `Get Started` tab.
+All three are on the **Automatic upload optimization** card of the MingToon Manager's **Optimize** tab.
 
 | Item | Default | What it does |
 |---|---|---|
-| **Optimize On Build / Upload (Applies To Everything)** | On | Turns this whole feature on and off. It applies to the entire editor environment |
-| **Allow build, shader and mesh hooks in Play mode (opt-in)** | Off | Runs the hooks on the Play build copy as well |
+| **Optimize On Build / Upload (Applies To Everything)** | On | Turns this whole feature on and off. It is not a per-character setting but one switch for the whole editor, so turning it off here turns it off for every other character's upload too |
+| **Allow Build/Shader/Mesh Hooks During Play (Opt-In)** | Off | Runs the build, shader and mesh processing hooks in Play mode as well |
 | **Reviewed Texture Rewrites On Build (Opt-In)** | Off | Additionally permits reviewed texture reprocessing |
 
-You also choose a method per avatar. **Build / upload optimization method for this avatar** appears in both tabs.
+When you turn the first one off, the two opt-in toggles below it fold away on the card. Turn it on to get them back.
+
+The **Prepare for upload** section of the **Start** tab only shows the current state of the same switch (`On` / `Off`) and has no toggle to change it. To change it, press **Change in Optimize** next to it.
+
+You also choose a method per avatar. **This avatar's build and upload optimization mode** is on the top card of the **Optimize** tab.
 
 | Method | When |
 |---|---|
-| **FastUpload (recommended)** | The default. It uses a shared shader to shorten upload time |
-| **Legacy GPU precise optimization** | Only when you need the older per-material bake |
+| **FastUpload (Recommended)** | The default. It uses a shared shader to shorten upload time |
+| **Legacy GPU Precision** | Only when you need the older per-material bake |
+
+The method for a manual bake (an upload preview) is separate. You choose it in the **Look** tab under **Lightweight Shader Bake (Editor Only)**. → [Manual Bake and Restore](/workflow/bake-and-restore)
 
 ## What happens
 
@@ -59,12 +67,18 @@ Values that only change during a build are not folded into constants.
 A successful build remembers the generated profile and source cache and reuses them on the next build of the same avatar.
 How much faster a warm build feels depends on the scene and shader-cache environment.
 
+### How different materials share shaders {#공유-셰이더-범위}
+
+**FastUpload (Recommended)** plans sharing for materials in the current build. It groups matching render states and required passes, then folds only values common to the group and safe from external access. Different colors, textures, and settings remain material data, preserving differences between avatars.
+
+The plan belongs to one build. It does not automatically merge shaders from other avatars uploaded separately. GPU time, draw counts, and memory savings in a crowd of different avatars require separate measurements.
+
 ### Extra processing on VRChat avatars {#vrchat-추가-처리}
 
 - It leaves the **Depth Availability** value alone. Auto ships as Auto.
 - It bakes face normals into UV7 of the upload copy's Mesh.
 - Renderers whose Face SDF uses UV7 keep the Live path for the same result.
-- It applies the per-slot-kind texture resolution limits to the upload copy.
+- It applies the per-slot-kind texture resolution limits to the outputs it creates by merging or packing.
 - It turns on the VRC Light Volumes variant automatically.
 - It preflights mask input receipts before a manual bake or upload. An unprepared input skips only that mask optimization.
 - It marks MingToon runtime components as `IEditorOnly`. Deletion is not guaranteed.
@@ -93,9 +107,9 @@ Mirror blocking is separate. Even with Force On, depth modules are off in mirror
 
 ## Texture resolution limits {#텍스처-최적화}
 
-**Texture Resolution Limits (On Upload)** is a project-wide setting. It is stored in the Editor preferences rather than a scene or prefab, and applies to every character in this project.
+**Texture Resolution Limits (On Upload)** is in the **Reduce texture size** section of the **Optimize** tab. The setting is shared by the whole Unity editor, not by one project. It is stored in the Editor preferences rather than a scene or prefab, so it applies equally to every character and to other Unity projects on the same PC.
 
-You set a maximum resolution per slot kind, such as base, normal, matcap and mask. It only shrinks the upload copy and does not change the original files or their import settings.
+You set a maximum resolution per slot kind, such as base, normal, matcap and mask. **No limit** keeps the output size as it is. The limit does not change the original textures' max size or compression import settings; it applies to the main, normal and mask outputs that are newly created by merging or packing. An original texture used as it is does not shrink with this setting. Automatic processing during build and upload applies only while **Optimize On Build / Upload (Applies To Everything)** above is on.
 
 ### The texture rewrite opt-in
 
@@ -144,11 +158,14 @@ It does not revert generated shaders left by an aborted bake. The next bake crea
 | WARUDO mod | UMod build processor |
 | General Player | Unity build preprocess callback |
 
-The VRChat hook runs late. It analyzes the final state after Modular Avatar or VRCFury has processed the materials.
+VRChat work is split into stages. MingToon isolates input ownership on the build copy before MA (Modular Avatar), then physically prepares meshes and textures after MA has generated its output and before AAO (Avatar Optimizer). Animation dependencies and shaders are analyzed after the final transformations.
+
+Not all preparation finishes before MA. Prepared output stays on the build copy and does not overwrite working meshes or materials.
 
 ## Related pages
 
-- Cleaning the generated shader cache: `StudioRaming > MingToon > Advanced > Clean Build Optimization Output`
+- Cleaning the generated shader cache: the **Clean generated files** section of the **Optimize** tab, or `StudioRaming > MingToon > Advanced > Clean Build Optimization Output`
+- Making the copy with the wizard: [Setup Wizard](/workflow/setup-wizard)
 - Fixed distribution assets: [Manual Bake and Restore](/workflow/bake-and-restore)
 - Platform checklists: [VRChat](/platforms/vrchat) · [Warudo](/platforms/warudo)
 - If you have errors: [Troubleshooting](/troubleshooting#vrchat)

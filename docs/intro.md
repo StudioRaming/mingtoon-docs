@@ -31,13 +31,13 @@ MingToon은 VRChat과 Warudo 아바타를 위한 캐릭터 툰 셰이더입니�
 ### 그림자를 세 종류로 나눠 씁니다
 
 표면의 굴곡이 만드는 그림자는 **형태 그림자**입니다.
-실시간 라이트가 드리우는 그림자는 **그림자 투영**입니다.
-카메라가 재는 앞뒤 정보를 읽는 그림자는 **뎁스 그림자**입니다.
+실시간 라이트가 드리우는 그림자는 **캐스트 섀도우**입니다.
+카메라가 재는 앞뒤 정보를 읽는 그림자는 **깊이 그림자**입니다.
 자세한 것은 [조명과 그림자](/guides/light-and-shadow)와 [깊이 기반 효과](/guides/depth-effects)를 보세요.
 
 ### 색과 질감을 층으로 쌓습니다
 
-텍스처, 노멀맵, 맷캡(구슬 그림 한 장으로 광택을 흉내 내는 방식)을 겹칩니다.
+텍스처, 노멀맵, 매트캡(구슬 그림 한 장으로 광택을 흉내 내는 방식)을 겹칩니다.
 마스크(효과를 적용할 부분만 흰색으로 칠한 흑백 이미지)로 범위를 나눕니다.
 자세한 것은 [디테일 맵](/guides/detail-maps), [그림자 패턴 (스크린톤)](/guides/shadow-pattern), [아웃라인](/guides/outline)을 보세요.
 
@@ -49,14 +49,19 @@ VRC SDK 업로드나 WARUDO 모드 빌드를 실행하면 쓰는 기능만 남�
 
 ## 인스펙터 그룹과 문서
 
+전체 설정의 그룹 순서는 다음과 같습니다. 간단 모드에서 시작하는 방법은 [인스펙터 사용법](/guides/inspector)을 참고하세요.
+
 | 인스펙터 그룹 | 문서 |
 |---|---|
-| 기본 색상과 투명도 | [기본 설정 가이드](/guides/basics) · [기본 설정 레퍼런스](/reference/basics) |
+| 기본 설정 | [기본 설정 가이드](/guides/basics) · [레퍼런스](/reference/basics) |
+| 기본 색상과 투명도 | [기본 설정 가이드](/guides/basics) · [레퍼런스](/reference/basics) |
 | 그림자 | [조명과 그림자](/guides/light-and-shadow) · [레퍼런스](/reference/light-and-shadow) |
+| 발광과 특수 효과 | [디테일 맵](/guides/detail-maps) · [레퍼런스](/reference/detail-maps) |
+| 재질과 광택 | [디테일 맵](/guides/detail-maps) · [레퍼런스](/reference/detail-maps) |
 | 림과 보조광 | [림](/guides/rim) · [레퍼런스](/reference/rim) |
-| 화면 공간 효과 | [깊이 기반 효과](/guides/depth-effects) · [레퍼런스](/reference/depth-effects) |
-| 발광과 특수 효과 · 재질과 광택 | [디테일 맵](/guides/detail-maps) · [레퍼런스](/reference/detail-maps) |
 | 얼굴과 외곽선 | [캐릭터 표현](/guides/character) · [아웃라인](/guides/outline) |
+| 화면 공간 효과 | [깊이 기반 효과](/guides/depth-effects) · [레퍼런스](/reference/depth-effects) |
+| 고급 렌더링 | [인스펙터 사용법](/guides/inspector) · [레퍼런스](/reference/basics) |
 
 :::info[현재 배포는 BRP 오픈 베타입니다]
 Built-in Render Pipeline 본체만 배포합니다.
@@ -75,6 +80,6 @@ VRChat 클라이언트 동작과 실제 업로드는 아직 검증 중입니다.
 
 1. Unity 버전과 대상 플랫폼 (VRChat PC / Warudo / 일반 Unity)
 2. 렌더 파이프라인 (BRP / URP 12.x)
-3. MingToon 버전 (Manager 시작하기 탭의 **업데이트 설정** 표시값)
+3. MingToon 버전 (Manager 헤더의 버전 표시값)
 4. Console 로그 전문
 5. 재현 순서

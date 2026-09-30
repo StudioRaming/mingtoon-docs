@@ -4,7 +4,7 @@ title: Rim
 sidebar_position: 5
 ---
 
-# Rim
+# Rim & Accent Light (Rim & Fill Lights)
 
 > This page is for anyone turning on **Enable Fresnel Rim** for the first time.
 > It brightens or darkens the silhouette edge to separate it from the background. It takes about 5 minutes.
@@ -21,7 +21,7 @@ None of the six read screen depth, so they show up anywhere.
 | **Edge Rim** | A band that follows the contour | Holding the silhouette |
 | **Backlight** | A band where light wraps around from behind | lilToon backlight |
 | **Front Light** | Faces turned toward the camera | Emphasizing the front |
-| **Shadow Interior Reflection** | Inside shadows only | Keeping shadows from dying |
+| **Shadow Reflection** | Inside shadows only | Keeping shadows from dying |
 
 **Edge Rim** is the MingToon look that holds the contour.
 **Backlight** ports lilToon's light-wrapping backlight module.
@@ -87,13 +87,13 @@ While off, the texture is not read and the settings below appear disabled.
 
 The mask items are laid out the same as in [Common texture slot UI](/guides/texture-modules#마스크-세부-설정).
 
-## Shadow Interior Reflection {#그림자-내부-반사}
+## Shadow Reflection {#그림자-내부-반사}
 
 A reflection band visible only inside shadows.
 It keeps shadows from dying into a flat black block.
 The effect is largest on dark clothing and high-contrast characters.
 
-![Dark clothing with Shadow Interior Reflection off next to the same clothing with it on](/img/placeholder.png)
+![Dark clothing with Shadow Reflection off next to the same clothing with it on](/img/placeholder.png)
 <!-- CAPTURE: guides/rim-02-shadow-interior-reflection.png | 어두운 옷 클로즈업, 그림자 내부 반사 끔(전) / 켬(후) 2컷 | 1200x700 -->
 
 Items that exist only in this module decide how far in counts as inside a shadow.
@@ -117,7 +117,7 @@ They apply normally to the key light and to the URP single pass.
 | **Scene Light Influence** | How closely it follows the scene brightness | 0.3 | At 0 it stays the same strength in any world |
 | **Color Purity** | The saturation of the composited rim color | Leave at the default (1) | 0 is achromatic, and above 1 that layer alone becomes oversaturated |
 | **Shadow Contribution Intensity** | The strength of the Rim Shade band | 1 | At 0, changing width and softness makes no difference |
-| **Shadow Interior Reflection Intensity** | The brightness of the reflection band inside shadows | 0.5 | At 0 it adds no color even if you set up the shape |
+| **Shadow Reflection Intensity** | The brightness of the reflection band inside shadows | 0.5 | At 0 it adds no color even if you set up the shape |
 
 ## Common problems
 
@@ -127,7 +127,7 @@ In most cases Rim Light, Edge Rim and Backlight were raised together.
 Turn one off and check with the other one alone.
 The edge layers are held down by **Edge Rim Maximum Multiplier** in **Master Adjust**.
 
-### Backlight does not appear in some worlds
+### Backlight does not appear in some worlds {#백라이트가-아무-월드에서나-안-나와요}
 
 Backlight depends on the key light direction of the scene.
 It does not appear in a world with no directional light.

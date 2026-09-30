@@ -17,7 +17,7 @@ Each uses different sliders, so tell them apart first.
 | Kind | Inspector section | What creates it |
 |---|---|---|
 | Form shadow | **Form Shadow** | The character's own curvature. The core of the toon look |
-| Projected shadow | **Shadow Projection** | Real-time shadows cast by other objects and by itself |
+| Projected shadow | **Cast Shadow** | Real-time shadows cast by other objects and by itself |
 | Depth shadow | **Depth Shadow** | Bang shadows drawn from screen depth |
 
 ![A character with only Form Shadow on, next to one with all three shadows on](/img/placeholder.png)
@@ -44,7 +44,7 @@ If nothing changes, go to [Troubleshooting](/troubleshooting#shadow).
 
 ## How to turn it on
 
-### 1. Start with the form shadow boundary {#1-형태-그림자-경계--가장-먼저}
+### 1. Shadow (Form Shadow): start with the boundary {#1-형태-그림자-경계--가장-먼저}
 
 **1st Shadow Blur** is the value you will touch most often in this product.
 Near 0.001 it is cel animation, and above 0.3 it is a gradient.
@@ -53,7 +53,7 @@ Set the character of the look with this one value, then move on.
 ### 2. Collect shadow colors into one {#통합-그림자--겹칠-때-새까매지는-문제}
 
 When the three shadows overlap in one place, it darkens three times.
-Turning on **Enable Unified Shadow** in the **Shadow Color** section collapses them into one color.
+Turning on **Enable Unified Shadow** inside **Form Shadow** collapses them into one color.
 The alpha of **Unified Shadow Color** is the amount applied. Alpha 0 changes nothing.
 
 :::note[What unifying keeps and what it ignores]
@@ -63,18 +63,18 @@ Per-layer color, blend, and brightness values are not applied to the render, onl
 
 ### 3. Different shadow colors per part {#그림자-컬러맵}
 
-To make hair red and skin yellow, turn on **Shadow Color Map**.
-White is the reference value, so nothing changes right after you turn it on.
-You must raise **Color Map Amount** for the painted color to appear.
+Enable **Use Shadow Color Map** inside Form Shadow, then set the texture and amount.
+White preserves the original shadow color; painted RGB multiplies it.
+With Unified Shadow on, the map tints the unified color. With it off, the map tints individual shadow layers.
+The color-map switch is independent: Unified Shadow is not required.
 
-:::caution[It is not read while Unified Shadow is off]
-With Unified Shadow off, the shader does not read this texture at all.
-Each layer already has its own color, so there is nothing to distribute.
-:::
+Turning the color-map switch off hides its settings while keeping the assigned texture and adjustments.
+Turning Unified Shadow off reveals the first color and second-shadow controls again.
+Boundary color settings stay in the same location in both modes.
 
 ### 4. Refine the projected shadow {#4-그림자-투영-캐스트-섀도우}
 
-If **Receive Intensity** in the **Shadow Projection** section is 0, every value below it is ignored.
+If **Receive Intensity** in the **Cast Shadow** section is 0, every value below it is ignored.
 Set this value to 1 first.
 If the shadow flows too softly, raise **PBR / Toon Blend** to 1 to cut it into toon bands.
 
@@ -82,7 +82,7 @@ If the shadow flows too softly, raise **PBR / Toon Blend** to 1 to cut it into t
 
 Avatar creators cannot control the lighting of a VRChat world.
 **Indirect Light Lift** in the **Lighting** section lifts dark faces.
-The 0.1.11 defaults are **Environment Color Influence** 1, **Preserve Base Map Color** 0.1 and **Minimum Final Brightness** 0.2.
+Suggested starting values are **Environment Color Influence** 0.3, **Preserve Base Map Color** 0.1 and **Minimum Final Brightness** 0.2.
 If colored lighting is too strong, lower **Scene Light Color Influence** to bring it closer to white.
 
 ## Values you will touch often
@@ -102,13 +102,13 @@ If colored lighting is too strong, lower **Scene Light Color Influence** to brin
 ### A character-shaped shadow overlaps the body in backlight {#역광에서-몸에-캐릭터-모양-그림자가-겹칠-때}
 
 Your own silhouette appears once more on faces turned away from the light.
-Turn on **Suppress Backlit Silhouette** in **Shadow Projection**.
+Turn on **Suppress Backlit Silhouette** in **Cast Shadow**.
 Set the point where erasing starts with **Backlit Suppression Offset**.
 
 ### Depth Shadow and its color do not match {#2d-그림자와-색이-따로-놀-때}
 
 Only the bang shadow looks off in color.
-Turn on **Unify With Depth Shadow** in **Shadow Projection**.
+Turn on **Unify With Depth Shadow** in **Cast Shadow**.
 The two shadows then use the same color, and overlaps do not darken twice.
 
 ### A shadow sweeps across the face {#얼굴의-스치는-그림자}

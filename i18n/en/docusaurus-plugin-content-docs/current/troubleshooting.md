@@ -8,7 +8,7 @@ sidebar_position: 90
 
 Look up your symptom as it is. Most of the time there is one cause. If a higher value is 0 or off, every value below it is ignored.
 
-[Installation](#install) · [Conversion](#conversion) · [Shadows](#shadow) · [Depth effects](#depth) · [Outline](#outline) · [Face](#face) · [VRChat](#vrchat) · [WARUDO](#warudo) · [Performance](#performance) · [Bake and restore](#bake)
+[Installation](#install) · [Conversion](#conversion) · [Setup Wizard](#wizard) · [Shadows](#shadow) · [Depth effects](#depth) · [Outline](#outline) · [Face](#face) · [VRChat](#vrchat) · [WARUDO](#warudo) · [Performance](#performance) · [Bake and restore](#bake)
 
 ![The All Effects switch at the top of the inspector with a section master toggle below it](/img/placeholder.png)
 <!-- CAPTURE: troubleshooting/troubleshooting-01-master-chain.png | 인스펙터 상단 전체 효과 스위치 + 한 섹션의 마스터 토글 + 그 안의 강도 슬라이더가 한 화면에 보이는 상태 | 1200x700 -->
@@ -62,6 +62,22 @@ The whole SubShader drops out, so the log stays quiet. Pink is the only signal.
 
 2022.3.22f1 is a fully supported version, so nothing is flagged. → [Validate Project Codes](/reference/validator)
 
+### A progress bar appears right after install or update and the editor is slow {#warmup}
+
+MingToon is precompiling shader variants. It is not an error. → [Wait for the first compile to finish](/getting-started/installation#first-compile)
+
+| Symptom | Meaning and action |
+|---|---|
+| The **MingToon warm-up** progress bar is showing | Wait until it finishes. It is done when the numbers are full and the bar disappears |
+| You pressed **Cancel** and the compile keeps going | It closes only the bar. The compile moves to a Unity Progress item and keeps going; watch its progress and cancel it in the status bar at the bottom right of the editor. If you cancel there, what was finished until then stays recorded |
+| The editor stalls for a moment the first time a material is drawn after cancelling | Unity compiles the remaining variants at the moment that shader is first drawn |
+| The compile starts again | The shader source, the Unity version, or the graphics API changed, or you deleted the project's `Library` folder. The record is in `Library/StudioRaming/MingToon.warmup` |
+| No progress bar after a VCC update | Valid markers/pass caches let MingToon skip requests. VPM schedules a background Progress item, so also check the status bar. Unprepared combinations compile on their first draw. Public-package installation/update acceptance is a separate check |
+
+### The update window has only one button {#업데이트-창}
+
+The current window checks the latest information on opening and uses one **Update** button for installation, checking a failed state, or refreshing. Lower versions are not offered as new updates. Back up, convert a new copy from the original materials, and compare with the previous result. → [Installation and updates](/getting-started/installation)
+
 ### I switched the render pipeline and every material broke
 
 The switch dialog converts the project's MingToon materials to the matching backend in bulk. If you miss the dialog, you can run it again from the warning in the material inspector.
@@ -76,9 +92,15 @@ Materials in closed scenes and AssetBundles cannot be inspected. Open them separ
 
 ## Conversion {#conversion}
 
+### A Factory look reports incompatible properties {#팩토리-프리셋-오류}
+
+The 0.1.12 development build removes 105 obsolete mask-channel entries from 15 Factory looks to fix blocked application. Check that the installed presets and current version belong to the same package. This does not ignore unknown custom-preset properties and apply only part of a preset.
+
 ### The look differs from the source after conversion
 
 Read the `lossy` and `unsupported` items in the conversion log first. Then compare mask channels and inversion, and texture Tiling and Offset. Also check that AO, surface mode, and the face material decision match the source. → [Reading the Conversion Report](/internals/conversion-internals)
+
+If you made it with the [Setup Wizard](/workflow/setup-wizard), the same report is under **Conversion details** on the done screen. The copy is separate from the original, so you can compare it side by side with the original materials.
 
 ### Conversion or baking fails
 
@@ -89,6 +111,43 @@ Read the `lossy` and `unsupported` items in the conversion log first. Then compa
 | The generated shader could not be imported | Check write permission on the project folder and retry |
 | The generated shader has a compile error | Check that the MingToon include folder is in its original path |
 | Multiple MingToon Managers are selected | Select only one at a time |
+
+## Setup Wizard {#wizard}
+
+The wizard makes a copy without changing the original. The screen order and step-by-step explanation are in [Setup Wizard](/workflow/setup-wizard).
+
+### The wizard does not open
+
+| Situation | Action |
+|---|---|
+| In Play mode | End Play and open it again. In Play mode the wizard does not open and makes no copy |
+| You added MingToon Manager with `Add Component` in the Inspector and it did not open | That route opens it automatically only right after you newly add the Manager. A Manager that was already in a scene or prefab when you opened it, or one that came back through Undo or Redo, does not open it. Right-click in the Hierarchy and press `MingToon > Convert to MingToon...` |
+| `This object already has an open setup wizard.` | Finish or close that target's wizard first |
+| You selected a prefab with a Missing Script in the Project window | The wizard appears below the importer header in the Inspector |
+
+### A red notice appeared
+
+Find the sentence exactly as shown on screen in the table of [When it fails](/workflow/setup-wizard#failure). In every case the original is unchanged. If it fails before the copy prefab is saved, only the new folder created this time is deleted.
+
+### The done screen says `Converted slots: 0`
+
+Nothing was converted. Open the wizard again and check **Object to convert** on the first screen. If N in `Slots to convert: N` is 0, the wrong target was picked.
+
+### The face is not drawn like a face
+
+The wizard does not guess a face from names. If you leave the face mesh empty, only the face flag the source material itself declares is read and everything else stays **Regular**. In the **Materials to convert** list of the **Look** step, change that slot to **Face** and create the copy again. For a copy you already made, change the role under **Review & edit role assignments** inside **1. Assign face & skin renderers** in the **Convert / restore existing target** section of the Manager's **Start** tab.
+
+### The copy is pink (magenta)
+
+A render pipeline mismatch or a shader model below 4.5 is the usual cause. Check the "Materials look pink (magenta)" table under [Installation](#install).
+
+### I pressed Undo and the folder and files are still there
+
+That is normal. Only placing the copy in the scene and switching off the original are undone together in one Undo. The created `<name>_MingToon` folder, prefab and material files are not removed by Undo, so delete them yourself if you do not use them.
+
+### The lighting menu (MLC) did not go into the copy
+
+The step appears only when Ming Light Controller is installed. If the avatar's parameter usage cannot be read, or even the smallest menu does not fit in the space left, it is not added. The messages and actions are in the [MLC step](/workflow/setup-wizard#step-mlc).
 
 ## Shadows {#shadow}
 
@@ -200,14 +259,14 @@ If **Depth Availability** is `Force Off`, Depth Shadow is never drawn. The autom
 
 1. Check that the Unity version is 2022.3.22f1. The VRChat hook does not compile on 2021.3.
 2. Check that the Console contains `[MingToon] VRChat build hook compiled and registered.`
-3. Check that **Optimize On Build / Upload (Applies To Everything)** is on in the `Optimize` tab of MingToon Manager.
+3. In the **Prepare for upload** section of the MingToon Manager's **Start** tab, look at the `Optimize On Build / Upload (Applies To Everything): On` line. If it says `Off`, press **Change in Optimize** and turn it on in the **Optimize** tab.
 4. Open `StudioRaming/MingToonOptimizeReport.txt` next to the project folder.
 
 → [Checking that it ran](/workflow/build-optimization#제대로-걸렸는지-확인하기)
 
 ### I can see depth effects but others cannot
 
-That is the default. Depth effects are visible only to you and your friends. Turning on **Show depth effects to non-friends** in the `Get Started` tab of Manager shows them to everyone. In exchange, the load on the other person grows.
+That is the default. Depth effects are visible only to you and your friends. Turning on **Show depth effects to non-friends** in the **Prepare for upload** section of the **Start** tab of Manager shows them to everyone. In exchange, the load on the other person grows. This toggle appears only in a Unity 2022.3 project that has the VRChat SDK.
 
 Not appearing in mirrors is also intended. It stops a mirror from using someone else's silhouette as a shadow. → [How far depth effects are guaranteed](/platforms/vrchat#깊이-효과가-어디까지-보장되나)
 

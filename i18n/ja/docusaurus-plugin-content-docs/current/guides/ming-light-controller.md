@@ -20,6 +20,8 @@ Ming Light Controller（MLC）は別のアドオンです。MingToon BRP本体�
 | **MingToon BRP本体** | マテリアルの描画、インスペクターとマネージャー、ビルド最適化 |
 | **Ming Light Controller** | アバターごとの調整設定と、ゲーム内表情メニューの生成 |
 
+Managerの**開始 → ゲーム内で照明を調整**を開くと、MLCの導入・設定への入口を確認できます。MLCの編集機能は別のアドオンを導入したときに利用できます。
+
 ## 始める前の準備
 
 - MingToonマテリアルを持つアバター

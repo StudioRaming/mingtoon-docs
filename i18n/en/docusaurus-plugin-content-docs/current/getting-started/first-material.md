@@ -7,109 +7,118 @@ sidebar_position: 2
 # Getting Started with Manager
 
 > When you finish this page, one avatar is running on MingToon materials.
-> It takes about 15 minutes.
+> The Setup Wizard keeps the original and makes a MingToon copy, and you fine-tune that copy in Manager. It takes about 15 minutes.
 
 ## Before you start
 
 - A project that finished [Installation](/getting-started/installation)
-- One avatar placed in the scene
-- A project backup
+- One avatar placed in the scene. You can also start from a prefab in the Project window
+- A project backup. The wizard does not change the original, but back up a project you are using for the first time
 
-## 1. Add Manager to the avatar root
+## 1. Open the wizard
 
-1. Select the topmost object of the avatar in the Hierarchy.
-2. Press `GameObject > MingToon > Add MingToon Manager` from the menu.
+1. Right-click the topmost object of the avatar in the Hierarchy.
+2. Press `MingToon > Convert to MingToon...`.
 
-You are fine when MingToon Manager appears in the Inspector with three tabs.
-The tabs are **Get Started** · **Look & Bake** · **Optimize**.
+You are fine when the **Make a MingToon copy** screen opens at the top of the Inspector. The step guide reads **Meshes · Look · Done**. If MLC is installed it reads **Meshes · Look · MLC · Done**.
 
-![The Inspector with MingToon Manager on the avatar root and three tabs visible](/img/getting-started/first-material-01-add-manager.png)
-<!-- CAPTURE: getting-started/first-material-01-add-manager.png | Hierarchy에서 아바타 루트를 고른 상태로 Inspector에 MingToon Manager와 시작하기·룩·베이크·최적화 탭이 보이는 화면 | 1200x700 -->
+![The first screen of the setup wizard opened at the top of the Inspector](/img/placeholder.png)
+<!-- CAPTURE: getting-started/first-material-01-wizard-open.png | Hierarchy에서 아바타 루트를 우클릭해 Convert to MingToon...을 누른 뒤 Inspector 위쪽에 마법사 첫 화면과 단계 표시가 열린 상태 | 1200x700 -->
 
-:::caution[Do not delete it when you are done]
-Manager remembers how far upload optimization should treat this as one avatar.
-Keep it on the avatar root even when you only edit an outfit.
+:::note[Other ways to open it]
+The same wizard opens when you add MingToon Manager for the first time with `Add Component` in the Inspector.
+You can also open it by right-clicking a prefab in the Project window, or with **Create a copy** in Manager. The full list is in [How to open it](/workflow/setup-wizard#open).
 :::
 
-## 2. Assign the face and skin renderers
+## 2. Add the face and body meshes
 
-Find **1. Assign face & skin renderers** on the **Get Started** tab.
+Fill in the two cards of the **Meshes** step.
 
-1. Put the face mesh into **Direct Face Renderer**.
-2. Put the bare skin mesh into **Direct Skin Renderer**.
-3. Press **Mark Roles on the Named Renderers**.
+1. In **Add the face mesh**, drag in the face mesh or pick it from **List**.
+2. In **Add the body mesh**, add the bare skin meshes of the body, arms, and legs.
+3. Press **Next**.
 
-You are fine when the slot list shows `Face` and `Skin`.
-Leave the hair and clothing slots as `Regular`.
+The first card shows `Slots to convert: N · Keep: N`. If N is 0 the wrong target was picked, so choose **Object to convert** again.
 
-![The Get Started tab with Face and Skin roles shown in the slot list](/img/getting-started/first-material-02-face-skin.png)
-<!-- CAPTURE: getting-started/first-material-02-face-skin.png | 시작하기 탭의 "1. 얼굴 · 스킨 대상 지정" 카드에서 슬롯 목록에 Face·Skin·Regular가 표시된 상태 | 1200x700 -->
+If you are converting only hair and clothing, leave both cards empty.
+When empty, only the face flag the source material itself declares is read and everything else stays **Regular**. Faces are not guessed from names.
 
-Leave both fields empty if you only convert hair and clothing.
-For details on role assignment, see [Role assignment in detail](/workflow/character-manager#얼굴--피부-지정--가장-중요한-단계).
+![The Meshes step with the face mesh and body mesh cards filled in](/img/placeholder.png)
+<!-- CAPTURE: getting-started/first-material-02-meshes.png | 메쉬 단계에서 변환할 오브젝트 카드에 슬롯 수가 뜨고 얼굴 메쉬·몸 메쉬 카드가 채워진 상태 | 1200x700 -->
 
-## 3. Choose the conversion presets
+## 3. Pick a look
 
-Find **2. Choose look → Convert** on the same tab.
+Pick it in the **Look** step.
 
-1. Pick **Basic Toon High** in **Look Preset On Convert**.
-2. Pick **Keep Existing Values** in **Color Preset**.
+1. On the **Look** card, pick **Basic Toon**. It is selected from the start.
+2. To go light, turn on **Lighter (Low)**.
+3. Leave **Color Preset** unpicked. The colors read from the source are used as they are.
 
-Basic Toon High is the reference look that turns depth effects on.
-Pick Basic Toon Low for a lighter result.
-Keep Existing Values leaves the color and shadow values read from the source untouched.
+Basic Toon is the reference look with depth effects on. With **Lighter (Low)** on, it is the lighter side with depth effects off.
 
-![Look Preset On Convert and Color Preset selected](/img/placeholder.png)
-<!-- CAPTURE: getting-started/first-material-03-presets.png | 시작하기 탭의 "2. 룩 선택 → 변환" 카드에서 변환 시 룩 프리셋이 베이직툰 High, 색감 프리셋이 기존값 사용인 상태 | 1200x700 -->
+In the **Materials to convert** list you can change the role per slot. Touch it only when the face shares one mesh with the body.
 
-## 4. Run the conversion
+![The Look step showing the Look card and the Materials to convert list](/img/placeholder.png)
+<!-- CAPTURE: getting-started/first-material-03-look.png | 모양 단계에서 룩 카드(베이직툰 선택, 가볍게 Low 꺼짐, 색감 선택…)와 바뀔 머티리얼 목록이 보이는 상태 | 1200x700 -->
 
-Press **Convert Child Materials to MingToon** inside the same **2. Choose look → Convert** card.
+## 4. Create the copy
 
-The source materials are not deleted.
-New MingToon authoring materials are created, and only the slots change.
+Press **Create copy**.
 
-![The result line shown after pressing the convert button](/img/placeholder.png)
-<!-- CAPTURE: getting-started/first-material-04-convert.png | "2. 룩 선택 → 변환" 카드의 하위 재질을 MingToon으로 변환 버튼과 그 아래 변환 결과 줄이 보이는 상태 | 1200x700 -->
+The progress bar changes in the order `Converting materials...` → `Applying the look preset...` → `Finalizing and saving the converted materials...`. At the end it precompiles the shader variants the new materials use, so with many materials you may have to wait.
 
-## 5. Check the conversion result
+A `<name>_MingToon` folder appears next to the original, holding the prefab and the material copies. The original files do not change.
 
-Read the `Converted slots` · `Excluded slots` · `Failed slots` counts on the result line.
-If failed slots is above 0, check those materials first.
-Excluded slots are families like particles that are left alone on purpose.
+## 5. Pick a lighting menu (only if you use MLC)
 
-![The result panel showing converted, excluded, and failed slot counts](/img/placeholder.png)
-<!-- CAPTURE: getting-started/first-material-05-result.png | 변환 결과 패널에 변환된 슬롯·제외한 슬롯·실패한 슬롯 개수가 표시된 상태 | 1200x700 -->
+If Ming Light Controller (MLC) is installed, the **Control lighting in game?** card appears.
 
-Which materials get excluded is listed in [Slots that are not converted](/workflow/character-manager#변환되지-않는-슬롯).
+- To add it, press **Add lighting menu**. A menu that fits the parameter space left goes into the copy only
+- To skip it for now, press **Later**
 
-## 6. Refine in Quick Settings
+Without MLC this step is skipped. The screen in detail is in [Setup Wizard](/workflow/setup-wizard#step-mlc).
 
-Select one face material and open **Quick Settings** in the Inspector.
+## 6. Check the conversion result
 
-If a row shows `(Module Off)`, press **Turn This Module On** next to it first.
+The title of the done screen is **Your MingToon copy is ready**.
 
-1. Lower **1st Shadow Blur** to 0.05. The default is 0.3.
-2. Raise **Outline Width** to 2. The default is 1.
-3. Move the saturation in **Base Map HSVG** in steps of 0.05.
+- Read `Converted slots: N`. If it is 0, nothing was converted
+- If `Some items need review` shows, expand **Conversion details** and read it
+- Look at the scene. The copy is placed right next to the original, and the original is switched off
 
-You succeeded when the shadow boundary sharpens and the outline thickens.
+The scene has not been saved. Save it after you check.
 
-![A face with the shadow boundary and outline adjusted in Quick Settings](/img/placeholder.png)
-<!-- CAPTURE: getting-started/first-material-06-quick-settings.png | 빠른 설정 카드를 펼치고 1차 그림자 번짐과 아웃라인 폭을 조정한 얼굴 클로즈업 | 1200x700 -->
+![The done screen and the MingToon copy placed in the scene](/img/placeholder.png)
+<!-- CAPTURE: getting-started/first-material-04-done.png | 완료 화면(바뀐 슬롯 수, 프리팹 경로, Manager에서 꾸미기 버튼)과 Hierarchy에 복사본이 원본 옆에 놓이고 원본은 꺼진 상태 | 1200x700 -->
+
+## 7. Fine-tune in Manager
+
+Press **Open Manager** and the copy's MingToon Manager is selected.
+
+1. On the **Look** tab, find the **Choose the look you want** card. You can change the look or apply it again.
+2. Select one material in the scene and open the Inspector in **Simple** mode.
+3. Lower **Blur** on the **Shadow** card and the shadow edge becomes crisper.
+4. Raise **Outline Width** on the **Face & Outline** card and the outline gets thicker.
+
+You succeeded when the shadow edge is crisp and the outline is thicker. What the values mean is in [Using the Inspector](/guides/inspector).
 
 ## Check that it worked
 
-- The avatar is not magenta (pink).
-- The face slot shows `Face`.
-- Failed slots is 0.
-- Changing a value in Quick Settings updates the view immediately.
+- The copy is not magenta (pink).
+- `Converted slots` on the done screen is not 0.
+- The face slot is shaded like a face. If not, change that slot to **Face** in the material list of the **Look** step and create the copy again.
+- Changing a material value changes the screen right away.
 
-If any item does not match, go to [Troubleshooting](/troubleshooting#conversion).
+If something is off, go to [Troubleshooting](/troubleshooting#conversion). If a wizard notice appears, see [Wizard problems](/troubleshooting#wizard).
 
 When you finish editing, run the VRC SDK upload or the WARUDO mod build as usual.
-Automatic optimization runs at that point. You do not need to press a manual Bake first.
+Automatic optimization runs then. You do not need to press manual Bake first.
+The object to upload is the **copy**, not the original. Leave the original switched off.
+
+## If you only want to change the materials in place
+
+There is also [manual conversion](/workflow/liltoon-conversion#manual), which switches the original Renderers' slots in place without the wizard. Use it when moving only some materials.
 
 ## What to read next
 
-[Basic Settings](/guides/basics) · [Using the Inspector](/guides/inspector) · [MingToon Manager](/workflow/character-manager)
+[Setup Wizard](/workflow/setup-wizard) · [MingToon Manager](/workflow/character-manager) · [Basic Settings](/guides/basics) · [Using the Inspector](/guides/inspector)

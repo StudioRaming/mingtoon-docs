@@ -15,7 +15,7 @@ A mesh has several coordinate slots used for applying color.
 
 MingToon writes values the shader will read into three of those slots in advance.
 
-Writing them is called baking. Once baked, the values cannot be changed.
+Writing them is called baking. If you change the input, rebake that channel to update it.
 
 ## Which slot do I need
 
@@ -36,7 +36,7 @@ The MingToon Manager's **UV Channel Occupancy** shows UV4, UV7 and UV8.
 
 ## Turn it on in 30 seconds
 
-1. Select the MingToon Manager.
+1. In the Manager, expand **Look → Outline, face and height setup**.
 2. Expand **Outline Smooth Normal UV8**.
 3. Press **Bake UV8 On Its Own (standalone)**.
 
@@ -62,7 +62,7 @@ If nothing changes, go to [bake troubleshooting](/troubleshooting#bake).
 
 It averages the directions of vertices sitting at the same position and writes them into UV8.
 
-**Normal Source** already defaults to `UV8TS`, so you only have to bake.
+To use the baked UV8, check that **Normal Source** is `UV8TS`. The shader default is MeshNormal; presets and conversion settings can change it.
 
 The fourth value of UV8 also carries a value for line thickness contrast.
 
@@ -138,7 +138,7 @@ That is why clearing the checkbox turns the height gradient off as well.
 
 ## Baking it all during conversion
 
-You can pick this in advance under **Mesh Channels To Bake** in step 1 of the MingToon Manager.
+You can pick this in advance under **Mesh Channels To Bake** in the conversion settings.
 
 The slots you check are baked automatically right after material conversion finishes.
 

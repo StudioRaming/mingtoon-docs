@@ -45,6 +45,7 @@ const sidebars = {
       label: '내보내기',
       collapsed: false,
       items: [
+        'workflow/setup-wizard',
         'workflow/character-manager',
         'workflow/liltoon-conversion',
         'workflow/build-optimization',

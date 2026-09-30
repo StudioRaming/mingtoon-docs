@@ -11,7 +11,8 @@ sidebar_position: 2
 ## In one line
 
 The cost readout in the inspector is an **estimate of the relative cost of the baked material after upload**.
-It is measured against a new MingToon material baked the same way, set at 1.0x.
+It is a model estimate with the heaviest reference profile as 100%, not actual GPU utilization.
+Manager's **Current load** on the **Start** tab is the average of MingToon materials. It recalculates 10 seconds after edits stop and is not shown when multiple characters are selected.
 
 ## What this number can and cannot do
 
@@ -26,15 +27,14 @@ Screen coverage, overdraw, light count, GPU and render pipeline all change the r
 
 ## Reading the cost panel {#부하-예상-패널-읽기}
 
-The cost panel shows five lines.
+Open **Cost Details** from the load menu at the top of the Full Inspector. The details contain a reference profile, two estimate cards, and an upload breakdown table.
 
-| Line | How to read it |
+| Readout | How to read it |
 |---|---|
-| Cost after upload | The estimate for the baked state. This is the value that actually ships |
-| Cost while authoring (editor) | The estimate for the current editable shader. It differs from the value above |
-| Selection average / peak | The average and the highest grade across the materials you selected |
-| Unconditional texture reads / depth / instructions / draws | A breakdown for finding the cause of the cost. Not profiler measurements |
-| Texture count / MB | Estimated texture memory. Separate from rendering speed |
+| **After upload estimate** | Average estimated baked cost of selected materials |
+| **While editing estimate** | Average estimated cost of selected editable materials |
+| **Upload breakdown · peak selected material** | Module contributions of the heaviest selected material |
+| **Module share of upload total** | Share of total upload cost including the base shader and corrections |
 
 ![The cost estimate panel showing cost after upload and the expanded breakdown](/img/placeholder.png)
 <!-- CAPTURE: internals/module-cost-01-panel.png | 재질 인스펙터 하단의 부하 예상 패널을 펼친 상태, 다섯 줄이 모두 보이게 | 1000x520 -->

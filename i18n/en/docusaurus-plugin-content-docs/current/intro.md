@@ -31,7 +31,7 @@ Build materials one at a time, then align the whole avatar with MingToon Manager
 ### Shadows are split into three kinds
 
 The shadow made by surface curvature is **Form Shadow**.
-The shadow cast by a real-time light is **Shadow Projection**.
+The shadow cast by a real-time light is **Cast Shadow**.
 The shadow drawn from the depth the camera measures is **Depth Shadow**.
 For details, see [Light and Shadow](/guides/light-and-shadow) and [Depth Effects](/guides/depth-effects).
 
@@ -49,14 +49,19 @@ For details, see [Automatic Optimization On Build](/workflow/build-optimization)
 
 ## Inspector groups and documents
 
+These are the groups in Full, in order. See [Using the Inspector](/guides/inspector) to begin in Simple.
+
 | Inspector group | Document |
 |---|---|
-| Base Color & Transparency | [Basic Settings](/guides/basics) · [Basic Settings Reference](/reference/basics) |
+| Basic Settings | [Basic Settings](/guides/basics) · [Reference](/reference/basics) |
+| Base Color & Transparency | [Basic Settings](/guides/basics) · [Reference](/reference/basics) |
 | Shadows | [Light and Shadow](/guides/light-and-shadow) · [Reference](/reference/light-and-shadow) |
+| Emission & Effects | [Detail Maps](/guides/detail-maps) · [Reference](/reference/detail-maps) |
+| Material & Gloss | [Detail Maps](/guides/detail-maps) · [Reference](/reference/detail-maps) |
 | Rim & Fill Lights | [Rim](/guides/rim) · [Reference](/reference/rim) |
-| Screen-space Effects | [Depth Effects](/guides/depth-effects) · [Reference](/reference/depth-effects) |
-| Emission & Effects · Material & Gloss | [Detail Maps](/guides/detail-maps) · [Reference](/reference/detail-maps) |
 | Face & Outlines | [Character Rendering](/guides/character) · [Outline](/guides/outline) |
+| Screen-space Effects | [Depth Effects](/guides/depth-effects) · [Reference](/reference/depth-effects) |
+| Advanced Rendering | [Using the Inspector](/guides/inspector) · [Reference](/reference/basics) |
 
 :::info[The current release is a BRP open beta]
 Only the Built-in Render Pipeline core is distributed.
@@ -75,6 +80,6 @@ Including the five items below makes reproduction faster.
 
 1. Unity version and target platform (VRChat PC / Warudo / general Unity)
 2. Render pipeline (BRP / URP 12.x)
-3. MingToon version (the value shown under **Update settings** on the Get Started tab of Manager)
+3. MingToon version (the version shown in the Manager header)
 4. The full Console log
 5. Steps to reproduce

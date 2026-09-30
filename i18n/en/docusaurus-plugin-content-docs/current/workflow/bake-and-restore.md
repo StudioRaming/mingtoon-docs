@@ -34,8 +34,8 @@ Face normal UV7, outline UV8 and character height UV4 are mesh channel bakes. Th
 ## Before you run it
 
 1. Record the original `.mat`, Animator Controllers and AnimationClips in version control.
-2. See whether `1. Assign face & skin renderers` and `2. Choose look → Convert` in the `Get Started` tab are done.
-3. Check the presets and the mesh channel bake results in the `Look & Bake` tab.
+2. See that the target is already MingToon materials. A copy made by the [Setup Wizard](/workflow/setup-wizard) is already in that state. If you switched them by hand, finish the [manual conversion](/workflow/liltoon-conversion#manual) first. Run the Bake from the copy's Manager.
+3. In the Manager's **Look** tab, check the look and the mesh channel bake results in the **Outline, face and height setup** section. The wizard does not bake mesh channels, so bake what you need here.
 4. Mark values that a runtime script changes with **Keep Editable At Bake** on that row.
 
 AnimationClips are analyzed automatically. You do not have to mark them.
@@ -48,10 +48,10 @@ If they are not found as something to preserve, turning them on later will not w
 
 ## Running the Bake {#bake-실행}
 
-Expand **Lightweight Shader Bake (Editor Only)** at the bottom of the `Look & Bake` tab. Press **Bake Child MingToon Materials to Lightweight Shaders** inside it.
+Expand the **Lightweight Shader Bake (Editor Only)** section in the Manager's **Look** tab. At its top is **This avatar's manual bake optimization mode**. To preview what an upload produces, match it to **This avatar's build and upload optimization mode** in [Automatic Optimization On Build](/workflow/build-optimization). This choice applies only to the manual Bake. Then press **Bake Child MingToon Materials to Lightweight Shaders**.
 
-![The MingToon Manager's Look & Bake tab showing the lightweight shader bake button and the warning above it](/img/placeholder.png)
-<!-- CAPTURE: workflow/bake-and-restore-01-bake-button.png | 밍툰 매니저 「룩·베이크」 탭에서 「경량 셰이더 베이크 (에디터 전용)」 폴드아웃을 펼친 상태. 베이크 버튼과 바로 위 경고 블록이 보이게 | 1200x700 -->
+![The MingToon Manager's Look tab showing the lightweight shader bake section, its button and the warning above it](/img/placeholder.png)
+<!-- CAPTURE: workflow/bake-and-restore-01-bake-button.png | MingToon Manager 「꾸미기」 탭에서 「경량 셰이더 베이크 (에디터 전용)」 섹션을 펼친 상태. 수동 베이크 최적화 방식 선택, 베이크 버튼과 바로 위 경고 블록이 보이게 | 1200x700 -->
 
 - Shaders, materials, textures and a manifest are created under `Assets/StudioRaming/MingToonGenerated`.
 - The Renderer's current slots are changed to the baked materials.
@@ -88,6 +88,8 @@ If restoring or saving fails, it does not delete the generated folder. It leaves
 `Restore And Clean Bake Output` returns from baked materials to editing MingToon materials.
 :::
 
+The `Undo Conversion (back to pre-MingToon materials)` button is in the **Convert / restore existing target** section of the Manager's **Start** tab. A copy made by the [Setup Wizard](/workflow/setup-wizard) did not change the original, so to discard the wizard's result, delete the copy and switch the original back on.
+
 ### When the restore button is disabled
 
 - Check whether the bake manifest is still there.
@@ -101,7 +103,7 @@ If restoring or saving fails, it does not delete the generated folder. It leaves
 
 A manual Bake is a preview of the upload. So the texture policy uses the same values as upload.
 
-The only reference is **Reviewed Texture Rewrites On Build (Opt-In)** in the MingToon Manager's `Optimize` tab.
+The only reference is **Reviewed Texture Rewrites On Build (Opt-In)** on the **Automatic upload optimization** card of the MingToon Manager's **Optimize** tab. If the first switch on that card (**Optimize On Build / Upload (Applies To Everything)**) is off, this toggle is not shown, but a Manual Bake still reads the stored value.
 
 ### Lossless only (LosslessOnly) — the default {#losslessonly-기본값}
 

@@ -20,6 +20,8 @@ Ming Light Controller(MLC)는 별도 애드온입니다. MingToon BRP 본체와 
 | **MingToon BRP 본체** | 재질 렌더링, 인스펙터와 매니저, 빌드 최적화 |
 | **Ming Light Controller** | 아바타별 조절 설정과 인게임 표현 메뉴 생성 |
 
+Manager에서는 **시작 → 게임 안에서 조명 바꾸기**를 펼쳐 MLC 설치·설정 진입점을 확인할 수 있습니다. MLC가 제공하는 편집 기능은 별도 애드온이 설치되어 있을 때 열립니다.
+
 ## 시작 전 준비
 
 - MingToon 재질이 있는 아바타

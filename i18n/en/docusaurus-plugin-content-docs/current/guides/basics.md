@@ -62,7 +62,7 @@ Use both faces for cloth or skirts where both sides must be visible.
 If back-face lighting looks wrong, check **Flip Backface Lighting Normal**.
 If jagged edges on folded cloth bother you, turn on **Two-Pass Mode**.
 
-### 2. Base color and textures {#2-베이스-색}
+### 2. Main Color (Base Surface) {#2-베이스-색}
 
 **Base Surface** covers textures and color correction.
 

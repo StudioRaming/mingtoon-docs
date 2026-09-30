@@ -10,9 +10,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const version = process.argv[2];
-if (!version || !/^\d+\.\d+\.\d+(-\w+)?$/.test(version)) {
+if (!version || !/^\d+\.\d+\.\d+(?:-\w+(?:\.\d+)?)?$/.test(version)) {
   console.error('usage: node scripts/new-patch-note.mjs <version>');
-  console.error('example: node scripts/new-patch-note.mjs 0.1.4');
+  console.error('example: node scripts/new-patch-note.mjs 0.1.12-preview.1');
   process.exit(1);
 }
 
@@ -35,7 +35,7 @@ const TEMPLATE = 'docs/changelog/_template.md';
 const [major, minor, patch] = version.split('-')[0].split('.').map(Number);
 const position = -(major * 10000 + minor * 100 + patch);
 
-const template = fs.readFileSync(TEMPLATE, 'utf8');
+const template = fs.readFileSync(TEMPLATE, 'utf8').replace(/\r\n?/g, '\n');
 const body = template
   .replace(/^---\n[\s\S]*?\n---\n/, '')
   .replace(/^<!--[\s\S]*?-->\n/, '');
