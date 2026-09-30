@@ -14,13 +14,13 @@ MingToon is a public open beta. Only the Built-in pipeline (BRP) is distributed.
 
 Check the current version in `StudioRaming > MingToon > Update`. Changes by version are in the [changelog](/changelog).
 
-The stable 0.1.12 document is a pre-release draft; the 0.1.12-preview.1 document describes the published preview and its current validation status. Preview and stable releases use separate feeds. Stable 0.1.11 remains current. Stable publication follows new-install, existing-project update, compile, and Manager-screen acceptance. Editing these documents does not complete installation acceptance. → [Stable draft](/changelog/0.1.12#v0112) · [Published preview notes](/changelog/0.1.12-preview.1#v0112-preview1)
+The stable 0.1.12 document is a pre-release draft; the 0.1.12-preview.2 document describes the published preview and its current validation status. Preview and stable releases use separate feeds. Stable 0.1.11 remains current. Stable publication follows new-install, existing-project update, compile, and Manager-screen acceptance. Editing these documents does not complete installation acceptance. → [Stable draft](/changelog/0.1.12#v0112) · [Published preview.2 notes](/changelog/0.1.12-preview.2#v0112-preview2)
 
 ## What to know before you ship
 
 | Item | Current state |
 |---|---|
-| **Preview (0.1.12-preview.1)** | A public development candidate in the preview feed, not a stable release. New-install, update, and real-avatar validation are in progress; this does not mean stable publication or acceptance is complete |
+| **Preview (0.1.12-preview.2)** | A public development candidate in the preview feed, not a stable release. An existing 0.1.11 project update, conversion, MLC and private upload were checked; this does not mean every new-install/update UI or first-paint path passed |
 | **Separate products** | Ming Light Controller (MLC), Face SDF Studio and Mask Maker are separate products and are not included in this release |
 | **Performance figures** | There are no validated GPU ms or SetPass improvement figures. We make no performance claims. Manager's `Current load` is an estimate, not GPU time. This preview has no feature that measures GPU time |
 | **VRChat PC** | The main target. Verification is manual and release certification is not finished |
@@ -31,6 +31,8 @@ The stable 0.1.12 document is a pre-release draft; the 0.1.12-preview.1 document
 | **lilToon conversion** | An interoperability tool. It does not clone another shader's result |
 | **VRC Light Volumes 3** | The stable 0.1.11 is compatible with the legacy v2 buffer only. The 0.1.12 preview contains a native v3 path, but it has not been confirmed that every v3 world's shadow scene looks the same as v2 |
 | **Light Volume cast shadows** | Still look different from 0.1.10 in v2 and v3 worlds |
+| **First conversion display** | A cyan placeholder can remain while asynchronous shader compilation is active. Check again after compilation settles |
+| **Outline smoothing** | Separately from material and slot conversion, the optional smoothing stage fails and rolls back that stage's mesh changes if any target lacks tangents. Original mesh data is preserved |
 
 → [Supported Environments](/platforms/compatibility) · [How far depth effects are guaranteed](/platforms/vrchat#깊이-효과가-어디까지-보장되나)
 
@@ -70,7 +72,7 @@ Including the following makes reproduction faster.
 
 1. Unity version and target platform (VRChat PC / WARUDO / general Unity)
 2. Render pipeline (BRP / URP 12.x)
-3. MingToon version (for a preview, the full form such as `0.1.12-preview.1`)
+3. MingToon version (for a preview, the full form such as `0.1.12-preview.2`)
 4. The full Console log
 5. Steps to reproduce
 
