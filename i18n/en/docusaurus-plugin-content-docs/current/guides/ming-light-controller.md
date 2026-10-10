@@ -91,9 +91,23 @@ Seeing an MLC estimate does not mean the whole avatar is within the limit.
 
 ## Menu layout {#루트-메뉴-구성}
 
-The recommended layout is the seven below. It is a starting point, and adding or removing items changes the final layout.
+MLC makes one **MLC** folder in the avatar's root menu and puts every item inside it. Turn off **Install In MLC Folder** in the inspector to place the items directly in the avatar's root menu.
 
-`Reset` · `Final Output` · `Hue/Saturation` · `Photo Looks` · `Virtual Light` · `Master Adjust` · `Performance`
+**Apply Recommended Menu** gives the five below. It is a starting point, and adding or removing items changes the final layout.
+
+`Reset` · `Photo Looks` · `Virtual Light` · `Master Adjust` · `Performance`
+
+| Folder | What is inside |
+|---|---|
+| **Photo Looks** | `Neutral` · `Flat Studio` · `Reduce Bloom`, plus a `Colour` folder (Monochrome · Sepia · Vivid · Soft) and a `Mood` folder (Film · Sunset · Fresh · Night) |
+| **Virtual Light** | `Direction` · `Intensity` · `Follow Character`, and a `Mode` folder (Off · Replace · Add) |
+| **Master Adjust** | `Hue / Saturation Color Wheel` · `Additive Light` · `Edge Rim` · `Shadow` · `Final Output`, and an `Advanced` folder (off at first) |
+| **Performance** | `Cast Shadows` · `Depth Effects` · `Outlines` · `Normal Maps` · `PBR / Reflections` · `Distance Scale` · `Disable All` · `Enable All` |
+
+- **Reduce Bloom** dims only this avatar's bright areas. It cannot change the world's bloom.
+- The **Advanced** folder costs no bits until you turn it on.
+- **Distance Scale** leaves the menu when every MingToon material MLC binds has its distance performance tiers off, because the shader then never reads that value.
+- **Debug Mode** is an optional folder that the recommended layout does not include. Add it from **+ Item**. It holds Unlit View and an off toggle for each MingToon tab that is on in the bound materials. It is neither synced nor saved, so it costs no bits, changes only your own view, and turns off when the avatar reloads.
 
 For each item you decide three things.
 

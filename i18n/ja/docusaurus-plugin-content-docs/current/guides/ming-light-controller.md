@@ -89,9 +89,23 @@ MLCの推定値が表示されても、アバター全体が上限内という�
 
 ## メニュー構成 {#루트-메뉴-구성}
 
-推奨する構成は次の7つです。出発点であり、追加したり外したりすれば最終的な構成は変わります。
+MLCはアバターのメニューのルートに **MLC** フォルダーを1つ作り、すべての項目をその中に入れます。インスペクターの **MLC フォルダーにインストール** をオフにすると、アバターのメニューのルートに直接置かれます。
 
-`Reset` · `Final Output` · `Hue/Saturation` · `Photo Looks` · `Virtual Light` · `Master Adjust` · `Performance`
+**おすすめメニューを適用** で入る構成は次の5つです。出発点であり、追加したり外したりすれば最終的な構成は変わります。
+
+`Reset` · `Photo Looks` · `Virtual Light` · `Master Adjust` · `Performance`
+
+| フォルダー | 中にあるもの |
+|---|---|
+| **Photo Looks** | `Neutral` · `Flat Studio` · `Reduce Bloom`、そして `Colour` フォルダー（Monochrome · Sepia · Vivid · Soft）と `Mood` フォルダー（Film · Sunset · Fresh · Night） |
+| **Virtual Light** | `Direction` · `Intensity` · `Follow Character`、`Mode` フォルダー（Off · Replace · Add） |
+| **Master Adjust** | `Hue / Saturation Color Wheel` · `Additive Light` · `Edge Rim` · `Shadow` · `Final Output`、`Advanced` フォルダー（最初はオフ） |
+| **Performance** | `Cast Shadows` · `Depth Effects` · `Outlines` · `Normal Maps` · `PBR / Reflections` · `Distance Scale` · `Disable All` · `Enable All` |
+
+- **Reduce Bloom** はこのアバターの明るい部分だけを抑えます。ワールドのブルームは変えられません。
+- **Advanced** フォルダーはオンにするまでビットを使いません。
+- **Distance Scale** は、MLCがつないだMingToonマテリアルがすべて距離別のパフォーマンス段階をオフにしているとメニューから外れます。シェーダーがその値を読まないためです。
+- **デバッグモード** はおすすめ構成にない任意のフォルダーです。**+ 項目** から入れます。アンリット表示と、つないだマテリアルでオンになっているMingToonタブごとのオフトグルが入ります。同期も保存もしないのでビットを使わず、自分の画面だけが変わり、アバターを読み込み直すとオフに戻ります。
 
 各項目について3つを決めます。
 

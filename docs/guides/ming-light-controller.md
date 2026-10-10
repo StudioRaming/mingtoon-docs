@@ -89,9 +89,23 @@ MLC 추정치가 보여도 아바타 전체가 한도 안이라는 뜻은 아닙
 
 ## 메뉴 구성 {#루트-메뉴-구성}
 
-추천 구성은 아래 일곱 가지입니다. 출발점이며, 추가하거나 빼면 최종 구성이 달라집니다.
+MLC는 아바타 메뉴 루트에 **MLC** 폴더 하나를 만들고 모든 항목을 그 안에 넣습니다. 인스펙터의 **MLC 폴더에 설치** 를 끄면 아바타 메뉴 루트에 바로 놓입니다.
 
-`Reset` · `Final Output` · `Hue/Saturation` · `Photo Looks` · `Virtual Light` · `Master Adjust` · `Performance`
+**추천 메뉴 적용** 으로 받는 구성은 아래 다섯 가지입니다. 출발점이며, 추가하거나 빼면 최종 구성이 달라집니다.
+
+`Reset` · `Photo Looks` · `Virtual Light` · `Master Adjust` · `Performance`
+
+| 폴더 | 안에 있는 것 |
+|---|---|
+| **Photo Looks** | `Neutral` · `Flat Studio` · `Reduce Bloom`, 그리고 `Colour` 폴더(Monochrome · Sepia · Vivid · Soft)와 `Mood` 폴더(Film · Sunset · Fresh · Night) |
+| **Virtual Light** | `Direction` · `Intensity` · `Follow Character`, `Mode` 폴더(Off · Replace · Add) |
+| **Master Adjust** | `Hue / Saturation Color Wheel` · `Additive Light` · `Edge Rim` · `Shadow` · `Final Output`, `Advanced` 폴더(처음에는 꺼짐) |
+| **Performance** | `Cast Shadows` · `Depth Effects` · `Outlines` · `Normal Maps` · `PBR / Reflections` · `Distance Scale` · `Disable All` · `Enable All` |
+
+- **Reduce Bloom** 은 이 아바타의 밝은 부분만 줄입니다. 월드의 블룸은 바꾸지 못합니다.
+- **Advanced** 폴더는 켜기 전까지 비트를 쓰지 않습니다.
+- **Distance Scale** 은 MLC가 연결한 MingToon 재질이 모두 거리별 성능 단계를 끈 상태면 메뉴에서 빠집니다. 셰이더가 그 값을 읽지 않기 때문입니다.
+- **디버그 모드** 는 추천 구성에 없는 선택 폴더입니다. **+ 항목** 에서 넣습니다. 언릿 보기와, 연결된 재질에서 켜져 있는 MingToon 탭마다 끄기 토글이 들어갑니다. 동기화·저장하지 않아 비트를 쓰지 않고, 내 화면만 바뀌며, 아바타를 다시 불러오면 꺼집니다.
 
 각 항목마다 세 가지를 정합니다.
 
