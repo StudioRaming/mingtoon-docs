@@ -68,7 +68,7 @@ When you first add or upgrade MingToon, Unity recompiles the scripts.
 MingToon then prepares shader combinations needed for the first view in the current environment.
 This does not compile every lighting, shadow, instancing, or upload variant.
 
-1. Check **MingToon warm-up** progress. VPM installation and updates schedule a background Progress item.
+1. Both new installations and updates show **MingToon warm-up** in the foreground. Cached work is skipped. `Cancel` closes the wait window and continues the remaining preparation in the background.
 2. Open a material after it finishes. Combinations outside the prepared set may still compile on their first draw.
 
 ![The MingToon warm-up progress bar in the middle of the Unity screen](/img/placeholder.png)
@@ -91,7 +91,7 @@ The remaining variants are compiled by Unity the first time that shader is drawn
 :::note[No compile time is promised]
 Compile time varies a lot with the PC and the number of Unity shader compilers, so this page gives no time.
 Cache verification in a development build and new-install/update acceptance of a public package are separate steps.
-Public installation and update acceptance for 0.1.12 is not complete yet. We do not promise zero compilation or a fixed percentage reduction in first-install time.
+New-install and update verification of the final distribution files with foreground update warm-up is in progress. We do not promise zero compilation or a fixed percentage reduction in first-install time.
 :::
 
 ## 4. Check that the shader arrived
@@ -139,6 +139,8 @@ If the editor is 2021.3 and the VRC SDK is present, you get a `MING-VRC-UNITY-VE
 If any of the four does not match, go to [Troubleshooting](/troubleshooting#install).
 
 ## If you upgraded from an earlier version {#이전-버전에서-올라왔다면}
+
+If “Unable to remove the file to be replaced” appears when starting an update from 0.1.11, follow the [older-version update error guidance](/troubleshooting#update-011-file-replace) to check the state and retry. Do not keep repeating the installation if the same error persists.
 
 Right after the update, the [first compile](#first-compile) progress bar can appear again.
 On an avatar that already has Manager, the [Setup Wizard](/workflow/setup-wizard) does not open by itself after an update.

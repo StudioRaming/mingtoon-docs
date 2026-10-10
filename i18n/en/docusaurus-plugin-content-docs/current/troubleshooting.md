@@ -74,6 +74,12 @@ MingToon is precompiling shader variants. It is not an error. → [Wait for the 
 | The compile starts again | The shader source, the Unity version, or the graphics API changed, or you deleted the project's `Library` folder. The record is in `Library/StudioRaming/MingToon.warmup` |
 | No progress bar after a VCC update | Valid markers/pass caches let MingToon skip requests. VPM schedules a background Progress item, so also check the status bar. Unprepared combinations compile on their first draw. Public-package installation/update acceptance is a separate check |
 
+### A file replacement error appears when starting an update from 0.1.11 {#update-011-file-replace}
+
+If “Unable to remove the file to be replaced” appears when starting an update from 0.1.11, click **Check Installation State**, then **Check for Updates** to query again, and retry the installation. If the same error persists, do not keep repeating the installation. Back up the project and contact support with a screenshot of the error. Publishing a new version alone cannot be guaranteed to eliminate this intermittent error in the older version.
+
+The button sequence above applies to the 0.1.11 update window.
+
 ### The update window has only one button {#업데이트-창}
 
 The current window checks the latest information on opening and uses one **Update** button for installation, checking a failed state, or refreshing. Lower versions are not offered as new updates. Back up, convert a new copy from the original materials, and compare with the previous result. → [Installation and updates](/getting-started/installation)
@@ -94,7 +100,7 @@ Materials in closed scenes and AssetBundles cannot be inspected. Open them separ
 
 ### A Factory look reports incompatible properties {#팩토리-프리셋-오류}
 
-The 0.1.12 development build removes 105 obsolete mask-channel entries from 15 Factory looks to fix blocked application. Check that the installed presets and current version belong to the same package. This does not ignore unknown custom-preset properties and apply only part of a preset.
+Version 0.1.12 removes 105 obsolete mask-channel entries from 15 Factory looks to fix blocked application. Check that the installed presets and current version belong to the same package. This does not ignore unknown custom-preset properties and apply only part of a preset.
 
 ### The look differs from the source after conversion
 

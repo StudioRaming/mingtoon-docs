@@ -82,6 +82,8 @@ Sync bits and the parameter item count are two different limits. Few bits does n
 
 The cost depends on which features are active, on the save and sync settings, and on other components. Judge from the current calculation in the **Budget & Validation** panel, not from a fixed number in the docs.
 
+With NDMF 1.14 or newer, parameters added by other tools, such as Modular Avatar, count toward the budget, and the final check runs after all tools have run.
+
 :::caution[Unconfirmed does not mean confirmed usable]
 If the cost of another component cannot be read, the overall budget cannot be guaranteed.
 Seeing an MLC estimate does not mean the whole avatar is within the limit.

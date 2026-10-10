@@ -123,7 +123,7 @@ Turn on **Remove depth light on build** under `4. Build & upload automation` in 
 Built-in VRChat avatars can use Light Volumes. Indirect light, specular and point light shadows come in.
 
 - The required variant is turned on automatically during avatar upload.
-- The 0.1.12 development build distinguishes the legacy v2 buffer and the native v3 path. Matching shadows in every v3 world are not guaranteed.
+- Version 0.1.12 distinguishes the legacy v2 buffer and the native v3 path. Matching shadows in every v3 world are not guaranteed.
 - Outlines follow only the volume's base color and brightness. Point, spot, and area lights inside a volume do not affect outlines.
 - In worlds without Light Volumes it falls back to Unity light probes.
 - **VRC Light Volumes (Test)** in the inspector is for checking in the editor.

@@ -9,6 +9,7 @@
     "gen:reference": "node scripts/gen-reference.mjs",
     "prebuild": "npm run check:glossary-links",
     "build": "docusaurus build",
+    "postbuild": "node scripts/postbuild-preview-redirects.mjs",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
