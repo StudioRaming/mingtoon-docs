@@ -68,7 +68,7 @@ When you first add or upgrade MingToon, Unity recompiles the scripts.
 MingToon then prepares shader combinations needed for the first view in the current environment.
 This does not compile every lighting, shadow, instancing, or upload variant.
 
-1. Both new installations and updates show **MingToon warm-up** in the foreground. Cached work is skipped. `Cancel` closes the wait window and continues the remaining preparation in the background.
+1. Both new installations and updates show a **MingToon warm-up** progress bar in front. The editor keeps responding, and cached work is skipped. `Cancel` closes only the bar, and the remaining preparation continues in Background Tasks at the bottom right.
 2. Open a material after it finishes. Combinations outside the prepared set may still compile on their first draw.
 
 ![The MingToon warm-up progress bar in the middle of the Unity screen](/img/placeholder.png)
@@ -91,7 +91,7 @@ The remaining variants are compiled by Unity the first time that shader is drawn
 :::note[No compile time is promised]
 Compile time varies a lot with the PC and the number of Unity shader compilers, so this page gives no time.
 Cache verification in a development build and new-install/update acceptance of a public package are separate steps.
-New-install and update verification of the final distribution files with foreground update warm-up is in progress. We do not promise zero compilation or a fixed percentage reduction in first-install time.
+We do not promise zero compilation or a fixed percentage reduction in first-install time.
 :::
 
 ## 4. Check that the shader arrived
