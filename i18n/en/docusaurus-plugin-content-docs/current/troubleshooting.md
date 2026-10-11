@@ -74,6 +74,10 @@ MingToon is precompiling shader variants. It is not an error. → [Wait for the 
 | The compile starts again | The shader source, the Unity version, or the graphics API changed, or you deleted the project's `Library` folder. The record is in `Library/StudioRaming/MingToon.warmup` |
 | No progress bar after a VCC update | Valid markers/pass caches let MingToon skip requests. VPM schedules a background Progress item, so also check the status bar. Unprepared combinations compile on their first draw. Public-package installation/update acceptance is a separate check |
 
+### The installer window says “Installation stopped … Unable to remove the file to be replaced” {#installer-false-stop}
+
+The installation has finished, but this message can appear if another program, such as antivirus software, briefly holds the installation record file open at the moment it is rewritten. Click **Recheck installed package** in the installer window once. If the message changes to “The exact MingToon VPM package and migration journal were verified after reload.”, the installation is fine. If the same message persists, do not import again; contact support with a screenshot of the error.
+
 ### A file replacement error appears when starting an update from 0.1.11 {#update-011-file-replace}
 
 If “Unable to remove the file to be replaced” appears when starting an update from 0.1.11, click **Check Installation State**, then **Check for Updates** to query again, and retry the installation. If the same error persists, do not keep repeating the installation. Back up the project and contact support with a screenshot of the error. Publishing a new version alone cannot be guaranteed to eliminate this intermittent error in the older version.
