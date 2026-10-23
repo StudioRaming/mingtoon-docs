@@ -14,14 +14,14 @@ MingToon is a public open beta. Only the Built-in pipeline (BRP) is distributed.
 
 Check the current version in `StudioRaming > MingToon > Update`. Changes by version are in the [changelog](/changelog).
 
-This documentation describes stable 0.1.12. Preview and stable releases use separate feeds. See the [0.1.12 notes](/changelog/0.1.12#v0112) for the current user-facing cumulative changes. This does not certify identical looks across every VRChat world or validated GPU performance figures.
+This documentation describes stable 0.1.14. Preview and stable releases use separate feeds. See the [0.1.14 notes](/changelog/0.1.14#v0114) for the current user-facing cumulative changes. This does not certify identical looks across every VRChat world or validated GPU performance figures.
 
 ## What to know before you ship
 
 | Item | Current state |
 |---|---|
-| **Stable 0.1.12** | Read the notes for conversion wizard, Manager and Inspector changes |
-| **Separate products** | Ming Light Controller (MLC), Face SDF Studio and Mask Maker are separate products and are not included in this release |
+| **Stable 0.1.14** | Read the notes for conversion wizard, Manager and Inspector changes |
+| **Separate products** | Ming Light Controller (MLC), Face SDF Maker and Mask Maker are separate products and are not included in this release |
 | **Performance figures** | There are no validated GPU ms or SetPass improvement figures. We make no performance claims. Manager's `Current load` is an estimate, not GPU time. This version has no feature that measures GPU time |
 | **VRChat PC** | The main target. Verification is manual and release certification is not finished |
 | **VRChat Quest** | It does not run the MingToon shader directly |
