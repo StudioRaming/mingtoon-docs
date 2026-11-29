@@ -35,7 +35,7 @@ Can you ignore it: no. Shader compilation differs on another stream, so the look
 
 **Warning** — the VRChat SDK is present, but this is not a Unity version the SDK has validated.
 
-1. Check this project's Unity version in VCC.
+1. Check this project's Unity version in Unity Hub.
 2. Match it to the [official VRChat Unity guidance](https://creators.vrchat.com/sdk/upgrade/current-unity-version/).
 3. Back up before migrating the project.
 

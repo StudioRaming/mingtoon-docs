@@ -1,10 +1,10 @@
 ---
 id: face-sdf
-title: 얼굴 SDF와 Face SDF Studio
+title: 얼굴 SDF와 Face SDF Maker
 sidebar_position: 13
 ---
 
-# 얼굴 SDF와 Face SDF Studio
+# 얼굴 SDF와 Face SDF Maker
 
 > 이 페이지는 **SDF 얼굴 그림자 사용**을 처음 켜 보는 분을 위한 것입니다.
 > 광원이 돌 때 얼굴 그림자가 애니메이션처럼 넘어가게 만듭니다. 약 7분 걸립니다.
@@ -24,7 +24,7 @@ SDF는 얼굴 그림자가 움직이는 순서를 미리 그려 둔 이미지입
 |---|---|---|
 | **페이스 셰이딩 모듈** | 얼굴 영역을 몸과 다른 규칙으로 처리 | 얼굴 마스크 또는 프록시 |
 | **SDF 얼굴 그림자 사용** | 광원 방향에 따라 덮이는 순서를 제어 | 얼굴 SDF 맵 |
-| Face SDF Studio | 맵을 만드는 별도 애드온 | 미출시. 이 페이지에 필요 없음 |
+| Face SDF Maker | 맵을 만드는 별도 제품 | 맵을 직접 만들 때. [판매 페이지](https://atelier.io.kr/atelier/asset/raming/36) |
 
 ## 언제 쓰나요
 
@@ -50,7 +50,7 @@ MingToon은 맵을 만들어 주지 않습니다. 세 가지 경로가 있습니
 |---|---|
 | 외부 제작 | 얼굴 정면 그레이스케일 맵을 직접 그리거나 외주로 만듭니다 |
 | 기존 SDF 전용 | 다른 툰 셰이더용 단일 채널 SDF를 그대로 가져옵니다 |
-| Face SDF Studio | 별도 미출시 애드온입니다. 나오기 전에는 위 두 경로를 쓰세요 |
+| Face SDF Maker | 별도로 판매하는 제품입니다 ([판매 페이지](https://atelier.io.kr/atelier/asset/raming/36)). 위 두 경로도 그대로 쓸 수 있습니다 |
 
 ## SDF 맵 형식 {#sdf-맵-형식}
 

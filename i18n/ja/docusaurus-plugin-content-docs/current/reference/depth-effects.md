@@ -19,7 +19,7 @@ sidebar_position: 4
 
 | インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
 |---|---|---|---|---|---|
-| **深度エフェクト** | `_DepthEffectsEnabled` | オン/オフ | - | オフ | デプスリムライト・SSSSS（実験的）・デプスシャドウなど深度エフェクト全体のマスタースイッチです |
+| **深度エフェクト** | `_DepthEffectsEnabled` | オン/オフ | - | オフ | デプスリムライト・デプスシャドウなど深度エフェクト全体のマスタースイッチです |
 
 ### デプス基本 {#깊이-효과-마스터-depth_core}
 
@@ -44,7 +44,7 @@ sidebar_position: 4
 
 | インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
 |---|---|---|---|---|---|
-| **共通フェード距離** | `_ScreenSpaceShadowFadeDistance` | 実数 | 0 ~ 1000 | 2 | デプスシャドウとSSAOが共に消えるカメラ距離です |
+| **共通フェード距離** | `_ScreenSpaceShadowFadeDistance` | 実数 | 0 ~ 1000 | 30 | デプスシャドウとSSAOが共に消えるカメラ距離です |
 
 ### 照明への反応 {#깊이-효과-마스터-depth_response}
 
@@ -141,6 +141,7 @@ sidebar_position: 4
 | **スクリーンスペース影の重なり深度** | `_DepthShadowColorBlendOpacity` | 実数 | 0 ~ 1 | 0.5 | デプスシャドウまたはSSAOが別の影と重なる部分だけを追加で濃くする量です |
 | **影の明るさ** | `_DepthShadowBrightness` | 実数 | 0 ~ 1 | 0.6 | デプスシャドウ色の明るさ倍率です |
 | **デプスシャドウ強度** | `_DepthShadowStrength` | 実数 | 0 ~ 1 | 1 | - |
+| **デプスシャドウバイアス** | `_DepthShadowSelfReject` | 実数 | 0 ~ 1 | 0.03 | 遮蔽物と判定用受信面の間に必要な最小間隔です |
 
 ### 形状と範囲 {#뎁스-그림자-depth_shadow_shape}
 
@@ -174,7 +175,6 @@ sidebar_position: 4
 
 | インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
 |---|---|---|---|---|---|
-| **デプスシャドウバイアス** | `_DepthShadowSelfReject` | 実数 | 0 ~ 1 | 0.03 | 遮蔽物と判定用受信面の間に必要な最小間隔です |
 | **デプスシャドウぼかしタップ** | `_DepthShadowBlurTaps` | 選択 | Taps4 / Taps8 / Taps16 | Taps4 | - |
 
 ## SSAO (画面空間遮蔽) {#ssao-화면-공간-차폐}
@@ -186,10 +186,10 @@ sidebar_position: 4
 | **色純度** | `_SsaoColorPurity` | 実数 | 0 ~ 10 | 1 | SSAOが継承した影色にティントを掛けた後の彩度です |
 | **カラー明るさ** | `_SsaoColorBrightness` | 実数 | 0 ~ 4 | 1 | 純度を適用した後のSSAO色の明るさ倍率です |
 | **SSAO 強度** | `_SsaoIntensity` | 実数 | 0 ~ 2 | 1 | 効果の強さです |
+| **SSAO バイアス** | `_SsaoBias` | 実数 | 0 ~ 1 | 0.4 | 自己面を遮蔽と誤認しないための余裕を、SSAO半径の比率で指定します（0.4 = 半径の40%） |
 | **SSAO 半径** | `_SsaoRadius` | 実数 | 0.001 ~ 0.05 | 0.005 | 遮蔽を探すワールド半径（0.001〜0.05m）です |
 | **接触減衰** | `_SsaoFadeRange` | 実数 | 0.25 ~ 4 | 1 | 手前を遮るものがどれだけ近ければ遮蔽と認めるかを、`SSAO 半径`の倍数で指定します |
 | **SSAO コントラスト** | `_SsaoPower` | 実数 | 0.5 ~ 4 | 1 | 遮蔽のコントラストです |
-| **SSAO バイアス** | `_SsaoBias` | 実数 | 0 ~ 1 | 0.4 | 自己面を遮蔽と誤認しないための余裕を、SSAO半径の比率で指定します（0.4 = 半径の40%） |
 | **共用品質** | `_ScreenSpaceShadowQuality` | 実数 | 0 ~ 2 | 0 | デプスシャドウの尾とSSAOが共有する深度サンプル段階です |
 | **カラーガンマ** | `_SsaoColorGamma` | 実数 | 0.1 ~ 3 | 1 | 純度と明るさの後に適用するSSAO色のガンマです |
 
@@ -234,45 +234,7 @@ sidebar_position: 4
 | **深度バイアス** | `_OutlineInnerEdgeBias` | 実数 | 0 ~ 1 | 0.02 | この値より大きい深度差だけを境界と認めます |
 | **インナーエッジカメラ安定性** | `_OutlineInnerEdgeCameraStabilization` | 実数 | 0 ~ 1 | 1 | - |
 
-## 肌の透過（実験） (SSSSS（実験的）) {#sssss-실험적}
-
-| インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
-|---|---|---|---|---|---|
-| **透過光を使う** | `_TranslucencyEnabled` | オン/オフ | - | オフ | 髪先や裾のような薄い部分が光を含んでいるように見せます |
-| **透過強度** | `_TranslucencyStrength` | 実数 | 0 ~ 4 | 1 | 透過光全体の明るさ倍率です |
-| **透過マスク強度** | `_TranslucencyMaskStrength` | 実数 | 0 ~ 1 | 1 | - |
-| **エッジ色** | `_TranslucencyEdgeColor` | 色 | - | 白 | エッジ透過光に掛けるHDR色です |
-| **色純度** | `_TranslucencyEdgeColorPurity` | 実数 | 0 ~ 10 | 0.25 | ベース色、エッジティント、HSVGを合成した後の彩度です |
-| **エッジ明るさ** | `_TranslucencyEdgeColorBrightness` | 実数 | 0 ~ 4 | 1.6 | エッジ色の純度を適用した後の明るさ倍率です |
-| **エッジガンマ** | `_TranslucencyEdgeColorGamma` | 実数 | 0.1 ~ 3 | 1 | 純度と明るさの後に適用するエッジ色のガンマです |
-| **エッジ強度** | `_TranslucencyEdgeIntensity` | 実数 | 0 ~ 20 | 1 | シルエットの外側だけを明るくするレイヤーの強さです |
-| **外縁の範囲** | `_TranslucencyEdgeWidth` | 実数 | 0 ~ 1 | 0.8 | 0では領域なし、1では領域全体を使います |
-| **外縁を反転** | `_TranslucencyEdgeAreaInvert` | オン/オフ | - | オフ | エッジリムが生成する内側と外側の領域を入れ替えます |
-| **外縁のぼかし** | `_TranslucencyEdgeSoftness` | 実数 | 0 ~ 1 | 1 | 0は硬い境界、1は選択した幅の内側の柔らかなグラデーションです |
-| **内側の色** | `_TranslucencyCenterColor` | 色 | - | 白 | 内側透過光に掛けるHDR色です |
-| **色純度** | `_TranslucencyCenterColorPurity` | 実数 | 0 ~ 10 | 1.6 | ベース色、内側ティント、HSVGを合成した後の彩度です |
-| **内側の明るさ** | `_TranslucencyCenterColorBrightness` | 実数 | 0 ~ 4 | 1 | 内側色の純度を適用した後の明るさ倍率です |
-| **内側ガンマ** | `_TranslucencyCenterColorGamma` | 実数 | 0.1 ~ 3 | 1 | 純度と明るさの後に適用する内側色のガンマです |
-| **内側強度** | `_TranslucencyCenterIntensity` | 実数 | 0 ~ 20 | 1 | シルエットの内側を明るくするレイヤーの強さです |
-| **内側の範囲** | `_TranslucencyCenterWidth` | 実数 | 0 ~ 1 | 0.8 | 0では領域なし、1では領域全体を使います |
-| **内側を反転** | `_TranslucencyCenterAreaInvert` | オン/オフ | - | オフ | 内側リムが生成する内側と外側の領域を入れ替えます |
-| **内側のぼかし** | `_TranslucencyCenterSoftness` | 実数 | 0 ~ 1 | 1 | 0は硬い境界、1は選択した幅の内側の柔らかなグラデーションです |
-| **計測幅** | `_TranslucencyWidth` | 実数 | 0 ~ 10 | 6 | 光が通ってきた距離を測るため、光源方向にどこまで見るかを決めます |
-| **深度レンジ** | `_TranslucencyDepthRange` | 実数 | 0.01 ~ 2 | 0.35 | この距離（メートル）だけ後ろが空いていれば完全に貫通しているとみなします |
-| **シェル下限** | `_TranslucencyShellFloor` | 実数 | 0 ~ 1 | 0 | スカートやマントのような中空の衣装は画面上の幅が広いため厚いと計測されますが、布自体はごく薄いものです |
-| **透過厚み幅** | `_TranslucencyThicknessWidth` | 実数 | 0 ~ 1 | 0.85 | - |
-| **透過厚みコントラスト** | `_TranslucencyThicknessContrast` | 実数 | 0 ~ 1 | 0.5 | - |
-| **透過厚み彩度** | `_TranslucencyThicknessSaturation` | 実数 | 0 ~ 1 | 0.35 | - |
-| **逆光減衰** | `_TranslucencyLightPower` | 実数 | 0.5 ~ 16 | 2 | カメラと光源がどれだけ正確に向かい合ったときに最も強くなるかを決めます |
-| **順光の下限** | `_TranslucencyAmbient` | 実数 | 0 ~ 1 | 0.2 | 正面から光を受けたときに残る透過光の割合です |
-| **法線方向の曲げ** | `_TranslucencyDistortion` | 実数 | 0 ~ 1 | 0.2 | 光の向きを表面法線側へ曲げ、正確な逆光でなくても曲面に沿って光が漏れるようにします |
-| **視線方向の曲げ** | `_TranslucencyViewBend` | 実数 | 0 ~ 1 | 0.35 | 光の向きをカメラ側へ曲げます |
-| **ノーマルマップの影響** | `_TranslucencyNormalInfluence` | 実数 | 0 ~ 1 | 1 | 透過光の形にノーマルマップを反映する度合いです |
-| **シーン照明の影響** | `_TranslucencySceneLightInfluence` | 実数 | 0 ~ 1 | 1 | 0ではシーンの光の色を無視して指定した色だけを使い、1では光の色をそのまま受けます |
-| **透過のキャスト影影響** | `_TranslucencyShadowInfluence` | 実数 | 0 ~ 1 | 0.5 | - |
-| **露出の柔らかさ** | `_TranslucencySoftness` | 実数 | 0 ~ 1 | 0.25 | 深度レンジで正規化した値の始点と終点の折れを滑らかにします |
-| **密度** | `_TranslucencyDensity` | 実数 | 0.25 ~ 8 | 1.5 | 薄さが明るさに変わる減衰の強さです |
-| **色の分離** | `_TranslucencyChannelSpread` | 実数 | 0 ~ 1 | 0.3 | 赤が青より深くまで散乱する性質を再現します |
+<span id="sssss-실험적"></span>
 
 ## 関連ページ
 

@@ -70,7 +70,7 @@ The status labels mean the following.
 | **VRChat PC** (2022.3.22f1 · BRP) | Main target | → [VRChat](/platforms/vrchat) |
 | **WARUDO 0.14.3.10** (2021.3.45f2 · BRP) | Awaiting verification | → [Warudo](/platforms/warudo) |
 | General Unity **BRP** | Awaiting verification | Turn on the camera Depth Texture if you use depth effects |
-| Unity 2021.3 **URP 12.x** | Awaiting verification | Install the MingToon URP shaders and Renderer Features |
+| Unity 2021.3 **URP 12.x** | Awaiting verification | Install the URP add-on (offered first as a pre-release to commercial licence holders) and the Renderer Features |
 | **VRChat Quest** | Not supported | See below |
 | VRChat + URP | Not supported | Switch to a BRP build |
 

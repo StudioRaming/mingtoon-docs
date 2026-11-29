@@ -16,8 +16,6 @@ import path from 'node:path';
 // term -> route. Keep terms distinctive; a bare word like "그림자" would match
 // everywhere and link nothing useful.
 const GLOSSARY = {
-  '깊이 투과광': '/guides/depth-effects#깊이-투과광',
-  '껍데기 최소 두께': '/guides/depth-effects#깊이-투과광',
   '준비 상태 검사': '/workflow/character-manager#업로드-준비-점검',
   '밍툰 매니저': '/workflow/character-manager',
   'WARUDO Runtime Root': '/platforms/warudo#warudo-depth-bridge',

@@ -10,37 +10,35 @@ sidebar_position: 91
 
 ## In one line
 
-MingToon is a public open beta. Only the Built-in pipeline (BRP) is distributed.
+MingToon is an Early Access product in development. What ships now is the Built-in pipeline (BRP) core, plus the URP add-on offered first to commercial licence holders (pre-release).
 
-Check the current version in `StudioRaming > MingToon > Update`. Changes by version are in the [changelog](/changelog).
+Check the current version in the Atelier Manager list. Changes by version are in the [changelog](/changelog).
 
-This documentation describes stable 0.1.14. Preview and stable releases use separate feeds. See the [0.1.14 notes](/changelog/0.1.14#v0114) for the current user-facing cumulative changes. This does not certify identical looks across every VRChat world or validated GPU performance figures.
+This documentation describes version 0.1.16-hotfix.7. See the [0.1.16-hotfix.7 notes](/changelog/0.1.16-hotfix.7#v0116hotfix7) for the cumulative changes. This does not certify identical looks across every VRChat world or validated GPU performance figures.
 
 ## What to know before you ship
 
 | Item | Current state |
 |---|---|
-| **Stable 0.1.14** | Read the notes for conversion wizard, Manager and Inspector changes |
-| **Separate products** | Ming Light Controller (MLC), Face SDF Maker and Mask Maker are separate products and are not included in this release |
+| **Early Access** | Until the full release, features, screens and rendering results can change, and items can be added or removed. Changes are announced in the patch notes. [Licence guide](/legal/beta-license#early-access) |
+| **Separate products** | Face SDF Maker and Mask Maker are sold separately and are not included in this release. Ming Light Controller is included free with a commercial licence |
 | **Performance figures** | There are no validated GPU ms or SetPass improvement figures. We make no performance claims. Manager's `Current load` is an estimate, not GPU time. This version has no feature that measures GPU time |
 | **VRChat PC** | The main target. Verification is manual and release certification is not finished |
 | **VRChat Quest** | It does not run the MingToon shader directly |
-| **WARUDO** | BRP development installation and preset application were checked. Mod-build and runtime rendering checks for the current release are separate |
-| **URP** | Not included in this BRP open beta |
+| **WARUDO** | `Build for WARUDO` makes character and prop mods. Runtime rendering checks for the current release are separate |
+| **URP** | The URP add-on is offered first as a pre-release to commercial licence holders. The supported range is Unity 2021.3 + URP 12.x. URP 13 and later, and URP in VRChat, are not supported |
 | **Depth effects** | Visible only when the host provides camera depth |
 | **lilToon conversion** | An interoperability tool. It does not clone another shader's result |
-| **VRC Light Volumes 3** | Version 0.1.12 includes a native v3 path. Identical shadow appearance in every v3 and v2 world has not been confirmed |
-| **Light Volume cast shadows** | Still look different from 0.1.10 in v2 and v3 worlds |
+| **VRC Light Volumes 3** | A native v3 path is included. Identical shadow appearance in every v3 and v2 world has not been confirmed |
+| **Light Volume cast shadows** | They can look different from earlier versions in v2 and v3 worlds |
 | **First conversion display** | A cyan placeholder can remain while asynchronous shader compilation is active. Check again after compilation settles |
 | **Outline smoothing** | Separately from material and slot conversion, the optional smoothing stage fails and rolls back that stage's mesh changes if any target lacks tangents. Original mesh data is preserved |
 
 → [Supported Environments](/platforms/compatibility) · [How far depth effects are guaranteed](/platforms/vrchat#깊이-효과가-어디까지-보장되나)
 
-## There are two installation routes
+## Installation and updates
 
-The BRP core installed through VCC is a source package. The BOOTH installer is a DLL distribution route.
-
-Both routes point at the same BRP core version. A preview version does not change the stable version on these two routes; it is distributed only through a separate preview feed.
+MingToon is installed and updated only through the Atelier Manager for Unity. The steps are in [Installation](/getting-started/installation).
 
 ## What to check yourself before shipping
 
@@ -58,13 +56,13 @@ We run shader compile regression tests and EditMode tests on every release.
 What you check is the result as it appears on a real avatar.
 :::
 
-## License
+## Licence
 
-The current open beta does not allow commercial use. The allowed scope and future structure are written in one place only.
+Non-commercial use is free. Monetized streams, videos or sales need a commercial licence. The allowed scope is written in one place only.
 
-→ [License and Commercial Use](/legal/beta-license)
+→ [Licence guide](/legal/beta-license)
 
-## Beta feedback
+## Bug reports
 
 Please report bugs in the bug report channel of the [official Discord server](https://discord.gg/Zsj6pkWKKs).
 

@@ -61,7 +61,7 @@ If N is 0, or a notice says there is nothing to convert, see [Slots that are not
 
 1. Open the wizard as above. Other ways are in [How to open it](/workflow/setup-wizard#open).
 2. In the **Meshes** step, add the face and bare skin meshes. If you are moving only hair and clothing, leave them empty.
-3. In the **Look** step, pick a **Look**, and turn on **Lighter (Low)** if you want the lighter one.
+3. In the **Look** step, pick a **Look**. For the lighter one, pick a look whose name ends in **Low** (for example **Basic Toon Low**).
 4. To keep the source colors, do not pick a **Color Preset**. The starting state `Choose colors…` uses the source colors as they are.
 5. Press **Create copy**, then read the succeeded, excluded, failed, and loss items under **Conversion details** on the done screen.
 
@@ -74,7 +74,7 @@ Use it to change only the materials in place without the wizard, or to move a fe
 1. Attach MingToon Manager to the avatar root with `Add Component` in the Inspector. When the wizard opens, press **Skip setup wizard**. Keep it on the root even when moving only an outfit. `GameObject > MingToon > Add MingToon Manager` does not attach a component; it opens the wizard.
 2. On the **Start** tab, expand **Convert / restore existing target**.
 3. In **1. Assign face & skin renderers**, put the face and bare skin meshes into **Face Renderers** and **Skin Renderers**, then press **Mark Roles on the Named Renderers**.
-4. In **2. Choose look → Convert**, pick a look on the **Look** card. Turn on **Lighter (Low)** if you want the lighter one.
+4. In **2. Choose look → Convert**, pick a look on the **Look** card. For the lighter one, pick a look whose name ends in **Low**.
 5. Pick **Color Preset** in the same place. This choice is remembered by the editor, and if nothing is stored the factory preset **Neutral** is selected. To keep the source colors, change it to **Keep Existing Values** yourself.
 6. If needed, pick the mesh channels to bake together under **Advanced conversion settings**.
 7. Press **Convert Child Materials to MingToon** and continue in the confirmation window.
@@ -135,13 +135,12 @@ How to read the loss report is in [Reading the Conversion Report](/internals/con
 
 | Inspector label | What it changes | Suggested starting value | Raise it / lower it |
 |---|---|---|---|
-| **Look** (Basic Toon · Hard Toon · Soft Toon) | The whole look applied right after conversion | Basic Toon | With **Lighter (Low)** on, the same name gives a lighter look with depth effects off |
-| **Lighter (Low)** | Whether to turn depth effects off | Off | On is lighter, and off is the High look with depth effects |
+| **Look** (Basic Toon · Hard Toon · Soft Toon, each High · Low) | The whole look applied right after conversion | Basic Toon High | A Low look is the lighter version with depth effects off, and a High look turns depth effects on |
 | **Color Preset** | The color tone laid over the look | Unpicked in the wizard, **Keep Existing Values** in manual conversion | Picking another preset replaces the source colors with that tone |
 | **Outline Smooth Normals (UV8)** | Outline continuity on sharp corners. Under **Advanced conversion settings** in manual conversion | On | Off splits the line at corners |
 | **Overwrite Occupied UV Channels** | Whether a UV channel already in use can be reused. Under **Advanced conversion settings** in manual conversion | Off | On overwrites someone else's data and can break the look |
 
-The first three rows exist in both the wizard and manual conversion, and the last two only in manual conversion. The wizard does not bake mesh channels.
+The first two rows exist in both the wizard and manual conversion, and the last two only in manual conversion. The wizard does not bake mesh channels.
 
 ## Common problems
 

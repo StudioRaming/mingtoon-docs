@@ -17,8 +17,8 @@ import autoLinkTerms from './src/remark/auto-link-terms.mjs';
 // navbar item, so its i18n key carries the version (item.label.v0.1.6) and a
 // new one has to be written; the previous key is then reported as unknown and
 // can be deleted from the three navbar.json files.
-const MINGTOON_VERSION = '0.1.14';
-const LATEST_CHANGELOG = `/changelog/${MINGTOON_VERSION}#v0114`;
+const MINGTOON_VERSION = '0.1.16-hotfix.7';
+const LATEST_CHANGELOG = `/changelog/${MINGTOON_VERSION}`;
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -113,19 +113,6 @@ const config = {
         defaultMode: 'dark',
         respectPrefersColorScheme: true,
       },
-      announcementBar: {
-        // Deliberately carries no link. Docusaurus 3 does not extract the
-        // announcement bar into the i18n theme files, so this one string is
-        // served to ko, en, and ja alike - an href here would send two of the
-        // three locales to the Korean page. The clickable version is the
-        // navbar badge below, which resolves the locale prefix itself.
-        id: 'open-beta-brp',
-        content:
-          `MingToon ${MINGTOON_VERSION} Open Beta.`,
-        backgroundColor: '#d79aaa',
-        textColor: '#101314',
-        isCloseable: true,
-      },
       navbar: {
         title: 'MingToon',
         items: [
@@ -136,7 +123,7 @@ const config = {
             label: 'Docs',
           },
           {href: 'https://studioraming.github.io/mingtoon-site/', label: 'Official website', position: 'left'},
-          {href: 'https://raming.booth.pm/items/8810209', label: 'BOOTH', position: 'left'},
+          {href: 'https://atelier.io.kr/atelier/asset/raming/34', label: 'Atelier', position: 'left'},
           {to: '/changelog', label: '패치노트', position: 'left'},
           {
             type: 'localeDropdown',

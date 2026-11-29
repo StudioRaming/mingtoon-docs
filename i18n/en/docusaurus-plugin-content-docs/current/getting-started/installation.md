@@ -30,37 +30,25 @@ One project cannot cover both VRChat and Warudo, so split them.
 ![Unity Hub project list showing editor version 2022.3.22f1](/img/placeholder.png)
 <!-- CAPTURE: getting-started/installation-01-unity-version.png | Unity Hub 프로젝트 목록에서 대상 프로젝트의 Editor Version 칸이 2022.3.22f1인 상태 | 1200x700 -->
 
-## 2. Install the package
+## 2. Install with the Atelier Manager
 
-Choose VCC or BOOTH on the [official download page](https://studioraming.github.io/mingtoon-site/ko/download/).
+MingToon is installed and updated only through the Atelier Manager for Unity.
 
-To install with VCC:
+1. Sign in to [Atelier](https://atelier.io.kr/) and get the product you need. Non-commercial use is [MingToon (free, non-commercial)](https://atelier.io.kr/atelier/asset/raming/37); commercial use is the [MingToon Early Access licence](https://atelier.io.kr/atelier/asset/raming/34). Which one you need is explained in the [licence guide](/legal/beta-license#which-license).
+2. Download the Unity manager file from the [Atelier Manager install page](https://atelier.io.kr/atelier-manager), drag it into the Unity window and press `Import` in the dialog.
+3. When the import finishes, the Atelier Manager window opens. If it does not, open `Window > Atelier Manager`. Press `Login` and sign in with your Atelier account.
+4. The products you got appear in the manager list. Pick MingToon and install it.
 
-1. Press **Add to VCC** on the download page.
-2. Confirm the repository in VCC.
-3. Open **Manage Project** for the target project.
-4. Add MingToon and open Unity.
+Instead of dragging the file, you can use `Package Manager > + > Add package from git URL` (`Install package from git URL` in Unity 6) with `https://github.com/StudioRaming/Onairdeck-Unity-Manager.git`. Git must be installed on the PC.
 
-To install with the BOOTH installer:
-
-1. Download the installer `.unitypackage` from the [BOOTH product](https://raming.booth.pm/items/8810209).
-2. Import it in Unity with `Assets > Import Package > Custom Package`.
-3. Stay connected to the internet and wait. The installer downloads the core automatically.
-
-![The Project window after Unity imported the MingToon package and finished compiling](/img/placeholder.png)
+![The Project window right after Unity imported the MingToon package and finished compiling](/img/placeholder.png)
 <!-- CAPTURE: getting-started/installation-02-import-done.png | Project 창에 MingToon 패키지가 들어오고 진행 바가 사라진 직후 상태 | 1200x700 -->
 
-If you installed with VCC, update in VCC as well. Upgrade MingToon under **Manage Project > Manage Packages** of the target project.
-The BOOTH installer tells you about new versions when you open Unity.
+Updates also go through the Atelier Manager. When a new manager version is out, a notice appears at the top of the manager; press `Update`. New MingToon versions are also updated from the manager list.
+In a project updated through the Atelier Manager, the `StudioRaming > MingToon > Update` menu is not shown. The manager handles the update check and installation.
 
-Either way, `StudioRaming > MingToon > Update` opens the **MingToon Update** window.
-Opening the window checks the latest information automatically and shows the current and candidate versions.
-There is one **Update** button. It becomes available for an installable candidate and also handles checking or refreshing a failed installation.
-Candidates depend on the configured release source and installation state. A version lower than an installed development or preview build is not offered as a new update.
-The changelog shows only the language selected in the MingToon Inspector. Headings, lists, emphasis, code, and links are rendered from Markdown.
-
-Back up your Unity project before updating. Beta builds may change the UI, features, and appearance, so we recommend converting a new copy from the original materials after updating.
-Keep the previous copy while comparing the new result. Upload the avatar again to apply the update to an uploaded avatar.
+Back up the Unity project before updating. During Early Access, the UI, features and look can change, so after an update we recommend converting a copy again from the original material you kept.
+Do not delete the existing copy right away; compare it with the new result. To apply the change to an uploaded avatar, upload it again.
 
 ## 3. Wait for the first compile to finish {#first-compile}
 
@@ -74,11 +62,10 @@ This does not compile every lighting, shadow, instancing, or upload variant.
 ![The MingToon warm-up progress bar in the middle of the Unity screen](/img/placeholder.png)
 <!-- CAPTURE: getting-started/installation-02b-warmup-bar.png | 패키지 임포트 또는 업데이트 직후 MingToon 워밍업 진행 바(첫 화면 준비 X / Y 컴파일 완료)가 뜬 상태 | 1200x700 -->
 
-This work starts in one of three cases.
+This work starts in one of two cases.
 
 - When the project has no MingToon compile record. That is the first time you add it, and when you have deleted the `Library` folder
-- When the import of a `.unitypackage` with `MingToon` in its name finishes. This is the BOOTH installer route
-- When MingToon arrives through VCC (VPM) or changes version and Unity finishes registering the package. This route was added in 0.1.12
+- When you install the MingToon package or change its version with the Atelier Manager and Unity finishes registering the package
 
 The compile record is kept in the project's `Library/StudioRaming/MingToon.warmup` file.
 Valid records and Unity's actual pass cache let MingToon skip compile requests for combinations already prepared.
@@ -98,7 +85,7 @@ We do not promise zero compilation or a fixed percentage reduction in first-inst
 
 Select one material and open the shader list at the top of the Inspector.
 You are fine if `StudioRaming/MingToon/MingToon BRP` is there.
-The URP shader is not included in this BRP open beta.
+The URP shader is not in the BRP core. It is in the URP add-on, which is offered first as a pre-release to commercial licence holders.
 
 ![The Inspector shader dropdown showing the MingToon BRP entry](/img/placeholder.png)
 <!-- CAPTURE: getting-started/installation-03-shader-list.png | 재질 Inspector의 Shader 드롭다운을 펼쳐 StudioRaming/MingToon/MingToon BRP가 보이는 상태 | 1200x700 -->

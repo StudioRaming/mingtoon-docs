@@ -12,14 +12,13 @@ sidebar_position: 6
 ## What is this
 
 The depth texture is the camera's measurement of what is how far in front.
-Five effects drawn from that information live in the **Screen-space Effects** group.
+Four effects drawn from that information live in the **Screen-space Effects** group.
 
 | Inspector section | What it draws |
 |---|---|
 | **Depth Rim Light** | A light line of even thickness along the whole silhouette |
 | **Depth Shadow** | The shadow bangs cast on the forehead |
 | **SSAO (Screen Space Occlusion)** | Contact shading in folds and where surfaces meet |
-| **SSSSS (Experimental)** | Light bleeding through hair tips and hems |
 | **Inner Outline** | Inner Depth Edge. Boundary lines inside the silhouette, such as collars and chins |
 
 ## When to use it
@@ -79,15 +78,16 @@ If nothing changes, go to [Troubleshooting](/troubleshooting#depth).
 
 ## The depth effects master {#깊이--공통-값}
 
-The switch that turns all five modules on and off, plus their shared values, live here.
+The switch that turns all four modules on and off, plus their shared values, live here.
 
 | Inspector label | What it changes | Suggested starting value | Raise it / lower it |
 |---|---|---|---|
-| **Depth Effects** | The master switch of all five modules | On | Off turns all five modules off |
+| **Depth Effects** | The master switch of all four modules | On | Off turns all four modules off |
 | **Master Width** | The shared multiplier of Depth Rim Light and Depth Shadow | Leave at the default (1) | At 0, raising each module's width shows nothing |
 | **Master Bias** | The smallest depth difference accepted as a front-back boundary | Leave at the default (0.02) | Lowering it attaches lines to shallow curvature and looks messy |
 | **Master Softness** | The transition width of the depth boundary decision | Leave at the default (0.08) | Lowering it gives a hard ink line, and raising it gives a bled boundary |
 | **Width Mode** | What the thickness is measured against | Leave at the default (Distance Stable) | Screen Pixels thickens the line as you move away |
+| **Shared Fade Distance** | The camera distance at which Depth Shadow and SSAO fade out together | Leave at the default (30) | Lowering it makes them disappear at a shorter distance |
 
 ## Depth Rim Light {#깊이-림-2d-림}
 
@@ -107,8 +107,8 @@ You succeeded when an even line of light follows the silhouette.
 |---|---|---|---|
 | **Rim Intensity** | The brightness multiplier of the line | Leave at the default (1) | At 0, changing color and width shows nothing |
 | **Rim Coverage Multiplier** | The dedicated multiplier applied to Master Width | Leave at the default (2) | If Master Width is 0, raising this is useless |
-| **360 Rim** | Whether it wraps the whole silhouette | 1 | At 0 it appears only on the light side, and at 1 it wraps everything |
-| **Scene Light Influence** | How closely it follows the scene brightness | 0.3 | At 0 the line stays even in dark worlds |
+| **Rim Direction Lock** | Whether the rim follows the light or wraps the whole silhouette | Leave at the default (0.3) | At 0 it follows the light direction, and at 1 it wraps the whole silhouette regardless of the light |
+| **Scene Light Influence** | How closely it follows the scene brightness | Leave at the default (1) | At 0 the line stays even in dark worlds |
 | **Rim Sample Quality** | How many depth samples are read per pixel | Leave at the default (Standard) | Low catches eyes, nose, and mouth as rim too |
 
 ## Depth Shadow {#2d-그림자}
@@ -130,8 +130,8 @@ You succeeded when a bang-shaped shadow appears on the forehead.
 | **Depth Shadow Width** | The thickness of the pushed band | Leave at the default (3) | Raising it stretches below the forehead, and lowering it sticks to the mesh |
 | **Depth Shadow Strength** | The final amount of shadow applied | Leave at the default (1) | At 0, raising the width shows nothing |
 | **Depth Shadow Bias** | The smallest gap between the front object and the receiving surface | Leave at the default (0.03) | 0.03 is 3 mm. Lowering it sticks the shadow to the face |
-| **Depth Stretch** | How much the shadow widens with the floating distance | Leave at the default (0.75) | At 0, width alone decides the shadow |
-| **Depth Falloff** | How much further parts fade out | Leave at the default (0.5) | At 1 the furthest shadow disappears completely |
+| **Depth Shadow Depth Stretch** | How much the shadow widens with the floating distance | Leave at the default (0.75) | At 0, width alone decides the shadow |
+| **Depth Shadow Depth Falloff** | How much further parts fade out | Leave at the default (0.5) | At 1 the furthest shadow disappears completely |
 | **Depth Shadow Softness** | The width over which the boundary becomes full shadow | Leave at the default (0.05) | Lowering it snaps, and raising it fades shallow contacts |
 | **Depth Curve** | The curve shared by width, blur, and falloff | Leave at the default (0) | At 0 it is proportional to depth, and raising it changes only the far side |
 
@@ -165,7 +165,7 @@ You succeeded when the place where clothing meets the body darkens.
 | **SSAO Intensity** | The strength of the effect | Leave at the default (1) | 0 removes the effect; disable the module when it is not needed |
 | **SSAO Radius** | The distance over which occlusion is searched | Leave at the default (0.005) | Growing it makes contact shading wider and softer |
 | **SSAO Contrast** | The contrast of the occlusion | Leave at the default (1) | Raising it leaves only deeply carved places |
-| **Quality** | How many depth samples SSAO reads per pixel | Leave at the default (Low) | Low 4 · Standard 8 · High 16 |
+| **Shared Quality** | The depth sample step that Depth Shadow and SSAO read together | Leave at the default (Low) | Low 4 · Standard 8 · High 16 |
 | **SSAO Tint** | The color multiplied only into occluded places | White | White leaves the existing shadow color alone |
 
 ## Inner Depth Edge {#내부-2d-경계}
@@ -185,27 +185,6 @@ You succeeded when lines appear on collars and under the chin.
 | **Depth Bias** | The smallest depth difference accepted as a boundary | Leave at the default (0.02) | Lowering it attaches lines to gentle curvature and looks messy |
 | **Inner Edge Color** | The color of the inner boundary line | A color darker than the base | The closer to black, the stronger the comic style |
 | **Outline Master** | The gate shared with the normal outline | On | While off, neither tab is drawn |
-
-## Skin Translucency (Experimental) · SSSSS (Experimental) {#깊이-투과광}
-
-It makes thin parts look as though they hold light. It is still experimental.
-
-1. Turn on **Enable Translucency** on the hair material.
-2. Set **Translucency Intensity** to 1.
-3. Set **Measure Width** to 6.
-4. Move the light behind the character.
-
-You succeeded when the hair tips glow red.
-
-![Hair tips in backlight with translucency off next to the same tips with it on](/img/placeholder.png)
-<!-- CAPTURE: guides/depth-effects-05-sssss-before-after.png | 광원을 캐릭터 뒤에 둔 머리끝 클로즈업, 투과광 사용 끔(전) / 켬(후) 2컷 | 1200x700 -->
-
-| Inspector label | What it changes | Suggested starting value | Raise it / lower it |
-|---|---|---|---|
-| **Translucency Intensity** | The brightness multiplier of the whole translucency | Leave at the default (1) | At 0 the calculation is skipped |
-| **Measure Width** | How far toward the light it looks | Leave at the default (6) | Set it large and even thick parts are judged thin |
-| **Shell Floor** | The lower bound that treats hollow clothing as thin | 0.8 for skirts and capes | At 0 the measured value is used as is |
-| **Front Light Floor** | The translucency ratio left under front light | 0.2 | At 0 skin stops looking like skin |
 
 ## Common problems
 

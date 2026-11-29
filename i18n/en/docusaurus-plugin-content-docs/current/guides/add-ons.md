@@ -22,11 +22,11 @@ So textures or vertex colors made with an external tool give the same result.
 | Tool | What it creates | What to use instead |
 |---|---|---|
 | **Mask Maker** | Paints masks and vertex colors directly in the Scene view | Put a mask texture made in an external tool straight into the slot |
-| **Face SDF Studio** | Creates face shadow SDF maps | Put an SDF texture you already have into the slot |
+| **Face SDF Maker** | Creates face shadow SDF maps | Put an SDF texture you already have into the slot |
 | **Ming Light Controller** | Creates VRChat expression menus and parameters | Adjust the values directly in the inspector |
 
 - [Mask Maker Integration](/guides/mask-maker) — the `MM` button and vertex paint
-- [Face SDF and Face SDF Studio](/guides/face-sdf) — SDF map format and hookup
+- [Face SDF and Face SDF Maker](/guides/face-sdf) — SDF map format and hookup
 - [Using Ming Light Controller](/guides/ming-light-controller) — generating in-game menus
 
 ## Why do locked buttons still show
@@ -51,11 +51,11 @@ With all three absent, MingToon's installation, compilation and behavior are una
 
 Each tool's store page and current release status are written in its own document.
 
-Face SDF Studio has not been released yet. We do not guide you through a purchase-based procedure for it.
+Mask Maker ([store page](https://atelier.io.kr/atelier/asset/raming/28)) and Face SDF Maker ([store page](https://atelier.io.kr/atelier/asset/raming/36)) are sold separately on Atelier. Ming Light Controller ([store page](https://atelier.io.kr/atelier/asset/raming/38)) is included free with the MingToon commercial licence. All of them install through the Atelier Manager.
 
 ## Related pages
 
 - [Mask Maker Integration](/guides/mask-maker)
-- [Face SDF and Face SDF Studio](/guides/face-sdf)
+- [Face SDF and Face SDF Maker](/guides/face-sdf)
 - [Using Ming Light Controller](/guides/ming-light-controller)
 - [MingToon Manager](/workflow/character-manager)

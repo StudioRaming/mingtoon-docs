@@ -122,12 +122,30 @@ Each layer card has **+ Add layer**, enable, move up/down and delete in one plac
 Turning a layer off keeps the slot and skips its work; turning it back on restores the stored values.
 
 **Original texture import settings** at the top of the texture view groups the selected materials'
-**Max size**, **Quality** and format by texture type. It does not change an importer until you apply.
+**Max size**, **PC format** and **Quality** by texture type.
+Only the original slots of the selected materials are included, and import happens only when you press **Apply**.
+Choices such as **Keep**, **None**, **Normal**, **High** and **Low** appear in the Inspector language, and the saved values are the same.
+In a narrow Inspector the import row splits into two lines so the **Apply** button is not pushed out.
+The import settings in the texture gallery scroll instead of being cut off.
 
 :::caution[Layer order changes the result]
 Compositing stacks in order from the bottom up.
 After reordering, check each slot's strength again.
 :::
+
+## Mask packs {#마스크-팩}
+
+You set a mask in the source slot of each card. The editing shader and the generated shader read the same fixed 9 RGB packs.
+There are 7 surface packs (10 additional texture slots, color adjustment, 5 matcap slots, 5 normal slots), 1 depth pack (Depth Effects, rim, shadow) and 1 rim pack (Fresnel rim, rim shade, shadow reflected light), 27 slots in all. The alpha channel is not used.
+
+- The source channel choice is applied when the pack is made, and per-slot adjustments stay on the material.
+- An empty slot reads as unmasked, and a pack with no input is not made.
+- Editing previews use a temporary result. On save, Play, build and Bake they are synchronized to `Assets/StudioRaming/MingToonGenerated/MaskPacks`.
+- Closing the Inspector, or changing a mask outside it (Manager, multi-material editing, Undo, re-importing a mask PNG), brings the source material's pack up to date, so the mask does not revert to an old one.
+- If a pack cannot be prepared, the WARUDO build and the VRChat upload stop.
+- If `MaskPacks` holds a file with the same name that MingToon did not create, the build stops and tells you to move that file.
+
+Do not delete the old `MaskArrays` by hand. Sharing packs does not mean every sample count or all GPU time goes down.
 
 ## Copy / paste values {#값-복사--붙여넣기}
 
@@ -140,6 +158,8 @@ Paste applies only compatible fields and is recorded as a single Undo.
 Mismatched fields are skipped, like pasting a matcap value onto a normal layer.
 
 The counts applied and skipped appear in the Console log.
+
+**Copy** and **Paste** in the `⋯` menu of a section header also move the UV mode, scroll and rotation, and atlas animation settings.
 
 ## Check this when nothing shows
 

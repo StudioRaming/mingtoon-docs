@@ -52,7 +52,7 @@ Up to 10 surface layers. Adding a layer repeats the fields below once per layer.
 |---|---|---|---|---|---|
 | **Emission Map** | `_EmissionMap` | Texture | - | None | Texture that marks the self-illuminated areas |
 | **Emission Color** | `_EmissionTint` | Color | - | White | The glow color |
-| **Emission Blend Mode** | `_EmissionBlendMode` | Enum | Normal / Add / Screen / Multiply | Add | How the glow is composited onto the surface beneath it - the same four modes as… |
+| **Emission Blend Mode** | `_EmissionBlendMode` | Enum | Normal / Add / Screen / Multiply | Add | How the glow is composited onto the surface beneath it, in one of four modes |
 | **Emission Blend Strength** | `_EmissionBlendOpacity` | Float | 0 ~ 1 | 1 | How much of the blend above is applied |
 | **Emission Blend Mask** | `_EmissionBlendMask` | Texture | - | None | - |
 | **Emission Blend Mask** | `_EmissionBlendMaskEnabled` | Float | - | 0 | - |
@@ -229,13 +229,13 @@ Up to 5 matcap layers. Adding a layer repeats the fields below once per layer.
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **Main Light Specular** | `_ReflectionApplySpecular` | Toggle | - | On | Applies the reflection color and mask to the main light's direct highlight… |
+| **Main Light Specular** | `_ReflectionApplySpecular` | Toggle | - | On | Applies the reflection color and mask to the main light's direct highlight |
 | **Additional Light Specular** | `_ReflectionApplySpecularAdditional` | Toggle | - | On | Applies reflection to direct highlights from point, spot, and other additional… |
-| **Environment Reflection** | `_ReflectionApplyEnvironment` | Toggle | - | On | Applies reflection probes, skybox reflection, and the material cubemap, matching… |
+| **Environment Reflection** | `_ReflectionApplyEnvironment` | Toggle | - | On | Applies reflection probes, skybox reflection, and the material cubemap |
 | **Reflection Tint** | `_PbrReflectionTint` | Color | - | White | HDR tint for environment reflection; default is (1, 1, 1) |
 | **Use Reflection Color Map** | `_ReflectionColorTexEnabled` | Toggle | - | Off | Uses the texture as the reflection colour map |
 | **Reflection Color Map / Mask** | `_ReflectionColorTex` | Texture | - | None | A map multiplied into the reflection colour |
-| **Reflection Color** | `_ReflectionColor` | Color | - | White | HDR post-lobe colour, matching lilToon's Reflection Color |
+| **Reflection Color** | `_ReflectionColor` | Color | - | White | HDR post-lobe colour (lilToon's Reflection Color converts to it) |
 | **Reflection Blend Mode** | `_ReflectionBlendMode` | Enum | Normal / Multiply / Add / Screen / Color / Overlay | Add | How the reflection colour is composited onto the surface |
 | **Use Cubemap** | `_ReflectionCubeTexEnabled` | Toggle | - | Off | Whether the material's own cubemap feeds the reflection |
 | **Reflection Cubemap** | `_ReflectionCubeTex` | Texture | - | None | Material cubemap sampled when the reflection probe is empty or Override… |

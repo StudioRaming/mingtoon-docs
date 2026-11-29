@@ -63,17 +63,15 @@ These are the groups in Full, in order. See [Using the Inspector](/guides/inspec
 | Screen-space Effects | [Depth Effects](/guides/depth-effects) · [Reference](/reference/depth-effects) |
 | Advanced Rendering | [Using the Inspector](/guides/inspector) · [Reference](/reference/basics) |
 
-:::info[The current release is a BRP open beta]
-Only the Built-in Render Pipeline core is distributed.
-VRChat client behavior and actual uploads are still being verified.
-Read [Current Limitations and Release](/limitations) first.
+:::info[MingToon is an Early Access product in development]
+Until the full release, features, screens and rendering results can change, and items can be added or removed. Changes are announced in the patch notes.
+Non-commercial use is free. Monetized streams, videos or sales need a commercial licence.
+Read [Current Limitations and Release](/limitations) and the [licence guide](/legal/beta-license) first.
 :::
-
-<details><summary>Open beta terms and license</summary>Commercial use of the current open beta is prohibited. <a href="/legal/beta-license">License and commercial use</a></details>
 
 ## Where to get help
 
-[Open beta signup](https://studioraming.github.io/mingtoon-site/ko/download/) · [BOOTH product](https://raming.booth.pm/items/8810209) · [Official Discord server](https://discord.gg/Zsj6pkWKKs)
+[Atelier store page](https://atelier.io.kr/atelier/asset/raming/34) · [Official Discord server](https://discord.gg/Zsj6pkWKKs)
 
 Send bugs to the bug report channel on Discord.
 Including the five items below makes reproduction faster.

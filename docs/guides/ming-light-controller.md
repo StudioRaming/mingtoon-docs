@@ -149,11 +149,11 @@ MingToon 인스펙터의 마스터 조정·가상 조명 편집 UI와 매니저�
 
 ## 배포와 가격
 
-MLC는 오픈 베타 기간에만 무료로 배포하고 Early Access 출시부터 유료 판매합니다. 무료 배포에는 MingToon 상업 라이선스가 포함되지 않으며, 파일 공유와 재배포는 금지합니다.
+MLC(VRChat판·WARUDO판)는 MingToon 상업 라이선스에 무료로 포함됩니다. 파일 공유와 재배포는 금지합니다.
 
 지원 셰이더는 현재 MingToon 하나입니다. lilToon과 Poiyomi는 향후 지원 예정이며, MLC는 셰이더를 변환하는 도구가 아닙니다.
 
-[공식 BOOTH 상품 페이지](https://raming.booth.pm/items/8810346) · [라이선스 및 포함 구성](/legal/beta-license)
+[Atelier 판매 페이지](https://atelier.io.kr/atelier/asset/raming/38) · [라이선스 안내](/legal/beta-license)
 
 ## 다른 도구 {#mask-maker}
 

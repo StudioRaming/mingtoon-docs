@@ -87,13 +87,12 @@ Press **Next** at the bottom right.
 
 | Card | What it does |
 |---|---|
-| **Look** | Pick one of **Basic Toon**, **Hard Toon**, **Soft Toon**. Each has a caption: `Medium shadow edge`, `Crisp edge`, `Soft edge` |
-| **Lighter (Low)** | On gives the lighter look with depth effects off. Off gives the look with depth effects on |
+| **Look** | Pick from one list. The shipped looks are **Basic Toon High**, **Hard Toon High** and **Soft Toon High**, and the lighter **Basic Toon Low**, **Hard Toon Low** and **Soft Toon Low** with depth effects off. Looks you saved or added are in the same list |
 | **Color Preset** | It starts as `Choose colors…`. If you pick none, the source colors are used |
 | **Materials to convert · N** | The list of slots that will change. You set a role per slot |
 | **Items kept unchanged · N** | Collapsed. It names the slots that are not converted |
 
-- The starting choice is **Basic Toon** with **Lighter (Low)** off
+- High looks turn depth effects on and cost more. Low looks are the lighter versions with depth effects off
 - In the role list of **Materials to convert**, the first entry changes to **Face mesh**, **Body mesh**, or **Original** depending on the meshes you picked, followed by **Regular** and **Face**. Clicking a slot name pings that Renderer in the Hierarchy. The list scrolls after ten rows
 - If the target is already all MingToon, `Already using MingToon. The copy will keep its current look.` appears and the look choice and the list are not used
 - Below the card there is a note: `A new folder will hold the prefab and materials. Source files stay unchanged.`
@@ -112,7 +111,7 @@ The wizard does not bake mesh channels (UV4, UV7, UV8). If you need them, do it 
 
 ### 3. MLC (only when installed) {#step-mlc}
 
-Ming Light Controller (MLC) is a separate product. When it is installed, this step appears and asks whether to add a menu for changing lighting in game to the copy. When it is not installed, there is no such step and you go straight to the done screen.
+Ming Light Controller (MLC) is an add-on distributed separately from MingToon. When it is installed, this step appears and asks whether to add a menu for changing lighting in game to the copy. When it is not installed, there is no such step and you go straight to the done screen.
 
 The card title is **Control lighting in game?** When MLC 0.1.2's auto-fit is used, the screen looks like this. Every number is computed by MLC; the wizard estimates nothing.
 
@@ -191,7 +190,6 @@ When you select a prefab with a Missing Script in the Project window, the wizard
 
 ## Limits to know {#limits}
 
-- This page was written from the code, and the screen order and sentences above are the actual strings in the source. Screen captures are not included yet
 - The wizard does no mesh channel bake and no upload preparation. Pre-upload checks are done in Manager and on [VRChat](/platforms/vrchat)
 - The copy duplicates the original's components as they are. How the VRChat SDK treats a duplicated Avatar Descriptor and Blueprint ID is outside what this page has checked. Check the target avatar yourself in the SDK Builder window before uploading
 - A new folder and prefab are created each time you run the wizard again. Earlier results are not deleted

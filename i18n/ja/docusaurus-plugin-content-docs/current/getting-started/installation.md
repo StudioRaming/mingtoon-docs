@@ -30,37 +30,25 @@ MingToon の VRChat ビルドフックは 2022.3 以上でのみコンパイル�
 ![Unity Hub のプロジェクト一覧でエディターバージョンが 2022.3.22f1 と表示された画面](/img/placeholder.png)
 <!-- CAPTURE: getting-started/installation-01-unity-version.png | Unity Hub 프로젝트 목록에서 대상 프로젝트의 Editor Version 칸이 2022.3.22f1인 상태 | 1200x700 -->
 
-## 2. パッケージをインストールします
+## 2. Atelier Manager でインストールします
 
-[公式ダウンロード案内](https://studioraming.github.io/mingtoon-site/ko/download/)で VCC または BOOTH を選びます。
+MingToon のインストールと更新は、Unity 用の Atelier Manager だけで行います。
 
-VCC でインストールする場合:
+1. [Atelier](https://atelier.io.kr/) にログインして、使う商品を入手します。非商用は [MingToon（無料・非商用）](https://atelier.io.kr/atelier/asset/raming/37)、商用は [MingToon Early Access ライセンス](https://atelier.io.kr/atelier/asset/raming/34) です。どちらが必要かは[ライセンスのご案内](/legal/beta-license#which-license)にあります。
+2. [Atelier Manager のインストールページ](https://atelier.io.kr/atelier-manager)から Unity 用のマネージャーファイルを入手し、Unity のウィンドウへドラッグして、表示されるダイアログで `Import` を押します。
+3. インポートが終わると Atelier Manager ウィンドウが開きます。開かない場合は `Window > Atelier Manager` で開きます。`Login` を押して Atelier アカウントでログインします。
+4. 入手した商品がマネージャーの一覧に表示されます。MingToon を選んでインストールします。
 
-1. ダウンロード案内で **VCC に追加**を押します。
-2. VCC でリポジトリの追加を確認します。
-3. 対象プロジェクトの **Manage Project** を開きます。
-4. MingToon を追加して Unity を開きます。
+ファイルをドラッグする代わりに、`Package Manager > + > Add package from git URL`（Unity 6 は `Install package from git URL`）に `https://github.com/StudioRaming/Onairdeck-Unity-Manager.git` を入力しても構いません。PC に Git が必要です。
 
-BOOTH インストーラーでインストールする場合:
-
-1. [BOOTH 商品](https://raming.booth.pm/items/8810209)でインストーラーの `.unitypackage` を入手します。
-2. Unity で `Assets > Import Package > Custom Package` からインポートします。
-3. インターネットに接続したまま待ちます。インストーラーが本体を自動で取得します。
-
-![Unity が MingToon パッケージをインポートしコンパイルを終えた Project ウィンドウ](/img/placeholder.png)
+![Unity が MingToon パッケージをインポートしてコンパイルを終えた直後の Project ウィンドウ](/img/placeholder.png)
 <!-- CAPTURE: getting-started/installation-02-import-done.png | Project 창에 MingToon 패키지가 들어오고 진행 바가 사라진 직후 상태 | 1200x700 -->
 
-VCC でインストールした場合は、更新も VCC で行います。対象プロジェクトの **Manage Project > Manage Packages** で MingToon を更新します。
-BOOTH インストーラーは Unity を起動したときに新しいバージョンを案内します。
+更新も Atelier Manager で行います。新しいマネージャーのバージョンが出ると、マネージャーの上部にお知らせが表示されるので `Update` を押します。MingToon の新バージョンもマネージャーの一覧から更新します。
+Atelier Manager で更新するプロジェクトでは、`StudioRaming > MingToon > Update` メニューは表示されません。更新の確認とインストールはマネージャーが行います。
 
-どちらでインストールした場合も、`StudioRaming > MingToon > Update` で **MingToon アップデート**ウィンドウを開けます。
-ウィンドウを開くと最新情報を自動取得し、現在のバージョンと候補バージョンを表示します。
-ボタンは **アップデート** 1 つです。インストール可能な候補があると有効になり、失敗したインストールの状態確認や再取得も同じボタンで行います。
-候補は設定された配信先とインストール状態によって変わります。インストール済みの開発版・プレビュー版より低いバージョンを新しい更新として案内しません。
-変更内容は MingToon Inspector で選んだ言語の本文だけを表示します。Markdown の見出し・リスト・強調・コード・リンクを描画します。
-
-更新前に Unity プロジェクトをバックアップしてください。ベータ版では UI・機能・見た目が変わるため、更新後は元のマテリアルから新しいコピーを変換することをおすすめします。
-以前のコピーを残したまま新しい結果と比較してください。アップロード済みアバターに反映するには再アップロードが必要です。
+更新前に Unity プロジェクトをバックアップしてください。Early Access の期間中は UI・機能・見た目が変わることがあるため、更新後は残しておいた元の素材からコピーをもう一度変換することをおすすめします。
+既存のコピーをすぐに削除せず、新しい結果と比べてください。アップロード済みのアバターに反映するには、もう一度アップロードします。
 
 ## 3. 最初のコンパイルが終わるまで待ちます {#first-compile}
 
@@ -74,11 +62,10 @@ MingToon の初回追加や更新では、Unity がスクリプトを再コン�
 ![Unity 画面の中央に MingToon ウォームアップの進行バーが出た様子](/img/placeholder.png)
 <!-- CAPTURE: getting-started/installation-02b-warmup-bar.png | 패키지 임포트 또는 업데이트 직후 MingToon 워밍업 진행 바(첫 화면 준비 X / Y 컴파일 완료)가 뜬 상태 | 1200x700 -->
 
-この作業が始まるのは次の 3 つのうちどれかのときです。
+この作業が始まるのは次の 2 つのうちどれかのときです。
 
 - このプロジェクトに MingToon のコンパイル記録がないとき。はじめて入れたときと、`Library` フォルダーを削除したときです
-- 名前に `MingToon` を含む `.unitypackage` のインポートが終わったとき。BOOTH インストーラーの経路です
-- VCC（VPM）で MingToon パッケージが新しく入るかバージョンが変わり、Unity がパッケージの登録を終えたとき。0.1.12 で加わった経路です
+- Atelier Manager で MingToon パッケージを新しく入れるかバージョンを変え、Unity がパッケージの登録を終えたとき
 
 コンパイル記録はプロジェクトの `Library/StudioRaming/MingToon.warmup` ファイルに残ります。
 有効な記録と Unity の実際のパスキャッシュを確認し、準備済みの組み合わせのコンパイル要求を省きます。
@@ -98,7 +85,7 @@ MingToon の初回追加や更新では、Unity がスクリプトを再コン�
 
 マテリアルを 1 つ選び、Inspector 最上部のシェーダー一覧を開きます。
 `StudioRaming/MingToon/MingToon BRP` が見えれば正常です。
-URP シェーダーは今回の BRP オープンベータには含まれていません。
+URP シェーダーは BRP コアには含まれていません。商用ライセンスをお持ちの方に先行提供される URP アドオンに含まれます。
 
 ![Inspector のシェーダードロップダウンに MingToon BRP 項目が見える画面](/img/placeholder.png)
 <!-- CAPTURE: getting-started/installation-03-shader-list.png | 재질 Inspector의 Shader 드롭다운을 펼쳐 StudioRaming/MingToon/MingToon BRP가 보이는 상태 | 1200x700 -->

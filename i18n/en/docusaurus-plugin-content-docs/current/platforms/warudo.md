@@ -71,6 +71,20 @@ The plugin does not depend on the MingToon runtime assembly. That is why it ship
 
 ---
 
+## Build for WARUDO {#build-for-warudo}
+
+Build an object that contains MingToon straight into a WARUDO character or prop mod (`.warudo`). In the `Start` item of the `MingToon Manager`, press `Build as Character...` or `Build as Prop...` in the `Build for WARUDO` section, or use the `GameObject > MingToon > Build for WARUDO (Character)` or `(Prop)` menu (also in the Hierarchy right-click menu). A window opens with one card per object, and you can build several at once.
+
+- The mod name is the object name, and the finished mod goes into the `Characters` or `Props` folder of the Steam WARUDO. You set the output folder, version, author and naming rule (scene-name prefix, date, automatic number) in the window.
+- Pick a `Type` (prop or character) on each card to build characters and props together in one window. The mod icon is a Scene view capture; `Recapture icon` on a card retakes only that object.
+- What you need: a project with the WARUDO Mod Tool, WARUDO installed through Steam, `Allow Scripts In Mods` turned on in the Mod Tool Security settings, and the active build target set to Windows 64-bit (in `File > Build Settings` choose `PC, Mac & Linux Standalone`, Target Platform `Windows`, Architecture `Intel 64-bit`, then `Switch Platform`). With any other target it shows a message and stops before writing anything. `Switch now` in the error box switches after one confirmation. A project without the Mod Tool shows neither the menu nor the section.
+- If you moved WARUDO to another Steam library, it still finds the real install that has a `Managed` folder. A leftover empty folder in the default Steam folder is reported as a Console warning.
+- The MingToon runtime scripts the object uses are put into the mod automatically. The scene and materials are not changed, and the Mod Tool's `ExportSettings.asset` is restored after the build.
+- If a file with the same mod name already exists, a window lists the files that the new build will replace, and the build starts only after you press `Replace`. With `Number the name when it exists (_2, _3)` on, the clash gets a number such as `_2` instead of replacing the file.
+- The Mod Tool saves unsaved scenes and assets during the build, so when there are unsaved changes a `Save and build` window appears first.
+
+---
+
 ## WARUDO mod build
 
 Running `Warudo > Build Mod` makes MingToon's build hook apply automatic optimization.

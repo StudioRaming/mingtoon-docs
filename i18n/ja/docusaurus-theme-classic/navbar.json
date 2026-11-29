@@ -15,16 +15,16 @@
     "message": "パッチノート",
     "description": "Navbar item with label 패치노트"
   },
-  "item.label.v0.1.14": {
-    "message": "v0.1.14",
-    "description": "Navbar item with label v0.1.14"
+  "item.label.v0.1.16-hotfix.7": {
+    "message": "v0.1.16-hotfix.7",
+    "description": "Navbar item with label v0.1.16-hotfix.7"
   },
   "item.label.Official website": {
     "message": "公式サイト",
     "description": "Navbar link to the official website"
   },
-  "item.label.BOOTH": {
-    "message": "BOOTH",
-    "description": "Navbar link to the BOOTH store page"
+  "item.label.Atelier": {
+    "message": "Atelier",
+    "description": "Navbar link to the Atelier store page"
   }
 }

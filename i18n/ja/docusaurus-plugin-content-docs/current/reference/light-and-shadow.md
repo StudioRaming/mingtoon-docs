@@ -22,13 +22,13 @@ sidebar_position: 2
 | **パフォーマンス距離を使う** | `_PerfDistanceEnabled` | オン/オフ | - | オフ | オンにすると、カメラとの距離に応じて重いモジュールを減らして負荷を下げます |
 | **パフォーマンス距離倍率** | `_PerfDistanceScale` | 実数 | 0 ~ 2 | 1 | パフォーマンス距離 (m)に掛ける倍率です |
 | **パフォーマンス距離 (m)** | `_PerfDistanceMax` | 実数 | 1 ~ 50 | 5 | カメラがこの距離の内側にあると、重いモジュールがより多く動作します |
-| **明るさ倍率** | `_RimMasterIntensity` | 実数 | 0 ~ 4 | 1 | 光を足すレイヤー全部（エッジリム・フロントライト・フレネルリム・影の内部反射・デプスリムライト… 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **明るさ倍率** | `_RimMasterIntensity` | 実数 | 0 ~ 4 | 1 | 光を足すレイヤー全部（エッジリム・フロントライト・フレネルリム・影の内部反射… 表示条件：Ming Light Controllerをインストールすると表示されます。 |
 | **基本色** | `_RimMasterTint` | 色 | - | 白 | 光を足すレイヤー全部に乗算される色です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
 | **パレット色の適用量** | `_RimMasterTintAmount` | 実数 | 0 ~ 1 | 1 | 共有パレット色をハイライト系に混ぜる量です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
 | **カラーパッド X** | `_RimMasterColorX` | 実数 | -1 ~ 1 | 0 | 基本色の上に重ねるカラーホイール座標です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
 | **カラーパッド Y** | `_RimMasterColorY` | 実数 | -1 ~ 1 | 0 | カラーパッド Xと対でカラーホイール上の位置を決めます 表示条件：Ming Light Controllerをインストールすると表示されます。 |
 | **明るさ** | `_RimMasterColorValue` | 実数 | 0 ~ 1 | 1 | カラーパッドで作った色の明るさです 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **輪郭リム倍率** | `_EdgeRimMasterIntensity` | 実数 | 0 ~ 4 | 1 | デプスリムライト・フレネルリム・エッジリム・SSSSS（実験的）のエッジ層、この4つにだけ追加で乗算します 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **輪郭リム倍率** | `_EdgeRimMasterIntensity` | 実数 | 0 ~ 4 | 1 | デプスリムライト・フレネルリム・エッジリム、この3つにだけ追加で乗算します 表示条件：Ming Light Controllerをインストールすると表示されます。 |
 | **エッジリムグループティント** | `_EdgeRimMasterTint` | 色 | - | 白 | 表示条件：Ming Light Controllerをインストールすると表示されます。 |
 | **エッジリムグループ色X** | `_EdgeRimMasterColorX` | 実数 | -1 ~ 1 | 0 | 表示条件：Ming Light Controllerをインストールすると表示されます。 |
 | **エッジリムグループ色Y** | `_EdgeRimMasterColorY` | 実数 | -1 ~ 1 | 0 | 表示条件：Ming Light Controllerをインストールすると表示されます。 |
@@ -77,7 +77,6 @@ sidebar_position: 2
 | **VRCライトボリューム** | `_LightVolumesEnabled` | オン/オフ | - | オフ | ワールドまたはシーンに配置した Light Volumes からライティングを読み取ります 表示条件：BRPまたはURPマテリアルで表示されます。 |
 | **ボリューム強度** | `_LightVolumesIntensity` | 実数 | 0 ~ 4 | 1 | ワールドが配置したボリュームから読み込んだ間接光全体に掛かります 表示条件：BRPまたはURPマテリアルで表示されます。 |
 | **ノーマルバイアス** | `_LightVolumesNormalBias` | 実数 | 0 ~ 0.25 | 0.01 | ボリュームをサンプルする位置を表面ノーマル方向へ押し出します 表示条件：BRPまたはURPマテリアルで表示されます。 |
-| **ポイントライトの影** | `_LightVolumesPointShadows` | 実数 | 0 ~ 1 | 1 | ワールドがベイクした遮蔽をボリュームのポイントライトがどれだけ守るかを決めます 表示条件：BRPまたはURPマテリアルで表示されます。 |
 | **ボリュームスペキュラー** | `_LightVolumesSpecularMode` | 選択 | Off / Dominant / Full | Off | ボリュームの方向成分から環境ハイライトを作ります 表示条件：BRPまたはURPマテリアルで表示されます。 |
 | **ボリュームスペキュラー強度** | `_LightVolumesSpecularStrength` | 実数 | 0 ~ 4 | 1 | ボリュームスペキュラーの強さです 表示条件：BRPまたはURPマテリアルで表示されます。 |
 
@@ -90,9 +89,9 @@ sidebar_position: 2
 | **面方向・トゥーン陰影影響** | `_AdditionalLightDirectionalInfluence` | 実数 | 0 ~ 1 | 1 | 追加ライトが面方向とトゥーン陰影境界に従う量です |
 | **追加ライト PBR / トゥーン混合** | `_AdditionalLightToonBlend` | 実数 | 0 ~ 1 | 1 | 0 では滑らかな標準拡散方向応答を使い、1 ではトゥーンバンド応答を使います |
 | **追加ライト トゥーン境界** | `_AdditionalLightToonThreshold` | 実数 | -1 ~ 1 | 0 | 追加ライトが明るいトゥーン帯へ切り替わる法線・ライト方向の境界です |
-| **追加ライト トゥーンの柔らかさ** | `_AdditionalLightToonSoftness` | 実数 | 0.001 ~ 1 | 0.5 | 追加ライトのトゥーン境界の遷移幅です |
+| **追加ライト トゥーンの柔らかさ** | `_AdditionalLightToonSoftness` | 実数 | 0.001 ~ 1 | 1 | 追加ライトのトゥーン境界の遷移幅です |
 | **追加ライトの効果影響** | `_AdditionalLightEffectInfluence` | 実数 | 0 ~ 1 | 1 | 追加ライトがデプスリム逆光ブーストなどの光反応効果へ寄与する量です |
-| **追加ライトの明るさ上限** | `_AdditionalLightBrightnessMaximum` | 実数 | 0 ~ 4 | 0.35 | ポイント・スポットなど追加ライトが最終的な表面の明るさに加えるエネルギーの上限です |
+| **追加ライトの明るさ上限** | `_AdditionalLightBrightnessMaximum` | 実数 | 0 ~ 4 | 1 | ポイント・スポットなど追加ライトが最終的な表面の明るさに加えるエネルギーの上限です |
 
 ### ライト応答カーブ {#라이팅-response_curve}
 
@@ -110,7 +109,7 @@ sidebar_position: 2
 | インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
 |---|---|---|---|---|---|
 | **上限付近をなめらかに** | `_BrightnessSoftKnee` | 実数 | 0 ~ 1 | 0.2 | メインライトと追加の実ライトが明るさ上限に近づくときの |
-| **発光の最終明度上限** | `_AddedLightBrightnessMaximum` | 実数 | 0 ~ 8 | 3 | リム・エッジリム・フロントライト・内部反射・透過光 |
+| **発光の最終明度上限** | `_AddedLightBrightnessMaximum` | 実数 | 0 ~ 8 | 3 | リム・エッジリム・フロントライト・内部反射 |
 | **リム照明の下限** | `_EdgeRimLightResponseFloor` | 実数 | 0 ~ 1 | 0.5 | 光に従うエッジリムとデプスリムライトが暗い場所でも保つ最小の照明倍率です |
 
 ### バーチャルライト {#라이팅-virtual_light}

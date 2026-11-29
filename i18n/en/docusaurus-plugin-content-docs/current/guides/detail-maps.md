@@ -66,7 +66,7 @@ N differs per module. Surface stack is 10, normal is 5, matcap is 5.
 | **Strength** | The gloss amount of one matcap | Leave at default (0.74) | Raise it and it turns shiny; at 0 the slot is not evaluated |
 | **Smoothness** | How tightly the reflection gathers | Leave at default (0.5) | Raise it and highlights shrink to points |
 | **Specular Intensity** | The strength of all PBR reflection | Leave at default (1) | At 0 the highlights and environment reflection both disappear |
-| **Toon Specular Intensity** | The brightness of the cel highlight | Leave at default (0.5) | Raise it and it burns out to white |
+| **Intensity** (Toon Specular) | The brightness of the cel highlight | Leave at default (0.5) | Raise it and it burns out to white |
 | **Occlusion Intensity** | How much the occlusion map darkens | 1 | At 0 adding a map changes nothing |
 
 Every field and its range is in the [Detail Maps reference](/reference/detail-maps).
@@ -96,21 +96,21 @@ This adds only a light-direction highlight without turning on all of PBR.
 
 It suits hair, eyes and the thin sheen on cloth.
 
-Turn on **Enable Toon Specular** and choose a **Toon Specular Mode**.
+Turn on **Enable Toon Specular** and choose a **Mode**.
 
 Isotropic makes a round highlight, like an eye or a metal button.
 
 Anisotropic makes a long flowing band, like hair.
 
-Shape it with **Toon Specular Threshold** and **Toon Specular Softness**.
+Shape it with **Threshold** and **Softness**.
 
 #### A different highlight color per area {#하이라이트-색을-부위마다-다르게}
 
-Change **Toon Specular Color Source** to `Mask Texture Color`.
+Change **Highlight Color Source** to `Mask Texture Color`.
 
 The RGB colors you painted into the mask then become the highlight colors.
 
-**Toon Specular Mask Color Amount** sets how much is mixed in.
+**Mask Color Amount** sets how much is mixed in.
 
 The mask is already being read, so this costs no extra texture read.
 
@@ -136,7 +136,7 @@ Turn on **Enable Emission** and set the map, color and intensity.
 
 If **Emission Color** is black, it will not glow even with a map.
 
-For **Enable Glitter**, set **Glitter Color** first and then **Glitter Intensity**.
+For **Enable Glitter**, set **Color** first and then **Intensity**.
 
 ### Changing the particle shape {#입자-모양-바꾸기}
 

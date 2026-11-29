@@ -22,13 +22,13 @@ sidebar_position: 2
 | **성능 거리 사용** | `_PerfDistanceEnabled` | 켜기/끄기 | - | 꺼짐 | 켜면 카메라와의 거리에 따라 무거운 모듈을 줄여 부하를 낮춥니다 |
 | **성능 거리 배율** | `_PerfDistanceScale` | 실수 | 0 ~ 2 | 1 | 성능 거리 (m)에 곱하는 배율입니다 |
 | **성능 거리 (m)** | `_PerfDistanceMax` | 실수 | 1 ~ 50 | 5 | 카메라가 이 거리 안에 있으면 무거운 모듈이 더 많이 켜집니다 |
-| **밝기 배수** | `_RimMasterIntensity` | 실수 | 0 ~ 4 | 1 | 빛을 더하는 레이어 전부(엣지 림·프런트라이트·프레넬 림·그림자 내부반사·뎁스 림라이트·SSSSS… 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **밝기 배수** | `_RimMasterIntensity` | 실수 | 0 ~ 4 | 1 | 빛을 더하는 레이어 전부(엣지 림·프런트라이트·프레넬 림·그림자 내부반사·뎁스 림라이트)의 밝기를 한 번에… 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
 | **기본 색** | `_RimMasterTint` | 색상 | - | 흰색 | 빛을 더하는 레이어 전부에 곱해지는 색입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
 | **팔레트 색 적용량** | `_RimMasterTintAmount` | 실수 | 0 ~ 1 | 1 | 공유 팔레트 색이 하이라이트 계열에 섞이는 양입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
 | **색상 패드 X** | `_RimMasterColorX` | 실수 | -1 ~ 1 | 0 | 기본 색 위에 얹는 색상환 좌표입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
 | **색상 패드 Y** | `_RimMasterColorY` | 실수 | -1 ~ 1 | 0 | 색상 패드 X와 한 쌍으로 색상환 위의 위치를 정합니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
 | **밝기** | `_RimMasterColorValue` | 실수 | 0 ~ 1 | 1 | 색상 패드로 만든 색의 밝기입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **가장자리 림 배수** | `_EdgeRimMasterIntensity` | 실수 | 0 ~ 4 | 1 | 뎁스 림라이트 · 프레넬 림 · 엣지 림 · SSSSS (실험적)의 가장자리 층, 네 가지에만 추가로… 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **가장자리 림 배수** | `_EdgeRimMasterIntensity` | 실수 | 0 ~ 4 | 1 | 뎁스 림라이트 · 프레넬 림 · 엣지 림, 세 가지에만 추가로 곱해집니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
 | **엣지 림 그룹 틴트** | `_EdgeRimMasterTint` | 색상 | - | 흰색 | 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
 | **엣지 림 그룹 색 X** | `_EdgeRimMasterColorX` | 실수 | -1 ~ 1 | 0 | 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
 | **엣지 림 그룹 색 Y** | `_EdgeRimMasterColorY` | 실수 | -1 ~ 1 | 0 | 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
@@ -77,7 +77,6 @@ sidebar_position: 2
 | **VRC 라이트 볼륨** | `_LightVolumesEnabled` | 켜기/끄기 | - | 꺼짐 | 월드나 씬에 배치한 Light Volumes에서 조명을 읽습니다 표시 조건: BRP 또는 URP 재질에서 표시됩니다. |
 | **볼륨 강도** | `_LightVolumesIntensity` | 실수 | 0 ~ 4 | 1 | 월드가 놓은 볼륨에서 읽어 온 간접광 전체에 곱해집니다 표시 조건: BRP 또는 URP 재질에서 표시됩니다. |
 | **노멀 바이어스** | `_LightVolumesNormalBias` | 실수 | 0 ~ 0.25 | 0.01 | 볼륨을 읽는 지점을 표면 노멀 방향으로 밀어냅니다 표시 조건: BRP 또는 URP 재질에서 표시됩니다. |
-| **포인트 라이트 그림자** | `_LightVolumesPointShadows` | 실수 | 0 ~ 1 | 1 | 월드가 구워 둔 차폐 정보를 볼륨 포인트 라이트가 얼마나 따를지 정합니다 표시 조건: BRP 또는 URP 재질에서 표시됩니다. |
 | **볼륨 스페큘러** | `_LightVolumesSpecularMode` | 선택 | Off / Dominant / Full | Off | 볼륨의 방향 성분으로 환경 하이라이트를 만듭니다 표시 조건: BRP 또는 URP 재질에서 표시됩니다. |
 | **볼륨 스페큘러 강도** | `_LightVolumesSpecularStrength` | 실수 | 0 ~ 4 | 1 | 볼륨 스페큘러의 세기입니다 표시 조건: BRP 또는 URP 재질에서 표시됩니다. |
 
@@ -90,9 +89,9 @@ sidebar_position: 2
 | **표면 방향·툰 명암 반영** | `_AdditionalLightDirectionalInfluence` | 실수 | 0 ~ 1 | 1 | 추가 광원이 표면 방향과 툰 명암 경계를 따르는 정도입니다 |
 | **추가 광원 PBR / 툰 혼합** | `_AdditionalLightToonBlend` | 실수 | 0 ~ 1 | 1 | 0이면 부드러운 표준 확산광 방향 응답을 사용하고, 1이면 툰 밴드 응답을 사용합니다 |
 | **추가 광원 툰 경계** | `_AdditionalLightToonThreshold` | 실수 | -1 ~ 1 | 0 | 추가 광원이 밝은 툰 영역으로 전환되는 노멀·광원 방향 경계입니다 |
-| **추가 광원 툰 흐리게** | `_AdditionalLightToonSoftness` | 실수 | 0.001 ~ 1 | 0.5 | 추가 광원 툰 경계의 전환 폭입니다 |
+| **추가 광원 툰 흐리게** | `_AdditionalLightToonSoftness` | 실수 | 0.001 ~ 1 | 1 | 추가 광원 툰 경계의 전환 폭입니다 |
 | **추가 광원의 효과 반영** | `_AdditionalLightEffectInfluence` | 실수 | 0 ~ 1 | 1 | 추가 광원이 깊이 림 역광 부스트 같은 광원 반응 효과에 기여하는 정도입니다 |
-| **추가광 밝기 상한** | `_AdditionalLightBrightnessMaximum` | 실수 | 0 ~ 4 | 0.35 | 포인트·스폿 같은 추가광이 최종 표면 밝기에 더하는 에너지의 상한입니다 |
+| **추가광 밝기 상한** | `_AdditionalLightBrightnessMaximum` | 실수 | 0 ~ 4 | 1 | 포인트·스폿 같은 추가광이 최종 표면 밝기에 더하는 에너지의 상한입니다 |
 
 ### 조명 반응 곡선 {#라이팅-response_curve}
 
@@ -110,7 +109,7 @@ sidebar_position: 2
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
 | **상한 근처에서 부드럽게** | `_BrightnessSoftKnee` | 실수 | 0 ~ 1 | 0.2 | 주 조명과 추가 실광원이 밝기 상한에 가까워질 때 얼마나 |
-| **발광 상한** | `_AddedLightBrightnessMaximum` | 실수 | 0 ~ 8 | 3 | 모든 가산 효과(림·엣지 림·프런트라이트·내부반사·투과광 |
+| **발광 상한** | `_AddedLightBrightnessMaximum` | 실수 | 0 ~ 8 | 3 | 모든 가산 효과(림·엣지 림·프런트라이트·내부반사 |
 | **림 조명 하한** | `_EdgeRimLightResponseFloor` | 실수 | 0 ~ 1 | 0.5 | 빛을 따라가는 엣지 림과 뎁스 림라이트가 어두운 곳에서도 유지하는 최소 조명 배율입니다 |
 
 ### 가상 광원 {#라이팅-virtual_light}

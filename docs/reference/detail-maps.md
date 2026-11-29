@@ -234,7 +234,7 @@ sidebar_position: 5
 | **환경반사 틴트** | `_PbrReflectionTint` | 색상 | - | 흰색 | HDR 환경반사 색 보정입니다 |
 | **반사 색상 맵 사용** | `_ReflectionColorTexEnabled` | 켜기/끄기 | - | 꺼짐 | 텍스처를 반사 색상 맵으로 사용합니다 |
 | **반사 색상 맵 / 마스크** | `_ReflectionColorTex` | 텍스처 | - | 없음 | 반사 색상에 곱해지는 맵입니다 |
-| **반사 색상** | `_ReflectionColor` | 색상 | - | 흰색 | 릴툰의 반사 색상처럼 직접 하이라이트와 환경반사에 함께 곱해지는 HDR 색입니다 |
+| **반사 색상** | `_ReflectionColor` | 색상 | - | 흰색 | 직접 하이라이트와 환경반사에 함께 곱해지는 HDR 색입니다(릴툰의 반사 색상은 변환할 때 이 값이 됩니다) |
 | **반사 합성 모드** | `_ReflectionBlendMode` | 선택 | Normal / Multiply / Add / Screen / Color / Overlay | Add | 반사 색상을 표면에 합성하는 방식입니다 |
 | **큐브맵 사용** | `_ReflectionCubeTexEnabled` | 켜기/끄기 | - | 꺼짐 | 재질 전용 큐브맵을 반사에 사용할지 정합니다 |
 | **반사 큐브맵** | `_ReflectionCubeTex` | 텍스처 | - | 없음 | 리플렉션 프로브가 비어 있거나 큐브맵 강제 사용을 켰을 때 샘플하는 재질 전용 큐브맵입니다 |

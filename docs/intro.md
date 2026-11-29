@@ -63,17 +63,15 @@ VRC SDK 업로드나 WARUDO 모드 빌드를 실행하면 쓰는 기능만 남�
 | 화면 공간 효과 | [깊이 기반 효과](/guides/depth-effects) · [레퍼런스](/reference/depth-effects) |
 | 고급 렌더링 | [인스펙터 사용법](/guides/inspector) · [레퍼런스](/reference/basics) |
 
-:::info[현재 배포는 BRP 오픈 베타입니다]
-Built-in Render Pipeline 본체만 배포합니다.
-VRChat 클라이언트 동작과 실제 업로드는 아직 검증 중입니다.
-[현재 제한과 릴리스](/limitations)를 먼저 읽어 주세요.
+:::info[개발 중인 Early Access 제품입니다]
+정식 출시 전까지 기능, 화면, 렌더 결과가 바뀌거나 추가·제거될 수 있습니다. 변경은 패치노트로 알립니다.
+비상업 사용은 무료이고, 수익화 방송·영상이나 판매에는 상업 라이선스가 필요합니다.
+[현재 제한과 릴리스](/limitations)와 [라이선스 안내](/legal/beta-license)를 먼저 읽어 주세요.
 :::
-
-<details><summary>오픈 베타 조건과 라이선스</summary>현재 오픈 베타의 상업 이용은 금지됩니다. <a href="/legal/beta-license">라이선스 및 상업 사용 안내</a></details>
 
 ## 도움 받을 곳
 
-[오픈 베타 참여 안내](https://studioraming.github.io/mingtoon-site/ko/download/) · [BOOTH 상품](https://raming.booth.pm/items/8810209) · [공식 Discord 서버](https://discord.gg/Zsj6pkWKKs)
+[Atelier 판매 페이지](https://atelier.io.kr/atelier/asset/raming/34) · [공식 Discord 서버](https://discord.gg/Zsj6pkWKKs)
 
 버그는 Discord의 버그 제보 채널로 보내 주세요.
 아래 다섯 가지를 같이 적으면 재현이 빨라집니다.

@@ -76,7 +76,7 @@ sidebar_position: 3
 | **추가광원 영향** | `_ShadowReflectionAdditionalLightInfluence` | 실수 | 0 ~ 1 | 0.5 | 0은 점광원·스포트라이트의 영향을 무시하고, 1은 각 광원의 방향·색·그림자·감쇠를 반사에 완전히 적용합니다 |
 | **캐스트 섀도우 안 표시량** | `_ShadowReflectionCastShadowVisibility` | 실수 | 0 ~ 1 | 1 | 0 = 투영 그림자 안에서 내부 반사를 숨김, 1 = 그대로 표시(기본값) |
 | **깊이 그림자 안 표시량** | `_ShadowReflectionDepthShadowVisibility` | 실수 | 0 ~ 1 | 0 | 0 = 뎁스 그림자 안에서 내부 반사를 숨김(기본값), 1 = 그대로 표시 |
-| **마스크 강도** | `_ShadowReflectionMaskStrength` | 실수 | 0 ~ 1 | 1 | 프레넬 림의 마스크 맵을 엣지림·그림자내부반사·백라이트·투과가 함께 씁니다 |
+| **마스크 강도** | `_ShadowReflectionMaskStrength` | 실수 | 0 ~ 1 | 1 | 프레넬 림의 마스크 맵을 엣지림·그림자내부반사·백라이트가 함께 씁니다 |
 
 ## 림 라이트 {#림-라이트}
 
@@ -141,7 +141,7 @@ sidebar_position: 3
 | **엣지 림 합성 모드** | `_EdgeRimBlendMode` | 선택 | Normal / Multiply / Add / Screen / Color / Overlay | Add | Normal·Multiply·Add·Screen·Color·Overlay 중 엣지 림을 표면에 섞는 방식을… |
 | **블렌드 불투명도** | `_EdgeRimBlendOpacity` | 실수 | 0 ~ 1 | 1 | 엣지 림이 최종 색에 섞이는 비율입니다 |
 | **색 순도** | `_EdgeRimColorPurity` | 실수 | 0 ~ 10 | 1 | 베이스 색과 엣지 림 틴트가 합쳐진 뒤의 색 순도입니다 |
-| **마스크 강도** | `_EdgeRimMaskStrength` | 실수 | 0 ~ 1 | 1 | 프레넬 림의 마스크 맵을 엣지림·그림자내부반사·백라이트·투과가 함께 씁니다 |
+| **마스크 강도** | `_EdgeRimMaskStrength` | 실수 | 0 ~ 1 | 1 | 프레넬 림의 마스크 맵을 엣지림·그림자내부반사·백라이트가 함께 씁니다 |
 | **베이스 색상 영향** | `_EdgeRimBaseColorInfluence` | 실수 | 0 ~ 1 | 0.5 | 0은 엣지 림 색을 그대로 쓰고 1은 베이스 맵 색을 완전히 곱합니다 |
 | **강도** | `_EdgeRimStrength` | 실수 | 0 ~ 10 | 2 | 엣지 림과 역광 부스트의 밝기 배수이며 0이면 색·경계 설정을 바꿔도 보이지 않습니다 |
 
@@ -182,7 +182,7 @@ sidebar_position: 3
 | **합성 모드** | `_BacklightBlendMode` | 선택 | Normal / Multiply / Add / Screen / Color / Overlay | Add | - |
 | **합성 불투명도** | `_BacklightBlendOpacity` | 실수 | 0 ~ 1 | 1 | - |
 | **색 순도** | `_BacklightColorPurity` | 실수 | 0 ~ 10 | 1 | 역광 색의 채도를 조절합니다 |
-| **마스크 강도** | `_BacklightMaskStrength` | 실수 | 0 ~ 1 | 1 | 프레넬 림의 마스크 맵을 엣지림·그림자내부반사·백라이트·투과가 함께 씁니다 |
+| **마스크 강도** | `_BacklightMaskStrength` | 실수 | 0 ~ 1 | 1 | 프레넬 림의 마스크 맵을 엣지림·그림자내부반사·백라이트가 함께 씁니다 |
 | **색상 맵 사용** | `_BacklightColorTexEnabled` | 켜기/끄기 | - | 꺼짐 | - |
 | **색상 맵** | `_BacklightColorTex` | 텍스처 | - | 없음 | 역광에 사용할 색상 텍스처입니다 |
 | **베이스 색상 영향** | `_BacklightBaseColorInfluence` | 실수 | 0 ~ 1 | 0 | - |

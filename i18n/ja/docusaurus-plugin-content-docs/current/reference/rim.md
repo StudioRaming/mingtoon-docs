@@ -76,7 +76,7 @@ sidebar_position: 3
 | **追加ライトの影響** | `_ShadowReflectionAdditionalLightInfluence` | 実数 | 0 ~ 1 | 0.5 | 0は追加のポイント・スポットライトを無視し、1は各ライトの方向、色、影、減衰を反射に完全に反映します |
 | **キャストシャドウ内の表示量** | `_ShadowReflectionCastShadowVisibility` | 実数 | 0 ~ 1 | 1 | 0ではキャストシャドウ内で内部反射を非表示、1では完全に表示します（既定値） |
 | **デプスシャドウ内の表示量** | `_ShadowReflectionDepthShadowVisibility` | 実数 | 0 ~ 1 | 0 | 0ではデプスシャドウ内で内部反射を非表示（既定値）、1では完全に表示します |
-| **マスク強度** | `_ShadowReflectionMaskStrength` | 実数 | 0 ~ 1 | 1 | フレネルリムのマスクマップをエッジリム・影内部反射・バックライト・透過が共有します |
+| **マスク強度** | `_ShadowReflectionMaskStrength` | 実数 | 0 ~ 1 | 1 | フレネルリムのマスクマップをエッジリム・影内部反射・バックライトが共有します |
 
 ## リムライト {#림-라이트}
 
@@ -141,7 +141,7 @@ sidebar_position: 3
 | **エッジリムの合成モード** | `_EdgeRimBlendMode` | 選択 | Normal / Multiply / Add / Screen / Color / Overlay | Add | Normal・Multiply・Add・Screen・Color・Overlayからエッジリムの合成方法を選びます |
 | **ブレンド不透明度** | `_EdgeRimBlendOpacity` | 実数 | 0 ~ 1 | 1 | エッジリムが最終色へ混ざる割合です |
 | **色純度** | `_EdgeRimColorPurity` | 実数 | 0 ~ 10 | 1 | ベース色とエッジリムティントを合成した後の彩度です |
-| **マスク強度** | `_EdgeRimMaskStrength` | 実数 | 0 ~ 1 | 1 | フレネルリムのマスクマップをエッジリム・影内部反射・バックライト・透過が共有します |
+| **マスク強度** | `_EdgeRimMaskStrength` | 実数 | 0 ~ 1 | 1 | フレネルリムのマスクマップをエッジリム・影内部反射・バックライトが共有します |
 | **ベースカラー影響** | `_EdgeRimBaseColorInfluence` | 実数 | 0 ~ 1 | 0.5 | 0はエッジリム色をそのまま使い、1はベースマップ色を完全に掛けます |
 | **強度** | `_EdgeRimStrength` | 実数 | 0 ~ 10 | 2 | エッジリムと逆光ブーストの明るさ倍率で、0では色や境界を変えても見えません |
 
@@ -182,7 +182,7 @@ sidebar_position: 3
 | **逆光の合成モード** | `_BacklightBlendMode` | 選択 | Normal / Multiply / Add / Screen / Color / Overlay | Add | - |
 | **逆光の合成不透明度** | `_BacklightBlendOpacity` | 実数 | 0 ~ 1 | 1 | - |
 | **色純度** | `_BacklightColorPurity` | 実数 | 0 ~ 10 | 1 | 逆光色の彩度を調整します |
-| **マスク強度** | `_BacklightMaskStrength` | 実数 | 0 ~ 1 | 1 | フレネルリムのマスクマップをエッジリム・影内部反射・バックライト・透過が共有します |
+| **マスク強度** | `_BacklightMaskStrength` | 実数 | 0 ~ 1 | 1 | フレネルリムのマスクマップをエッジリム・影内部反射・バックライトが共有します |
 | **カラーマップを使用** | `_BacklightColorTexEnabled` | オン/オフ | - | オフ | - |
 | **カラーマップ** | `_BacklightColorTex` | テクスチャ | - | なし | カラーマップのスイッチが有効なとき、逆光に使用する色テクスチャです |
 | **ベースカラー影響** | `_BacklightBaseColorInfluence` | 実数 | 0 ~ 1 | 0 | - |

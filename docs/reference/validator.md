@@ -35,7 +35,7 @@ sidebar_position: 8
 
 **경고** — VRChat SDK가 있지만 SDK가 검증한 Unity 버전이 아닙니다.
 
-1. VCC에서 이 프로젝트의 Unity 버전을 확인합니다.
+1. Unity Hub에서 이 프로젝트의 Unity 버전을 확인합니다.
 2. [VRChat 공식 Unity 안내](https://creators.vrchat.com/sdk/upgrade/current-unity-version/)와 맞춥니다.
 3. 프로젝트를 옮기기 전에 백업하세요.
 

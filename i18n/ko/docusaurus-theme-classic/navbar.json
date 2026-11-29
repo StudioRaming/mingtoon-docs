@@ -19,12 +19,12 @@
     "message": "공식 사이트",
     "description": "Navbar item with label Official website"
   },
-  "item.label.BOOTH": {
-    "message": "BOOTH",
-    "description": "Navbar item with label BOOTH"
+  "item.label.Atelier": {
+    "message": "Atelier",
+    "description": "Navbar link to the Atelier store page"
   },
-  "item.label.v0.1.14": {
-    "message": "v0.1.14",
-    "description": "Navbar item with label v0.1.14"
+  "item.label.v0.1.16-hotfix.7": {
+    "message": "v0.1.16-hotfix.7",
+    "description": "Navbar item with label v0.1.16-hotfix.7"
   }
 }

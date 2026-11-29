@@ -63,17 +63,15 @@ VRC SDK のアップロードや WARUDO モードのビルドを実行すると�
 | スクリーン空間エフェクト | [深度エフェクト](/guides/depth-effects) · [リファレンス](/reference/depth-effects) |
 | 高度な描画設定 | [インスペクターの使い方](/guides/inspector) · [リファレンス](/reference/basics) |
 
-:::info[現在の配布は BRP オープンベータです]
-Built-in Render Pipeline 本体のみを配布します。
-VRChat クライアントでの動作と実際のアップロードはまだ検証中です。
-[現在の制限とリリース](/limitations)を先にお読みください。
+:::info[MingToon は開発中の Early Access 製品です]
+正式リリースまで、機能・画面・描画結果が変わったり、追加・削除されたりすることがあります。変更はパッチノートでお知らせします。
+非商用利用は無料です。収益化した配信・動画や販売には商用ライセンスが必要です。
+[現在の制限とリリース](/limitations)と[ライセンスのご案内](/legal/beta-license)を先にお読みください。
 :::
-
-<details><summary>オープンベータの条件とライセンス</summary>現在のオープンベータでの商用利用は禁止されています。<a href="/legal/beta-license">ライセンスおよび商用利用のご案内</a></details>
 
 ## 助けを得られる場所
 
-[オープンベータ参加案内](https://studioraming.github.io/mingtoon-site/ko/download/) · [BOOTH 商品](https://raming.booth.pm/items/8810209) · [公式 Discord サーバー](https://discord.gg/Zsj6pkWKKs)
+[Atelier の販売ページ](https://atelier.io.kr/atelier/asset/raming/34) · [公式 Discord サーバー](https://discord.gg/Zsj6pkWKKs)
 
 バグは Discord のバグ報告チャンネルへお送りください。
 次の 5 つを一緒に書いていただくと再現が早くなります。

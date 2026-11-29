@@ -101,6 +101,24 @@ The render queue and the RenderType tag are left alone.
 
 Applying one can be reverted with Undo.
 
+The material menu's `⋯` entry **Save & Manage Presets** also opens this block.
+If the save path holds an asset that is not a preset, it is not overwritten and the save is blocked.
+A look preset checks every target first, then applies.
+
+## Making a look preset {#룩-프리셋-만들기}
+
+Pull a look preset out of a character whose shading is already done.
+
+1. In the Project window, right-click a prefab and pick `MingToon / Create Look Preset From Prefab`. When you right-click a character in the Hierarchy, it is `MingToon / Create Look Preset From Character`.
+2. Set the **Look Name**. It defaults to the prefab name, and a suffix such as `_Common` is stripped even if you type it.
+3. Set the **Destination** to **Factory** or **User**.
+4. If several materials share a role, pick the representative material for each slot. The default is the first one in hierarchy order.
+
+One look is saved as three presets: `Name_Common`, `Name_Face` and `Name_Skin`. Face, skin and everything else want different values for the same properties.
+Which material belongs to which slot comes from the role mark already on the material. If you did not split roles, everything counts as common.
+If the same name exists, it is overwritten in place. The window shows **overwrites** or **new** for each slot beforehand, so check it before writing.
+The common preset is required. Face and skin are optional, and with no skin preset the skin materials take the common values.
+
 ## Copy / paste
 
 Use this when you only want to move one value or one tab.

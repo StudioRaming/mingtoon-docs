@@ -70,7 +70,7 @@ MingToon의 모든 패스는 셰이더 모델 4.5를 선언합니다.
 | **VRChat PC** (2022.3.22f1 · BRP) | 주 대상 | → [VRChat](/platforms/vrchat) |
 | **WARUDO 0.14.3.10** (2021.3.45f2 · BRP) | 검증 대기 | → [Warudo](/platforms/warudo) |
 | 일반 Unity **BRP** | 검증 대기 | 깊이 효과를 쓰면 카메라 Depth Texture를 켭니다 |
-| Unity 2021.3 **URP 12.x** | 검증 대기 | MingToon URP 셰이더와 Renderer Feature 설치 |
+| Unity 2021.3 **URP 12.x** | 검증 대기 | URP 애드온(상업 라이선스 보유자에게 사전 릴리즈로 먼저 제공)과 Renderer Feature 설치 |
 | **VRChat Quest** | 지원 안 함 | 아래 참고 |
 | VRChat + URP | 지원 안 함 | BRP 제작본으로 전환 |
 

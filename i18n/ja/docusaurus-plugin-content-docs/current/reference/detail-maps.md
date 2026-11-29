@@ -234,7 +234,7 @@ sidebar_position: 5
 | **環境反射のティント** | `_PbrReflectionTint` | 色 | - | 白 | HDR環境反射の色補正で、既定値は(1, 1, 1)です |
 | **反射カラーマップを使用** | `_ReflectionColorTexEnabled` | オン/オフ | - | オフ | テクスチャを反射カラーマップとして使用します |
 | **反射カラーマップ／マスク** | `_ReflectionColorTex` | テクスチャ | - | なし | 反射色に乗算されるマップです |
-| **反射色** | `_ReflectionColor` | 色 | - | 白 | lilToonの反射色と同じく、直接ハイライトと環境反射の両方に適用するHDR色です |
+| **反射色** | `_ReflectionColor` | 色 | - | 白 | 直接ハイライトと環境反射の両方に適用するHDR色です（lilToonの反射色は変換時にこの値になります） |
 | **反射合成モード** | `_ReflectionBlendMode` | 選択 | Normal / Multiply / Add / Screen / Color / Overlay | Add | 反射色を表面へ合成する方式です |
 | **キューブマップを使用** | `_ReflectionCubeTexEnabled` | オン/オフ | - | オフ | 素材専用キューブマップを反射に使うかどうかです |
 | **反射キューブマップ** | `_ReflectionCubeTex` | テクスチャ | - | なし | リフレクションプローブが空、またはプローブ上書きがオンの時にサンプルする素材専用キューブマップです |

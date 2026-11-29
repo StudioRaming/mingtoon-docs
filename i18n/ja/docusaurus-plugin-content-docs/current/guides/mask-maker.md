@@ -43,7 +43,7 @@ Mask Makerをすでにインストールしている場合は、次の手順で1
 
 ## Mask Makerが開く機能
 
-Mask Makerは別途販売されているエディターツールです。MingToonオープンベータパッケージには同梱されていません。
+Mask Makerは別途販売されているエディターツールです。MingToonパッケージには同梱されていません。
 
 | 位置 | ボタン | 機能 |
 |---|---|---|
@@ -88,14 +88,14 @@ Mask Makerは別途販売されているエディターツールです。MingToo
 
 ## 購入
 
-<https://raming.booth.pm/items/8606444> (BOOTH · `[Unity] MaskMaker`)
+<https://atelier.io.kr/atelier/asset/raming/28> (Atelier · `MaskMaker`)
 
 ## 他のアドオン {#ming-light-controller}
 
 3つのアドオンの境界とインストール確認の手順は、1か所にまとめてあります。
 → [別売アドオン](/guides/add-ons)
 
-- 顔SDFマップの制作: [顔SDFとFace SDF Studio](/guides/face-sdf)
+- 顔SDFマップの制作: [顔SDFとFace SDF Maker](/guides/face-sdf)
 - ゲーム内表情メニューの生成: [Ming Light Controllerを使う](/guides/ming-light-controller)
 
 Mask MakerはMing Light Controllerのメニュー生成には必要ありません。2つは互いに独立しています。

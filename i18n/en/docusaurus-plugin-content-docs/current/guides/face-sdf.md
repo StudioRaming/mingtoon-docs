@@ -1,10 +1,10 @@
 ---
 id: face-sdf
-title: Face SDF and Face SDF Studio
+title: Face SDF and Face SDF Maker
 sidebar_position: 13
 ---
 
-# Face SDF and Face SDF Studio
+# Face SDF and Face SDF Maker
 
 > This page is for anyone turning on **Enable Face SDF Shadow** for the first time.
 > It makes face shadows sweep like animation as the light rotates. It takes about 7 minutes.
@@ -24,7 +24,7 @@ Tell these three apart first.
 |---|---|---|
 | **Face Shading Module** | Treats the face area with different rules from the body | A face mask or a proxy |
 | **Enable Face SDF Shadow** | Controls the order of coverage by light direction | A face SDF map |
-| Face SDF Studio | A separate add-on that makes maps | Unreleased. Not needed for this page |
+| Face SDF Maker | A separate product that makes maps | When you want to make the map yourself. [Store page](https://atelier.io.kr/atelier/asset/raming/36) |
 
 ## When to use it
 
@@ -50,7 +50,7 @@ MingToon does not make maps for you. There are three routes.
 |---|---|
 | External production | Draw a front-facing grayscale face map yourself or commission one |
 | Existing SDF-only | Bring a single-channel SDF made for another toon shader as it is |
-| Face SDF Studio | A separate unreleased add-on. Use the two routes above until it ships |
+| Face SDF Maker | A separately sold product ([store page](https://atelier.io.kr/atelier/asset/raming/36)). The two routes above still work |
 
 ## SDF map formats {#sdf-맵-형식}
 

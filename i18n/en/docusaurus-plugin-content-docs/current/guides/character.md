@@ -14,8 +14,8 @@ sidebar_position: 8
 A face has real curvature at the nose and the eye sockets.
 Using the same shadow settings as the body almost always looks messy.
 
-In Full, **Face & Outlines → Face / Hair Shading** runs Face Area → Face Shading → Shadow Mode → Reference and Proxy → Advanced.
-The face proxy and SDF also work on hair materials, and dead status folds were removed.
+In Full, **Face & Outlines → Face / Hair Shading** runs **Face Area** → **Face Normals (Proxy)** → **SDF Shading** → **Face Form Shadow** → **Shadow Mode** → **Advanced (Forward Axis & Depth)**.
+The face proxy and SDF also work on hair materials.
 
 ![A face with a nose shadow next to one cleaned up with face shading](/img/placeholder.png)
 <!-- CAPTURE: guides/character-01-face-shading-before-after.png | 같은 얼굴 정면, 페이스 셰이딩 끔(전) / 켬(후) 2컷 | 1200x700 -->
@@ -29,7 +29,7 @@ The face proxy and SDF also work on hair materials, and dead status folds were r
 
 1. Select a converted face material.
 2. Turn on the **Face Shading Module**.
-3. Raise **Proxy Normal Intensity** to 1.
+3. Turn on **Use Proxy Normals**. The first time you turn it on, **Proxy Normal Intensity** becomes 1 and a proxy with no center set becomes a sphere fitted to the face.
 4. Raise **Face Border** to 0.25. The default is 0.
 
 You succeeded when the blotchy shading on the nose and eye sockets disappears.
@@ -52,7 +52,7 @@ When several of the four methods overlap, only the topmost one is used.
 |---|---|---|
 | 1 | Texture face mask | **Enable Face Area Mask** |
 | 2 | Vertex paint | **Use Vertex Paint As Face Area** |
-| 3 | Proxy volume | **Use Proxy Mesh Normals** |
+| 3 | Proxy volume | **Use Proxy Normals** |
 | 4 | Whole material | All three above turned off |
 
 If **Mask Intensity** is 0, the whole material is treated as face.
@@ -69,25 +69,32 @@ If **Mask Intensity** is 0, the whole material is treated as face.
 
 A proxy is an invisible reference shape used only for the shading calculation.
 
-1. Turn on **Use Proxy Mesh Normals**.
-2. Pick **Plane** in **Proxy Shape**. It is the first item in the list.
-3. Raise **Proxy Normal Intensity**. 0 is the original normal, and 1 is the proxy normal.
-4. Match the center and radius with the face proxy tool in the SceneView.
-5. Set the transition width at the neck and hairline with **Proxy Edge Softness**.
+1. Turn on **Use Proxy Normals**. The first time you turn it on, the intensity becomes 1 and a proxy with no center set becomes a sphere fitted to the face.
+2. Pick the **Proxy Shape** from **Sphere**, **Capsule**, **Cylinder** and **Plane**. Sphere suits most faces, and Plane uses one forward normal for the whole face.
+3. If the shape does not match the face, press **Fit to Face**. It sets the center, radius and axis again from the face vertices.
+4. Raise **Proxy Normal Intensity**. 0 is the original normal, and 1 is the proxy normal.
+5. Refine the center and radius with the face proxy tool in the SceneView.
+6. Set the transition width at the neck and hairline with **Proxy Edge Softness**.
 
-:::note[The other three shapes are experimental]
-**Sphere (Experimental)** · **Cylinder (Experimental)** · **Capsule (Experimental)** do not guarantee results.
+:::caution[If the proxy center is 0, 0, 0 the normals tilt]
+A proxy with no center set uses the head bone position (near the neck) instead. Press **Fit to Face**.
+A material that already had the proxy on with its center at 0, 0, 0 is not changed automatically. Turn **Use Proxy Normals** off and on again, or press **Fit to Face**, to fit it.
 :::
+
+**Fit to Face** fits each renderer's own face even when you select materials from several renderers.
+If Proxy Scale has a 0 or a negative value, the needed radius is above 2, or the renderers that share one material have faces in different places, it leaves the material unchanged and shows the reason under the button.
 
 ### Step 3: The face-only shading boundary {#3단계-얼굴-전용-음영-경계}
 
 - **Face Border** is the adjustment you will use most. The lower it is, the later it darkens.
-- Setting **Remove Default Face Form Shadow** to 1 removes the form shadow on the face.
+- Setting **Remove Face Shadow (incl. SDF)** to 1 removes the form shadow on the face. The shadow made by SDF goes with it.
 - If the **Form Shadow** section is off, Face Border is not applied.
 
 ### Step 4: Bang shadows {#4단계-앞머리-그림자}
 
-The single **Shadow Mode** row in the **Face Shadow Mode** group decides this.
+The single **Shadow Mode** row in the **Shadow Mode** section decides this.
+Picking a value sets the two toggles **Face Depth Shadow Assist** and **Face Casts Real-Time Shadows** in one step.
+**Real Shadows (Same as Body)** turns the assist off and face casting on, and **Depth Shadow (Face Corrected)** turns both on.
 
 | Value | Result | Where to use it |
 |---|---|---|
@@ -105,6 +112,18 @@ If real-time shadows are misaligned, push them into place with **Real ShadowCast
 To make the face receive bang shadows better, use **Receiver Depth Pushback**.
 That value is on the [Depth Shadow](/guides/depth-effects#2d-그림자) tab.
 
+### Reducing eyelid and eyelash shadows (URP) {#얼굴-그림자-바이어스}
+
+Use this when the URP-only shadow lets things attached to the face, such as eyelids and eyelashes, cast shadows onto the eyes.
+
+1. On the face material, check that the **Face Shading Module** is on.
+2. Raise **Face Shadow Bias** in the **Shadow Mode** section a little at a time.
+
+The range is 0 to 0.1 (m) and the default is 0. 0.01 is 1 cm.
+The higher it is, the less shadow on the eyes, and the shorter the bang shadow.
+At the default 0 the picture is unchanged.
+[Depth Shadow](/guides/depth-effects#2d-그림자) is tuned separately with **Depth Shadow Bias**. The URP default shadow map and Built-in shadows do not change with this value.
+
 ## Values you will touch often
 
 | Inspector label | What it changes | Suggested starting value | Raise it / lower it |
@@ -112,8 +131,9 @@ That value is on the [Depth Shadow](/guides/depth-effects#2d-그림자) tab.
 | **Proxy Normal Intensity** | How far face normals are replaced by proxy curvature | 1 | 0 is the original normal, and 1 removes the nose shadow |
 | **Face Border** | The shading boundary position applied to the face only | 0.25 (default 0) | Raising it darkens earlier, and lowering it darkens later |
 | **Face Softness** | The blur width of the face shading boundary | Leave at the default (0.15) | Raising it softens, and lowering it makes a crisp line |
-| **Remove Default Face Form Shadow** | How much of the face form shadow is erased | 0 | At 1 the nose and cheek shadows disappear completely |
+| **Remove Face Shadow (incl. SDF)** | How much of the face form shadow is erased | 0 | At 1 the nose and cheek shadows disappear completely |
 | **Proxy Edge Softness** | The width over which the face area releases at the proxy boundary | Leave at the default (0.15) | Raising it carries on into the neck, and 0 cuts off sharply |
+| **Face Shadow Bias** | The value added to the minimum gap of the URP-only shadow that the face area receives | Leave at the default (0) | Raising it reduces eyelid and eyelash shadows and shortens the bang shadow |
 | **Low Color** | The color bleeding into the lower part of the character | A color darker than the base | White means no change |
 
 ## Character height gradient {#캐릭터-높이-그라데이션}

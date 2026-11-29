@@ -98,7 +98,7 @@ The effect is largest on dark clothing and high-contrast characters.
 
 Items that exist only in this module decide how far in counts as inside a shadow.
 
-- Reflection appears from anywhere darker than **Shadow Reflection Threshold**.
+- Reflection appears from anywhere darker than **Shadow Threshold**.
 - **Visibility in Cast Shadow** is how much reflection is left inside a projected shadow.
 - **Visibility in Depth Shadow** is how much reflection is left inside a Depth Shadow.
 
@@ -114,10 +114,10 @@ They apply normally to the key light and to the URP single pass.
 | **Fresnel Rim Intensity** | The brightness multiplier of the Fresnel rim | Leave at the default (1) | At 0, changing color and width shows nothing |
 | **Width** | The point where the Fresnel rim starts | 0.3 (default 0.5) | Raising it brightens further into the surface, and 0 removes it |
 | **Softness** | The blur of the Fresnel rim boundary | Leave at the default (0.2) | Lowering it gives a hard band, and raising it gives a gradient |
-| **Scene Light Influence** | How closely it follows the scene brightness | 0.3 | At 0 it stays the same strength in any world |
+| **Scene Light Influence** | How closely it follows the scene brightness | Leave at the default (1) | At 0 it stays the same strength in any world |
 | **Color Purity** | The saturation of the composited rim color | Leave at the default (1) | 0 is achromatic, and above 1 that layer alone becomes oversaturated |
 | **Shadow Contribution Intensity** | The strength of the Rim Shade band | 1 | At 0, changing width and softness makes no difference |
-| **Shadow Reflection Intensity** | The brightness of the reflection band inside shadows | 0.5 | At 0 it adds no color even if you set up the shape |
+| **Intensity** (Shadow Reflection) | The brightness of the reflection band inside shadows | Leave at the default (0.5) | At 0 it adds no color even if you set up the shape |
 
 ## Common problems
 

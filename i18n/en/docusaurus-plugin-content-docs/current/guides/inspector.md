@@ -52,7 +52,7 @@ A collapsed row shows summary chips, a dot for values differing from defaults, a
 Disabling preserves saved settings. Collapsing alone does not disable an effect.
 Basic modules without a checkbox contain shared material settings.
 
-Turning Depth Effects off dims the Depth Rim Light, Depth Shadow, SSAO, Inner Outline and Skin Translucency rows below it.
+Turning Depth Effects off dims the Depth Rim Light, Depth Shadow, SSAO, and Inner Outline rows below it.
 Check the parent switch and [depth availability](/guides/depth-effects#깊이-가용성).
 
 ## All Effects and Render Disabled {#전체-효과--가장-위의-마스터-스위치}
@@ -77,6 +77,32 @@ Changed values are compared with current factory defaults, including changes mad
 Use the row's `⋯` menu for favorites, reset and related actions.
 Select a look preset and press **Apply**; save it through preset management.
 Changing the display language does not change material values.
+
+## Material menu and section menu {#재질-메뉴와-섹션-메뉴}
+
+The `⋯` at the right of the header bar is the material menu.
+It holds **Open Manual**, **Copy Material Values**, **Paste**, **Paste Only**, **Expand All**, **Collapse All**, **Select MingToon Materials in Scene** and **Save & Manage Presets**.
+
+The `⋯` at the right of a section header in Full is the menu for that feature.
+
+| Item | What it does |
+|---|---|
+| **Reset to Preset Values** | Resets only this section to the preset values |
+| **Reset to Shader Defaults** | Resets only this section to the shader defaults |
+| **Copy** · **Paste** | Moves this section's values to the same section of another material. UV mode, scroll and rotation, and atlas animation settings go with them |
+| **Apply Section Preset** · **Save as Section Preset** | Saves and applies only this section as a preset |
+| **Add to Favorites** · **Open Manual** | Marks it as a favorite, and opens the manual for this feature |
+
+## Looks and colors {#룩과-색감}
+
+Pick the look and the colors on the **Look** card at the top of Full.
+
+- **Look**: Pick a saved look from one list. It goes into the selected materials only after you press **Apply**. Each material gets the values for its material type (clothes and props, face, skin).
+- **Colors**: A color preset applies to the selected materials as soon as you pick it, and Undo takes it back. **Edit** opens the color preset editor, where you can change the chosen colors or add new ones.
+
+Ending a preview in the color preset editor does not erase values you changed in the Inspector in the meantime, such as a replaced texture.
+If the color preset file you applied was deleted or moved, resetting the color values goes back to the shader defaults.
+To make a look preset yourself, see [Editing Multiple Materials](/guides/bulk-editing#룩-프리셋-만들기).
 
 ## Several materials at once
 

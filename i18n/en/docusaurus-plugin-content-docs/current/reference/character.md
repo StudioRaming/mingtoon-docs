@@ -28,15 +28,22 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 |---|---|---|---|---|---|
 | **Enable Face Area Mask** | `_FaceAreaMaskEnabled` | Toggle | - | Off | Marks which part of a combined head and body material is the face |
 | **Use Vertex Paint As Face Area** | `_FaceAreaVertexMaskEnabled` | Toggle | - | Off | Off by default |
-| **Use Proxy Volume (Area + Normals)** | `_FaceAreaProxyMaskEnabled` | Toggle | - | Off | Switches on two things together |
 | **Face Area Mask** | `_FaceAreaMask` | Texture | - | None | Defines the face area with a texture, read in the UV chosen by the card's UV… |
-| **Proxy Shape** | `_FaceProxyShape` | Enum | Sphere / Cylinder / Capsule / Plane | Plane | Plane (3, default) applies one resolved face-forward normal across the whole… |
-| **Proxy Center** | `_FaceProxyCenterOS` | Float | Four values | 0, 0, 0, 1 | Object-space center of the actual sphere, cylinder or capsule proxy Mesh |
-| **Proxy Radius** | `_FaceProxyRadiusOS` | Float | 0.001 ~ 2 | 0.12 | Radius of the actual proxy Mesh |
+
+### Face Normals (Proxy) {#페이스헤어-셰이딩-face_normal}
+
+| Inspector label | Property | Type | Range | Default | What it does |
+|---|---|---|---|---|---|
+| **Use Proxy Normals** | `_FaceAreaProxyMaskEnabled` | Toggle | - | Off | Copies the smooth normals of a proxy shape around the head onto the face… |
+| **Proxy Normal Intensity** | `_FaceNormalFlattenAmount` | Float | 0 ~ 1 | 0 | Blends the original mesh normal with the proxy normal once on the authored… |
+| **Proxy Shape** | `_FaceProxyShape` | Enum | Sphere / Cylinder / Capsule / Plane | Plane | Each face vertex takes the normal of the nearest point on this shape's surface |
+| **Proxy Center** | `_FaceProxyCenterOS` | Float | Four values | 0, 0, 0, 1 | Center of the sphere, capsule or cylinder proxy, in mesh coordinates |
+| **Proxy Radius** | `_FaceProxyRadiusOS` | Float | 0.001 ~ 2 | 0.12 | Radius of the Sphere, Cylinder or Capsule proxy |
 | **Proxy Scale (mesh XYZ)** | `_FaceProxyScaleOS` | Float | Four values | 1, 1, 1, 0 | Stretches or shrinks the proxy volume separately along mesh-local X, Y and Z |
 | **Proxy Axis (0 = Auto)** | `_FaceProxyAxisOS` | Float | Four values | 0, 1, 0, 0 | Length direction for Cylinder and Capsule |
 | **Proxy Length** | `_FaceProxyHeightOS` | Float | 0.001 ~ 4 | 0.3 | For Cylinder this is the full cylinder height |
 | **Proxy Edge Softness** | `_FaceProxyEdgeSoftness` | Float | 0 ~ 1 | 0.15 | How far the face area fades out across the selected proxy volume's edge, as a… |
+| **Shadow Normal Map Influence** | `_FaceShadowNormalMapInfluence` | Float | 0 ~ 1 | 0 | How much stacked normal-map detail is mixed back into form-shadow boundaries… |
 
 ### SDF Shading {#페이스헤어-셰이딩-face_sdf}
 
@@ -59,7 +66,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Global Horizontal Position** | `_FaceMapOffsetX` | Float | -1 ~ 1 | 0 | Moves the scaled SDF horizontally |
 | **Global Vertical Position** | `_FaceMapOffsetY` | Float | -1 ~ 1 | 0 | Moves the scaled SDF vertically |
 
-### Shape & Range {#페이스헤어-셰이딩-face_shape}
+### Face Form Shadow {#페이스헤어-셰이딩-face_shape}
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
@@ -76,15 +83,14 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Face Casts Real-Time Shadows** | `_FaceShadowCasterEnabled` | Toggle | - | On | Whether this material's face area casts real-time shadows |
 | **Real ShadowCaster Offset** | `_FaceShadowCasterOffset` | Float | -0.05 ~ 0.05 | 0 | Pushes the face area's shadow caster along its normal to adjust how much the… |
 | **Drop Caster Offset When Depth Off** | `_FaceDepthOffProjectedShadowEnabled` | Toggle | - | Off | When on, the caster offset above drops to 0 while the Depth Effects master is… |
-| **Face Fixed Direction** | `_DepthShadowFaceFixedDirection` | Float | 0 ~ 1 | 0 | 0 follows the real light; 1 uses the face's local Up direction |
+| **Face Shadow Bias** | `_FaceShadowBias` | Float | 0 ~ 0.1 | 0 | Added to the group's bias where the face area receives the URP dedicated shadow… |
+| **Lock Shadow Direction to Face** | `_DepthShadowFaceFixedDirection` | Float | 0 ~ 1 | 0 | 0 follows the real light; 1 uses the face's local Up direction |
 
-### Face Alignment & Depth {#페이스헤어-셰이딩-face_detail}
+### Advanced (Forward Axis & Depth) {#페이스헤어-셰이딩-face_detail}
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
 | **Face Forward Axis (usually 0, 0, 1)** | `_FaceForwardDirectionOS` | Float | Four values | 0, 0, 1, 0 | The direction the face looks, in object space |
-| **Proxy Normal Intensity** | `_FaceNormalFlattenAmount` | Float | 0 ~ 1 | 0 | Blends the original mesh normal with the proxy normal once on the authored… |
-| **Shadow Normal Map Influence** | `_FaceShadowNormalMapInfluence` | Float | 0 ~ 1 | 0 | How much stacked normal-map detail is mixed back into form-shadow boundaries… |
 | **Face Receiver Auto Correction** | `_FaceDepthAutoCorrection` | Toggle | - | On | On by default |
 | **Face Receiver Plane Offset** | `_FaceDepthReceiverOffset` | Float | 0 ~ 0.2 | 0.002 | While auto correction is on, pushes the face's receiving surface this far back… |
 | **Exclude Face From Camera Depth (Experimental)** | `_FaceDepthSourceExcluded` | Toggle | - | Off | Off by default |

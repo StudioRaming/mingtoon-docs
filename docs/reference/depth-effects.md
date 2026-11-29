@@ -19,7 +19,7 @@ sidebar_position: 4
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **깊이 효과** | `_DepthEffectsEnabled` | 켜기/끄기 | - | 꺼짐 | 뎁스 림라이트·SSSSS (실험적)·뎁스 그림자 등 깊이 효과 전체의 마스터 스위치입니다 |
+| **깊이 효과** | `_DepthEffectsEnabled` | 켜기/끄기 | - | 꺼짐 | 뎁스 림라이트·뎁스 그림자 등 깊이 효과 전체의 마스터 스위치입니다 |
 
 ### 깊이 핵심 {#깊이-효과-마스터-depth_core}
 
@@ -44,7 +44,7 @@ sidebar_position: 4
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **공용 소멸 거리** | `_ScreenSpaceShadowFadeDistance` | 실수 | 0 ~ 1000 | 2 | 뎁스 그림자와 SSAO가 함께 사라지는 카메라 거리입니다 |
+| **공용 소멸 거리** | `_ScreenSpaceShadowFadeDistance` | 실수 | 0 ~ 1000 | 30 | 뎁스 그림자와 SSAO가 함께 사라지는 카메라 거리입니다 |
 
 ### 조명 반응 {#깊이-효과-마스터-depth_response}
 
@@ -141,6 +141,7 @@ sidebar_position: 4
 | **화면 공간 그림자 겹침 심도** | `_DepthShadowColorBlendOpacity` | 실수 | 0 ~ 1 | 0.5 | 뎁스 그림자와 SSAO가 다른 그림자와 겹친 부분만 추가로 진하게 하는 양입니다 |
 | **그림자 밝기** | `_DepthShadowBrightness` | 실수 | 0 ~ 1 | 0.6 | 뎁스 그림자 색의 밝기 배수입니다 |
 | **깊이 그림자 강도** | `_DepthShadowStrength` | 실수 | 0 ~ 1 | 1 | - |
+| **깊이 그림자 바이어스** | `_DepthShadowSelfReject` | 실수 | 0 ~ 1 | 0.03 | 앞 물체와 판정용 수신면 사이에 필요한 최소 간격입니다 |
 
 ### 모양과 범위 {#뎁스-그림자-depth_shadow_shape}
 
@@ -174,7 +175,6 @@ sidebar_position: 4
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **깊이 그림자 바이어스** | `_DepthShadowSelfReject` | 실수 | 0 ~ 1 | 0.03 | 앞 물체와 판정용 수신면 사이에 필요한 최소 간격입니다 |
 | **깊이 그림자 블러 탭** | `_DepthShadowBlurTaps` | 선택 | Taps4 / Taps8 / Taps16 | Taps4 | - |
 
 ## SSAO (화면 공간 차폐) {#ssao-화면-공간-차폐}
@@ -186,10 +186,10 @@ sidebar_position: 4
 | **색 순도** | `_SsaoColorPurity` | 실수 | 0 ~ 10 | 1 | SSAO가 상속한 그림자 색에 틴트를 곱한 뒤의 색 순도입니다 |
 | **색상 밝기** | `_SsaoColorBrightness` | 실수 | 0 ~ 4 | 1 | 순도를 적용한 뒤의 SSAO 색 밝기 배수입니다 |
 | **SSAO 강도** | `_SsaoIntensity` | 실수 | 0 ~ 2 | 1 | 효과의 세기입니다 |
+| **SSAO 바이어스** | `_SsaoBias` | 실수 | 0 ~ 1 | 0.4 | 자기면을 차폐로 오인하지 않게 하는 여유값을 SSAO 반경의 비율로 지정합니다(0.4 = 반경의 40%) |
 | **SSAO 반경** | `_SsaoRadius` | 실수 | 0.001 ~ 0.05 | 0.005 | 차폐를 찾는 월드 반경입니다(0.001~0.05m) |
 | **접촉 감쇠** | `_SsaoFadeRange` | 실수 | 0.25 ~ 4 | 1 | 앞을 가로막은 것이 얼마나 가까워야 차폐로 인정할지를 `SSAO 반경`의 배수로 지정합니다 |
 | **SSAO 대비** | `_SsaoPower` | 실수 | 0.5 ~ 4 | 1 | 차폐의 대비입니다 |
-| **SSAO 바이어스** | `_SsaoBias` | 실수 | 0 ~ 1 | 0.4 | 자기면을 차폐로 오인하지 않게 하는 여유값을 SSAO 반경의 비율로 지정합니다(0.4 = 반경의 40%) |
 | **공용 품질** | `_ScreenSpaceShadowQuality` | 실수 | 0 ~ 2 | 0 | 뎁스 그림자 꼬리와 SSAO가 함께 쓰는 깊이 샘플 단계입니다 |
 | **색상 감마** | `_SsaoColorGamma` | 실수 | 0.1 ~ 3 | 1 | 순도와 밝기 뒤에 적용하는 SSAO 색의 감마입니다 |
 
@@ -234,45 +234,7 @@ sidebar_position: 4
 | **깊이 바이어스** | `_OutlineInnerEdgeBias` | 실수 | 0 ~ 1 | 0.02 | 이 값보다 큰 깊이 차이만 경계로 인정합니다 |
 | **이너 아웃라인 카메라 안정성** | `_OutlineInnerEdgeCameraStabilization` | 실수 | 0 ~ 1 | 1 | - |
 
-## 피부 투과 (실험) (SSSSS (실험적)) {#sssss-실험적}
-
-| 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
-|---|---|---|---|---|---|
-| **투과광 사용** | `_TranslucencyEnabled` | 켜기/끄기 | - | 꺼짐 | 머리끝이나 옷자락처럼 얇은 부분이 빛을 머금은 것처럼 보이게 합니다 |
-| **투과 강도** | `_TranslucencyStrength` | 실수 | 0 ~ 4 | 1 | 투과광 전체의 밝기 배수입니다 |
-| **투과 마스크 강도** | `_TranslucencyMaskStrength` | 실수 | 0 ~ 1 | 1 | - |
-| **가장자리 색상** | `_TranslucencyEdgeColor` | 색상 | - | 흰색 | 가장자리 투과광에 곱하는 HDR 색입니다 |
-| **색 순도** | `_TranslucencyEdgeColorPurity` | 실수 | 0 ~ 10 | 0.25 | 베이스 색과 가장자리 틴트·HSVG가 합쳐진 뒤의 순도입니다 |
-| **가장자리 밝기** | `_TranslucencyEdgeColorBrightness` | 실수 | 0 ~ 4 | 1.6 | Purity가 적용된 가장자리 색의 밝기 배수입니다 |
-| **가장자리 감마** | `_TranslucencyEdgeColorGamma` | 실수 | 0.1 ~ 3 | 1 | Purity와 Brightness 뒤에 적용하는 가장자리 색의 감마입니다 |
-| **가장자리 세기** | `_TranslucencyEdgeIntensity` | 실수 | 0 ~ 20 | 1 | 실루엣 바깥쪽만 밝히는 층의 세기입니다 |
-| **가장자리 범위** | `_TranslucencyEdgeWidth` | 실수 | 0 ~ 1 | 0.8 | 0이면 영역이 없고 1이면 전체 영역을 사용합니다 |
-| **가장자리 반전** | `_TranslucencyEdgeAreaInvert` | 켜기/끄기 | - | 꺼짐 | 가장자리 림이 계산하는 안쪽과 바깥쪽 영역을 바꿉니다 |
-| **가장자리 흐리게** | `_TranslucencyEdgeSoftness` | 실수 | 0 ~ 1 | 1 | 0은 딱딱한 경계, 1은 선택한 폭 안의 부드러운 그라데이션입니다 |
-| **안쪽 색상** | `_TranslucencyCenterColor` | 색상 | - | 흰색 | 안쪽 투과광에 곱하는 HDR 색입니다 |
-| **색 순도** | `_TranslucencyCenterColorPurity` | 실수 | 0 ~ 10 | 1.6 | 베이스 색과 안쪽 틴트·HSVG가 합쳐진 뒤의 순도입니다 |
-| **안쪽 밝기** | `_TranslucencyCenterColorBrightness` | 실수 | 0 ~ 4 | 1 | Purity가 적용된 안쪽 색의 밝기 배수입니다 |
-| **안쪽 감마** | `_TranslucencyCenterColorGamma` | 실수 | 0.1 ~ 3 | 1 | Purity와 Brightness 뒤에 적용하는 안쪽 색의 감마입니다 |
-| **안쪽 세기** | `_TranslucencyCenterIntensity` | 실수 | 0 ~ 20 | 1 | 실루엣 안쪽을 밝히는 층의 세기입니다 |
-| **안쪽 범위** | `_TranslucencyCenterWidth` | 실수 | 0 ~ 1 | 0.8 | 0이면 영역이 없고 1이면 전체 영역을 사용합니다 |
-| **안쪽 반전** | `_TranslucencyCenterAreaInvert` | 켜기/끄기 | - | 꺼짐 | 안쪽 림이 계산하는 안쪽과 바깥쪽 영역을 바꿉니다 |
-| **안쪽 흐리게** | `_TranslucencyCenterSoftness` | 실수 | 0 ~ 1 | 1 | 0은 딱딱한 경계, 1은 선택한 폭 안의 부드러운 그라데이션입니다 |
-| **측정 폭** | `_TranslucencyWidth` | 실수 | 0 ~ 10 | 6 | 빛이 지나온 거리를 재기 위해 광원 방향으로 얼마나 멀리 살펴볼지 정합니다 |
-| **깊이 범위** | `_TranslucencyDepthRange` | 실수 | 0.01 ~ 2 | 0.35 | 이만큼(미터) 뒤가 비어 있으면 완전히 뚫린 것으로 봅니다 |
-| **껍데기 최소 두께** | `_TranslucencyShellFloor` | 실수 | 0 ~ 1 | 0 | 치마나 망토처럼 속이 빈 옷은 화면에서 폭이 넓어 두껍다고 측정되지만 실제 천은 아주 얇습니다 |
-| **투과 두께 폭** | `_TranslucencyThicknessWidth` | 실수 | 0 ~ 1 | 0.85 | - |
-| **투과 두께 대비** | `_TranslucencyThicknessContrast` | 실수 | 0 ~ 1 | 0.5 | - |
-| **투과 두께 채도** | `_TranslucencyThicknessSaturation` | 실수 | 0 ~ 1 | 0.35 | - |
-| **역광 감쇠** | `_TranslucencyLightPower` | 실수 | 0.5 ~ 16 | 2 | 카메라와 광원이 얼마나 정확히 마주봐야 빛이 가장 강해지는지 정합니다 |
-| **정면광 바닥값** | `_TranslucencyAmbient` | 실수 | 0 ~ 1 | 0.2 | 정면에서 빛을 받을 때 남는 투과광의 비율입니다 |
-| **노멀 방향 휨** | `_TranslucencyDistortion` | 실수 | 0 ~ 1 | 0.2 | 빛 방향을 표면 노멀 쪽으로 휘게 해, 정확한 역광이 아니어도 곡면을 따라 빛이 새어 나오게 합니다 |
-| **시선 방향 휨** | `_TranslucencyViewBend` | 실수 | 0 ~ 1 | 0.35 | 빛 방향을 카메라 쪽으로 휘게 합니다 |
-| **노멀맵 영향** | `_TranslucencyNormalInfluence` | 실수 | 0 ~ 1 | 1 | 투과광의 모양에 노멀맵을 반영하는 정도입니다 |
-| **씬 조명 영향** | `_TranslucencySceneLightInfluence` | 실수 | 0 ~ 1 | 1 | 0이면 씬의 조명 색을 무시하고 지정한 색만 쓰고, 1이면 조명 색을 그대로 받습니다 |
-| **투과 캐스트 섀도우 영향** | `_TranslucencyShadowInfluence` | 실수 | 0 ~ 1 | 0.5 | - |
-| **노출 응답 완화** | `_TranslucencySoftness` | 실수 | 0 ~ 1 | 0.25 | 깊이 범위로 정규화한 값의 시작과 끝 무릎을 부드럽게 만듭니다 |
-| **밀도** | `_TranslucencyDensity` | 실수 | 0.25 ~ 8 | 1.5 | 얇음이 밝기로 바뀌는 감쇠 정도입니다 |
-| **색 분리** | `_TranslucencyChannelSpread` | 실수 | 0 ~ 1 | 0.3 | 빨강이 파랑보다 더 깊이 스며드는 산란 특성을 재현합니다 |
+<span id="sssss-실험적"></span>
 
 ## 관련 페이지
 

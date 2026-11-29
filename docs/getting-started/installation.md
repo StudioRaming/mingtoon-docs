@@ -30,36 +30,24 @@ MingToon의 VRChat 빌드 훅은 2022.3 이상에서만 컴파일됩니다.
 ![Unity Hub 프로젝트 목록에서 에디터 버전이 2022.3.22f1로 표시된 화면](/img/placeholder.png)
 <!-- CAPTURE: getting-started/installation-01-unity-version.png | Unity Hub 프로젝트 목록에서 대상 프로젝트의 Editor Version 칸이 2022.3.22f1인 상태 | 1200x700 -->
 
-## 2. 패키지를 설치합니다
+## 2. Atelier Manager로 설치합니다
 
-[공식 다운로드 안내](https://studioraming.github.io/mingtoon-site/ko/download/)에서 VCC 또는 BOOTH를 고릅니다.
+MingToon은 Unity용 Atelier Manager로만 설치하고 업데이트합니다.
 
-VCC로 설치할 때:
+1. [Atelier](https://atelier.io.kr/)에 로그인해 쓸 상품을 받습니다. 비상업은 [MingToon (무료 · 비상업)](https://atelier.io.kr/atelier/asset/raming/37), 상업은 [MingToon 얼리 액세스 라이선스](https://atelier.io.kr/atelier/asset/raming/34)입니다. 어느 쪽이 필요한지는 [라이선스 안내](/legal/beta-license#which-license)에 있습니다.
+2. [Atelier Manager 설치 페이지](https://atelier.io.kr/atelier-manager)에서 Unity용 매니저 파일을 받아 Unity 창으로 끌어다 놓고, 나오는 대화상자에서 `Import`를 누릅니다.
+3. 임포트가 끝나면 Atelier Manager 창이 열립니다. 열리지 않으면 `Window > Atelier Manager`로 엽니다. `Login`을 눌러 Atelier 계정으로 로그인합니다.
+4. 받은 상품이 매니저 목록에 나옵니다. MingToon을 골라 설치합니다.
 
-1. 다운로드 안내에서 **VCC에 추가**를 누릅니다.
-2. VCC에서 저장소 추가를 확인합니다.
-3. 대상 프로젝트의 **Manage Project**를 엽니다.
-4. MingToon을 추가하고 Unity를 엽니다.
-
-BOOTH 설치기로 설치할 때:
-
-1. [BOOTH 상품](https://raming.booth.pm/items/8810209)에서 설치기 `.unitypackage`를 받습니다.
-2. Unity에서 `Assets > Import Package > Custom Package`로 임포트합니다.
-3. 인터넷에 연결한 채로 기다립니다. 설치기가 본체를 자동으로 받습니다.
+파일을 끌어다 놓는 대신 `Package Manager > + > Add package from git URL`(Unity 6은 `Install package from git URL`)에 `https://github.com/StudioRaming/Onairdeck-Unity-Manager.git`를 넣어도 됩니다. PC에 Git이 있어야 합니다.
 
 ![Unity가 MingToon 패키지를 임포트하고 컴파일을 마친 Project 창](/img/placeholder.png)
 <!-- CAPTURE: getting-started/installation-02-import-done.png | Project 창에 MingToon 패키지가 들어오고 진행 바가 사라진 직후 상태 | 1200x700 -->
 
-VCC로 설치했다면 업데이트도 VCC에서 합니다. 대상 프로젝트의 **Manage Project > Manage Packages**에서 MingToon을 올립니다.
-BOOTH 설치기는 Unity를 켤 때 새 버전을 안내합니다.
+업데이트도 Atelier Manager에서 합니다. 새 매니저 버전이 나오면 매니저 맨 위에 안내가 나오며 `Update`를 누릅니다. MingToon의 새 버전도 매니저 목록에서 올립니다.
+Atelier Manager로 올리는 프로젝트에서는 `StudioRaming > MingToon > Update` 메뉴가 보이지 않습니다. 업데이트 확인과 설치는 매니저가 맡습니다.
 
-어느 쪽으로 설치했든 `StudioRaming > MingToon > Update`로 **MingToon 업데이트** 창을 열 수 있습니다.
-창을 열면 최신 정보를 자동으로 조회하고 현재 버전과 후보 버전을 보여 줍니다.
-버튼은 **업데이트하기** 하나입니다. 설치 가능한 후보가 있을 때 활성화되며, 실패한 설치의 상태 확인이나 재조회도 같은 버튼으로 진행합니다.
-설정된 배포 경로와 설치 상태에 따라 후보가 달라집니다. 설치한 개발·프리뷰 버전보다 낮은 버전을 새 업데이트로 안내하지 않습니다.
-변경사항은 MingToon Inspector에서 고른 언어의 본문만 보여 주며, 제목·목록·강조·코드·링크를 Markdown으로 표시합니다.
-
-업데이트 전 Unity 프로젝트를 백업하세요. 베타에서는 UI·기능·룩이 바뀔 수 있으므로, 업데이트 뒤에는 남겨 둔 원본 소재로 복사본을 다시 변환하는 것을 권장합니다.
+업데이트 전 Unity 프로젝트를 백업하세요. Early Access 기간에는 UI·기능·룩이 바뀔 수 있으므로, 업데이트 뒤에는 남겨 둔 원본 소재로 복사본을 다시 변환하는 것을 권장합니다.
 기존 복사본을 곧바로 지우지 말고 새 결과와 비교하세요. 업로드한 아바타에 반영하려면 다시 업로드해야 합니다.
 
 ## 3. 첫 컴파일이 끝날 때까지 기다립니다 {#first-compile}
@@ -74,11 +62,10 @@ MingToon을 처음 넣거나 새 버전으로 올리면 Unity가 스크립트를
 ![Unity 화면 가운데에 MingToon 워밍업 진행 바가 뜬 모습](/img/placeholder.png)
 <!-- CAPTURE: getting-started/installation-02b-warmup-bar.png | 패키지 임포트 또는 업데이트 직후 MingToon 워밍업 진행 바(첫 화면 준비 X / Y 컴파일 완료)가 뜬 상태 | 1200x700 -->
 
-이 작업이 시작되는 때는 셋 중 하나입니다.
+이 작업이 시작되는 때는 둘 중 하나입니다.
 
 - 이 프로젝트에 MingToon 컴파일 기록이 없을 때. 처음 넣었을 때, 그리고 `Library` 폴더를 지웠을 때입니다
-- 이름에 `MingToon`이 들어간 `.unitypackage` 임포트가 끝났을 때. BOOTH 설치기 경로입니다
-- VCC(VPM)로 MingToon 패키지가 새로 들어오거나 버전이 바뀌어 Unity가 패키지 등록을 마쳤을 때. 0.1.12에서 추가된 경로입니다
+- Atelier Manager로 MingToon 패키지를 새로 설치하거나 버전을 올려 Unity가 패키지 등록을 마쳤을 때
 
 컴파일 기록은 프로젝트의 `Library/StudioRaming/MingToon.warmup` 파일에 남습니다.
 유효한 기록과 Unity의 실제 패스 캐시를 확인해 이미 준비된 조합은 컴파일 요청을 건너뜁니다.
@@ -98,7 +85,7 @@ MingToon을 처음 넣거나 새 버전으로 올리면 Unity가 스크립트를
 
 재질 하나를 고르고 Inspector 맨 위의 셰이더 목록을 엽니다.
 `StudioRaming/MingToon/MingToon BRP`가 보이면 정상입니다.
-URP 셰이더는 이번 BRP 오픈 베타에 들어 있지 않습니다.
+URP 셰이더는 BRP 코어에 들어 있지 않고, 상업 라이선스 보유자에게 사전 릴리즈로 제공되는 URP 애드온에 들어 있습니다.
 
 ![Inspector 셰이더 드롭다운에 MingToon BRP 항목이 보이는 화면](/img/placeholder.png)
 <!-- CAPTURE: getting-started/installation-03-shader-list.png | 재질 Inspector의 Shader 드롭다운을 펼쳐 StudioRaming/MingToon/MingToon BRP가 보이는 상태 | 1200x700 -->

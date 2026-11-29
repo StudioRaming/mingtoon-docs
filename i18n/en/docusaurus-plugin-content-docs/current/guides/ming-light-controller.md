@@ -151,11 +151,11 @@ Testing in the editor alone does not verify two-user syncing on the real client.
 
 ## Distribution and price
 
-MLC is distributed free only during the open beta and is sold from the Early Access release onward. The free distribution does not include a MingToon commercial license, and sharing or redistributing the files is prohibited.
+MLC (VRChat and WARUDO versions) is included free with the MingToon commercial licence. Sharing or redistributing the files is prohibited.
 
 MingToon is currently the only supported shader. lilToon and Poiyomi support is planned, and MLC is not a tool that converts shaders.
 
-[Official BOOTH store page](https://raming.booth.pm/items/8810346) · [License and Commercial Use](/legal/beta-license)
+[Atelier store page](https://atelier.io.kr/atelier/asset/raming/38) · [Licence guide](/legal/beta-license)
 
 ## Other tools {#mask-maker}
 

@@ -20,7 +20,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **Depth Effects** | `_DepthEffectsEnabled` | Toggle | - | Off | Master switch for every depth effect - Depth Rim Light, SSSSS (Experimental) and… |
+| **Depth Effects** | `_DepthEffectsEnabled` | Toggle | - | Off | Master switch for every depth effect - Depth Rim Light and depth shadow |
 
 ### Depth Core {#깊이-효과-마스터-depth_core}
 
@@ -45,7 +45,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **Shared Fade Distance** | `_ScreenSpaceShadowFadeDistance` | Float | 0 ~ 1000 | 2 | Camera distance where Depth Shadow and SSAO fade together |
+| **Shared Fade Distance** | `_ScreenSpaceShadowFadeDistance` | Float | 0 ~ 1000 | 30 | Camera distance where Depth Shadow and SSAO fade together |
 
 ### Light Response {#깊이-효과-마스터-depth_response}
 
@@ -116,7 +116,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Depth Rim Light Cast Shadow Visibility** | `_DepthRimCastShadowVisibility` | Float | 0 ~ 1 | 0.5 | - |
 | **Depth Rim Light Visibility in Depth Shadow** | `_DepthRimDepthShadowVisibility` | Float | 0 ~ 1 | 0 | - |
 | **Depth Rim Light Backlight Boost** | `_DepthRimBacklightIntensityBoost` | Float | 0 ~ 4 | 1 | - |
-| **Depth Rim Light Backlight Boost** | `_DepthRimBacklightWidthBoost` | Float | 0 ~ 4 | 0.2 | - |
+| **Depth Rim Light Backlight Width Boost** | `_DepthRimBacklightWidthBoost` | Float | 0 ~ 4 | 0.2 | - |
 
 ### Stability & Quality {#뎁스-림라이트-rim_detail}
 
@@ -142,6 +142,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Screen-Space Shadow Overlap Depth** | `_DepthShadowColorBlendOpacity` | Float | 0 ~ 1 | 0.5 | Extra depth applied only where Depth Shadow or SSAO overlaps another shadow |
 | **Shadow Brightness** | `_DepthShadowBrightness` | Float | 0 ~ 1 | 0.6 | Brightness multiplier on the depth shadow color; lower is darker |
 | **Depth Shadow Strength** | `_DepthShadowStrength` | Float | 0 ~ 1 | 1 | - |
+| **Depth Shadow Bias** | `_DepthShadowSelfReject` | Float | 0 ~ 1 | 0.03 | Minimum gap between a blocker and the comparison receiver: 1 is 10 cm and 0.03… |
 
 ### Shape & Range {#뎁스-그림자-depth_shadow_shape}
 
@@ -175,7 +176,6 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **Depth Shadow Bias** | `_DepthShadowSelfReject` | Float | 0 ~ 1 | 0.03 | Minimum gap between a blocker and the comparison receiver: 1 is 10 cm and 0.03… |
 | **Depth Shadow Blur Taps** | `_DepthShadowBlurTaps` | Enum | Taps4 / Taps8 / Taps16 | Taps4 | - |
 
 ## SSAO (Screen Space Occlusion) {#ssao-화면-공간-차폐}
@@ -187,10 +187,10 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Color Purity** | `_SsaoColorPurity` | Float | 0 ~ 10 | 1 | Saturation of the shadow color SSAO inherits, taken after the tint is multiplied… |
 | **Color Brightness** | `_SsaoColorBrightness` | Float | 0 ~ 4 | 1 | Brightness multiplier for the SSAO color after Purity |
 | **SSAO Intensity** | `_SsaoIntensity` | Float | 0 ~ 2 | 1 | How strong the effect is |
+| **SSAO Bias** | `_SsaoBias` | Float | 0 ~ 1 | 0.4 | Slack that keeps the receiver's own surface from counting as occlusion, as a… |
 | **SSAO Radius** | `_SsaoRadius` | Float | 0.001 ~ 0.05 | 0.005 | World-space search radius (0.001-0.05 m) |
 | **Contact Falloff** | `_SsaoFadeRange` | Float | 0.25 ~ 4 | 1 | How close an occluder has to be to count, given as a MULTIPLE of `SSAO Radius` |
 | **SSAO Contrast** | `_SsaoPower` | Float | 0.5 ~ 4 | 1 | Contrast of the occlusion |
-| **SSAO Bias** | `_SsaoBias` | Float | 0 ~ 1 | 0.4 | Slack that keeps the receiver's own surface from counting as occlusion, as a… |
 | **Shared Quality** | `_ScreenSpaceShadowQuality` | Float | 0 ~ 2 | 0 | Depth-sample tier shared by the Depth Shadow tail and SSAO: Low 4, Standard 8… |
 | **Color Gamma** | `_SsaoColorGamma` | Float | 0.1 ~ 3 | 1 | Gamma applied to the SSAO color after Purity and Brightness |
 
@@ -235,45 +235,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Depth Bias** | `_OutlineInnerEdgeBias` | Float | 0 ~ 1 | 0.02 | Only depth differences larger than this count as an edge |
 | **Inner Edge Camera Stabilization** | `_OutlineInnerEdgeCameraStabilization` | Float | 0 ~ 1 | 1 | - |
 
-## Skin Translucency (Experimental) (SSSSS (Experimental)) {#sssss-실험적}
-
-| Inspector label | Property | Type | Range | Default | What it does |
-|---|---|---|---|---|---|
-| **Enable Translucency** | `_TranslucencyEnabled` | Toggle | - | Off | Makes thin parts - hair tails, cloth hems - read as if they were holding the… |
-| **Translucency Intensity** | `_TranslucencyStrength` | Float | 0 ~ 4 | 1 | Overall brightness multiplier for the transmitted light |
-| **Translucency Mask Strength** | `_TranslucencyMaskStrength` | Float | 0 ~ 1 | 1 | - |
-| **Edge Color** | `_TranslucencyEdgeColor` | Color | - | White | HDR color multiplied into the edge transmission |
-| **Color Purity** | `_TranslucencyEdgeColorPurity` | Float | 0 ~ 10 | 0.25 | Saturation after the base color, edge tint, and HSVG are composed |
-| **Edge Brightness** | `_TranslucencyEdgeColorBrightness` | Float | 0 ~ 4 | 1.6 | Brightness multiplier after edge Color Purity |
-| **Edge Gamma** | `_TranslucencyEdgeColorGamma` | Float | 0.1 ~ 3 | 1 | Edge-color gamma applied after Purity and Brightness |
-| **Edge Intensity** | `_TranslucencyEdgeIntensity` | Float | 0 ~ 20 | 1 | Strength of the layer that lights only the outer silhouette |
-| **Edge Coverage** | `_TranslucencyEdgeWidth` | Float | 0 ~ 1 | 0.8 | Range 0-1; default 0.8 |
-| **Invert Edge** | `_TranslucencyEdgeAreaInvert` | Toggle | - | Off | Swaps the inside and outside of the edge rim's generated area |
-| **Edge Softness** | `_TranslucencyEdgeSoftness` | Float | 0 ~ 1 | 1 | Range 0-1; default 1 |
-| **Center Color** | `_TranslucencyCenterColor` | Color | - | White | HDR color multiplied into the center transmission |
-| **Color Purity** | `_TranslucencyCenterColorPurity` | Float | 0 ~ 10 | 1.6 | Saturation after the base color, center tint, and HSVG are composed |
-| **Center Brightness** | `_TranslucencyCenterColorBrightness` | Float | 0 ~ 4 | 1 | Brightness multiplier after center Color Purity |
-| **Center Gamma** | `_TranslucencyCenterColorGamma` | Float | 0.1 ~ 3 | 1 | Center-color gamma applied after Purity and Brightness |
-| **Center Intensity** | `_TranslucencyCenterIntensity` | Float | 0 ~ 20 | 1 | Strength of the layer that lights the interior |
-| **Interior Coverage** | `_TranslucencyCenterWidth` | Float | 0 ~ 1 | 0.8 | Range 0-1; default 0.8 |
-| **Invert Interior** | `_TranslucencyCenterAreaInvert` | Toggle | - | Off | Swaps the inside and outside of the center rim's generated area |
-| **Interior Softness** | `_TranslucencyCenterSoftness` | Float | 0 ~ 1 | 1 | Range 0-1; default 1 |
-| **Measure Width** | `_TranslucencyWidth` | Float | 0 ~ 10 | 6 | How far along the light this pixel looks to measure the distance the light… |
-| **Depth Range** | `_TranslucencyDepthRange` | Float | 0.01 ~ 2 | 0.35 | A gap this deep in metres counts as fully open |
-| **Shell Floor** | `_TranslucencyShellFloor` | Float | 0 ~ 1 | 0 | A hollow garment - a skirt, a cape, a veil - is wide on screen so it measures as… |
-| **Translucency Thickness Width** | `_TranslucencyThicknessWidth` | Float | 0 ~ 1 | 0.85 | - |
-| **Translucency Thickness Contrast** | `_TranslucencyThicknessContrast` | Float | 0 ~ 1 | 0.5 | - |
-| **Translucency Thickness Saturation** | `_TranslucencyThicknessSaturation` | Float | 0 ~ 1 | 0.35 | - |
-| **Backlight Falloff** | `_TranslucencyLightPower` | Float | 0.5 ~ 16 | 2 | How precisely the camera and the light must oppose each other for the effect to… |
-| **Front Light Floor** | `_TranslucencyAmbient` | Float | 0 ~ 1 | 0.2 | How much transmitted light survives in full front light |
-| **Normal Bend** | `_TranslucencyDistortion` | Float | 0 ~ 1 | 0.2 | Bends the light vector toward the surface normal so a curved strand keeps… |
-| **View Bend** | `_TranslucencyViewBend` | Float | 0 ~ 1 | 0.35 | Bends the light vector toward the camera |
-| **Normal Influence** | `_TranslucencyNormalInfluence` | Float | 0 ~ 1 | 1 | How much the normal map shapes the transmission |
-| **Scene Light Influence** | `_TranslucencySceneLightInfluence` | Float | 0 ~ 1 | 1 | 0 ignores the scene light color and uses only the authored color; 1 takes the… |
-| **Translucency Cast Shadow Influence** | `_TranslucencyShadowInfluence` | Float | 0 ~ 1 | 0.5 | - |
-| **Exposure Softness** | `_TranslucencySoftness` | Float | 0 ~ 1 | 0.25 | Eases the two knees of the ramp normalized by Depth Range |
-| **Density** | `_TranslucencyDensity` | Float | 0.25 ~ 8 | 1.5 | How steeply thinness turns into brightness |
-| **Channel Spread** | `_TranslucencyChannelSpread` | Float | 0 ~ 1 | 0.3 | Reproduces red scattering deeper into the surface than blue |
+<span id="sssss-실험적"></span>
 
 ## Related pages
 

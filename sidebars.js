@@ -101,6 +101,12 @@ const sidebars = {
       },
       // Preview pages remain direct-link archives, not user-facing entries.
       items: [
+        'changelog/v0.1.16-hotfix.7',
+        'changelog/v0.1.16-hotfix.3',
+        'changelog/v0.1.16-hotfix.2',
+        'changelog/v0.1.16-hotfix.1',
+        'changelog/v0.1.16',
+        'changelog/v0.1.15',
         'changelog/v0.1.14',
         'changelog/v0.1.13',
         'changelog/v0.1.12',

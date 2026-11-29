@@ -44,7 +44,7 @@ Masks and vertex colors can all be supplied through other paths.
 
 ## What Mask Maker unlocks
 
-Mask Maker is an editor tool sold separately. It is not bundled with the MingToon open beta package.
+Mask Maker is an editor tool sold separately. It is not bundled with the MingToon package.
 
 | Location | Button | What it does |
 |---|---|---|
@@ -89,14 +89,14 @@ To paint one separately, duplicate the mesh first.
 
 ## Purchase
 
-<https://raming.booth.pm/items/8606444> (BOOTH · `[Unity] MaskMaker`)
+<https://atelier.io.kr/atelier/asset/raming/28> (Atelier · `MaskMaker`)
 
 ## Other add-ons {#ming-light-controller}
 
 The boundaries of the three add-ons and how to confirm installation are collected in one place.
 → [Paid Add-ons and Integration](/guides/add-ons)
 
-- Creating face SDF maps: [Face SDF and Face SDF Studio](/guides/face-sdf)
+- Creating face SDF maps: [Face SDF and Face SDF Maker](/guides/face-sdf)
 - Generating in-game expression menus: [Using Ming Light Controller](/guides/ming-light-controller)
 
 Mask Maker is not required for Ming Light Controller's menu generation. The two are independent.

@@ -1,10 +1,10 @@
 ---
 id: face-sdf
-title: 顔 SDF と Face SDF Studio
+title: 顔 SDF と Face SDF Maker
 sidebar_position: 13
 ---
 
-# 顔 SDF と Face SDF Studio
+# 顔 SDF と Face SDF Maker
 
 > このページは **顔SDF影を使用**をはじめてオンにする方のためのものです。
 > 光源が回るとき、顔の影がアニメのように切り替わるようにします。約 7 分かかります。
@@ -24,7 +24,7 @@ SDF は、顔の影が動く順番をあらかじめ描いておいた画像で�
 |---|---|---|
 | **フェイスシェーディングモジュール** | 顔の領域を体とは違うルールで処理 | 顔マスクまたはプロキシ |
 | **顔SDF影を使用** | 光源方向に応じて覆われる順番を制御 | 顔 SDF マップ |
-| Face SDF Studio | マップを作る別アドオン | 未リリース。このページには不要 |
+| Face SDF Maker | マップを作る別製品 | マップを自分で作るとき。[販売ページ](https://atelier.io.kr/atelier/asset/raming/36) |
 
 ## いつ使いますか
 
@@ -50,7 +50,7 @@ MingToon はマップを作ってくれません。3 つの経路があります
 |---|---|
 | 外部制作 | 顔正面のグレースケールマップを自分で描くか、外注で作ります |
 | 既存の SDF を流用 | 他のトゥーンシェーダー用の単一チャンネル SDF をそのまま持ってきます |
-| Face SDF Studio | 別途の未リリースアドオンです。出るまでは上の 2 つの経路を使ってください |
+| Face SDF Maker | 別売の製品です([販売ページ](https://atelier.io.kr/atelier/asset/raming/36))。上の 2 つの経路もそのまま使えます |
 
 ## SDF マップの形式 {#sdf-맵-형식}
 

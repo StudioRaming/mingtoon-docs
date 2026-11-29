@@ -100,11 +100,10 @@ The shader computes face proxy normals live while you edit.
 
 Change the **Proxy Shape**, center, radius or axis and you see it immediately without baking.
 
-The first item and default of **Proxy Shape** is `Plane`.
-
-`Sphere (Experimental)`, `Cylinder (Experimental)` and `Capsule (Experimental)` are still experimental.
-
-Try `Plane` first and only test the others when it is not enough.
+**Proxy Shape** is `Sphere`, `Capsule`, `Cylinder` or `Plane`.
+The first time you turn on **Use Proxy Normals**, a proxy with no center set becomes a sphere fitted to the face. Sphere suits most faces, and Plane uses one forward normal for the whole face.
+If the shape does not match the face, press **Fit to Face**.
+The upload bake uses the same calculation as the editing view, so the result is the same even when Proxy Scale differs between X, Y and Z.
 
 ### When you upload to VRChat
 
@@ -135,6 +134,9 @@ Even when the top and bottom are separate meshes, they share one continuous axis
 Leave it on over an unbaked UV4 and it looks enabled while doing nothing.
 That is why clearing the checkbox turns the height gradient off as well.
 :::
+
+When you re-bake the height of only the meshes selected in Manager, a material shared with a renderer outside the selection does not get the height gradient turned on automatically, and a warning appears.
+The UV4 bake of the selected meshes is kept.
 
 ## Baking it all during conversion
 

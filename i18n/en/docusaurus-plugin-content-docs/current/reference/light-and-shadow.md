@@ -29,7 +29,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Color Pad X** | `_RimMasterColorX` | Float | -1 ~ 1 | 0 | Color-wheel coordinate laid over Base Color Visibility: Shown when Ming Light Controller is installed. |
 | **Color Pad Y** | `_RimMasterColorY` | Float | -1 ~ 1 | 0 | Pairs with Color Pad X to pick a spot on the color wheel Visibility: Shown when Ming Light Controller is installed. |
 | **Brightness** | `_RimMasterColorValue` | Float | 0 ~ 1 | 1 | Brightness of the color-pad tint Visibility: Shown when Ming Light Controller is installed. |
-| **Edge Rim Multiplier** | `_EdgeRimMasterIntensity` | Float | 0 ~ 4 | 1 | Multiplies only the four layers that draw on the silhouette: Depth Rim Light… Visibility: Shown when Ming Light Controller is installed. |
+| **Edge Rim Multiplier** | `_EdgeRimMasterIntensity` | Float | 0 ~ 4 | 1 | Multiplies only the three layers that draw on the silhouette: Depth Rim Light… Visibility: Shown when Ming Light Controller is installed. |
 | **Edge Rim Group Tint** | `_EdgeRimMasterTint` | Color | - | White | Visibility: Shown when Ming Light Controller is installed. |
 | **Edge Rim Group Color X** | `_EdgeRimMasterColorX` | Float | -1 ~ 1 | 0 | Visibility: Shown when Ming Light Controller is installed. |
 | **Edge Rim Group Color Y** | `_EdgeRimMasterColorY` | Float | -1 ~ 1 | 0 | Visibility: Shown when Ming Light Controller is installed. |
@@ -78,7 +78,6 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **VRC Light Volumes** | `_LightVolumesEnabled` | Toggle | - | Off | Reads lighting from Light Volumes placed in the world or scene Visibility: Shown for BRP or URP materials. |
 | **Volume Intensity** | `_LightVolumesIntensity` | Float | 0 ~ 4 | 1 | Scales all of the indirect light read from the world's volumes Visibility: Shown for BRP or URP materials. |
 | **Normal Bias** | `_LightVolumesNormalBias` | Float | 0 ~ 0.25 | 0.01 | Pushes the point where the volume is sampled along the surface normal Visibility: Shown for BRP or URP materials. |
-| **Point Light Shadows** | `_LightVolumesPointShadows` | Float | 0 ~ 1 | 1 | Sets how much of the world's baked occlusion the volume point lights obey Visibility: Shown for BRP or URP materials. |
 | **Volume Specular** | `_LightVolumesSpecularMode` | Enum | Off / Dominant / Full | Off | Builds an environment highlight out of the volume's directional component Visibility: Shown for BRP or URP materials. |
 | **Volume Specular Intensity** | `_LightVolumesSpecularStrength` | Float | 0 ~ 4 | 1 | How strong the volume specular is Visibility: Shown for BRP or URP materials. |
 
@@ -91,9 +90,9 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Surface Direction and Toon Shading Influence** | `_AdditionalLightDirectionalInfluence` | Float | 0 ~ 1 | 1 | Controls how closely additional lights follow surface direction and toon-shading… |
 | **Additional Light PBR / Toon Blend** | `_AdditionalLightToonBlend` | Float | 0 ~ 1 | 1 | At 0, uses a smooth standard diffuse direction response; at 1, uses the… |
 | **Additional Light Toon Threshold** | `_AdditionalLightToonThreshold` | Float | -1 ~ 1 | 0 | Sets the normal-to-light threshold where an additional light enters the lit toon… |
-| **Additional Light Toon Softness** | `_AdditionalLightToonSoftness` | Float | 0.001 ~ 1 | 0.5 | Sets the transition width of the additional-light toon band |
+| **Additional Light Toon Softness** | `_AdditionalLightToonSoftness` | Float | 0.001 ~ 1 | 1 | Sets the transition width of the additional-light toon band |
 | **Additional Light Effect Influence** | `_AdditionalLightEffectInfluence` | Float | 0 ~ 1 | 1 | Controls additional-light contribution to light-reactive effects such as the… |
-| **Additional Light Energy Cap** | `_AdditionalLightBrightnessMaximum` | Float | 0 ~ 4 | 0.35 | Caps the energy that point, spot and other additional lights add to the final… |
+| **Additional Light Energy Cap** | `_AdditionalLightBrightnessMaximum` | Float | 0 ~ 4 | 1 | Caps the energy that point, spot and other additional lights add to the final… |
 
 ### Light Response Curve {#라이팅-response_curve}
 

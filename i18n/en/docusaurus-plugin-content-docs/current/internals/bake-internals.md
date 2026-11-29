@@ -67,6 +67,7 @@ It drops one sample when a mask proves to be an identity, or when PBR and AO rea
 
 Turn on `Reviewed Texture Rewrites On Build` and it also flattens surface and normal layers and repacks masks.
 That path can genuinely change pixels.
+A material with **Normal Map Shadow Enabled** on does not get its normal layers flattened, so the form normal and the detail normals each keep their own weight.
 
 :::danger[Why pixels change]
 It re-reads the textures, converts color space, regenerates mips and re-applies platform compression.

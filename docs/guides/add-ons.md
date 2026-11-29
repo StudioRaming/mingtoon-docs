@@ -22,11 +22,11 @@ MingToon 본체는 애드온이 하나도 없어도 설치되고, 컴파일되�
 | 도구 | 무엇을 만드나 | 없으면 무엇으로 대신하나 |
 |---|---|---|
 | **Mask Maker** | 씬 뷰에서 마스크와 버텍스 컬러를 직접 칠합니다 | 외부 도구에서 만든 마스크 텍스처를 슬롯에 직접 넣습니다 |
-| **Face SDF Studio** | 얼굴 그림자 SDF 맵을 만듭니다 | 이미 가진 SDF 텍스처를 슬롯에 넣습니다 |
+| **Face SDF Maker** | 얼굴 그림자 SDF 맵을 만듭니다 | 이미 가진 SDF 텍스처를 슬롯에 넣습니다 |
 | **Ming Light Controller** | VRChat 표현 메뉴와 파라미터를 만듭니다 | 인스펙터에서 값을 직접 조절합니다 |
 
 - [Mask Maker 연동](/guides/mask-maker) — `MM` 버튼과 버텍스 페인트
-- [얼굴 SDF와 Face SDF Studio](/guides/face-sdf) — SDF 맵 형식과 연결
+- [얼굴 SDF와 Face SDF Maker](/guides/face-sdf) — SDF 맵 형식과 연결
 - [Ming Light Controller 사용하기](/guides/ming-light-controller) — 인게임 메뉴 생성
 
 ## 잠긴 버튼은 왜 그대로 보이나요
@@ -51,11 +51,11 @@ MingToon은 세 도구를 컴파일 시점에 참조하지 않습니다. 실행 
 
 각 도구의 판매 페이지와 현재 배포 상태는 해당 문서에 적혀 있습니다.
 
-Face SDF Studio는 아직 발매 전입니다. 구매를 전제로 한 절차로 안내하지 않습니다.
+Mask Maker([판매 페이지](https://atelier.io.kr/atelier/asset/raming/28))와 Face SDF Maker([판매 페이지](https://atelier.io.kr/atelier/asset/raming/36))는 Atelier에서 따로 판매합니다. Ming Light Controller([판매 페이지](https://atelier.io.kr/atelier/asset/raming/38))는 MingToon 상업 라이선스에 무료로 포함됩니다. 설치는 모두 Atelier Manager로 합니다.
 
 ## 관련 문서
 
 - [Mask Maker 연동](/guides/mask-maker)
-- [얼굴 SDF와 Face SDF Studio](/guides/face-sdf)
+- [얼굴 SDF와 Face SDF Maker](/guides/face-sdf)
 - [Ming Light Controller 사용하기](/guides/ming-light-controller)
 - [밍툰 매니저](/workflow/character-manager)

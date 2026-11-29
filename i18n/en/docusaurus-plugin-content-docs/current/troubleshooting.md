@@ -72,11 +72,6 @@ MingToon is precompiling shader variants. It is not an error. → [Wait for the 
 | You pressed **Cancel** and the compile keeps going | It closes only the bar. The compile moves to a Unity Progress item and keeps going; watch its progress and cancel it in the status bar at the bottom right of the editor. If you cancel there, what was finished until then stays recorded |
 | The editor stalls for a moment the first time a material is drawn after cancelling | Unity compiles the remaining variants at the moment that shader is first drawn |
 | The compile starts again | The shader source, the Unity version, or the graphics API changed, or you deleted the project's `Library` folder. The record is in `Library/StudioRaming/MingToon.warmup` |
-| No progress bar after a VCC update | Valid markers/pass caches let MingToon skip requests. VPM schedules a background Progress item, so also check the status bar. Unprepared combinations compile on their first draw. Public-package installation/update acceptance is a separate check |
-
-### The installer window says “Installation stopped … Unable to remove the file to be replaced” {#installer-false-stop}
-
-The installation has finished, but this message can appear if another program, such as antivirus software, briefly holds the installation record file open at the moment it is rewritten. Click **Recheck installed package** in the installer window once. If the message changes to “The exact MingToon VPM package and migration journal were verified after reload.”, the installation is fine. If the same message persists, do not import again; contact support with a screenshot of the error.
 
 ### A file replacement error appears when starting an update from 0.1.11 {#update-011-file-replace}
 
@@ -163,7 +158,7 @@ The step appears only when Ming Light Controller is installed. If the avatar's p
 
 ### Only the overlapping areas are pure black
 
-Turn on **Enable Unified Shadow** in the `Shadow Color` section. Form, cast, and depth shadows collapse into one color. → [Light and Shadow](/guides/light-and-shadow#통합-그림자--겹칠-때-새까매지는-문제)
+Turn on **Enable Unified Shadow** in the `Shadow (Form Shadow)` section. Form, cast, and depth shadows collapse into one color. → [Light and Shadow](/guides/light-and-shadow#통합-그림자--겹칠-때-새까매지는-문제)
 
 It is normal for individual shadow colors to stop working after you turn it on. The values remain, so turning it off brings them back.
 
@@ -261,7 +256,7 @@ If **Mask Intensity** is 0, the mask is ignored and the whole material counts as
 
 ### There is no shadow on the face at all
 
-If **Depth Availability** is `Force Off`, Depth Shadow is never drawn. The automatic face correction removes projected shadows from the face. Turning on **Projected Shadow When Depth Off** on the Face material falls back to projected shadows when depth is absent.
+If **Depth Availability** is `Force Off`, Depth Shadow is never drawn. If **Real ShadowCaster Offset** on the Face material is not 0, the face’s real-time shadow is pushed away from its original position. Turn on **Drop Caster Offset When Depth Off** and the offset returns to 0 while the Depth Effects master is off or **Depth Availability** is `Force Off`, so the face casts its real-time shadow from where it is.
 
 ## VRChat {#vrchat}
 
@@ -273,6 +268,17 @@ If **Depth Availability** is `Force Off`, Depth Shadow is never drawn. The autom
 4. Open `StudioRaming/MingToonOptimizeReport.txt` next to the project folder.
 
 → [Checking that it ran](/workflow/build-optimization#제대로-걸렸는지-확인하기)
+
+### Every upload or build stops with `Build Aborted`
+
+If the Console shows `Material recovery is incomplete`, recovery records of materials that could not be put back after an earlier upload or build are still stored and block VRChat builds and Play. The error text gives the remaining count and 3 material paths, and `StudioRaming > MingToon > Validate Project` also warns with the remaining count.
+
+1. Open `StudioRaming > MingToon > Recovery Records...`. If a build you started from the SDK window is blocked, this window opens by itself.
+2. Press **Restore again** on each material.
+3. If a record remains, press **Clear this record (keep remaining failed properties)** to clear the record of that one material only. The confirmation shows the properties that are still not restored, and only those keep the value they had during the build.
+4. If you cleared one by mistake, press **Undo last clear**.
+
+A record marked **Material missing** or **Original shader missing** means nothing was restored, so it cannot be cleared until you open **Advanced** at the bottom of the window.
 
 ### I can see depth effects but others cannot
 
@@ -317,3 +323,5 @@ Post the following in the bug report channel of the [official Discord server](ht
 3. MingToon version
 4. The full Console log
 5. Steps to reproduce
+
+Press **Support info** in MingToon Manager (menu `Tools > MingToon > Copy Support Info`) to open a preview window, and press **Copy** to put it on the clipboard only. It contains the MingToon, Unity and render pipeline versions, the versions of tools used alongside, remaining recovery records, and the warm-up and shader error state. It contains no paths, user name or project name. Nothing is sent anywhere, so check the text and then paste it into your report.

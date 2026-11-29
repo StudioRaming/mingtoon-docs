@@ -47,7 +47,7 @@ WARUDO uses the opposite rule and keeps scripts. → [Warudo](/platforms/warudo)
 
 The MingToon Manager does not install Expressions menus, parameters or FX for you. Check a layout you built yourself on the SDK Builder's final build clone.
 
-If you need an in-game menu, use the paid add-on. → [Ming Light Controller](/guides/ming-light-controller)
+If you need an in-game menu, use Ming Light Controller (included free with the MingToon commercial licence). → [Ming Light Controller](/guides/ming-light-controller)
 
 ### Quality tiers and runtime switching {#품질-티어와-런타임-전환}
 

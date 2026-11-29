@@ -71,6 +71,20 @@ VRChat은 Unity 2022.3.22f1, WARUDO는 2021.3.45f2를 씁니다. 대상별로 �
 
 ---
 
+## WARUDO로 빌드 {#build-for-warudo}
+
+MingToon이 들어간 오브젝트를 WARUDO 캐릭터·소품 모드(`.warudo`)로 바로 빌드합니다. `MingToon Manager`의 `시작` 항목 `WARUDO로 빌드` 섹션에서 `캐릭터로 빌드...` 또는 `소품으로 빌드...`를 누르거나, `GameObject > MingToon > Build for WARUDO (Character)`·`(Prop)` 메뉴(Hierarchy 우클릭에도 나옵니다)를 씁니다. 창이 열리면 오브젝트마다 카드가 한 장씩 나오고, 여러 개를 한 번에 빌드할 수 있습니다.
+
+- 모드 이름은 오브젝트 이름이고, 완성된 모드는 Steam WARUDO의 `Characters`·`Props` 폴더에 들어갑니다. 출력 폴더, 버전, 제작자, 이름 규칙(씬 이름 앞붙임, 날짜, 자동 번호)은 창에서 정합니다.
+- 카드마다 `종류`(소품/캐릭터)를 골라 한 창에서 캐릭터와 소품을 함께 빌드합니다. 모드 아이콘은 Scene 뷰를 찍어 넣고, 카드의 `아이콘 다시 찍기`로 그 오브젝트만 다시 찍습니다.
+- 준비물: WARUDO Mod Tool이 들어 있는 프로젝트, Steam에 설치된 WARUDO, Mod Tool Security 설정의 `Allow Scripts In Mods` 켜기, 활성 빌드 타깃을 Windows 64-bit로 맞추기(`File > Build Settings`에서 `PC, Mac & Linux Standalone`, Target Platform `Windows`, Architecture `Intel 64-bit`을 고르고 `Switch Platform`). 다른 타깃이면 안내 메시지를 보여 주고 아무것도 쓰기 전에 멈춥니다. 오류 상자의 `지금 전환`을 누르면 한 번 확인한 뒤 바로 전환합니다. Mod Tool이 없는 프로젝트에는 메뉴와 섹션이 나타나지 않습니다.
+- WARUDO를 다른 Steam 라이브러리로 옮긴 경우에도 `Managed` 폴더가 있는 실제 설치를 찾습니다. 기본 Steam 폴더에 빈 폴더가 남아 있으면 Console 경고로 알립니다.
+- 오브젝트가 쓰는 MingToon 런타임 스크립트가 모드에 자동으로 들어갑니다. 씬과 머티리얼은 바뀌지 않고, 빌드 뒤 Mod Tool의 `ExportSettings.asset`을 원래대로 되돌립니다.
+- 같은 모드 이름의 파일이 이미 있으면 새 빌드로 덮어쓸 파일을 나열한 창이 뜨고, `덮어쓰기`를 눌러야 빌드가 시작됩니다. `같은 이름이 있으면 번호 붙이기 (_2, _3)`를 켜 두면 덮어쓰지 않고 이름 뒤에 `_2`처럼 번호를 붙입니다.
+- Mod Tool이 빌드 중에 저장하지 않은 씬과 에셋을 저장하므로, 저장하지 않은 변경이 있으면 빌드 전에 `저장하고 빌드` 창이 뜹니다.
+
+---
+
 ## WARUDO 모드 빌드
 
 `Warudo > Build Mod`를 실행하면 MingToon의 빌드 훅이 자동 최적화를 겁니다.

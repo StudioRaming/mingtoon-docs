@@ -47,7 +47,7 @@ WARUDOはスクリプトを保持する逆のルールを使います。 → [Wa
 
 MingToonマネージャーはExpressionsメニュー・パラメーター・FXを自動インストールしません。自分で作った構成は、SDK Builderの最終build cloneで確認してください。
 
-ゲーム内メニューが必要な場合は別売アドオンを使います。 → [Ming Light Controller](/guides/ming-light-controller)
+ゲーム内メニューが必要な場合は Ming Light Controller を使います(MingToon の商用ライセンスに無料で含まれます)。 → [Ming Light Controller](/guides/ming-light-controller)
 
 ### 品質ティアとランタイム切り替え {#품질-티어와-런타임-전환}
 
