@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkmingtoon_docs=self.webpackChunkmingtoon_docs||[]).push([["1668"],{5295(e,s,r){r.r(s),r.d(s,{default:()=>d});var n=r(8376);r(7668);var c=r(9301),o=r(2683),a=r(1192),t=r(2212),u=r(6102);function d(e){return(0,n.jsx)(o.e3,{className:(0,c.A)(a.G.wrapper.docsPages),children:(0,n.jsx)(u.A,{children:(0,t.v)(e.route.routes)})})}}}]);
