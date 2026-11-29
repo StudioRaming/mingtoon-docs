@@ -24,7 +24,7 @@ description: MingToon Early Access의 사용 범위, 필요한 라이선스, 활
 | 개인 아바타에 쓰기, 수익화를 켜지 않은 영상·VOD·클립·쇼츠·SNS 공개, 스크린샷, 결과물 업로드, 포트폴리오 제작과 홍보, 프리셋·애드온 무료 배포, 비상업 제작 | 무료 라이선스. 신청 없이 자동으로 부여됩니다 | §3 |
 | 에셋·아바타·프리셋 판매(MingToon용 머티리얼이 하나라도 들어 있으면 해당), 대가를 받는 커미션·외주·원격 세팅, 유료 애드온 판매, 유료 강의 | Creator(제작자 라이선스) | §4.1 |
 | 후원·구독·멤버십 같은 시청자 금전 지원 수단이 켜진 채널에서 라이브 방송, 수익화를 켠 영상 업로드. 실제 수익이 0이어도 수단이 켜져 있으면 해당합니다 | Streaming(방송인 라이선스) | §1, §5.2 |
-| 두 가지를 모두 하는 경우 | 둘 다 필요합니다. 판매 페이지의 합본이 따로 사는 것보다 저렴합니다 | §9.2, 판매 페이지 |
+| 두 가지를 모두 하는 경우 | 둘 다 필요합니다. 판매 페이지의 합본이 따로 사는 것보다 저렴합니다 | §9.2 |
 | 회사·팀·소속 방송인을 둔 사업자, 학원·학교·강의 플랫폼 | 실제로 사용하는 인원수만큼 좌석을 구매합니다. 교육기관은 별도 협의합니다 | §4.4, §5.4 |
 | 게임·프로그램·제품에 넣어 배포 | 판매 페이지의 '상품 문의'로 별도 문의합니다 | §4.4 |
 
@@ -56,7 +56,7 @@ description: MingToon Early Access의 사용 범위, 필요한 라이선스, 활
 
 ## 연동 제품 {#companion-products}
 
-Face SDF Maker와 Mask Maker는 MingToon과 별도로 판매하는 독립 제품이며 이 계약의 대상이 아닙니다. 각 제품의 사용권 계약을 따릅니다 (§1).
+Face SDF Maker와 Mask Maker는 MingToon과 별도로 판매하는 독립 제품이며 이 계약의 대상이 아닙니다. 각 제품의 사용권 계약을 따릅니다 (§1). 계약 본문은 이 제품을 옛 이름인 Face SDF Studio로 적습니다.
 
 ## 문의 {#contact}
 
@@ -79,7 +79,7 @@ Face SDF Maker와 Mask Maker는 MingToon과 별도로 판매하는 독립 제품
   프리셋을 포함한 일체의 배포 파일. **MingToon 패키지에 실제로 포함되어 배포되는
   파일에 한정**됩니다.
 - **"연동 제품"** — 라이선서(Studio Raming)가 **별도로 판매하는 독립 제품**으로서
-  설치 시 본 소프트웨어와 연동되는 것. 현재 **Face SDF Maker** 와
+  설치 시 본 소프트웨어와 연동되는 것. 현재 **Face SDF Studio** 와
   **Mask Maker** 가 이에 해당합니다. **두 제품은 본 소프트웨어에 동봉되지 않으며,
   본 계약의 적용 대상이 아닙니다.** 각 제품에는 **그 제품 자신의 최종 사용자
   사용권 계약**이 적용되며, 취득·사용 조건은 해당 계약과 그 판매 페이지에
@@ -497,7 +497,7 @@ Face SDF Maker와 Mask Maker는 MingToon과 별도로 판매하는 독립 제품
 머티리얼·세팅값은 제작자의 저작물이며 §4.3(A) 에 따라 전달할 수 있습니다. 1자
 유료 콘텐츠의 원본 파일 또는 그 사본을 전달하는 것만이 §7.2 위반입니다.
 
-**7.6 연동 제품과의 구분.** §1 의 **연동 제품**(Face SDF Maker, Mask Maker 등)은
+**7.6 연동 제품과의 구분.** §1 의 **연동 제품**(Face SDF Studio, Mask Maker 등)은
 1자 유료 콘텐츠가 **아닙니다.**
 
 | 구분 | 성격 | 적용 |
@@ -1386,7 +1386,7 @@ delivered under §4.3(A). Only handing over the first-party original files, or
 copies of them, breaches §7.2.
 
 **7.6 Distinguished from companion products.** The **companion products** defined
-in §1 (Face SDF Maker, Mask Maker, and the like) are **not** first-party paid
+in §1 (Face SDF Studio, Mask Maker, and the like) are **not** first-party paid
 content.
 
 | Category | Nature | Governed by |

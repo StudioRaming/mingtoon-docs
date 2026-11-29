@@ -24,7 +24,7 @@ This page holds the End User License Agreement (EULA) that ships with the curren
 | Use it on your own avatar, publish videos, VODs, clips, shorts or social posts without monetisation, take screenshots, upload your results, make and promote a portfolio, share presets or add-ons for free, do non-commercial work | The free licence. It is granted automatically, no application needed | §3 |
 | Sell assets, avatars or presets (any MingToon material inside counts), paid commissions, outsourced work or remote setup, sell a paid add-on, teach a paid course | Creator licence | §4.1 |
 | Live-stream on a channel where a way for viewers to support you with money is switched on (donations, subscriptions, memberships), upload videos with monetisation on. It applies even if you earn nothing, as long as the option is on | Streaming licence (the EULA calls it the Broadcaster License) | §1, §5.2 |
-| Both of the above | You need both. The bundle on the store page costs less than buying them separately | §9.2, store page |
+| Both of the above | You need both. The bundle on the store page costs less than buying them separately | §9.2 |
 | A company, team or business with affiliated streamers; a school, academy or course platform | Buy one seat for each person who actually uses it. Educational institutions agree terms separately | §4.4, §5.4 |
 | Shipping MingToon inside a game, program or product | Ask through the product inquiry on the store page | §4.4 |
 
@@ -56,7 +56,7 @@ Refunds follow chapter 7 of the Atelier Terms of Use. You get a full refund with
 
 ## Companion products {#companion-products}
 
-Face SDF Maker and Mask Maker are independent products sold separately and are not covered by this agreement. Each has its own licence agreement (§1).
+Face SDF Maker and Mask Maker are independent products sold separately and are not covered by this agreement. Each has its own licence agreement (§1). The agreement text below uses the earlier name, Face SDF Studio, for the first one.
 
 ## Contact {#contact}
 
@@ -79,7 +79,7 @@ Below is the `EULA.md` that ships with the release. Version 0.1.16-hotfix.7, eff
   프리셋을 포함한 일체의 배포 파일. **MingToon 패키지에 실제로 포함되어 배포되는
   파일에 한정**됩니다.
 - **"연동 제품"** — 라이선서(Studio Raming)가 **별도로 판매하는 독립 제품**으로서
-  설치 시 본 소프트웨어와 연동되는 것. 현재 **Face SDF Maker** 와
+  설치 시 본 소프트웨어와 연동되는 것. 현재 **Face SDF Studio** 와
   **Mask Maker** 가 이에 해당합니다. **두 제품은 본 소프트웨어에 동봉되지 않으며,
   본 계약의 적용 대상이 아닙니다.** 각 제품에는 **그 제품 자신의 최종 사용자
   사용권 계약**이 적용되며, 취득·사용 조건은 해당 계약과 그 판매 페이지에
@@ -497,7 +497,7 @@ Below is the `EULA.md` that ships with the release. Version 0.1.16-hotfix.7, eff
 머티리얼·세팅값은 제작자의 저작물이며 §4.3(A) 에 따라 전달할 수 있습니다. 1자
 유료 콘텐츠의 원본 파일 또는 그 사본을 전달하는 것만이 §7.2 위반입니다.
 
-**7.6 연동 제품과의 구분.** §1 의 **연동 제품**(Face SDF Maker, Mask Maker 등)은
+**7.6 연동 제품과의 구분.** §1 의 **연동 제품**(Face SDF Studio, Mask Maker 등)은
 1자 유료 콘텐츠가 **아닙니다.**
 
 | 구분 | 성격 | 적용 |
@@ -1386,7 +1386,7 @@ delivered under §4.3(A). Only handing over the first-party original files, or
 copies of them, breaches §7.2.
 
 **7.6 Distinguished from companion products.** The **companion products** defined
-in §1 (Face SDF Maker, Mask Maker, and the like) are **not** first-party paid
+in §1 (Face SDF Studio, Mask Maker, and the like) are **not** first-party paid
 content.
 
 | Category | Nature | Governed by |

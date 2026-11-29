@@ -93,6 +93,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .table-of-contents__link { color: var(--brand-muted); }
 .table-of-contents__link--active { color: var(--ifm-color-primary); }
 .markdown table { font-size: 14px; border-collapse: collapse; max-width: 100%; }
+/* Keep Korean and Japanese words whole in narrow table columns instead of stacking single characters. */
+.markdown th, .markdown td { word-break: keep-all; overflow-wrap: break-word; }
 .markdown th { background: var(--ifm-background-surface-color); font-weight: 600; }
 .markdown th, .markdown td { border-color: var(--brand-rule); padding: 12px 14px; }
 .markdown tr:nth-child(2n) { background: var(--ifm-menu-color-background-hover); }

@@ -18,7 +18,7 @@ MingToon은 VRChat과 Warudo 아바타를 위한 캐릭터 툰 셰이더입니�
 
 ## 처음이라면 이 순서로
 
-1. [설치](/getting-started/installation) — Unity 버전을 맞추고 패키지를 넣습니다.
+1. [설치](/getting-started/installation) — Unity 버전을 맞추고 Atelier Manager로 설치합니다.
 2. [Manager로 처음 시작하기](/getting-started/first-material) — 아바타 한 대를 변환합니다.
 3. [기본 설정 가이드](/guides/basics) — 색과 밝기를 잡습니다.
 4. [조명과 그림자](/guides/light-and-shadow) — 그림자 경계를 다듬습니다.

@@ -4,7 +4,7 @@
     "description": "The label for version current"
   },
   "sidebar.docsSidebar.category.시작하기": {
-    "message": "はじめに",
+    "message": "はじめる",
     "description": "The label for category '시작하기' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.룩 만들기": {

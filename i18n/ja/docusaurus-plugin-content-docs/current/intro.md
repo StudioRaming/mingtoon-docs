@@ -18,7 +18,7 @@ MingToon は VRChat と Warudo のアバター向けキャラクタートゥー�
 
 ## はじめてならこの順番で
 
-1. [インストール](/getting-started/installation) — Unity のバージョンを合わせ、パッケージを導入します。
+1. [インストール](/getting-started/installation) — Unity のバージョンを合わせ、Atelier Manager でインストールします。
 2. [Manager ではじめる](/getting-started/first-material) — アバターを 1 体変換します。
 3. [基本設定ガイド](/guides/basics) — 色と明るさを決めます。
 4. [ライティングとシャドウ](/guides/light-and-shadow) — 影の境界を整えます。

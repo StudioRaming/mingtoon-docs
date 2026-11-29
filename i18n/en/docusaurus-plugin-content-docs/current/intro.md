@@ -18,7 +18,7 @@ Build materials one at a time, then align the whole avatar with MingToon Manager
 
 ## If this is your first time, follow this order
 
-1. [Installation](/getting-started/installation) — match the Unity version and add the package.
+1. [Installation](/getting-started/installation) — match the Unity version and install with the Atelier Manager.
 2. [Getting Started with Manager](/getting-started/first-material) — convert one avatar.
 3. [Basic Settings](/guides/basics) — set color and brightness.
 4. [Light and Shadow](/guides/light-and-shadow) — refine the shadow boundary.
