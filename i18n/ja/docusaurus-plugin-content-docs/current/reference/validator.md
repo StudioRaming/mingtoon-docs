@@ -71,6 +71,15 @@ Quest/Androidは [VRChat互換性ルール](/internals/vrc-rules) を見てく�
 
 無視してよいか: いいえ。マテリアルがコンパイルに失敗するか、アウトラインなしで出ます。
 
+### MING-RECOVERY-RECORDS-REMAIN {#ming-recovery-records-remain}
+
+**警告** — 以前のアップロードやビルドから残っているマテリアル復旧記録があり、VRChatビルドとPlayがすべて止まります。
+
+1. `StudioRaming > MingToon > Recovery Records...` を開きます。
+2. 記録を復元し直すか、記録を1つ消します。
+
+無視してよいか: いいえ。記録が残っている間、VRChatビルドとPlayは止まったままです。
+
 ---
 
 ## 自分のマテリアルの問題
@@ -161,6 +170,38 @@ MLCがゲーム内でこの倍率を調整するためです。それ以外で�
 2. 実際のカメラが使うRenderer Dataに付いているか確認します。
 
 無視してよいか: URPでアウトラインを使うなら、いいえ。
+
+### MING-URP-DEPTH-ON-DEMAND {#ming-urp-depth-on-demand}
+
+**警告** — URP Depth Effects Renderer Featureが `When MingToon Requests` モードです。
+このモードでは、デプスリムライトとデプスシャドウは、デプス効果を使うMingToonManagerのレイヤーを描画するカメラでのみ描画されます。
+
+1. メッセージに出たRenderer DataのDepth Effects機能を開きます。
+2. **Activation** を `Always` に戻します。
+
+無視してよいか: すべてのマテリアルをMingToonManagerの中だけで使うなら、はい。
+MingToonManagerの外で使うマテリアルや、マネージャーが動いていないホスト(WARUDO)では深度なしの見た目に戻るため、その場合はいいえ。
+
+### MING-URP-ADDON-VERSION-MISMATCH {#ming-urp-addon-version-mismatch}
+
+**エラー / 警告** — コアとURPアドオンのバージョンが違います。URPプロジェクトではエラー、それ以外では警告です。
+`MING-URP-ADDON-VERSION-UNKNOWN` は2つのバージョンを比較できなかったという警告で、対処は同じです。
+
+1. メッセージのコアとアドオンのバージョンを確認します。
+2. Unity アトリエマネージャーで両方のパッケージを同じバージョンに合わせます。
+3. マネージャーを使わない場合は、コアと同じバージョンの `MingToon_URP_Addon_<バージョン>.unitypackage` をインポートします。
+
+無視してよいか: いいえ。バージョンが違うとシェーダーエラーが出ることがあります。
+
+### MING-URP-ADDON-LAYOUT {#ming-urp-addon-layout}
+
+**エラー** — URPアドオンは、コアのMingToonがパッケージ(`com.studioraming.mingtoon`)としてインストールされたプロジェクトでのみ動作します。
+このプロジェクトのコアはAssetsフォルダにあるか、ありません。
+
+1. コアをパッケージとしてインストールするか、移動します。
+2. プロジェクトを開き直します。
+
+無視してよいか: いいえ。この配置ではURPアドオンは動作しません。
 
 ### MING-SCENE-NO-CAMERA {#ming-scene-no-camera}
 

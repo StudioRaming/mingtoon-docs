@@ -19,12 +19,12 @@ None of the six read screen depth, so they show up anywhere.
 | **Rim Shade** | Inside the silhouette, darker | Sense of volume |
 | **Rim Light** | Inside the silhouette, brighter | Backlight feel, background separation |
 | **Edge Rim** | A band that follows the contour | Holding the silhouette |
-| **Backlight** | A band where light wraps around from behind | lilToon backlight |
+| **Backlight** | A band where light wraps around from behind | Keeping the backlit feel |
 | **Front Light** | Faces turned toward the camera | Emphasizing the front |
 | **Shadow Reflection** | Inside shadows only | Keeping shadows from dying |
 
 **Edge Rim** is the MingToon look that holds the contour.
-**Backlight** ports lilToon's light-wrapping backlight module.
+**Backlight** is the module that draws the band where light wraps around from behind the surface.
 They use the same light, but they do different jobs on screen.
 
 ![A character with every rim off next to one with only Rim Light on](/img/placeholder.png)
@@ -41,7 +41,7 @@ They use the same light, but they do different jobs on screen.
 1. Select a converted body material.
 2. Check that **Enable Fresnel Rim** is on. The default is on.
 3. Raise **Fresnel Rim Intensity** to 3. The default is 1.
-4. Lower **Width** to 0.3. The default is 0.5.
+4. Lower **Coverage** to 0.3. The default is 0.5.
 
 You succeeded when a thin band of light appears along the silhouette edge.
 If nothing changes, go to [Troubleshooting](/troubleshooting#shadow).
@@ -50,7 +50,7 @@ If nothing changes, go to [Troubleshooting](/troubleshooting#shadow).
 
 1. Turn on one at a time. Stacking them blows the silhouette out to white.
 2. Start by raising **Fresnel Rim Intensity**. At 0, changing color and width shows nothing.
-3. Set the point where the band starts with **Width**. The lower it is, the thinner it hugs the edge.
+3. Set the point where the band starts with **Coverage**. The lower it is, the thinner it hugs the edge.
 4. Set the boundary with **Softness**. Lowering it makes the hard band of a cel look.
 5. If brightness jumps between worlds, lower **Scene Light Influence**.
 
@@ -112,7 +112,7 @@ They apply normally to the key light and to the URP single pass.
 | Inspector label | What it changes | Suggested starting value | Raise it / lower it |
 |---|---|---|---|
 | **Fresnel Rim Intensity** | The brightness multiplier of the Fresnel rim | Leave at the default (1) | At 0, changing color and width shows nothing |
-| **Width** | The point where the Fresnel rim starts | 0.3 (default 0.5) | Raising it brightens further into the surface, and 0 removes it |
+| **Coverage** | The point where the Fresnel rim starts | 0.3 (default 0.5) | Raising it brightens further into the surface, and 0 removes it |
 | **Softness** | The blur of the Fresnel rim boundary | Leave at the default (0.2) | Lowering it gives a hard band, and raising it gives a gradient |
 | **Scene Light Influence** | How closely it follows the scene brightness | Leave at the default (1) | At 0 it stays the same strength in any world |
 | **Color Purity** | The saturation of the composited rim color | Leave at the default (1) | 0 is achromatic, and above 1 that layer alone becomes oversaturated |
@@ -125,7 +125,7 @@ They apply normally to the key light and to the URP single pass.
 
 In most cases Rim Light, Edge Rim and Backlight were raised together.
 Turn one off and check with the other one alone.
-The edge layers are held down by **Edge Rim Maximum Multiplier** in **Master Adjust**.
+Lower the edge layers together with **Edge Rim Multiplier** in **Master Adjust**; **Maximum Final Brightness** caps the overall brightness.
 
 ### Backlight does not appear in some worlds {#백라이트가-아무-월드에서나-안-나와요}
 

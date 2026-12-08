@@ -74,7 +74,7 @@ sidebar_position: 2
 
 | インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
 |---|---|---|---|---|---|
-| **VRCライトボリューム** | `_LightVolumesEnabled` | オン/オフ | - | オフ | ワールドまたはシーンに配置した Light Volumes からライティングを読み取ります 表示条件：BRPまたはURPマテリアルで表示されます。 |
+| **VRCライトボリューム** | `_LightVolumesEnabled` | オン/オフ | - | BRPはオフ、URPはオン | ワールドまたはシーンに配置した Light Volumes からライティングを読み取ります 表示条件：BRPまたはURPマテリアルで表示されます。 |
 | **ボリューム強度** | `_LightVolumesIntensity` | 実数 | 0 ~ 4 | 1 | ワールドが配置したボリュームから読み込んだ間接光全体に掛かります 表示条件：BRPまたはURPマテリアルで表示されます。 |
 | **ノーマルバイアス** | `_LightVolumesNormalBias` | 実数 | 0 ~ 0.25 | 0.01 | ボリュームをサンプルする位置を表面ノーマル方向へ押し出します 表示条件：BRPまたはURPマテリアルで表示されます。 |
 | **ボリュームスペキュラー** | `_LightVolumesSpecularMode` | 選択 | Off / Dominant / Full | Off | ボリュームの方向成分から環境ハイライトを作ります 表示条件：BRPまたはURPマテリアルで表示されます。 |
@@ -194,7 +194,7 @@ sidebar_position: 2
 |---|---|---|---|---|---|
 | **影の境界を使用** | `_ShadowBorderEnabled` | オン/オフ | - | オン | 明部と影の間のカラー境界効果全体を切り替えます |
 | **境界色** | `_ShadowBorderColor` | 色 | - | 1, 0.53, 0.31, 1 | 第1シャドウの境界線に乗せる色です |
-| **境界ブレンドモード** | `_ShadowBorderColorBlendMode` | 選択 | StudioRaming.MingToon.MingBoundaryBlendMode | 5 | 境界色を明るい面にどう乗せるかを決めます |
+| **境界ブレンドモード** | `_ShadowBorderColorBlendMode` | 選択 | Normal / Multiply / Add / Screen / Color / Overlay / Gradation | Color | 境界色を明るい面にどう乗せるかを決めます |
 | **ブレンド不透明度** | `_ShadowBorderColorBlendOpacity` | 実数 | 0 ~ 1 | 1 | 境界色が混ざる割合です |
 | **境界オーバーレイモード** | `_ShadowBorderOverlay` | オン/オフ | - | オフ | 境界カラーの帯を陰影境界の両側にまたがらせるか、影側の内部だけに残すかを決めます |
 | **境界幅** | `_ShadowBorderWidth` | 実数 | 0 ~ 2 | 0.5 | 陰影境界に乗る色帯の幅です |

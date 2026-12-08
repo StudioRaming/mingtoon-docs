@@ -65,10 +65,13 @@ It does not appear on a healthy MingToon material. If it does, the shader is cor
 
 ## Uploadable components
 
-MingToon holds an allowlist of components an avatar may keep. There are 12.
+MingToon holds an allowlist of components an avatar may keep. There are 17.
 
 ```text
-VRCAvatarDescriptor    VRCConstraint
+VRCAvatarDescriptor    VRCAimConstraint
+VRCLookAtConstraint    VRCParentConstraint
+VRCPositionConstraint  VRCRotationConstraint
+VRCScaleConstraint
 VRCContactReceiver     VRCContactSender
 VRCHeadChop            VRCIKFollower
 VRCPhysBone            VRCPhysBoneCollider

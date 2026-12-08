@@ -54,7 +54,7 @@ MingToon does not make maps for you. There are three routes.
 
 ## SDF map formats {#sdf-맵-형식}
 
-Pick one of two methods in **Map Format**. The default is **Packed RGBA**.
+Pick one of two methods in **SDF Map Format**. The default is **Packed RGBA**.
 
 | Format | Channels | Recommended situation |
 |---|---|---|
@@ -68,7 +68,7 @@ Pick **Packed RGBA** if you also need vertical lighting changes.
 
 1. Turn on the **Face Shading Module**.
 2. Turn on **Enable Face SDF Shadow**.
-3. Pick **Map Format** to match your map.
+3. Pick **SDF Map Format** to match your map.
 4. Assign the texture to **Face SDF Map**.
 5. Pick **SDF Coordinates**. If you did not prepare a UV7, it is **Base Texture UV (Legacy)**.
 6. Adjust **Horizontal Influence** · **Vertical Influence** · **SDF Shadow Amount**.
@@ -109,7 +109,7 @@ Turning on **SDF Test Preview** ignores the lighting and shows the map itself in
 ### Left and right move the wrong way
 
 Check the R and G layout of **Packed RGBA**. R is left and G is right.
-Also check that **Face Forward (Object Space)** matches the avatar.
+Also check that **Face Forward Axis (usually 0, 0, 1)** matches the avatar.
 
 ### The same face repeats like tiling
 

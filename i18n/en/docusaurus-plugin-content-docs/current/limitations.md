@@ -14,7 +14,7 @@ MingToon is an Early Access product in development. What ships now is the Built-
 
 Check the current version in the Atelier Manager list. Changes by version are in the [changelog](/changelog).
 
-This documentation describes version 0.1.16-hotfix.7. See the [0.1.16-hotfix.7 notes](/changelog/0.1.16-hotfix.7#v0116hotfix7) for the cumulative changes. This does not certify identical looks across every VRChat world or validated GPU performance figures.
+This documentation describes version 0.1.16-hotfix.10. See the [0.1.16-hotfix.10 notes](/changelog/0.1.16-hotfix.10#v0116hotfix10) for the cumulative changes. This does not certify identical looks across every VRChat world or validated GPU performance figures.
 
 ## What to know before you ship
 

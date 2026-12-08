@@ -30,7 +30,7 @@ The face proxy and SDF also work on hair materials.
 1. Select a converted face material.
 2. Turn on the **Face Shading Module**.
 3. Turn on **Use Proxy Normals**. The first time you turn it on, **Proxy Normal Intensity** becomes 1 and a proxy with no center set becomes a sphere fitted to the face.
-4. Raise **Face Border** to 0.25. The default is 0.
+4. Lower **Face Border** to 0.25. The default is 0.5.
 
 You succeeded when the blotchy shading on the nose and eye sockets disappears.
 If nothing changes, go to [Troubleshooting](/troubleshooting#face).
@@ -55,7 +55,7 @@ When several of the four methods overlap, only the topmost one is used.
 | 3 | Proxy volume | **Use Proxy Normals** |
 | 4 | Whole material | All three above turned off |
 
-If **Mask Intensity** is 0, the whole material is treated as face.
+If **Mask Amount** is 0, the whole material is treated as face.
 
 ### Painting the face area in the SceneView {#얼굴-영역을-sceneview에서-칠하기}
 
@@ -129,7 +129,7 @@ At the default 0 the picture is unchanged.
 | Inspector label | What it changes | Suggested starting value | Raise it / lower it |
 |---|---|---|---|
 | **Proxy Normal Intensity** | How far face normals are replaced by proxy curvature | 1 | 0 is the original normal, and 1 removes the nose shadow |
-| **Face Border** | The shading boundary position applied to the face only | 0.25 (default 0) | Raising it darkens earlier, and lowering it darkens later |
+| **Face Border** | The shading boundary position applied to the face only | 0.25 (default 0.5) | Raising it darkens earlier, and lowering it darkens later |
 | **Face Softness** | The blur width of the face shading boundary | Leave at the default (0.15) | Raising it softens, and lowering it makes a crisp line |
 | **Remove Face Shadow (incl. SDF)** | How much of the face form shadow is erased | 0 | At 1 the nose and cheek shadows disappear completely |
 | **Proxy Edge Softness** | The width over which the face area releases at the proxy boundary | Leave at the default (0.15) | Raising it carries on into the neck, and 0 cuts off sharply |

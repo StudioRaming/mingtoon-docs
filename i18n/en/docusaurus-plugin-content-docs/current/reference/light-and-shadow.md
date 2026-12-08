@@ -75,7 +75,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **VRC Light Volumes** | `_LightVolumesEnabled` | Toggle | - | Off | Reads lighting from Light Volumes placed in the world or scene Visibility: Shown for BRP or URP materials. |
+| **VRC Light Volumes** | `_LightVolumesEnabled` | Toggle | - | BRP Off, URP On | Reads lighting from Light Volumes placed in the world or scene Visibility: Shown for BRP or URP materials. |
 | **Volume Intensity** | `_LightVolumesIntensity` | Float | 0 ~ 4 | 1 | Scales all of the indirect light read from the world's volumes Visibility: Shown for BRP or URP materials. |
 | **Normal Bias** | `_LightVolumesNormalBias` | Float | 0 ~ 0.25 | 0.01 | Pushes the point where the volume is sampled along the surface normal Visibility: Shown for BRP or URP materials. |
 | **Volume Specular** | `_LightVolumesSpecularMode` | Enum | Off / Dominant / Full | Off | Builds an environment highlight out of the volume's directional component Visibility: Shown for BRP or URP materials. |
@@ -195,7 +195,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 |---|---|---|---|---|---|
 | **Use Shadow Boundary** | `_ShadowBorderEnabled` | Toggle | - | On | Enables the colored boundary effect between lit and shadowed regions |
 | **Boundary Color** | `_ShadowBorderColor` | Color | - | 1, 0.53, 0.31, 1 | Color laid along the 1st shadow boundary - typically a faint warm red on skin… |
-| **Boundary Blend Mode** | `_ShadowBorderColorBlendMode` | Enum | StudioRaming.MingToon.MingBoundaryBlendMode | 5 | How the boundary color is laid over the lit side |
+| **Boundary Blend Mode** | `_ShadowBorderColorBlendMode` | Enum | Normal / Multiply / Add / Screen / Color / Overlay / Gradation | Color | How the boundary color is laid over the lit side |
 | **Blend Opacity** | `_ShadowBorderColorBlendOpacity` | Float | 0 ~ 1 | 1 | How strongly the boundary color blends in |
 | **Boundary Overlay Mode** | `_ShadowBorderOverlay` | Toggle | - | Off | Whether the boundary color band straddles the terminator or stays inside the… |
 | **Boundary Width** | `_ShadowBorderWidth` | Float | 0 ~ 2 | 0.5 | Width of the colored band laid on the terminator |

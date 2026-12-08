@@ -65,7 +65,7 @@ That material stays editable and one line is written to the Console.
 The default stays **within the range that does not rewrite original pixels**.
 It drops one sample when a mask proves to be an identity, or when PBR and AO read the same texture with the same UV.
 
-Turn on `Reviewed Texture Rewrites On Build` and it also flattens surface and normal layers and repacks masks.
+Turn on **Reviewed Texture Rewrites On Build (Opt-In)** and it also flattens surface and normal layers and repacks masks.
 That path can genuinely change pixels.
 A material with **Normal Map Shadow Enabled** on does not get its normal layers flattened, so the form normal and the detail normals each keep their own weight.
 

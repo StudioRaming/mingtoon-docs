@@ -65,10 +65,13 @@ _SrcBlend      _DstBlend      _ZWrite
 
 ## 업로드할 수 있는 컴포넌트
 
-아바타에 남길 수 있는 컴포넌트를 허용 목록으로 갖고 있습니다. 12개입니다.
+아바타에 남길 수 있는 컴포넌트를 허용 목록으로 갖고 있습니다. 17개입니다.
 
 ```text
-VRCAvatarDescriptor    VRCConstraint
+VRCAvatarDescriptor    VRCAimConstraint
+VRCLookAtConstraint    VRCParentConstraint
+VRCPositionConstraint  VRCRotationConstraint
+VRCScaleConstraint
 VRCContactReceiver     VRCContactSender
 VRCHeadChop            VRCIKFollower
 VRCPhysBone            VRCPhysBoneCollider

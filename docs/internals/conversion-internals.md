@@ -9,10 +9,10 @@ sidebar_position: 4
 lilToon 재질을 변환하면 Console에 이런 줄이 나옵니다.
 
 ```text
-MingToon 변환 완료: 슬롯 12개, 머티리얼 8개, 명시적 손실 5건. 원본은 그대로 보존했습니다.
+MingToon conversion: success; 12 slot(s) replaced; 8 material(s) created; 0 excluded; 5 warning(s); 0 error(s). Open the Manager's Last Conversion Result panel for the grouped details.
 ```
 
-`명시적 손실`이 0이 아니면 아래에서 코드를 찾으세요.
+`warning(s)`가 0이 아니면 Manager의 **최근 변환 결과** 패널에서 코드를 확인하고 아래에서 찾으세요. 이 줄은 언어 설정과 상관없이 영어로 나옵니다.
 변환 순서는 [lilToon 재질 변환](/workflow/liltoon-conversion)에 있습니다.
 
 ## 심각도

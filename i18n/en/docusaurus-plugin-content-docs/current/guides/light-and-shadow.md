@@ -93,7 +93,7 @@ If colored lighting is too strong, lower **Scene Light Color Influence** to brin
 | **1st Shadow Brightness** | The brightness multiplier of the 1st shadow color | 0.7 | Lowering it darkens, and 1 leaves the base color as it is |
 | **Enable Unified Shadow** | Collects the three shadows into one color | On | On stops overlaps from darkening, and off brings per-layer colors back |
 | **Receive Intensity** | How much projected shadow is received | Leave at the default (1) | 0 removes the projected shadow and every value below it |
-| **Self Shadow Caster Bias** | Pushes self shadows off the surface | 0.02 | Raising it removes blotches, and raising it too far lifts contact shadows |
+| **Self Shadow Caster Bias** | Pushes self shadows off the surface. Only applies while **Suppress Self Cast Shadow** is on | 0.02 | Raising it removes blotches, and raising it too far lifts contact shadows |
 | **Indirect Light Lift** | How much ambient light lifts dark faces | Leave at the default (1) | Raising it clumps less in dark worlds, and 0 sinks to black |
 | **Boundary Width** | The width of the color band laid on the light and shade boundary | 0.5 | Raising it thickens the band, and 0 draws no band at all |
 

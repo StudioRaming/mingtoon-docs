@@ -145,7 +145,7 @@ MingToon works fully without PPv2. This is for scene checks and capture.
 3. Wait until Unity finishes recompiling.
 4. Run `StudioRaming > MingToon > Create or Repair BRP PPv2 Global Volume`.
 
-If you skip step 2, the menu in step 4 does nothing.
+If you skip step 2, the menu in step 4 does not appear under `StudioRaming > MingToon`.
 
 ## What to read next
 

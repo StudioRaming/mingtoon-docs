@@ -14,7 +14,7 @@ MingToon은 개발 중인 Early Access 제품입니다. 지금 배포되는 것�
 
 현재 버전은 Atelier Manager의 목록에서 확인하세요. 버전별 변경은 [패치노트](/changelog)에 있습니다.
 
-이 문서의 기준 버전은 0.1.16-hotfix.7입니다. 누적 변경은 [0.1.16-hotfix.7 패치노트](/changelog/0.1.16-hotfix.7#v0116hotfix7)에서 확인하세요. VRChat 내 모든 월드의 룩이 동일하다는 보증이나 GPU 성능 수치 검증은 포함하지 않습니다.
+이 문서의 기준 버전은 0.1.16-hotfix.10입니다. 누적 변경은 [0.1.16-hotfix.10 패치노트](/changelog/0.1.16-hotfix.10#v0116hotfix10)에서 확인하세요. VRChat 내 모든 월드의 룩이 동일하다는 보증이나 GPU 성능 수치 검증은 포함하지 않습니다.
 
 ## 배포 전에 알아야 할 것
 

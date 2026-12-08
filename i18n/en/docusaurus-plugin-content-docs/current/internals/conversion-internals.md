@@ -9,10 +9,10 @@ sidebar_position: 4
 Converting a lilToon material prints a line like this to the Console.
 
 ```text
-MingToon Conversion Complete: 12 slots, 8 materials, 5 explicit losses. Sources preserved as they were.
+MingToon conversion: success; 12 slot(s) replaced; 8 material(s) created; 0 excluded; 5 warning(s); 0 error(s). Open the Manager's Last Conversion Result panel for the grouped details.
 ```
 
-If `explicit losses` is not 0, find the code below.
+If `warning(s)` is not 0, check the codes in the Manager's **Last Conversion Result** panel and look them up below. This line is always in English, whatever the language setting.
 The conversion procedure is in [lilToon Material Conversion](/workflow/liltoon-conversion).
 
 ## Severity

@@ -153,7 +153,7 @@ Testing in the editor alone does not verify two-user syncing on the real client.
 
 MLC (VRChat and WARUDO versions) is included free with the MingToon commercial licence. Sharing or redistributing the files is prohibited.
 
-MingToon is currently the only supported shader. lilToon and Poiyomi support is planned, and MLC is not a tool that converts shaders.
+MingToon is the only supported shader. MLC is not a tool that converts shaders.
 
 [Atelier store page](https://atelier.io.kr/atelier/asset/raming/38) · [Licence guide](/legal/beta-license)
 

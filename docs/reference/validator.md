@@ -71,6 +71,15 @@ Quest/Android는 [VRChat 호환성 규칙](/internals/vrc-rules)을 보세요.
 
 무시해도 되나: 안 됩니다. 재질이 컴파일에 실패하거나 아웃라인 없이 나옵니다.
 
+### MING-RECOVERY-RECORDS-REMAIN {#ming-recovery-records-remain}
+
+**경고** — 이전 업로드나 빌드에서 남은 머티리얼 복구 기록이 있어 VRChat 빌드와 Play가 모두 막힙니다.
+
+1. `StudioRaming > MingToon > Recovery Records...`를 엽니다.
+2. 기록을 다시 복원하거나 기록 하나를 지웁니다.
+
+무시해도 되나: 안 됩니다. 기록이 남아 있는 동안 VRChat 빌드와 Play가 계속 막힙니다.
+
 ---
 
 ## 내 재질 문제
@@ -161,6 +170,38 @@ MLC가 인게임에서 이 배율을 조절하기 때문입니다. 그 외에는
 2. 실제 카메라가 쓰는 Renderer Data에 붙었는지 확인합니다.
 
 무시해도 되나: URP에서 아웃라인을 쓴다면 안 됩니다.
+
+### MING-URP-DEPTH-ON-DEMAND {#ming-urp-depth-on-demand}
+
+**경고** — URP Depth Effects Renderer Feature가 `When MingToon Requests` 모드입니다.
+이 모드에서 뎁스 림라이트와 뎁스 그림자는 깊이 효과를 쓰는 MingToonManager의 레이어를 그리는 카메라에서만 그려집니다.
+
+1. 메시지에 나온 Renderer Data의 Depth Effects 기능을 엽니다.
+2. **Activation** 을 `Always`로 되돌립니다.
+
+무시해도 되나: 모든 재질을 MingToonManager 안에서만 쓴다면 무시해도 됩니다.
+MingToonManager 밖에서 쓰는 재질이나 매니저가 돌지 않는 호스트(WARUDO)에서는 깊이 없는 모습으로 돌아가므로 안 됩니다.
+
+### MING-URP-ADDON-VERSION-MISMATCH {#ming-urp-addon-version-mismatch}
+
+**오류 / 경고** — 코어와 URP 애드온 버전이 다릅니다. URP 프로젝트에서는 오류, 그 밖에는 경고입니다.
+`MING-URP-ADDON-VERSION-UNKNOWN`은 두 버전을 비교하지 못했다는 경고이며 조치가 같습니다.
+
+1. 메시지의 코어 버전과 애드온 버전을 확인합니다.
+2. 유니티 아틀리에 매니저에서 두 패키지를 같은 버전으로 맞춥니다.
+3. 매니저 없이 쓴다면 코어와 같은 버전의 `MingToon_URP_Addon_<버전>.unitypackage`를 가져옵니다.
+
+무시해도 되나: 안 됩니다. 버전이 다르면 셰이더 오류가 날 수 있습니다.
+
+### MING-URP-ADDON-LAYOUT {#ming-urp-addon-layout}
+
+**오류** — URP 애드온은 코어 MingToon이 패키지(`com.studioraming.mingtoon`)로 설치된 프로젝트에서만 동작합니다.
+이 프로젝트의 코어는 Assets 폴더에 있거나 없습니다.
+
+1. 코어를 패키지로 설치하거나 옮깁니다.
+2. 프로젝트를 다시 엽니다.
+
+무시해도 되나: 안 됩니다. 이 배치에서는 URP 애드온이 동작하지 않습니다.
 
 ### MING-SCENE-NO-CAMERA {#ming-scene-no-camera}
 

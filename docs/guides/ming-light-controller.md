@@ -151,7 +151,7 @@ MingToon 인스펙터의 마스터 조정·가상 조명 편집 UI와 매니저�
 
 MLC(VRChat판·WARUDO판)는 MingToon 상업 라이선스에 무료로 포함됩니다. 파일 공유와 재배포는 금지합니다.
 
-지원 셰이더는 현재 MingToon 하나입니다. lilToon과 Poiyomi는 향후 지원 예정이며, MLC는 셰이더를 변환하는 도구가 아닙니다.
+지원 셰이더는 MingToon 하나입니다. MLC는 셰이더를 변환하는 도구가 아닙니다.
 
 [Atelier 판매 페이지](https://atelier.io.kr/atelier/asset/raming/38) · [라이선스 안내](/legal/beta-license)
 

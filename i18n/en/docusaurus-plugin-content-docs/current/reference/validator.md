@@ -71,6 +71,15 @@ Can you ignore it: no. No MingToon material renders on this pipeline.
 
 Can you ignore it: no. The material fails to compile or comes out without an outline.
 
+### MING-RECOVERY-RECORDS-REMAIN {#ming-recovery-records-remain}
+
+**Warning** — material recovery records remain from an earlier upload or build, and they block every VRChat build and Play.
+
+1. Open `StudioRaming > MingToon > Recovery Records...`.
+2. Restore the records again or clear a record.
+
+Can you ignore it: no. VRChat builds and Play stay blocked while records remain.
+
 ---
 
 ## My material
@@ -161,6 +170,38 @@ The controls keep moving but nothing at all is drawn on screen.
 2. Confirm it is attached to the Renderer Data the actual camera uses.
 
 Can you ignore it: not if you use the outline on URP.
+
+### MING-URP-DEPTH-ON-DEMAND {#ming-urp-depth-on-demand}
+
+**Warning** — the URP Depth Effects Renderer Feature runs in `When MingToon Requests` mode.
+In this mode Depth Rim Light and Depth Shadow are drawn only on cameras that draw the layers of a MingToonManager using depth effects.
+
+1. Open the Depth Effects feature on the Renderer Data named in the message.
+2. Set **Activation** back to `Always`.
+
+Can you ignore it: yes, if every material is used only inside a MingToonManager.
+Materials used outside a MingToonManager, or in a host where the manager is not running (WARUDO), fall back to the no-depth look, so then no.
+
+### MING-URP-ADDON-VERSION-MISMATCH {#ming-urp-addon-version-mismatch}
+
+**Error / Warning** — the core and the URP add-on are different versions. It is an error on a URP project and a warning elsewhere.
+`MING-URP-ADDON-VERSION-UNKNOWN` is a warning that the two versions could not be compared; the fix is the same.
+
+1. Check the core and add-on versions in the message.
+2. Match both packages to one version in the Unity Atelier Manager.
+3. Without the Manager, import `MingToon_URP_Addon_<version>.unitypackage` of the same version as the core.
+
+Can you ignore it: no. Different versions can cause shader errors.
+
+### MING-URP-ADDON-LAYOUT {#ming-urp-addon-layout}
+
+**Error** — the URP add-on works only in a project where the core MingToon is installed as a package (`com.studioraming.mingtoon`).
+In this project the core is in the Assets folder or missing.
+
+1. Install the core as a package or move it there.
+2. Reopen the project.
+
+Can you ignore it: no. The URP add-on does not work in this layout.
 
 ### MING-SCENE-NO-CAMERA {#ming-scene-no-camera}
 

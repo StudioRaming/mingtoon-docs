@@ -126,7 +126,7 @@ Built-in VRChat avatars can use Light Volumes. Indirect light, specular and poin
 - Version 0.1.12 distinguishes the legacy v2 buffer and the native v3 path. Matching shadows in every v3 world are not guaranteed.
 - Outlines follow only the volume's base color and brightness. Point, spot, and area lights inside a volume do not affect outlines.
 - In worlds without Light Volumes it falls back to Unity light probes.
-- **VRC Light Volumes (Test)** in the inspector is for checking in the editor.
+- The **VRC Light Volumes** toggle in the inspector is for checking volume lighting in the editor. VRChat upload turns it on regardless of this setting.
 - The world's volume data determines the final result.
 - Known issue: VRC Light Volume cast-shadow appearance in v2 and v3 worlds still differs from 0.1.10.
 

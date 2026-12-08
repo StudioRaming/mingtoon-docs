@@ -9,10 +9,10 @@ sidebar_position: 4
 lilToonマテリアルを変換すると、Consoleに次のような行が出ます。
 
 ```text
-MingToon変換完了: スロット12個、マテリアル8個、明示的な損失5件。元のマテリアルはそのまま保存しました。
+MingToon conversion: success; 12 slot(s) replaced; 8 material(s) created; 0 excluded; 5 warning(s); 0 error(s). Open the Manager's Last Conversion Result panel for the grouped details.
 ```
 
-`明示的な損失`が0でない場合は、以下でコードを探してください。
+`warning(s)`が0でない場合は、Managerの **直近の変換結果** パネルでコードを確認し、以下で探してください。この行は言語設定に関係なく英語で出ます。
 変換の手順は[lilToonマテリアルの変換](/workflow/liltoon-conversion)にあります。
 
 ## 深刻度

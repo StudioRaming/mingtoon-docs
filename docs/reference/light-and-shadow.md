@@ -74,7 +74,7 @@ sidebar_position: 2
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **VRC 라이트 볼륨** | `_LightVolumesEnabled` | 켜기/끄기 | - | 꺼짐 | 월드나 씬에 배치한 Light Volumes에서 조명을 읽습니다 표시 조건: BRP 또는 URP 재질에서 표시됩니다. |
+| **VRC 라이트 볼륨** | `_LightVolumesEnabled` | 켜기/끄기 | - | BRP 꺼짐, URP 켜짐 | 월드나 씬에 배치한 Light Volumes에서 조명을 읽습니다 표시 조건: BRP 또는 URP 재질에서 표시됩니다. |
 | **볼륨 강도** | `_LightVolumesIntensity` | 실수 | 0 ~ 4 | 1 | 월드가 놓은 볼륨에서 읽어 온 간접광 전체에 곱해집니다 표시 조건: BRP 또는 URP 재질에서 표시됩니다. |
 | **노멀 바이어스** | `_LightVolumesNormalBias` | 실수 | 0 ~ 0.25 | 0.01 | 볼륨을 읽는 지점을 표면 노멀 방향으로 밀어냅니다 표시 조건: BRP 또는 URP 재질에서 표시됩니다. |
 | **볼륨 스페큘러** | `_LightVolumesSpecularMode` | 선택 | Off / Dominant / Full | Off | 볼륨의 방향 성분으로 환경 하이라이트를 만듭니다 표시 조건: BRP 또는 URP 재질에서 표시됩니다. |
@@ -194,7 +194,7 @@ sidebar_position: 2
 |---|---|---|---|---|---|
 | **그림자 경계 사용** | `_ShadowBorderEnabled` | 켜기/끄기 | - | 켜짐 | 명부와 그림자 사이의 색 경계 효과 전체를 켜거나 끕니다 |
 | **경계 색상** | `_ShadowBorderColor` | 색상 | - | 1, 0.53, 0.31, 1 | 1차 그림자 경계선에 얹는 색입니다 |
-| **경계 블렌드 모드** | `_ShadowBorderColorBlendMode` | 선택 | StudioRaming.MingToon.MingBoundaryBlendMode | 5 | 경계 색을 밝은 면 위에 어떤 방식으로 얹을지 정합니다 |
+| **경계 블렌드 모드** | `_ShadowBorderColorBlendMode` | 선택 | Normal / Multiply / Add / Screen / Color / Overlay / Gradation | Color | 경계 색을 밝은 면 위에 어떤 방식으로 얹을지 정합니다 |
 | **블렌드 불투명도** | `_ShadowBorderColorBlendOpacity` | 실수 | 0 ~ 1 | 1 | 경계 색이 섞이는 비율입니다 |
 | **경계 오버레이 모드** | `_ShadowBorderOverlay` | 켜기/끄기 | - | 꺼짐 | 경계 색 띠를 명암 경계 양쪽에 걸칠지, 그림자 쪽 안에만 남길지 정합니다 |
 | **경계 폭** | `_ShadowBorderWidth` | 실수 | 0 ~ 2 | 0.5 | 명암 경계에 얹히는 색 띠의 폭입니다 |

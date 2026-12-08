@@ -86,7 +86,7 @@ You have to turn on **Use as Decal** first before the other fields come alive.
 | Inspector label | Type | Values or default | What it does |
 |---|---|---|---|
 | **Mask Map** | Texture | Empty | Leave it empty and it applies to the whole material |
-| **Mask Channel** | Enum | R / G / B / A / Luma | The channel to read from the mask |
+| **Mask Channel** | Enum | R / G / B / A / Full RGBA (Luminance) | The channel to read from the mask |
 | **Invert** | Toggle | Off | Reverses the area it applies to |
 | **Feather / Softness** | Float | 0 | Blurs the mask boundary |
 

@@ -381,7 +381,7 @@ Up to 5 matcap layers. Adding a layer repeats the fields below once per layer.
 
 ## Mask Packs {#마스크-팩}
 
-The 27 layer, depth and rim mask slots are stored in up to nine RGB packs, without an alpha channel. Editable and baked shaders read the same packs; packs with no active input are not generated. Packs are saved as PNG and imported as BC7 with mipmaps.
+The 27 layer, depth and rim mask slots are stored in up to nine RGB packs, without an alpha channel. Editable and baked shaders read the same packs; packs with no active input are not generated. Packs are saved as PNG and imported as uncompressed linear (sRGB off) textures, with mipmaps when the source has them.
 
 | Pack | R | G | B |
 |---|---|---|---|

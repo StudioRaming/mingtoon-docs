@@ -36,7 +36,7 @@ All three are on the **Automatic upload optimization** card of the MingToon Mana
 | Item | Default | What it does |
 |---|---|---|
 | **Optimize On Build / Upload (Applies To Everything)** | On | Turns this whole feature on and off. It is not a per-character setting but one switch for the whole editor, so turning it off here turns it off for every other character's upload too |
-| **Allow Build/Shader/Mesh Hooks During Play (Opt-In)** | Off | Runs the build, shader and mesh processing hooks in Play mode as well |
+| **Run build hooks in Play Mode** | Off | Runs the build, shader and mesh processing hooks in Play mode as well. VRChat's Apply on Play can touch the original avatar's materials, so turn it on only when needed |
 | **Reviewed Texture Rewrites On Build (Opt-In)** | Off | Additionally permits reviewed texture reprocessing |
 
 When you turn the first one off, the two opt-in toggles below it fold away on the card. Turn it on to get them back.

@@ -65,10 +65,13 @@ _SrcBlend      _DstBlend      _ZWrite
 
 ## アップロードできるコンポーネント
 
-アバターに残せるコンポーネントを許可リストとして持っています。12個です。
+アバターに残せるコンポーネントを許可リストとして持っています。17個です。
 
 ```text
-VRCAvatarDescriptor    VRCConstraint
+VRCAvatarDescriptor    VRCAimConstraint
+VRCLookAtConstraint    VRCParentConstraint
+VRCPositionConstraint  VRCRotationConstraint
+VRCScaleConstraint
 VRCContactReceiver     VRCContactSender
 VRCHeadChop            VRCIKFollower
 VRCPhysBone            VRCPhysBoneCollider

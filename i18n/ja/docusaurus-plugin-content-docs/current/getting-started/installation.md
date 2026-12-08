@@ -145,7 +145,7 @@ MingToon は PPv2 がなくても完全に動作します。シーン確認と�
 3. Unity が再コンパイルを終えるまで待ちます。
 4. `StudioRaming > MingToon > Create or Repair BRP PPv2 Global Volume` を実行します。
 
-2 番を飛ばすと、4 番のメニューは何もしません。
+2 番を飛ばすと、4 番のメニューは `StudioRaming > MingToon` の下に表示されません。
 
 ## 次に読む文書
 

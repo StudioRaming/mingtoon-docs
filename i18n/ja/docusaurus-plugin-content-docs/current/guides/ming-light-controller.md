@@ -151,7 +151,7 @@ MingToonインスペクターのマスター調整・仮想ライトの編集UI�
 
 MLC(VRChat版・WARUDO版)は MingToon の商用ライセンスに無料で含まれます。ファイルの共有と再配布は禁止します。
 
-対応シェーダーは現在MingToonのみです。lilToonとPoiyomiは今後対応予定で、MLCはシェーダーを変換するツールではありません。
+対応シェーダーはMingToonのみです。MLCはシェーダーを変換するツールではありません。
 
 [Atelier の販売ページ](https://atelier.io.kr/atelier/asset/raming/38) · [ライセンスのご案内](/legal/beta-license)
 

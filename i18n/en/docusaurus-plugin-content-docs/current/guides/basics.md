@@ -67,7 +67,7 @@ If jagged edges on folded cloth bother you, turn on **Two-Pass Mode**.
 **Base Surface** covers textures and color correction.
 
 - **Base Map** — the source texture of the surface.
-- **Base Map HSVG** — adjusts hue, saturation, value, and gamma in one place.
+- **Base HSVG** — adjusts hue, saturation, value, and gamma in one place.
 - **Hue Rotation Space** — the default OKLab rotates hue while keeping brightness.
 - **Base Tint** · **Tint Blend Mode** — the default Multiply keeps the light and shade of the map.
 - **Base Map Opacity** — multiplies the surface alpha last.
@@ -115,7 +115,7 @@ Extra normal layers, MatCaps, emission, and PBR continue in [Detail Maps](/guide
 | **Lit Brightness** | The brightness multiplier of lit faces | Leave at the default (1) | Raising it blows out bright areas, and lowering it sinks everything |
 | **Indirect Light Lift** | How much ambient indirect light lifts dark faces | Leave at the default (1) | Raising it brightens shade, and 0 uses no indirect light |
 | **Minimum Final Brightness** | The floor brightness kept no matter how dark it gets | 0.5 in dark worlds (default 0.2) | Raising it keeps the shape visible in dark worlds, and 0 sinks to pure black |
-| **Environment Color Influence** | How much environment color bleeds into the surface | Leave at the default (0.3) | Raising it follows the world tint, and 0 keeps the original color |
+| **Environment Color Influence** | How much environment color bleeds into the surface | Leave at the default (1) | Raising it follows the world tint, and 0 keeps the original color |
 | **Base Map Opacity** | The value multiplied into the final surface alpha | Leave at the default (1) | Lowering it makes the surface show through, and it has no effect in Opaque mode |
 | **Alpha Cutoff** | The alpha boundary to clip at | 0.5 in Cutout | Raising it shaves the edge, and lowering it leaves translucent leftovers |
 

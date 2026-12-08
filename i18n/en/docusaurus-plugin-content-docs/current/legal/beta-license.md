@@ -7,13 +7,13 @@ description: What MingToon Early Access allows, which licence you need, how to a
 
 # License (Early Access)
 
-This page holds the End User License Agreement (EULA) that ships with the current MingToon release (0.1.16-hotfix.7) and a summary of it. The summary is taken from the agreement text and the Atelier store page. If the summary and the agreement differ, the agreement applies; if the Korean and English agreement texts differ, the Korean original applies.
+This page holds the End User License Agreement (EULA) that ships with the current MingToon release (0.1.16-hotfix.10) and a summary of it. The summary is taken from the agreement text and the Atelier store page. If the summary and the agreement differ, the agreement applies; if the Korean and English agreement texts differ, the Korean original applies.
 
 ## What Early Access means {#early-access}
 
 - MingToon is sold while still in development, before its full release. The features available now are supported for real use and can be used commercially. Early Access ends when the licensor announces the full release; that date has not been set (EULA §12.1).
 - Features, bundled presets and textures, screens, render results and bake outputs can change, be added or be removed. There can be bugs, and after an update you may need to readjust or re-bake existing materials and presets. Back up important projects before updating and check the update in a separate copy first (§12.2, §12.3).
-- Confirmed bugs are fixed in updates. Changes that alter behaviour or results, and removed features, are listed in the patch notes (see the [patch notes](/changelog/0.1.16-hotfix.7)). Report bugs to `studioraming@gmail.com` or through the product inquiry on the store page (§12.4).
+- Confirmed bugs are fixed in updates. Changes that alter behaviour or results, and removed features, are listed in the patch notes (see the [patch notes](/changelog/0.1.16-hotfix.10)). Report bugs to `studioraming@gmail.com` or through the product inquiry on the store page (§12.4).
 - If a bug or a damaged file stops you from using the product normally, you can get a complete file again or a full refund. The same applies if what you received differs from the store description. Early Access does not reduce this right (§12.5, Atelier Terms of Use article 33).
 - After the full release, your Early Access licence covers the full-release version at no extra charge. Licences are a one-time purchase with no subscription or periodic fee (§9.1, §12.6).
 
