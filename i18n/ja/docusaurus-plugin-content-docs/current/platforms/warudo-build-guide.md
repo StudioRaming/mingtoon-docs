@@ -111,12 +111,16 @@ WARUDO Mod Mateは、StudioRamingが配布している無料の補助ツール�
 1. Mod Mateのパッケージをインポートします。（`Assets > Import Package > Custom Package...`）
 2. 先に、以下の[方法 3の手順1（Setup Character）](#route-sdk)でキャラクターをWARUDO用に準備します。Mod Mateはキャラクターのリギングを作成しません。
 3. Hierarchyでキャラクターを右クリックし、`WARUDO Mod Mate > Character`を選びます。
-4. 開いたウィンドウで名前と出力フォルダーを確認してビルドします。既定の出力フォルダーはインストールされたWARUDOの`Characters`フォルダーなので、別の場所に出力する場合は出力フォルダーを変更してください。
+4. `Warudo ビルド · キャラクター (Character)`ウィンドウが開きます。`MOD名`を確認します。既定はオブジェクト名です。名前を加工したい場合は、`名前の前にシーン名を付ける`、`名前の後ろに今日の日付を付ける`、`同名があれば番号を付ける (_2, _3…)`のいずれかをオンにします。
+5. ウィンドウ下部の行に出力フォルダー、バージョン、作者が表示されます。既定の出力フォルダーはインストールされたWARUDOの`Characters`フォルダーです。別の場所に出力する場合は`設定を開く`を押し、Mod Mateウィンドウのビルド設定で変更します。
+6. サムネイルが撮れなかったという案内が出たら、Sceneビューでキャラクターが見えていることを確認して`サムネイル撮り直し`を押します。準備ができたら`ビルド`を押します。中止する場合は`キャンセル`を押します。
+
+（Mod Mateウィンドウの表示言語は、右上のリストで切り替えられます。上の名前は日本語表示のものです。）
+
+![Mod MateのWarudo ビルド · キャラクターウィンドウ](/img/warudo-build/09-mod-mate-quick-build.png)
 
 ![Hierarchyの右クリックメニューのWARUDO Mod Mate > Character](/img/placeholder.png)
 <!-- CAPTURE: warudo-build/05-wmm-menu.png | Hierarchyの右クリックメニューのWARUDO Mod Mate > Character | 1200x700 -->
-
-TODO-LEAD: 手順2～4のウィンドウ名・ボタン名をMod Mateの画面で確認して確定します。現時点ではメニューの経路のみソースで確認しています。
 
 **自分で行うこと:** キャラクター設定（Setup Character）、MingToonスクリプトが組み込まれているかの確認（下記の[確認](#verify)）。 
 
@@ -125,12 +129,13 @@ TODO-LEAD: 手順2～4のウィンドウ名・ボタン名をMod Mateの画面�
 ### 4-1. キャラクター設定
 
 1. `Warudo > Setup Character...`を開きます。
-2. キャラクターを指定して設定を完了します。
+2. Hierarchyでキャラクターのオブジェクトを選びます。選ぶまでは、ウィンドウに`Please select the character GameObject in scene.`と表示され、ボタンは押せません。
+3. 上部の`Active mod`が、これから作るMODの名前であることを確認します。その下の`Has animator`と`Normalized bones`には`True`または`False`が表示されます。
+4. `Setup selected GameObject as character mod`ボタンを押します。
 
-![Warudo > Setup Characterウィンドウ](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/06-setup-character.png | Warudo > Setup Characterウィンドウ | 1200x700 -->
+（このウィンドウは英語のみで表示されます。）
 
-TODO-LEAD: Setup Characterウィンドウの入力項目とボタン名を画面で確認し、2番を具体的に書きます。
+![Warudo > Setup Characterウィンドウ](/img/warudo-build/06-setup-character.png)
 
 ### 4-2. モッドの作成とビルド
 

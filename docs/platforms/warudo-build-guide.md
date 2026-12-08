@@ -111,12 +111,16 @@ WARUDO Mod Mate는 StudioRaming이 배포하는 무료 도우미입니다. 받�
 1. Mod Mate 패키지를 임포트합니다. (`Assets > Import Package > Custom Package...`)
 2. 먼저 아래 [방법 3의 1단계(Setup Character)](#route-sdk)로 캐릭터를 WARUDO용으로 준비합니다. Mod Mate는 캐릭터 리깅을 만들어 주지 않습니다.
 3. Hierarchy에서 캐릭터를 우클릭하고 `WARUDO Mod Mate > Character`를 고릅니다.
-4. 열린 창에서 이름과 출력 폴더를 확인하고 빌드합니다. 기본 출력 폴더가 설치된 WARUDO의 `Characters` 폴더이므로, 따로 두려면 출력 폴더를 바꾸세요.
+4. `Warudo 빌드 · 캐릭터 (Character)` 창이 열립니다. `모드 이름 (Mod name)`을 확인합니다. 기본은 오브젝트 이름입니다. 이름을 꾸미고 싶다면 `이름 앞에 씬 이름 붙이기`, `이름 뒤에 오늘 날짜 붙이기`, `같은 이름이 있으면 번호 붙이기 (_2, _3…)` 중에서 켭니다.
+5. 창 아래쪽 줄에 출력 폴더, 버전, 제작자가 보입니다. 기본 출력 폴더가 설치된 WARUDO의 `Characters` 폴더이므로, 따로 두려면 `설정 열기`를 눌러 Mod Mate 창의 빌드 설정에서 바꿉니다.
+6. 썸네일이 안 찍혔다는 안내가 보이면 Scene 뷰에서 캐릭터가 보이는지 확인하고 `썸네일 다시 찍기`를 누릅니다. 준비가 끝나면 `빌드`를 누릅니다. 그만두려면 `취소`를 누릅니다.
+
+(Mod Mate 창의 표시 언어는 창 오른쪽 위 목록에서 바꿀 수 있습니다. 위 이름은 한국어 표시 기준입니다.)
+
+![Mod Mate의 Warudo 빌드 · 캐릭터 창](/img/warudo-build/09-mod-mate-quick-build.png)
 
 ![Hierarchy 우클릭 메뉴의 WARUDO Mod Mate > Character](/img/placeholder.png)
 <!-- CAPTURE: warudo-build/05-wmm-menu.png | Hierarchy 우클릭 메뉴의 WARUDO Mod Mate > Character | 1200x700 -->
-
-TODO-LEAD: 2~4단계의 창 이름·버튼 이름을 Mod Mate 화면에서 확인해 확정합니다. 지금은 메뉴 경로만 소스에서 확인했습니다.
 
 **직접 해야 하는 것:** 캐릭터 설정(Setup Character), MingToon 스크립트가 들어갔는지 확인(아래 [확인](#verify)). 
 
@@ -125,12 +129,13 @@ TODO-LEAD: 2~4단계의 창 이름·버튼 이름을 Mod Mate 화면에서 확�
 ### 4-1. 캐릭터 설정
 
 1. `Warudo > Setup Character...`를 엽니다.
-2. 캐릭터를 지정하고 설정을 마칩니다.
+2. Hierarchy에서 캐릭터 오브젝트를 고릅니다. 고르기 전에는 창에 `Please select the character GameObject in scene.`이 보이고 버튼이 눌리지 않습니다.
+3. 창 위쪽의 `Active mod`가 지금 만들려는 모드 이름인지 확인합니다. 아래에 `Has animator`와 `Normalized bones`가 `True` 또는 `False`로 보입니다.
+4. `Setup selected GameObject as character mod` 버튼을 누릅니다.
 
-![Warudo > Setup Character 창](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/06-setup-character.png | Warudo > Setup Character 창 | 1200x700 -->
+(이 창은 영어로만 표시됩니다.)
 
-TODO-LEAD: Setup Character 창의 입력 항목과 버튼 이름을 화면에서 확인해 2번을 구체적으로 씁니다.
+![Warudo > Setup Character 창](/img/warudo-build/06-setup-character.png)
 
 ### 4-2. 모드 만들기와 빌드
 

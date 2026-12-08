@@ -110,12 +110,16 @@ WARUDO Mod Mate is a free helper distributed by StudioRaming. Where to get it an
 1. Import the Mod Mate package. (`Assets > Import Package > Custom Package...`)
 2. First, prepare the character for WARUDO with Step 1 of Method 3 (Setup Character) below. Mod Mate does not create the character rigging for you.
 3. Right-click the character in the Hierarchy and choose `WARUDO Mod Mate > Character`.
-4. In the window that opens, check the name and output folder, then build. The default output folder is the `Characters` folder of the installed WARUDO. To keep the file somewhere else, change the output folder.
+4. The `Warudo Build · Character` window opens. Check `Mod name`. The default is the object name. To decorate the name, turn on `Prefix the scene name`, `Append today's date` or `Add a number if the name exists (_2, _3…)`.
+5. The line at the bottom shows the output folder, version and author. The default output folder is the `Characters` folder of the installed WARUDO. To keep the file somewhere else, click `Settings` and change it in the build settings of the Mod Mate window.
+6. If a note says the thumbnail was not captured, make sure the character is visible in the Scene view and click `Recapture thumbnails`. When you are ready, click `Build`. To back out, click `Cancel`.
+
+(The display language of the Mod Mate window can be changed in the list at its top right. The names above are the English display.)
+
+![Warudo Build · Character window of Mod Mate](/img/warudo-build/09-mod-mate-quick-build.png)
 
 ![Hierarchy right-click menu showing WARUDO Mod Mate > Character](/img/placeholder.png)
 <!-- CAPTURE: warudo-build/05-wmm-menu.png | Hierarchy right-click menu showing WARUDO Mod Mate > Character | 1200x700 -->
-
-TODO-LEAD: Check the window and button names in steps 2 to 4 on the Mod Mate screen and finalize them. For now, only the menu path has been confirmed from the source.
 
 **What you do yourself:** Character setup (Setup Character), and checking that the MingToon scripts were added (see [Verify](#verify) below).
 
@@ -124,12 +128,13 @@ TODO-LEAD: Check the window and button names in steps 2 to 4 on the Mod Mate scr
 ### 4-1. Character setup
 
 1. Open `Warudo > Setup Character...`.
-2. Select the character and finish the setup.
+2. Select the character object in the Hierarchy. Until you do, the window shows `Please select the character GameObject in scene.` and the button is disabled.
+3. Check that `Active mod` at the top is the mod you mean to build. `Has animator` and `Normalized bones` below it show `True` or `False`.
+4. Click `Setup selected GameObject as character mod`.
 
-![Warudo > Setup Character window](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/06-setup-character.png | Warudo > Setup Character window | 1200x700 -->
+(This window is shown in English only.)
 
-TODO-LEAD: Check the input fields and button names in the Setup Character window on screen, and make step 2 specific.
+![Warudo > Setup Character window](/img/warudo-build/06-setup-character.png)
 
 ### 4-2. Create and build a mod
 
