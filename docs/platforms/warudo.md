@@ -8,6 +8,7 @@ sidebar_position: 3
 
 > 이 페이지는 WARUDO에서 MingToon 캐릭터를 쓰는 분을 위한 것입니다.
 > 깊이 공급 플러그인 설치와 모드 빌드 확인을 다룹니다.
+> 처음 만든다면 [WARUDO 캐릭터 만들기](/platforms/warudo-build-guide)부터 보세요.
 
 ## 기준 버전
 
@@ -15,7 +16,7 @@ sidebar_position: 3
 |---|---|
 | Unity | **2021.3.45f2** |
 | WARUDO Mod SDK | **0.14.3.10** |
-| 렌더 파이프라인 | Built-in (BRP) |
+| 렌더 파이프라인 | 기본 WARUDO: Built-in (BRP) · WARUDO Pro: URP 12.x (URP 애드온 필요) |
 
 :::danger[VRChat 프로젝트와 겸할 수 없습니다]
 VRChat은 Unity 2022.3.22f1, WARUDO는 2021.3.45f2를 씁니다. 대상별로 프로젝트를 나누세요.
@@ -85,7 +86,7 @@ MingToon이 들어간 오브젝트를 WARUDO 캐릭터·소품 모드(`.warudo`)
 
 ---
 
-## WARUDO 모드 빌드
+## WARUDO 모드 빌드 {#warudo-mod-build}
 
 `Warudo > Build Mod`를 실행하면 MingToon의 빌드 훅이 자동 최적화를 겁니다.
 
@@ -136,7 +137,7 @@ WARUDO Built-in에서 추가광이 만드는 그림자 내부 반사에는 필�
 
 ## 내보내기 체크리스트
 
-1. Unity 2021.3.45f2와 Built-in 셰이더를 씁니다.
+1. Unity 2021.3.45f2를 쓰고, 기본 WARUDO는 BRP, WARUDO Pro는 URP(URP 애드온 포함)로 맞춥니다.
 2. `MingToonWarudoDepthBridge.cs`가 Playground에 설치돼 있습니다.
 3. `Warudo > Build Mod` Console에 최적화·복원 오류가 없습니다.
 4. 메인 화면과 실제 송출 카메라에서 깊이 효과를 확인합니다.

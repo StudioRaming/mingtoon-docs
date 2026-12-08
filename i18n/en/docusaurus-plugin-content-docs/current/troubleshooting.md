@@ -288,6 +288,10 @@ Not appearing in mirrors is also intended. It stops a mirror from using someone 
 
 ## WARUDO {#warudo}
 
+### A character built for WARUDO is magenta or has no effects
+
+Check that the pipeline (BRP for basic WARUDO, URP for WARUDO Pro) matches the packages you installed, and that you rebuilt the character after updating MingToon. If an older build of the character was already loaded in the same WARUDO session, restart WARUDO once. → [Building a WARUDO character](/platforms/warudo-build-guide#troubleshooting)
+
 ### Every depth effect is empty in WARUDO
 
 The Depth Bridge is not installed. Check the Playground path, the `.cs` extension, and the `installed` log. → [WARUDO Depth Bridge](/platforms/warudo#warudo-depth-bridge)

@@ -8,6 +8,7 @@ sidebar_position: 3
 
 > This page is for people using a MingToon character in WARUDO.
 > It covers installing the depth supply plugin and checking the mod build.
+> If this is your first build, start with [Building a WARUDO character](/platforms/warudo-build-guide).
 
 ## Reference versions
 
@@ -15,7 +16,7 @@ sidebar_position: 3
 |---|---|
 | Unity | **2021.3.45f2** |
 | WARUDO Mod SDK | **0.14.3.10** |
-| Render pipeline | Built-in (BRP) |
+| Render pipeline | Basic WARUDO: Built-in (BRP) · WARUDO Pro: URP 12.x (URP add-on required) |
 
 :::danger[It cannot share a project with VRChat]
 VRChat uses Unity 2022.3.22f1 and WARUDO uses 2021.3.45f2. Split the projects by target.
@@ -85,7 +86,7 @@ Build an object that contains MingToon straight into a WARUDO character or prop 
 
 ---
 
-## WARUDO mod build
+## WARUDO mod build {#warudo-mod-build}
 
 Running `Warudo > Build Mod` makes MingToon's build hook apply automatic optimization.
 
@@ -136,7 +137,7 @@ For the detailed conditions, see the [Rim reference](/reference/rim).
 
 ## Export checklist
 
-1. Use Unity 2021.3.45f2 and the Built-in shaders.
+1. Use Unity 2021.3.45f2 and match the pipeline: BRP for basic WARUDO, URP (with the URP add-on) for WARUDO Pro.
 2. `MingToonWarudoDepthBridge.cs` is installed in Playground.
 3. The `Warudo > Build Mod` Console has no optimization or restore errors.
 4. Check depth effects on the main screen and on the actual output camera.

@@ -1,0 +1,200 @@
+---
+id: warudo-build-guide
+title: WARUDO 캐릭터 만들기
+sidebar_position: 2.5
+description: MingToon 캐릭터를 WARUDO에서 쓸 수 있는 .warudo 파일로 만드는 순서. 준비물, 세 가지 빌드 방법, 불러오기, 확인, 문제 해결.
+---
+
+# WARUDO 캐릭터 만들기
+
+> 이 페이지를 끝내면 MingToon 캐릭터가 들어 있는 `.warudo` 파일이 생기고, WARUDO에서 불러와 확인할 수 있습니다.
+> 처음이라면 [방법 1](#route-mingtoon)부터 따라 하세요.
+
+TODO-LEAD: 이 줄과 아래 TODO-LEAD 줄은 공개 전에 지웁니다. 검증 상태와 열린 항목은 보고서에 있습니다.
+
+## 만드는 방법 세 가지 {#routes}
+
+| | 방법 1. MingToon `WARUDO로 빌드` | 방법 2. WARUDO Mod Mate | 방법 3. WARUDO SDK만 쓰기 |
+|---|---|---|---|
+| 한 줄 설명 | MingToon에 들어 있는 전용 빌드 창 | StudioRaming의 무료 모딩 도우미 | WARUDO가 주는 기본 도구 |
+| 알아서 해 주는 것 | 모드 이름·아이콘·출력 폴더·버전 정하기, 필요한 MingToon 스크립트 담기, 빌드 뒤 설정 되돌리기, 저장하지 않은 씬 저장 확인 | 이름·폴더·빌드 이력 관리, 여러 개 연속 빌드 | 없음. 아래 단계를 직접 합니다 |
+| 직접 해야 하는 것 | 준비물 맞추기, 빌드 타깃 Windows 64-bit | 준비물 맞추기, 캐릭터 설정(Setup Character) | 준비물 맞추기, 캐릭터 설정, 모드 이름·아이콘 |
+| 이런 분께 | 처음 만드는 분, MingToon 캐릭터 | 이미 Mod Mate를 쓰는 분 | WARUDO 공식 방식 그대로 쓰고 싶은 분 |
+
+MingToon 캐릭터라면 **방법 1을 권합니다.**
+
+TODO-LEAD: 방법 3(SDK만)이 깊이 효과를 지원하는지는 아직 정해지지 않았습니다. 정해지면 위 표와 [방법 3](#route-sdk) 끝의 안내를 채웁니다. 지금은 지원 여부를 쓰지 않았습니다.
+
+---
+
+## 1. 준비물 {#requirements}
+
+### 1-1. 쓰는 WARUDO에 따라 정합니다
+
+| 쓰는 WARUDO | Unity 렌더 파이프라인 | MingToon 패키지 |
+|---|---|---|
+| **WARUDO Pro** | **URP** (Universal Render Pipeline 12.x) | MingToon 기본 패키지 + **MingToon URP 애드온** |
+| **기본 WARUDO** | **BRP** (Built-in Render Pipeline) | MingToon 기본 패키지 |
+
+- Unity는 **2021.3.45f2**, WARUDO Mod SDK는 **0.14.3.10**을 기준으로 합니다.
+- URP 애드온은 기본 패키지와 **같은 버전**이어야 합니다. 다르면 Unity Console에 한 줄 안내가 나옵니다.
+- URP 애드온은 상업 라이선스(Streaming/Creator)로 받을 수 있습니다. 어느 라이선스가 필요한지는 [라이선스 안내](/legal/beta-license#which-license)를 보세요.
+- VRChat 프로젝트와 한 프로젝트로 겸할 수 없습니다. WARUDO 전용 프로젝트를 따로 만드세요. → [설치](/getting-started/installation)
+
+### 1-2. 설치 순서
+
+MingToon은 **Atelier Manager로만** 설치하고 업데이트합니다.
+
+1. Unity Hub에서 Unity 2021.3.45f2로 WARUDO용 프로젝트를 새로 만듭니다.
+2. [WARUDO 공식 SDK 설치 안내](https://docs.warudo.app/docs/modding/sdk-installation)에 따라 WARUDO Mod SDK를 넣습니다.
+3. [Atelier Manager](https://atelier.io.kr/atelier-manager)로 MingToon 기본 패키지를 설치합니다. 컴파일이 끝나고 Console에 오류가 없는지 확인합니다.
+4. WARUDO Pro용(URP)이라면 같은 Atelier Manager에서 **MingToon URP 애드온**도 같은 버전으로 설치합니다.
+5. WARUDO가 Steam에 설치되어 있어야 합니다. 방법 1의 기본 출력 폴더가 Steam의 WARUDO 폴더입니다.
+
+![Atelier Manager 창에서 MingToon이 설치된 목록](/img/placeholder.png)
+<!-- CAPTURE: warudo-build/01-atelier-manager.png | Atelier Manager 창에서 MingToon이 설치된 목록 | 1200x700 -->
+
+### 1-3. 빌드 전에 한 번 맞춰 둘 것 {#requirements-settings}
+
+1. **Mod Tool 보안 설정:** `Warudo > Mod Settings`를 열고 Security의 `Allow Scripts In Mods`를 켭니다.
+2. **빌드 타깃:** `File > Build Settings`에서 `PC, Mac & Linux Standalone`을 고르고 Target Platform은 `Windows`, Architecture는 `Intel 64-bit`로 한 뒤 `Switch Platform`을 누릅니다. (방법 1은 다른 타깃이면 안내를 띄우고 아무것도 쓰기 전에 멈춥니다. 안내의 `지금 전환`으로 바꿀 수도 있습니다.)
+
+TODO-LEAD: Mod Settings 창의 Security 항목 이름과 위치를 화면에서 확인한 뒤 위 1번 문장을 확정합니다.
+
+---
+
+## 2. 방법 1. MingToon `WARUDO로 빌드` {#route-mingtoon}
+
+### 2-1. 빌드 창 열기
+
+캐릭터를 씬에 놓고 아래 둘 중 하나로 엽니다. MingToon이 들어간 오브젝트에서만 나타납니다.
+
+- **Hierarchy에서 캐릭터를 우클릭 > `MingToon > Build for WARUDO (Character)`**
+- 또는 캐릭터의 `MingToon Manager` 인스펙터에서 `시작` 항목의 `WARUDO로 빌드`를 펼치고 `캐릭터로 빌드...`를 누릅니다.
+
+![Hierarchy 우클릭 메뉴의 MingToon > Build for WARUDO (Character)](/img/placeholder.png)
+<!-- CAPTURE: warudo-build/02-menu.png | Hierarchy 우클릭 메뉴의 MingToon > Build for WARUDO (Character) | 1200x700 -->
+![MingToon Manager의 시작 항목, WARUDO로 빌드 섹션](/img/placeholder.png)
+<!-- CAPTURE: warudo-build/03-manager-section.png | MingToon Manager의 시작 항목, WARUDO로 빌드 섹션 | 1200x700 -->
+
+메뉴가 보이지 않으면 [문제 해결](#troubleshooting)을 보세요.
+
+### 2-2. 빌드 창에서 정할 것
+
+![WARUDO로 빌드 창, 캐릭터 카드 한 장](/img/warudo-build/04-build-window.png)
+
+1. 카드의 `종류`가 `캐릭터`인지 확인합니다. 소품이면 `캐릭터`로 바꿉니다.
+2. `모드 이름`을 확인합니다. 기본은 오브젝트 이름입니다.
+3. 아이콘은 Scene 뷰에서 캐릭터를 보이게 한 뒤 `아이콘 다시 찍기`를 누르면 그 구도로 다시 찍습니다. 안 눌러도 정면 구도로 자동으로 찍힙니다.
+4. 창 아래쪽에서 `출력 폴더`(`선택...`으로 바꿈, `기본값`은 WARUDO 설치 폴더로 되돌림), `버전`, `제작자`를 정합니다. 비워 두면 WARUDO Mod Tool 설정의 값을 씁니다.
+5. 같은 이름의 모드가 이미 있으면 `같은 이름이 있으면 번호 붙이기 (_2, _3)`를 켜서 이름 뒤에 번호를 붙이거나, 끈 채로 `덮어쓰기`를 눌러 덮어씁니다.
+6. `빌드`를 누릅니다. 저장하지 않은 씬이나 에셋이 있으면 `저장하고 빌드` 창이 먼저 뜹니다.
+
+### 2-3. 직접 안 해도 되는 것
+
+- 캐릭터에 필요한 MingToon 스크립트가 모드에 자동으로 들어갑니다.
+- 씬과 머티리얼은 바뀌지 않습니다. 빌드가 끝나면 Mod Tool의 설정도 원래대로 돌아갑니다.
+- 의상이 자기 뼈대(아마튜어)를 가진 캐릭터도 빌드용 복사본에서 같은 이름의 몸 뼈에 맞춰 휴머노이드로 불러와집니다. (0.1.16-hotfix.10부터)
+- Atelier Manager의 보호 파일(`.srlock`)이 만들어지면 모드 파일 바로 옆으로 옮겨 줍니다.
+
+### 2-4. 끝났는지 보는 법
+
+- 오류 없이 끝나면 `출력 폴더`에 `<모드 이름>.warudo` 파일이 생깁니다. 기본 출력 폴더는 Steam WARUDO의 `Characters` 폴더입니다.
+- Console에 `[MingToon]` 오류가 없는지 확인합니다. 로그 읽는 법은 [WARUDO 모드 빌드](/platforms/warudo#warudo-mod-build)에 있습니다.
+
+---
+
+## 3. 방법 2. WARUDO Mod Mate {#route-mod-mate}
+
+WARUDO Mod Mate는 StudioRaming이 배포하는 무료 도우미입니다. 받는 곳과 설치법은 [WARUDO Mod Mate 안내](https://github.com/StudioRaming/WARUDO-Mod-Mate)에 있습니다.
+
+1. Mod Mate 패키지를 임포트합니다. (`Assets > Import Package > Custom Package...`)
+2. 먼저 아래 [방법 3의 1단계(Setup Character)](#route-sdk)로 캐릭터를 WARUDO용으로 준비합니다. Mod Mate는 캐릭터 리깅을 만들어 주지 않습니다.
+3. Hierarchy에서 캐릭터를 우클릭하고 `WARUDO Mod Mate > Character`를 고릅니다.
+4. 열린 창에서 이름과 출력 폴더를 확인하고 빌드합니다. 기본 출력 폴더가 설치된 WARUDO의 `Characters` 폴더이므로, 따로 두려면 출력 폴더를 바꾸세요.
+
+![Hierarchy 우클릭 메뉴의 WARUDO Mod Mate > Character](/img/placeholder.png)
+<!-- CAPTURE: warudo-build/05-wmm-menu.png | Hierarchy 우클릭 메뉴의 WARUDO Mod Mate > Character | 1200x700 -->
+
+TODO-LEAD: 2~4단계의 창 이름·버튼 이름을 Mod Mate 화면에서 확인해 확정합니다. 지금은 메뉴 경로만 소스에서 확인했습니다.
+
+**직접 해야 하는 것:** 캐릭터 설정(Setup Character), MingToon 스크립트가 들어갔는지 확인(아래 [확인](#verify)). 
+
+## 4. 방법 3. WARUDO SDK만 쓰기 {#route-sdk}
+
+### 4-1. 캐릭터 설정
+
+1. `Warudo > Setup Character...`를 엽니다.
+2. 캐릭터를 지정하고 설정을 마칩니다.
+
+![Warudo > Setup Character 창](/img/placeholder.png)
+<!-- CAPTURE: warudo-build/06-setup-character.png | Warudo > Setup Character 창 | 1200x700 -->
+
+TODO-LEAD: Setup Character 창의 입력 항목과 버튼 이름을 화면에서 확인해 2번을 구체적으로 씁니다.
+
+### 4-2. 모드 만들기와 빌드
+
+1. 모드를 새로 만들려면 `Warudo > New Mod`로 만들고, 이미 있으면 `Warudo > Switch Active Mod...`로 고릅니다.
+2. 캐릭터 프리팹이 활성 모드 폴더에 있는지 확인합니다.
+3. `Warudo > Build Mod`(단축키 `Ctrl+Shift+B`)를 실행합니다.
+
+![Warudo 메뉴: New Mod, Switch Active Mod, Setup Character, Mod Settings, Build Mod](/img/placeholder.png)
+<!-- CAPTURE: warudo-build/07-warudo-menu.png | Warudo 메뉴: New Mod, Switch Active Mod, Setup Character, Mod Settings, Build Mod | 1200x700 -->
+
+**직접 해야 하는 것:** 이름, 아이콘, 출력 위치, 버전을 직접 정합니다. 빌드가 끝나면 만들어진 `.warudo` 파일을 WARUDO의 `Characters` 폴더에 직접 복사합니다.
+
+TODO-LEAD: 이 방법으로 만든 모드에서 MingToon 깊이 효과가 되는지 정해지면 여기에 한 줄 씁니다.
+
+---
+
+## 5. 만든 파일 위치와 WARUDO에서 불러오기 {#load}
+
+1. 만들어진 `<모드 이름>.warudo`가 Steam WARUDO의 `Characters` 폴더에 있는지 봅니다. (방법 1과 2의 기본 출력)
+2. 옆에 `<모드 이름>.srlock` 파일이 있으면 **같이 두세요.** 파일을 옮기거나 복사할 때 둘을 함께 옮깁니다.
+3. WARUDO를 실행하고 씬에 Character 에셋을 추가해 방금 만든 모드를 고릅니다. 자세한 조작은 [WARUDO 공식 안내](https://docs.warudo.app/)를 따릅니다.
+
+TODO-LEAD: WARUDO 쪽 화면(에셋 추가, 캐릭터 선택)의 라벨을 WARUDO에서 확인해 3번을 한국어 화면 기준으로 구체적으로 씁니다.
+
+## 6. 잘 됐는지 확인 {#verify}
+
+### 6-1. 처음 불러왔을 때
+
+- 캐릭터가 마젠타(분홍)나 투명이 아니라 MingToon 룩(음영 단계, 아웃라인)으로 보여야 합니다.
+- 캐릭터가 T포즈로 서 있지 않고 WARUDO의 휴머노이드로 움직여야 합니다.
+
+![WARUDO에서 불러온 MingToon 캐릭터](/img/placeholder.png)
+<!-- CAPTURE: warudo-build/08-in-warudo.png | WARUDO에서 불러온 MingToon 캐릭터 | 1200x700 -->
+
+### 6-2. WARUDO Environment의 조명 설정
+
+WARUDO의 Environment(환경)에 있는 조명 관련 설정이 MingToon 캐릭터의 밝기와 그림자에 영향을 줍니다.
+
+TODO-LEAD: 조명 토글 이름과 각 토글이 MingToon 캐릭터에 하는 일은 `lights affect character`(조명이 캐릭터에 영향) 동작이 정해진 뒤에 씁니다. 지금은 쓰지 않았습니다.
+
+### 6-3. 효과가 안 보일 때 확인할 것
+
+1. 빌드한 뒤에 MingToon을 업데이트했다면 캐릭터를 다시 빌드합니다.
+2. 이전 버전으로 만든 MingToon 캐릭터를 같은 WARUDO 실행에서 이미 불러왔다면 WARUDO를 한 번 다시 시작합니다.
+3. 쓰는 파이프라인과 패키지가 맞는지 [준비물](#requirements) 표로 확인합니다.
+
+TODO-LEAD: 깊이 그림자·깊이 림이 WARUDO URP에서 보이는 조건은 수정이 끝난 뒤 이 목록에 추가합니다.
+
+---
+
+## 7. 문제 해결 {#troubleshooting}
+
+| 증상 | 확인할 것 |
+|---|---|
+| `WARUDO로 빌드` 메뉴가 안 보여요 | MingToon이 들어간 씬 오브젝트를 골랐는지, 프로젝트에 WARUDO Mod Tool이 들어 있는지 확인하세요. Play 모드에서는 나타나지 않습니다. |
+| 빌드가 "활성 빌드 타깃이 ..."라며 멈춰요 | `File > Build Settings`에서 Windows 64-bit로 `Switch Platform`을 한 뒤 다시 빌드하세요. 안내 창의 `지금 전환`으로도 됩니다. |
+| `WARUDO Managed 폴더가 없어요` | WARUDO를 다른 Steam 라이브러리로 옮겼다면 `Managed` 폴더가 있는 실제 설치가 잡히는지 확인하세요. 기본 Steam 폴더에 빈 폴더가 남아 있으면 Console에 경고가 뜹니다. |
+| 마젠타(분홍)로 보이거나 셰이더가 없다고 나와요 | 파이프라인에 맞는 패키지인지 보세요. URP 프로젝트에는 URP 애드온이 기본 패키지와 같은 버전으로 들어 있어야 합니다. → [문제 해결: 마젠타](/troubleshooting) |
+| 빌드는 됐는데 깊이 효과·그림자 효과가 없어요 | MingToon 업데이트 뒤에는 캐릭터를 다시 빌드하고, WARUDO를 한 번 다시 시작하세요. 효과별 조건은 [깊이 효과](/guides/depth-effects)를 보세요. |
+| 보호 파일(`.srlock`) 관련 안내가 나와요 | `.warudo` 파일 옆의 `.srlock` 파일을 함께 두세요. 옮길 때 같이 옮깁니다. |
+| MingToon 업데이트가 안 돼요 | Unity 에디터를 열어 둔 채 파일을 바꾸지 말고, Atelier Manager의 `Update`로만 올립니다. 업데이트 중 매니저가 프로젝트를 한 번 다시 엽니다. |
+
+TODO-LEAD: 보호 파일 안내 문구는 Atelier Manager가 실제로 띄우는 문장을 확인한 뒤 그 문장으로 바꿉니다. 지금 표의 설명은 빌드 도구가 모드 옆에 `.srlock`을 둔다는 코드 사실만 씁니다.
+
+## 다음
+
+[Warudo 플랫폼 안내](/platforms/warudo) · [깊이 기반 효과](/guides/depth-effects) · [문제 해결](/troubleshooting#warudo)

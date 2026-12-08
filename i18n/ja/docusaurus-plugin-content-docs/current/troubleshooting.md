@@ -288,6 +288,10 @@ Console に `Material recovery is incomplete` と出ている場合は、以前�
 
 ## WARUDO {#warudo}
 
+### WARUDO用にビルドしたキャラクターがマゼンタ、または効果が出ません
+
+使っているパイプライン(通常版WARUDOはBRP、WARUDO ProはURP)とインストールしたパッケージが合っているか、MingToonを更新した後にキャラクターを作り直したかを確認してください。古いバージョンで作ったキャラクターを同じWARUDOの起動中にすでに読み込んでいた場合は、WARUDOを一度再起動します。→ [WARUDOキャラクターの作り方](/platforms/warudo-build-guide#troubleshooting)
+
 ### WARUDO でデプスエフェクトが全部出ません
 
 Depth Bridge がインストールされていません。Playground のパスと `.cs` 拡張子、`installed` ログを確認してください。 → [WARUDO Depth Bridge](/platforms/warudo#warudo-depth-bridge)

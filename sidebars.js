@@ -60,6 +60,7 @@ const sidebars = {
         'platforms/vrchat',
         'platforms/compatibility',
         'platforms/warudo',
+        'platforms/warudo-build-guide',
       ],
     },
     {
@@ -101,6 +102,7 @@ const sidebars = {
       },
       // Preview pages remain direct-link archives, not user-facing entries.
       items: [
+        'changelog/v0.1.16-hotfix.10',
         'changelog/v0.1.16-hotfix.9',
         'changelog/v0.1.16-hotfix.7',
         'changelog/v0.1.16-hotfix.3',
