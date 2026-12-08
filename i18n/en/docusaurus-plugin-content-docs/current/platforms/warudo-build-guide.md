@@ -55,10 +55,9 @@ Install and update MingToon **only through Atelier Manager.**
 
 ### 1-3. Settings to check once before building {#requirements-settings}
 
-1. **Mod Tool security setting:** Open `Warudo > Mod Settings` and turn on `Allow Scripts In Mods` under Security.
+1. **Mod Tool security setting:** Usually there is nothing to do. The WARUDO Mod SDK comes with scripts in mods allowed (`Allow Scripts In Mods` is on). This setting is not shown in the `Warudo > Mod Settings` window. If a build stops with the message "The WARUDO Mod Tool blocks scripts in mods", install the Mod SDK again as in the install guide and build again.
 2. **Build target:** In `File > Build Settings`, select `PC, Mac & Linux Standalone`, set Target Platform to `Windows` and Architecture to `Intel 64-bit`, then press `Switch Platform`. (If the target is different, Method 1 shows a notice and stops before it writes anything. You can also change it with `Switch now` in the notice.)
 
-TODO-LEAD: Check the name and location of the Security item in the Mod Settings window on screen, then finalize sentence 1 above.
 
 ---
 
@@ -155,9 +154,8 @@ TODO-LEAD: When it is decided whether MingToon depth effects work on a mod made 
 
 1. Check that `<Mod name>.warudo` is in the `Characters` folder of Steam WARUDO. (Default output for Methods 1 and 2.)
 2. If a `<Mod name>.srlock` file is next to it, **keep them together.** When you move or copy the file, move both.
-3. Start WARUDO, add a Character asset to the scene, and select the mod you just made. For detailed steps, follow the [WARUDO official guide](https://docs.warudo.app/).
+3. Start WARUDO, press `Add asset`, and add a `Character`. On the added character, open the list where you choose the character source and select the mod you just made. For detailed steps, follow the [WARUDO official guide](https://docs.warudo.app/).
 
-TODO-LEAD: Based on the Korean UI screen, check the labels on the WARUDO screen (adding an asset, selecting a character) in WARUDO, and make step 3 specific.
 
 ## 6. Check that it worked {#verify}
 
@@ -194,10 +192,9 @@ TODO-LEAD: Add the conditions under which depth shadows and depth rim are visibl
 | The message says the `Managed` folder for WARUDO is missing | If you moved WARUDO to another Steam library, check that the actual installation with the `Managed` folder is detected. If an empty folder is left in the default Steam folder, a warning appears in the Console. |
 | The character looks magenta (pink), or it says a shader is missing | Check that the package matches your pipeline. A URP project must have the URP add-on in the same version as the base package. → [Troubleshooting: Magenta](/troubleshooting) |
 | The build finished, but the depth effect or shadow effect is missing | After a MingToon update, build the character again and restart WARUDO once. For the conditions of each effect, see [Depth effects](/guides/depth-effects). |
-| A notice about the protection file (`.srlock`) appears | Keep the `.srlock` file next to the `.warudo` file. Move them together. |
+| A notice about the protection file (`.srlock`) appears | If the Console shows `[Atelier] Protected file written: …` followed by `Upload only this .srlock as the product file, never the plain .warudo.`, protection is on for that mod in Atelier Manager. That sentence tells you which file to upload when you sell. For use on your own PC, keep the `.srlock` file next to the `.warudo` file and move them together. |
 | MingToon does not update | Do not change the files while the Unity Editor is open. Update only with `Update` in Atelier Manager. During the update, the manager reopens the project once. |
 
-TODO-LEAD: Once you have checked the exact sentence that Atelier Manager shows for the protection file notice, replace the notice text with that sentence. For now, the description in the table only states the code fact that the build tool places a `.srlock` next to the mod.
 
 ## Next
 

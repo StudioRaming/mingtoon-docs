@@ -56,10 +56,9 @@ MingToon은 **Atelier Manager로만** 설치하고 업데이트합니다.
 
 ### 1-3. 빌드 전에 한 번 맞춰 둘 것 {#requirements-settings}
 
-1. **Mod Tool 보안 설정:** `Warudo > Mod Settings`를 열고 Security의 `Allow Scripts In Mods`를 켭니다.
+1. **Mod Tool 보안 설정:** 보통 할 일이 없습니다. WARUDO Mod SDK는 모드 안의 스크립트를 허용하는 상태(`Allow Scripts In Mods` 켜짐)로 들어옵니다. 이 설정은 `Warudo > Mod Settings` 창에 나오지 않습니다. 빌드가 "WARUDO Mod Tool 설정에서 모드 안의 스크립트가 막혀 있어요"라는 안내를 띄우며 멈추면, Mod SDK를 설치 안내대로 다시 넣은 뒤 빌드하세요.
 2. **빌드 타깃:** `File > Build Settings`에서 `PC, Mac & Linux Standalone`을 고르고 Target Platform은 `Windows`, Architecture는 `Intel 64-bit`로 한 뒤 `Switch Platform`을 누릅니다. (방법 1은 다른 타깃이면 안내를 띄우고 아무것도 쓰기 전에 멈춥니다. 안내의 `지금 전환`으로 바꿀 수도 있습니다.)
 
-TODO-LEAD: Mod Settings 창의 Security 항목 이름과 위치를 화면에서 확인한 뒤 위 1번 문장을 확정합니다.
 
 ---
 
@@ -156,9 +155,8 @@ TODO-LEAD: 이 방법으로 만든 모드에서 MingToon 깊이 효과가 되는
 
 1. 만들어진 `<모드 이름>.warudo`가 Steam WARUDO의 `Characters` 폴더에 있는지 봅니다. (방법 1과 2의 기본 출력)
 2. 옆에 `<모드 이름>.srlock` 파일이 있으면 **같이 두세요.** 파일을 옮기거나 복사할 때 둘을 함께 옮깁니다.
-3. WARUDO를 실행하고 씬에 Character 에셋을 추가해 방금 만든 모드를 고릅니다. 자세한 조작은 [WARUDO 공식 안내](https://docs.warudo.app/)를 따릅니다.
+3. WARUDO를 실행하고 `에셋 추가`를 눌러 `캐릭터`를 추가합니다. 추가한 캐릭터에서 캐릭터 소스를 고르는 목록을 열어 방금 만든 모드를 고릅니다. 한국어 화면 기준 이름이며, 자세한 조작은 [WARUDO 공식 안내](https://docs.warudo.app/)를 따릅니다.
 
-TODO-LEAD: WARUDO 쪽 화면(에셋 추가, 캐릭터 선택)의 라벨을 WARUDO에서 확인해 3번을 한국어 화면 기준으로 구체적으로 씁니다.
 
 ## 6. 잘 됐는지 확인 {#verify}
 
@@ -195,10 +193,9 @@ TODO-LEAD: 깊이 그림자·깊이 림이 WARUDO URP에서 보이는 조건은 
 | `WARUDO Managed 폴더가 없어요` | WARUDO를 다른 Steam 라이브러리로 옮겼다면 `Managed` 폴더가 있는 실제 설치가 잡히는지 확인하세요. 기본 Steam 폴더에 빈 폴더가 남아 있으면 Console에 경고가 뜹니다. |
 | 마젠타(분홍)로 보이거나 셰이더가 없다고 나와요 | 파이프라인에 맞는 패키지인지 보세요. URP 프로젝트에는 URP 애드온이 기본 패키지와 같은 버전으로 들어 있어야 합니다. → [문제 해결: 마젠타](/troubleshooting) |
 | 빌드는 됐는데 깊이 효과·그림자 효과가 없어요 | MingToon 업데이트 뒤에는 캐릭터를 다시 빌드하고, WARUDO를 한 번 다시 시작하세요. 효과별 조건은 [깊이 효과](/guides/depth-effects)를 보세요. |
-| 보호 파일(`.srlock`) 관련 안내가 나와요 | `.warudo` 파일 옆의 `.srlock` 파일을 함께 두세요. 옮길 때 같이 옮깁니다. |
+| 보호 파일(`.srlock`) 관련 안내가 나와요 | Console에 `[Atelier] 보호 파일을 만들었습니다: …` 다음 줄로 `판매 파일로는 이 .srlock 만 올리세요. 원본 .warudo 는 올리지 마세요.`가 뜨면 Atelier Manager의 보호가 켜진 모드입니다. 이 문장은 판매할 때 올릴 파일을 알려 주는 안내입니다. 내 PC에서 쓸 때는 `.warudo` 파일 옆의 `.srlock` 파일을 함께 두고, 옮길 때 같이 옮깁니다. |
 | MingToon 업데이트가 안 돼요 | Unity 에디터를 열어 둔 채 파일을 바꾸지 말고, Atelier Manager의 `Update`로만 올립니다. 업데이트 중 매니저가 프로젝트를 한 번 다시 엽니다. |
 
-TODO-LEAD: 보호 파일 안내 문구는 Atelier Manager가 실제로 띄우는 문장을 확인한 뒤 그 문장으로 바꿉니다. 지금 표의 설명은 빌드 도구가 모드 옆에 `.srlock`을 둔다는 코드 사실만 씁니다.
 
 ## 다음
 
