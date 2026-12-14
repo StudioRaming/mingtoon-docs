@@ -56,10 +56,9 @@ MingToonは**Atelier Managerのみで**インストールおよびアップデ�
 
 ### 1-3. ビルド前に一度設定しておくこと {#requirements-settings}
 
-1. **Mod Toolのセキュリティ設定:** `Warudo > Mod Settings`を開き、Securityの`Allow Scripts In Mods`をオンにします。
+1. **Mod Toolのセキュリティ設定:** 通常は何もする必要はありません。WARUDO Mod SDKは、モッド内のスクリプトを許可する状態（`Allow Scripts In Mods`がオン）で入っています。この設定は`Warudo > Mod Settings`ウィンドウには表示されません。ビルドが「WARUDO Mod Tool の設定でモード内のスクリプトがブロックされています」という案内を出して止まった場合は、Mod SDKをインストール案内どおりに入れ直してから、もう一度ビルドしてください。
 2. **ビルドターゲット:** `File > Build Settings`で`PC, Mac & Linux Standalone`を選び、Target Platformを`Windows`、Architectureを`Intel 64-bit`にしてから`Switch Platform`を押します。（方法 1は、別のターゲットの場合は案内を表示し、何も書き込む前に停止します。案内の`今すぐ切り替え`で変更することもできます。）
 
-TODO-LEAD: Mod SettingsウィンドウのSecurity項目の名称と位置を画面で確認してから、上の1番の文を確定します。
 
 ---
 
@@ -111,12 +110,16 @@ WARUDO Mod Mateは、StudioRamingが配布している無料の補助ツール�
 1. Mod Mateのパッケージをインポートします。（`Assets > Import Package > Custom Package...`）
 2. 先に、以下の[方法 3の手順1（Setup Character）](#route-sdk)でキャラクターをWARUDO用に準備します。Mod Mateはキャラクターのリギングを作成しません。
 3. Hierarchyでキャラクターを右クリックし、`WARUDO Mod Mate > Character`を選びます。
-4. 開いたウィンドウで名前と出力フォルダーを確認してビルドします。既定の出力フォルダーはインストールされたWARUDOの`Characters`フォルダーなので、別の場所に出力する場合は出力フォルダーを変更してください。
+4. `Warudo ビルド · キャラクター (Character)`ウィンドウが開きます。`MOD名`を確認します。既定はオブジェクト名です。名前を加工したい場合は、`名前の前にシーン名を付ける`、`名前の後ろに今日の日付を付ける`、`同名があれば番号を付ける (_2, _3…)`のいずれかをオンにします。
+5. ウィンドウ下部の行に出力フォルダー、バージョン、作者が表示されます。既定の出力フォルダーはインストールされたWARUDOの`Characters`フォルダーです。別の場所に出力する場合は`設定を開く`を押し、Mod Mateウィンドウのビルド設定で変更します。
+6. サムネイルが撮れなかったという案内が出たら、Sceneビューでキャラクターが見えていることを確認して`サムネイル撮り直し`を押します。準備ができたら`ビルド`を押します。中止する場合は`キャンセル`を押します。
+
+（Mod Mateウィンドウの表示言語は、右上のリストで切り替えられます。上の名前は日本語表示のものです。）
+
+![Mod MateのWarudo ビルド · キャラクターウィンドウ](/img/warudo-build/09-mod-mate-quick-build.png)
 
 ![Hierarchyの右クリックメニューのWARUDO Mod Mate > Character](/img/placeholder.png)
 <!-- CAPTURE: warudo-build/05-wmm-menu.png | Hierarchyの右クリックメニューのWARUDO Mod Mate > Character | 1200x700 -->
-
-TODO-LEAD: 手順2～4のウィンドウ名・ボタン名をMod Mateの画面で確認して確定します。現時点ではメニューの経路のみソースで確認しています。
 
 **自分で行うこと:** キャラクター設定（Setup Character）、MingToonスクリプトが組み込まれているかの確認（下記の[確認](#verify)）。 
 
@@ -125,12 +128,13 @@ TODO-LEAD: 手順2～4のウィンドウ名・ボタン名をMod Mateの画面�
 ### 4-1. キャラクター設定
 
 1. `Warudo > Setup Character...`を開きます。
-2. キャラクターを指定して設定を完了します。
+2. Hierarchyでキャラクターのオブジェクトを選びます。選ぶまでは、ウィンドウに`Please select the character GameObject in scene.`と表示され、ボタンは押せません。
+3. 上部の`Active mod`が、これから作るMODの名前であることを確認します。その下の`Has animator`と`Normalized bones`には`True`または`False`が表示されます。
+4. `Setup selected GameObject as character mod`ボタンを押します。
 
-![Warudo > Setup Characterウィンドウ](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/06-setup-character.png | Warudo > Setup Characterウィンドウ | 1200x700 -->
+（このウィンドウは英語のみで表示されます。）
 
-TODO-LEAD: Setup Characterウィンドウの入力項目とボタン名を画面で確認し、2番を具体的に書きます。
+![Warudo > Setup Characterウィンドウ](/img/warudo-build/06-setup-character.png)
 
 ### 4-2. モッドの作成とビルド
 
@@ -151,9 +155,8 @@ TODO-LEAD: この方法で作成したモッドでMingToonの深度エフェク�
 
 1. 作成された`<モード名>.warudo`がSteam版WARUDOの`Characters`フォルダーにあるか確認します。（方法 1と2の既定の出力）
 2. 横に`<モード名>.srlock`ファイルがある場合は、**一緒に置いてください。** ファイルを移動またはコピーするときは、両方をまとめて移動します。
-3. WARUDOを起動し、シーンにCharacterアセットを追加して、作成したばかりのモッドを選びます。詳しい操作は[WARUDO公式案内](https://docs.warudo.app/)に従ってください。
+3. WARUDOを起動し、`アセットを追加する`を押して`キャラクター`を追加します。追加したキャラクターで、キャラクターソースを選ぶリストを開き、作成したばかりのモッドを選びます。日本語表示での名前です。詳しい操作は[WARUDO公式案内](https://docs.warudo.app/)に従ってください。
 
-TODO-LEAD: WARUDO側の画面（アセット追加、キャラクター選択）のラベルをWARUDOで確認し、3番を韓国語画面を基準に具体的に書きます。
 
 ## 6. 正しく動作しているかの確認 {#verify}
 
@@ -190,10 +193,9 @@ TODO-LEAD: 深度の影・深度リムがWARUDO URPで表示される条件は�
 | `WARUDO Managed フォルダーがありません` | WARUDOを別のSteamライブラリに移動した場合は、`Managed`フォルダーがある実際のインストール先が検出されているか確認してください。既定のSteamフォルダーに空のフォルダーが残っていると、Consoleに警告が表示されます。 |
 | マゼンタ（ピンク）で表示される、またはシェーダーがないと表示されます | パイプラインに合ったパッケージか確認してください。URPプロジェクトには、URPアドオンが基本パッケージと同じバージョンで入っている必要があります。→ [トラブルシューティング: マゼンタ](/troubleshooting) |
 | ビルドは完了しましたが、深度エフェクト・影エフェクトが表示されません | MingToonのアップデート後はキャラクターを再ビルドし、WARUDOを一度再起動してください。効果ごとの条件は[深度エフェクト](/guides/depth-effects)をご覧ください。 |
-| 保護ファイル（`.srlock`）に関する案内が表示されます | `.warudo`ファイルの横にある`.srlock`ファイルも一緒に置いてください。移動するときも一緒に移動します。 |
+| 保護ファイル（`.srlock`）に関する案内が表示されます | Consoleに`[Atelier] 保護ファイルを作成しました: …`に続けて`販売ファイルにはこの .srlock だけをアップロードし、元の .warudo はアップロードしないでください。`と表示された場合は、Atelier Managerでそのモッドの保護がオンになっています。この文は、販売するときにアップロードするファイルを知らせる案内です。自分のPCで使うときは、`.warudo`ファイルの横にある`.srlock`ファイルも一緒に置き、移動するときも一緒に移動します。 |
 | MingToonをアップデートできません | Unityエディターを開いたまま、ファイルを直接変更しないでください。Atelier Managerの`Update`でのみ更新します。更新中、マネージャーがプロジェクトを一度開き直します。 |
 
-TODO-LEAD: 保護ファイルの案内文は、Atelier Managerが実際に表示する文を確認してから、その文に置き換えます。現時点の表の説明は、ビルドツールがモッドの横に`.srlock`を置くというコード上の事実のみを記載しています。
 
 ## 次へ
 
