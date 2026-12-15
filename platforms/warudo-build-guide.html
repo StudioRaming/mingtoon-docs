@@ -1,0 +1,245 @@
+<!doctype html><html lang=ko-KR dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-platforms/warudo-build-guide" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>WARUDO 캐릭터 만들기 | MingToon Docs</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://studioraming.github.io/mingtoon-docs/platforms/warudo-build-guide /><meta data-rh=true property=og:locale content=ko_KR /><meta data-rh=true property=og:locale:alternate content=en_US /><meta data-rh=true property=og:locale:alternate content=ja_JP /><meta data-rh=true name=docusaurus_locale content=ko /><meta data-rh=true name=docsearch:language content=ko /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="WARUDO 캐릭터 만들기 | MingToon Docs"/><meta data-rh=true name=description content="MingToon 캐릭터를 WARUDO에서 쓸 수 있는 .warudo 파일로 만드는 순서. 준비물, 세 가지 빌드 방법, 불러오기, 확인, 문제 해결."/><meta data-rh=true property=og:description content="MingToon 캐릭터를 WARUDO에서 쓸 수 있는 .warudo 파일로 만드는 순서. 준비물, 세 가지 빌드 방법, 불러오기, 확인, 문제 해결."/><link data-rh=true rel=icon href=/mingtoon-docs/img/favicon.svg /><link data-rh=true rel=canonical href=https://studioraming.github.io/mingtoon-docs/platforms/warudo-build-guide /><link data-rh=true rel=alternate href=https://studioraming.github.io/mingtoon-docs/platforms/warudo-build-guide hreflang=ko-KR /><link data-rh=true rel=alternate href=https://studioraming.github.io/mingtoon-docs/en/platforms/warudo-build-guide hreflang=en-US /><link data-rh=true rel=alternate href=https://studioraming.github.io/mingtoon-docs/ja/platforms/warudo-build-guide hreflang=ja-JP /><link data-rh=true rel=alternate href=https://studioraming.github.io/mingtoon-docs/platforms/warudo-build-guide hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://studioraming.github.io/mingtoon-docs/platforms/warudo-build-guide","name":"WARUDO 캐릭터 만들기","position":1}]}</script><link rel=stylesheet href=/mingtoon-docs/assets/css/styles.5043c8b0.css /><script src=/mingtoon-docs/assets/js/runtime~main.b92be436.js defer></script><script src=/mingtoon-docs/assets/js/main.e11fb2ea.js defer></script></head><body><svg style="display: none;"><defs>
+<symbol id=theme-svg-external-link viewBox="0 0 24 24"><path fill=currentColor d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme-5b9")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id=__docusaurus><div role=region aria-label="본문으로 건너뛰기"><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>본문으로 건너뛰기</a></div><nav aria-label=메인 class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label="사이드바 펼치거나 접기" aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/mingtoon-docs/><b class="navbar__title text--truncate">MingToon</b></a><a aria-current=page class="navbar__item navbar__link navbar__link--active" href=/mingtoon-docs/>문서</a><a href=https://studioraming.github.io/mingtoon-site/ target=_blank rel="noopener noreferrer" class="navbar__item navbar__link">공식 사이트<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><a href=https://atelier.io.kr/atelier/asset/raming/34 target=_blank rel="noopener noreferrer" class="navbar__item navbar__link">Atelier<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><a class="navbar__item navbar__link" href=/mingtoon-docs/changelog>패치노트</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class=navbar__link><svg viewBox="0 0 24 24" width=20 height=20 aria-hidden=true class=iconLanguage_nlXk><path fill=currentColor d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>한국어</a><ul class=dropdown__menu><li><a href=/mingtoon-docs/platforms/warudo-build-guide target=_self rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang=ko-KR>한국어</a><li><a href=/mingtoon-docs/en/platforms/warudo-build-guide target=_self rel="noopener noreferrer" class=dropdown__link lang=en-US>English</a><li><a href=/mingtoon-docs/ja/platforms/warudo-build-guide target=_self rel="noopener noreferrer" class=dropdown__link lang=ja-JP>日本語</a></ul></div><a class="navbar__item navbar__link navbar__version" aria-label="MingToon 0.1.17 patch notes" href=/mingtoon-docs/changelog/0.1.17>v0.1.17</a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="system mode" aria-label="어두운 모드와 밝은 모드 전환하기 (현재 system mode)"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div><div class=navbarSearchContainer_Bca1><div class="navbar__search searchBarContainer_NW3z" dir=ltr><svg aria-hidden=true class=searchIcon_T3tP focusable=false viewBox="0 0 16 16"><path fill=currentColor d="M6.02945 10.20327a4.17382 4.17382 0 1 1 4.17382-4.17382 4.15609 4.15609 0 0 1-4.17382 4.17382Zm9.69195 4.2199-4.8225-4.82338A5.88021 5.88021 0 0 0 12.058 6.02856 6.00467 6.00467 0 1 0 9.59979 10.8989l4.82338 4.82338a.89729.89729 0 0 0 1.29912 0 .89749.89749 0 0 0-.00087-1.29909Z"/></svg><input placeholder=검색 aria-label=Search class="navbar__search-input searchInput_YFbd" value="" /><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label="맨 위로 스크롤하기" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label="문서 사이드바" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/mingtoon-docs/><span class=linkLabel_WmDU>소개</span></a><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=true href=/mingtoon-docs/getting-started/installation><span class=categoryLinkLabel_W154>시작하기</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/getting-started/installation><span class=linkLabel_WmDU>설치</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/getting-started/first-material><span class=linkLabel_WmDU>Manager로 처음 시작하기</span></a></ul><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=true href=/mingtoon-docs/guides/inspector><span class=categoryLinkLabel_W154>룩 만들기</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/guides/inspector><span class=linkLabel_WmDU>인스펙터 사용법</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/guides/basics><span class=linkLabel_WmDU>기본 설정</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/guides/light-and-shadow><span class=linkLabel_WmDU>조명과 그림자</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/guides/shadow-pattern><span class=linkLabel_WmDU>그림자 패턴 (스크린톤)</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/guides/rim><span class=linkLabel_WmDU>림</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/guides/depth-effects><span class=linkLabel_WmDU>깊이 기반 효과</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/guides/detail-maps><span class=linkLabel_WmDU>디테일 맵</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/guides/fur><span class=linkLabel_WmDU>털 (퍼)</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/guides/character><span class=linkLabel_WmDU>캐릭터 표현</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/guides/outline><span class=linkLabel_WmDU>아웃라인</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/guides/mesh-bakes><span class=linkLabel_WmDU>메시 UV 베이크</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/guides/texture-modules><span class=linkLabel_WmDU>텍스처 슬롯 공통 UI</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/guides/bulk-editing><span class=linkLabel_WmDU>여러 재질 한 번에</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/guides/face-sdf><span class=linkLabel_WmDU>얼굴 SDF와 Face SDF Maker</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/guides/add-ons><span class=linkLabel_WmDU>별매 애드온과 연동</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/guides/mask-maker><span class=linkLabel_WmDU>Mask Maker 연동</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/guides/ming-light-controller><span class=linkLabel_WmDU>Ming Light Controller 사용하기</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/guides/tiled-materials><span class=linkLabel_WmDU>타일드 머티리얼 컴포저</span></a></ul><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=true href=/mingtoon-docs/workflow/setup-wizard><span class=categoryLinkLabel_W154>내보내기</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/workflow/setup-wizard><span class=linkLabel_WmDU>변환 마법사</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/workflow/character-manager><span class=linkLabel_WmDU>MingToon Manager</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/workflow/liltoon-conversion><span class=linkLabel_WmDU>lilToon 재질 변환</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/workflow/build-optimization><span class=linkLabel_WmDU>빌드 시 자동 최적화</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/workflow/bake-and-restore><span class=linkLabel_WmDU>수동 Bake와 복원</span></a></ul><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role=button aria-expanded=true href=/mingtoon-docs/platforms/vrchat><span class=categoryLinkLabel_W154>플랫폼</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/platforms/vrchat><span class=linkLabel_WmDU>VRChat</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/platforms/compatibility><span class=linkLabel_WmDU>지원 환경</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/mingtoon-docs/platforms/warudo><span class=linkLabel_WmDU>Warudo</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current=page tabindex=0 href=/mingtoon-docs/platforms/warudo-build-guide><span class=linkLabel_WmDU>WARUDO 캐릭터 만들기</span></a></ul><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/mingtoon-docs/reference/basics><span class=categoryLinkLabel_W154>항목 레퍼런스</span></a></div><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/mingtoon-docs/internals/shader-structure><span class=categoryLinkLabel_W154>내부 동작</span></a></div><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist" href=/mingtoon-docs/changelog><span class=categoryLinkLabel_W154>패치노트</span></a><button aria-label="사이드바 분류 '패치노트' 펼치기" aria-expanded=false type=button class="clean-btn menu__caret"></button></div><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/mingtoon-docs/troubleshooting><span class=linkLabel_WmDU>문제 해결</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/mingtoon-docs/limitations><span class=linkLabel_WmDU>현재 제한과 릴리스</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/mingtoon-docs/legal/beta-license><span class=linkLabel_WmDU>라이선스 (Early Access)</span></a></ul></nav></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_VOVn"><div class=docItemContainer_Djhp><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="탐색 경로"><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label=홈 class=breadcrumbs__link href=/mingtoon-docs/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><span class=breadcrumbs__link>플랫폼</span><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>WARUDO 캐릭터 만들기</span></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">이 페이지에서</button></div><div class="theme-doc-markdown markdown"><header><h1>WARUDO 캐릭터 만들기</h1></header>
+<blockquote>
+<p>이 페이지를 끝내면 MingToon 캐릭터가 들어 있는 <code>.warudo</code> 파일이 생기고, WARUDO에서 불러와 확인할 수 있습니다.
+처음이라면 <a href=#route-mingtoon class="">방법 1</a>부터 따라 하세요.</p>
+</blockquote>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=routes>만드는 방법 세 가지<a href=#routes class=hash-link aria-label="만드는 방법 세 가지에 대한 직접 링크" title="만드는 방법 세 가지에 대한 직접 링크" translate=no>​</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th><th>방법 1. MingToon <code>WARUDO로 빌드</code><th>방법 2. WARUDO Mod Mate<th>방법 3. WARUDO SDK만 쓰기<tbody><tr><td>한 줄 설명<td>MingToon에 들어 있는 전용 빌드 창<td>StudioRaming의 무료 모딩 도우미<td>WARUDO가 주는 기본 도구<tr><td>알아서 해 주는 것<td>모드 이름·아이콘·출력 폴더·버전 정하기, 필요한 MingToon 스크립트 담기, 빌드 뒤 설정 되돌리기, 저장하지 않은 씬 저장 확인<td>이름·폴더·빌드 이력 관리, 여러 개 연속 빌드<td>없음. 아래 단계를 직접 합니다<tr><td>직접 해야 하는 것<td>준비물 맞추기, 빌드 타깃 Windows 64-bit<td>준비물 맞추기, 캐릭터 설정(Setup Character)<td>준비물 맞추기, 캐릭터 설정, 모드 이름·아이콘<tr><td>이런 분께<td>처음 만드는 분, MingToon 캐릭터<td>이미 Mod Mate를 쓰는 분<td>WARUDO 공식 방식 그대로 쓰고 싶은 분</table>
+<p>MingToon 캐릭터라면 <strong>방법 1을 권합니다.</strong></p>
+<p>세 방법 모두 빌드 시 MingToon 런타임 스크립트와 깊이 효과 설정을 포함하므로 기본 WARUDO·WARUDO Pro에서 깊이 효과를 사용할 수 있습니다.</p>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=requirements>1. 준비물<a href=#requirements class=hash-link aria-label="1. 준비물에 대한 직접 링크" title="1. 준비물에 대한 직접 링크" translate=no>​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1-1-쓰는-warudo에-따라-정합니다>1-1. 쓰는 WARUDO에 따라 정합니다<a href=#1-1-쓰는-warudo에-따라-정합니다 class=hash-link aria-label="1-1. 쓰는 WARUDO에 따라 정합니다에 대한 직접 링크" title="1-1. 쓰는 WARUDO에 따라 정합니다에 대한 직접 링크" translate=no>​</a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>쓰는 WARUDO<th>Unity 렌더 파이프라인<th>MingToon 패키지<tbody><tr><td><strong>WARUDO Pro</strong><td><strong>URP</strong> (Universal Render Pipeline 12.x)<td>MingToon 기본 패키지 + <strong>MingToon URP 애드온</strong><tr><td><strong>기본 WARUDO</strong><td><strong>BRP</strong> (Built-in Render Pipeline)<td>MingToon 기본 패키지</table>
+<ul>
+<li class="">Unity는 <strong>2021.3.45f2</strong>, WARUDO Mod SDK는 <strong>0.14.3.10</strong>을 기준으로 합니다.</li>
+<li class="">URP 애드온은 기본 패키지와 <strong>같은 버전</strong>이어야 합니다. 다르면 Unity Console에 한 줄 안내가 나옵니다.</li>
+<li class="">URP 애드온은 상업 라이선스(Streaming/Creator)로 받을 수 있습니다. 어느 라이선스가 필요한지는 <a class="" href=/mingtoon-docs/legal/beta-license#which-license>라이선스 안내</a>를 보세요.</li>
+<li class="">VRChat 프로젝트와 한 프로젝트로 겸할 수 없습니다. WARUDO 전용 프로젝트를 따로 만드세요. → <a class="" href=/mingtoon-docs/getting-started/installation>설치</a></li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1-2-설치-순서>1-2. 설치 순서<a href=#1-2-설치-순서 class=hash-link aria-label="1-2. 설치 순서에 대한 직접 링크" title="1-2. 설치 순서에 대한 직접 링크" translate=no>​</a></h3>
+<p>MingToon은 <strong>Atelier Manager로만</strong> 설치하고 업데이트합니다.</p>
+<ol>
+<li class="">Unity Hub에서 Unity 2021.3.45f2로 WARUDO용 프로젝트를 새로 만듭니다.</li>
+<li class=""><a href=https://docs.warudo.app/docs/modding/sdk-installation target=_blank rel="noopener noreferrer" class="">WARUDO 공식 SDK 설치 안내</a>에 따라 WARUDO Mod SDK를 넣습니다.</li>
+<li class=""><a href=https://atelier.io.kr/atelier-manager target=_blank rel="noopener noreferrer" class="">Atelier Manager</a>로 MingToon 기본 패키지를 설치합니다. 컴파일이 끝나고 Console에 오류가 없는지 확인합니다.</li>
+<li class="">WARUDO Pro용(URP)이라면 같은 Atelier Manager에서 <strong>MingToon URP 애드온</strong>도 같은 버전으로 설치합니다.</li>
+<li class="">WARUDO가 Steam에 설치되어 있어야 합니다. 방법 1의 기본 출력 폴더가 Steam의 WARUDO 폴더입니다.</li>
+</ol>
+<p><img decoding=async loading=lazy alt="Atelier Manager 창에서 MingToon이 설치된 목록" src=/mingtoon-docs/assets/images/01-atelier-manager-2bfddd4953e0381778a99c4d59a84b09.png width=1200 height=700 class=img_ev3q /></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=requirements-settings>1-3. 빌드 전에 한 번 맞춰 둘 것<a href=#requirements-settings class=hash-link aria-label="1-3. 빌드 전에 한 번 맞춰 둘 것에 대한 직접 링크" title="1-3. 빌드 전에 한 번 맞춰 둘 것에 대한 직접 링크" translate=no>​</a></h3>
+<ol>
+<li class=""><strong>Mod Tool 보안 설정:</strong> 보통 할 일이 없습니다. WARUDO Mod SDK는 모드 안의 스크립트를 허용하는 상태(<code>Allow Scripts In Mods</code> 켜짐)로 들어옵니다. 이 설정은 <code>Warudo > Mod Settings</code> 창에 나오지 않습니다. 빌드가 "WARUDO Mod Tool 설정에서 모드 안의 스크립트가 막혀 있어요"라는 안내를 띄우며 멈추면, Mod SDK를 설치 안내대로 다시 넣은 뒤 빌드하세요.</li>
+<li class=""><strong>빌드 타깃:</strong> <code>File > Build Settings</code>에서 <code>PC, Mac & Linux Standalone</code>을 고르고 Target Platform은 <code>Windows</code>, Architecture는 <code>Intel 64-bit</code>로 한 뒤 <code>Switch Platform</code>을 누릅니다. (방법 1은 다른 타깃이면 안내를 띄우고 아무것도 쓰기 전에 멈춥니다. 안내의 <code>지금 전환</code>으로 바꿀 수도 있습니다.)</li>
+</ol>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=route-mingtoon>2. 방법 1. MingToon <code>WARUDO로 빌드</code><a href=#route-mingtoon class=hash-link aria-label="route-mingtoon에 대한 직접 링크" title="route-mingtoon에 대한 직접 링크" translate=no>​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=2-1-빌드-창-열기>2-1. 빌드 창 열기<a href=#2-1-빌드-창-열기 class=hash-link aria-label="2-1. 빌드 창 열기에 대한 직접 링크" title="2-1. 빌드 창 열기에 대한 직접 링크" translate=no>​</a></h3>
+<p>캐릭터를 씬에 놓고 아래 둘 중 하나로 엽니다. MingToon이 들어간 오브젝트에서만 나타납니다.</p>
+<ul>
+<li class=""><strong>Hierarchy에서 캐릭터를 우클릭 > <code>MingToon > Build for WARUDO (Character)</code></strong></li>
+<li class="">또는 캐릭터의 <code>MingToon Manager</code> 인스펙터에서 <code>시작</code> 항목의 <code>WARUDO로 빌드</code>를 펼치고 <code>캐릭터로 빌드...</code>를 누릅니다.</li>
+</ul>
+<p><img decoding=async loading=lazy alt="Hierarchy 우클릭 메뉴의 MingToon &amp;gt; Build for WARUDO (Character)" src=/mingtoon-docs/assets/images/02-menu-601bc3fc34dd0c524633ba84dc6027da.png width=1200 height=700 class=img_ev3q />
+<img decoding=async loading=lazy alt="MingToon Manager의 시작 항목, WARUDO로 빌드 섹션" src=/mingtoon-docs/assets/images/03-manager-section-27455cacc8c4619632d174932a669232.png width=1200 height=700 class=img_ev3q /></p>
+<p>메뉴가 보이지 않으면 <a href=#troubleshooting class="">문제 해결</a>을 보세요.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=2-2-빌드-창에서-정할-것>2-2. 빌드 창에서 정할 것<a href=#2-2-빌드-창에서-정할-것 class=hash-link aria-label="2-2. 빌드 창에서 정할 것에 대한 직접 링크" title="2-2. 빌드 창에서 정할 것에 대한 직접 링크" translate=no>​</a></h3>
+<p><img decoding=async loading=lazy alt="WARUDO로 빌드 창, 캐릭터 카드 한 장" src=/mingtoon-docs/assets/images/04-build-window-55e53ba616af6fc5840e97e4a816f45e.png width=576 height=499 class=img_ev3q /></p>
+<ol>
+<li class="">카드의 <code>종류</code>가 <code>캐릭터</code>인지 확인합니다. 소품이면 <code>캐릭터</code>로 바꿉니다.</li>
+<li class=""><code>모드 이름</code>을 확인합니다. 기본은 오브젝트 이름입니다.</li>
+<li class="">아이콘은 Scene 뷰에서 캐릭터를 보이게 한 뒤 <code>아이콘 다시 찍기</code>를 누르면 그 구도로 다시 찍습니다. 안 눌러도 정면 구도로 자동으로 찍힙니다.</li>
+<li class="">창 아래쪽에서 <code>출력 폴더</code>(<code>선택...</code>으로 바꿈, <code>기본값</code>은 WARUDO 설치 폴더로 되돌림), <code>버전</code>, <code>제작자</code>를 정합니다. 비워 두면 WARUDO Mod Tool 설정의 값을 씁니다.</li>
+<li class="">같은 이름의 모드가 이미 있으면 <code>같은 이름이 있으면 번호 붙이기 (_2, _3)</code>를 켜서 이름 뒤에 번호를 붙이거나, 끈 채로 <code>덮어쓰기</code>를 눌러 덮어씁니다.</li>
+<li class=""><code>빌드</code>를 누릅니다. 저장하지 않은 씬이나 에셋이 있으면 <code>저장하고 빌드</code> 창이 먼저 뜹니다.</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=2-3-직접-안-해도-되는-것>2-3. 직접 안 해도 되는 것<a href=#2-3-직접-안-해도-되는-것 class=hash-link aria-label="2-3. 직접 안 해도 되는 것에 대한 직접 링크" title="2-3. 직접 안 해도 되는 것에 대한 직접 링크" translate=no>​</a></h3>
+<ul>
+<li class="">캐릭터에 필요한 MingToon 스크립트가 모드에 자동으로 들어갑니다.</li>
+<li class="">씬과 머티리얼은 바뀌지 않습니다. 빌드가 끝나면 Mod Tool의 설정도 원래대로 돌아갑니다.</li>
+<li class="">의상이 자기 뼈대(아마튜어)를 가진 캐릭터도 빌드용 복사본에서 같은 이름의 몸 뼈에 맞춰 휴머노이드로 불러와집니다. (0.1.16-hotfix.10부터)</li>
+<li class="">Atelier Manager의 보호 파일(<code>.srlock</code>)이 만들어지면 모드 파일 바로 옆으로 옮겨 줍니다.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=2-4-끝났는지-보는-법>2-4. 끝났는지 보는 법<a href=#2-4-끝났는지-보는-법 class=hash-link aria-label="2-4. 끝났는지 보는 법에 대한 직접 링크" title="2-4. 끝났는지 보는 법에 대한 직접 링크" translate=no>​</a></h3>
+<ul>
+<li class="">오류 없이 끝나면 <code>출력 폴더</code>에 <code>&lt;모드 이름>.warudo</code> 파일이 생깁니다. 기본 출력 폴더는 Steam WARUDO의 <code>Characters</code> 폴더입니다.</li>
+<li class="">Console에 <code>[MingToon]</code> 오류가 없는지 확인합니다. 로그 읽는 법은 <a class="" href=/mingtoon-docs/platforms/warudo#warudo-mod-build>WARUDO 모드 빌드</a>에 있습니다.</li>
+</ul>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=route-mod-mate>3. 방법 2. WARUDO Mod Mate<a href=#route-mod-mate class=hash-link aria-label="3. 방법 2. WARUDO Mod Mate에 대한 직접 링크" title="3. 방법 2. WARUDO Mod Mate에 대한 직접 링크" translate=no>​</a></h2>
+<p>WARUDO Mod Mate는 StudioRaming이 배포하는 무료 도우미입니다. 받는 곳과 설치법은 <a href=https://github.com/StudioRaming/WARUDO-Mod-Mate target=_blank rel="noopener noreferrer" class="">WARUDO Mod Mate 안내</a>에 있습니다.</p>
+<ol>
+<li class="">Mod Mate 패키지를 임포트합니다. (<code>Assets > Import Package > Custom Package...</code>)</li>
+<li class="">먼저 아래 <a href=#route-sdk class="">방법 3의 1단계(Setup Character)</a>로 캐릭터를 WARUDO용으로 준비합니다. Mod Mate는 캐릭터 리깅을 만들어 주지 않습니다.</li>
+<li class="">Hierarchy에서 캐릭터를 우클릭하고 <code>WARUDO Mod Mate > Character</code>를 고릅니다.</li>
+<li class=""><code>Warudo 빌드 · 캐릭터 (Character)</code> 창이 열립니다. <code>모드 이름 (Mod name)</code>을 확인합니다. 기본은 오브젝트 이름입니다. 이름을 꾸미고 싶다면 <code>이름 앞에 씬 이름 붙이기</code>, <code>이름 뒤에 오늘 날짜 붙이기</code>, <code>같은 이름이 있으면 번호 붙이기 (_2, _3…)</code> 중에서 켭니다.</li>
+<li class="">창 아래쪽 줄에 출력 폴더, 버전, 제작자가 보입니다. 기본 출력 폴더가 설치된 WARUDO의 <code>Characters</code> 폴더이므로, 따로 두려면 <code>설정 열기</code>를 눌러 Mod Mate 창의 빌드 설정에서 바꿉니다.</li>
+<li class="">썸네일이 안 찍혔다는 안내가 보이면 Scene 뷰에서 캐릭터가 보이는지 확인하고 <code>썸네일 다시 찍기</code>를 누릅니다. 준비가 끝나면 <code>빌드</code>를 누릅니다. 그만두려면 <code>취소</code>를 누릅니다.</li>
+</ol>
+<p>(Mod Mate 창의 표시 언어는 창 오른쪽 위 목록에서 바꿀 수 있습니다. 위 이름은 한국어 표시 기준입니다.)</p>
+<p><img decoding=async loading=lazy alt="Mod Mate의 Warudo 빌드 · 캐릭터 창" src=/mingtoon-docs/assets/images/09-mod-mate-quick-build-ce4d85a97706de2b64d824170384dc91.png width=560 height=323 class=img_ev3q /></p>
+<p><img decoding=async loading=lazy alt="Hierarchy 우클릭 메뉴의 WARUDO Mod Mate &amp;gt; Character" src=/mingtoon-docs/assets/images/05-wmm-menu-40b357d6c82bb964f63bfdcbcebb5907.png width=1200 height=700 class=img_ev3q /></p>
+<p><strong>직접 해야 하는 것:</strong> 캐릭터 설정(Setup Character), MingToon 스크립트가 들어갔는지 확인(아래 <a href=#verify class="">확인</a>).</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=route-sdk>4. 방법 3. WARUDO SDK만 쓰기<a href=#route-sdk class=hash-link aria-label="4. 방법 3. WARUDO SDK만 쓰기에 대한 직접 링크" title="4. 방법 3. WARUDO SDK만 쓰기에 대한 직접 링크" translate=no>​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=4-1-캐릭터-설정>4-1. 캐릭터 설정<a href=#4-1-캐릭터-설정 class=hash-link aria-label="4-1. 캐릭터 설정에 대한 직접 링크" title="4-1. 캐릭터 설정에 대한 직접 링크" translate=no>​</a></h3>
+<ol>
+<li class=""><code>Warudo > Setup Character...</code>를 엽니다.</li>
+<li class="">Hierarchy에서 캐릭터 오브젝트를 고릅니다. 고르기 전에는 창에 <code>Please select the character GameObject in scene.</code>이 보이고 버튼이 눌리지 않습니다.</li>
+<li class="">창 위쪽의 <code>Active mod</code>가 지금 만들려는 모드 이름인지 확인합니다. 아래에 <code>Has animator</code>와 <code>Normalized bones</code>가 <code>True</code> 또는 <code>False</code>로 보입니다.</li>
+<li class=""><code>Setup selected GameObject as character mod</code> 버튼을 누릅니다.</li>
+</ol>
+<p>(이 창은 영어로만 표시됩니다.)</p>
+<p><img decoding=async loading=lazy alt="Warudo &amp;gt; Setup Character 창" src=/mingtoon-docs/assets/images/06-setup-character-151ceeb482540fbeb656ee4e669521bf.png width=321 height=567 class=img_ev3q /></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=4-2-모드-만들기와-빌드>4-2. 모드 만들기와 빌드<a href=#4-2-모드-만들기와-빌드 class=hash-link aria-label="4-2. 모드 만들기와 빌드에 대한 직접 링크" title="4-2. 모드 만들기와 빌드에 대한 직접 링크" translate=no>​</a></h3>
+<ol>
+<li class="">모드를 새로 만들려면 <code>Warudo > New Mod</code>로 만들고, 이미 있으면 <code>Warudo > Switch Active Mod...</code>로 고릅니다.</li>
+<li class="">캐릭터 프리팹이 활성 모드 폴더에 있는지 확인합니다.</li>
+<li class=""><code>Warudo > Build Mod</code>(단축키 <code>Ctrl+Shift+B</code>)를 실행합니다.</li>
+</ol>
+<p><img decoding=async loading=lazy alt="Warudo 메뉴: New Mod, Switch Active Mod, Setup Character, Mod Settings, Build Mod" src=/mingtoon-docs/assets/images/07-warudo-menu-d5eafedccc1b22006cf390cbe6daecc6.png width=1200 height=700 class=img_ev3q /></p>
+<p><strong>직접 해야 하는 것:</strong> 이름, 아이콘, 출력 위치, 버전을 직접 정합니다. 빌드가 끝나면 만들어진 <code>.warudo</code> 파일을 WARUDO의 <code>Characters</code> 폴더에 직접 복사합니다.</p>
+<p>MingToon은 <code>Warudo > Build Mod</code> 실행 시 캐릭터에 필요한 MingToon 런타임 어셈블리(<code>MingToonManager</code>, <code>MingToonWarudoCloseFitHost</code> 등)를 백그라운드 컴파일 후 UMod 훅으로 함께 실어 주므로, 이 방법으로 만든 모드에서도 깊이 효과가 동작합니다. 에디터를 연 직후 백그라운드 컴파일(약 30초)이 끝나기 전에 빌드를 누르면 준비 중 안내와 함께 멈추니 잠시 뒤 다시 눌러 주세요.</p>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=load>5. 만든 파일 위치와 WARUDO에서 불러오기<a href=#load class=hash-link aria-label="5. 만든 파일 위치와 WARUDO에서 불러오기에 대한 직접 링크" title="5. 만든 파일 위치와 WARUDO에서 불러오기에 대한 직접 링크" translate=no>​</a></h2>
+<ol>
+<li class="">만들어진 <code>&lt;모드 이름>.warudo</code>가 Steam WARUDO의 <code>Characters</code> 폴더에 있는지 봅니다. (방법 1과 2의 기본 출력)</li>
+<li class="">옆에 <code>&lt;모드 이름>.srlock</code> 파일이 있으면 <strong>같이 두세요.</strong> 파일을 옮기거나 복사할 때 둘을 함께 옮깁니다.</li>
+<li class="">WARUDO를 실행하고 <code>에셋 추가</code>를 눌러 <code>캐릭터</code>를 추가합니다. 추가한 캐릭터에서 캐릭터 소스를 고르는 목록을 열어 방금 만든 모드를 고릅니다. 한국어 화면 기준 이름이며, 자세한 조작은 <a href=https://docs.warudo.app/ target=_blank rel="noopener noreferrer" class="">WARUDO 공식 안내</a>를 따릅니다.</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=verify>6. 잘 됐는지 확인<a href=#verify class=hash-link aria-label="6. 잘 됐는지 확인에 대한 직접 링크" title="6. 잘 됐는지 확인에 대한 직접 링크" translate=no>​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=6-1-처음-불러왔을-때>6-1. 처음 불러왔을 때<a href=#6-1-처음-불러왔을-때 class=hash-link aria-label="6-1. 처음 불러왔을 때에 대한 직접 링크" title="6-1. 처음 불러왔을 때에 대한 직접 링크" translate=no>​</a></h3>
+<ul>
+<li class="">캐릭터가 마젠타(분홍)나 투명이 아니라 MingToon 룩(음영 단계, 아웃라인)으로 보여야 합니다.</li>
+<li class="">캐릭터가 T포즈로 서 있지 않고 WARUDO의 휴머노이드로 움직여야 합니다.</li>
+</ul>
+<p><img decoding=async loading=lazy alt="WARUDO에서 불러온 MingToon 캐릭터" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABLAAAAK8CAIAAABwUdHZAAAR6UlEQVR42u3c/U/U9wHA8c/37vCKP0ifKA+KIuUEH6a2e2i0nURRhNY0s0u7/rBlyR5+2Jb9NSZkCb/sl2VNu824uFpURHFYq1VBqZQntbWoW5y1VgnI7m4/nGMOUDHRhofX6yfyvc99PncfLiHvfI5vdPXajQAAAMDcE7MFAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAADMRIl7PbB7T4vdAQAAmAW2NdROet0JIQAAwBwlCAEAAAQhAAAAc0liKoPu9X1TAAAApqep3BfGCSEAAMAcJQgBAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAEFoCwAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAACEJbAAAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIARgJtvR2PTAMR8dP/k4Fr36r2sdnV1+BQAIQgCYvo4dP/E4pn32mafXrlllewGY6RK2AIBH5WTH6a6u7hBFG15ZV/Rc4d79rcPDw7F4/LX6LfPn5+9obEpVVjxXWLhieVVLa9utoaFMOlOzYX1JcdHw8Mi4KyGEHY1Na9d8a3Dw8sjIyPp130tVVtw9f/mSshDC4fajg4OXh4eHX17/Uqqy4tatoQ/2HhgdHc3Ly6uv29Rxuuv27dH3/vLXN994PfcKdzQ2rV618tKVK1GIGrbWJpPJqaw7NDTUvK91eGTkyYKCsTe7o7Hpt7/+5f3HFyxYcP78Z7/51c99NgAQhADMckePfvyLn/3k5s2bR4+d6P60p2pZZXVVquuT7vYPj22prUmn09VVqfIli5v3tb74wuqS4qIbX3+9c9f7P/3xjw4dPjLuSgghnc7Mz89/+63tX3114533dqYqK+6ev3xJWTqdzg348svr7/55V6qy4mBb+/Lq1IrlVWe7ew62tb/WsOXkqc6xGgwhpNPpoqLCmg3rz3b3tB5qz89/YirrHmw7Ul2VWl69rH/g3Kc9fePe9f3H9/T2+2AAIAgBmP2WLl3y/gf7X1iz6tX6zb9r+n3d5o0hhJUrqlOVz4cQoii2ZHFZCOHChc+vX7+ee8ro6Gg2m514JYqibDa7amV1CKGgYMHIyO1x84cQstmQG/DUU0/mBlz8YrC+blMIoWpZZdvfP5zsNUapyorcgINtR+Kx2FTWvXhxcOuWjSGEiqXlsSgaN+PDjgcAQQjALNSwtfaLwUsnTnZ29/Rms9k7BRZFyeS8EEIsFkVRFELIZDM/3P56IhHPZrODly5HUTTxSgghHo8lk8n/TjJ+/vq62okDxha9lyiKYrE7/z+fiMfTmfRU1k1n0mPtN3GBhx0PANOHm8oA8GiMjNx+592dpSXFr9ZvPnf+s+Liov6B8yGEM11nD///Yd3C0pL+gXMhhPMXPv/o2IlJr+Ti7T7zTxwQQlhctqi3byCE0Ns3ULZo4Z0kuyvKMplM7rk9vf1lZQunsm4IobSkJPde+vrPhZCdGJkPNR4Apg8nhAA8GsnkvOcryv/wxz9ls9l1L313afni5n0HTnWcSSbn5b7hOWZjzSt797d2dHbFYrHcVysnXnng/JOOqfn++uZ9BzpPf5KXl6ivqw0hLFpYunPX3974wbY7f/YS8d6+geMfn0om522t25T+d/qB64YQNta8vKe55VTHmdLS4ng8/sCt+N/4kuK8RJ7PBgDTVnT12o1JH9i9p2Xs520NtXYKgFlg7Nagj9We5pbvfHtt4bPPXPnHPw8ean/7re12HoBv3lSazgkhADxiL65d3XKgLZGIp9OZzbU1NgSAaUsQAjCHfAPHgyGEoqJCp4IAzAhuKgMAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAACEJbAAAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAghAAAABBCAAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAAhCAAAABCEAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAABAENoCAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAAIIQAAAAQQgAAIAgBAAAQBACAAAgCAEAABCEAAAACEIAAAAEIQAAgCAEAABAEAIAACAIAQAAEIQAAAAIQgAAAAQhAAAAM1ZiKoN272mxUwAAALOME0IAAABBCAAAgCAEAABg1ouuXrthFwAAAOYgJ4QAAACCEAAAAEEIAACAIAQAAEAQAgAAIAgBAAAQhAAAAMxI/wFtYXSWIdozbgAAAABJRU5ErkJggg==" width=1200 height=700 class=img_ev3q /></p>
+<!-- -->
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=6-2-warudo-environment의-조명-설정>6-2. WARUDO Environment의 조명 설정<a href=#6-2-warudo-environment의-조명-설정 class=hash-link aria-label="6-2. WARUDO Environment의 조명 설정에 대한 직접 링크" title="6-2. WARUDO Environment의 조명 설정에 대한 직접 링크" translate=no>​</a></h3>
+<p>WARUDO의 Environment(환경)에 있는 조명 관련 설정이 MingToon 캐릭터의 밝기와 그림자에 영향을 줍니다.</p>
+<ul>
+<li class=""><strong>캐릭터에 영향을 주는 라이트 (Lights Affect Character):</strong> 씬에서 가장 밝은 디렉셔널 라이트를 <strong>아니오(No)</strong> 로 꺼 두면 그 광원이 캐릭터 레이어를 비추지 않고, 대신 캐릭터를 비추는 다른 디렉셔널 라이트가 주광으로 승격됩니다.
+<ul>
+<li class="">캐릭터에 <strong>WARUDO Close Fit Host</strong>(<code>StudioRaming > MingToon > URP > Add WARUDO Close Fit Host to Selection</code>, URP 변환 시 자동 추가)가 있으면 승격된 디렉셔널 라이트 방향으로 전용 근접 그림자가 정상 생성됩니다.</li>
+<li class="">호스트가 없으면 URP가 해당 보조 디렉셔널 라이트의 그림자 맵을 그리지 않으므로 그 광원의 그림자가 캐릭터에 생기지 않습니다.</li>
+<li class="">모든 디렉셔널 라이트가 캐릭터를 비추지 않으면 근접 그림자 맵을 그리지 않고 기본 대체 광원 방향을 씁니다.</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=6-3-효과가-안-보일-때-확인할-것>6-3. 효과가 안 보일 때 확인할 것<a href=#6-3-효과가-안-보일-때-확인할-것 class=hash-link aria-label="6-3. 효과가 안 보일 때 확인할 것에 대한 직접 링크" title="6-3. 효과가 안 보일 때 확인할 것에 대한 직접 링크" translate=no>​</a></h3>
+<ol>
+<li class="">
+<p>빌드한 뒤에 MingToon을 업데이트했다면 캐릭터를 다시 빌드합니다.</p>
+</li>
+<li class="">
+<p>이전 버전으로 만든 MingToon 캐릭터를 같은 WARUDO 실행에서 이미 불러왔다면 WARUDO를 한 번 다시 시작합니다.</p>
+</li>
+<li class="">
+<p>쓰는 파이프라인과 패키지가 맞는지 <a href=#requirements class="">준비물</a> 표로 확인합니다.</p>
+</li>
+<li class="">
+<p><strong>WARUDO Pro (URP) 깊이 림라이트·깊이 그림자 조건:</strong> 머티리얼의 <strong>깊이 효과</strong>와 <strong>깊이 림라이트</strong> 또는 <strong>깊이 그림자</strong>가 켜져 있어야 하며, 캐릭터에 <strong>WARUDO Close Fit Host</strong>(<code>MingToonWarudoCloseFitHost</code>, URP 변환 시 자동 부착 또는 <code>StudioRaming > MingToon > URP > Add WARUDO Close Fit Host to Selection</code>으로 추가)가 있어 런타임에 <code>MingToonUrpDepthEffectsRendererFeature</code>가 <a class=ming-term href=/mingtoon-docs/guides/depth-effects#%ED%94%8C%EB%9E%AB%ED%8F%BC%EB%B3%84-%EA%B9%8A%EC%9D%B4-%ED%99%95%EB%B3%B4>카메라 깊이</a>를 요청하거나 WARUDO가 이미 카메라 깊이를 생성하고 있어야 합니다.</p>
+</li>
+<li class="">
+<p><strong>기본 WARUDO (BRP) 깊이 효과 조건:</strong> WARUDO 설치 폴더의 <code>Warudo_Data/StreamingAssets/Playground</code>에 <code>MingToonWarudoDepthBridge.cs</code>가 설치되어 있어야 합니다.</p>
+</li>
+</ol>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=troubleshooting>7. 문제 해결<a href=#troubleshooting class=hash-link aria-label="7. 문제 해결에 대한 직접 링크" title="7. 문제 해결에 대한 직접 링크" translate=no>​</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>증상<th>확인할 것<tbody><tr><td><code>WARUDO로 빌드</code> 메뉴가 안 보여요<td>MingToon이 들어간 씬 오브젝트를 골랐는지, 프로젝트에 WARUDO Mod Tool이 들어 있는지 확인하세요. Play 모드에서는 나타나지 않습니다.<tr><td>빌드가 "활성 빌드 타깃이 ..."라며 멈춰요<td><code>File > Build Settings</code>에서 Windows 64-bit로 <code>Switch Platform</code>을 한 뒤 다시 빌드하세요. 안내 창의 <code>지금 전환</code>으로도 됩니다.<tr><td><code>WARUDO Managed 폴더가 없어요</code><td>WARUDO를 다른 Steam 라이브러리로 옮겼다면 <code>Managed</code> 폴더가 있는 실제 설치가 잡히는지 확인하세요. 기본 Steam 폴더에 빈 폴더가 남아 있으면 Console에 경고가 뜹니다.<tr><td>마젠타(분홍)로 보이거나 셰이더가 없다고 나와요<td>파이프라인에 맞는 패키지인지 보세요. URP 프로젝트에는 URP 애드온이 기본 패키지와 같은 버전으로 들어 있어야 합니다. → <a class="" href=/mingtoon-docs/troubleshooting>문제 해결: 마젠타</a><tr><td>빌드는 됐는데 깊이 효과·그림자 효과가 없어요<td>MingToon 업데이트 뒤에는 캐릭터를 다시 빌드하고, WARUDO를 한 번 다시 시작하세요. 효과별 조건은 <a class="" href=/mingtoon-docs/guides/depth-effects>깊이 효과</a>를 보세요.<tr><td>보호 파일(<code>.srlock</code>) 관련 안내가 나와요<td>Console에 <code>[Atelier] 보호 파일을 만들었습니다: …</code> 다음 줄로 <code>판매 파일로는 이 .srlock 만 올리세요. 원본 .warudo 는 올리지 마세요.</code>가 뜨면 Atelier Manager의 보호가 켜진 모드입니다. 이 문장은 판매할 때 올릴 파일을 알려 주는 안내입니다. 내 PC에서 쓸 때는 <code>.warudo</code> 파일 옆의 <code>.srlock</code> 파일을 함께 두고, 옮길 때 같이 옮깁니다.<tr><td>MingToon 업데이트가 안 돼요<td>Unity 에디터를 열어 둔 채 파일을 바꾸지 말고, Atelier Manager의 <code>Update</code>로만 올립니다. 업데이트 중 매니저가 프로젝트를 한 번 다시 엽니다.</table>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=다음>다음<a href=#다음 class=hash-link aria-label="다음에 대한 직접 링크" title="다음에 대한 직접 링크" translate=no>​</a></h2>
+<p><a class="" href=/mingtoon-docs/platforms/warudo>Warudo 플랫폼 안내</a> · <a class="" href=/mingtoon-docs/guides/depth-effects>깊이 기반 효과</a> · <a class="" href=/mingtoon-docs/troubleshooting#warudo>문제 해결</a></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="문서 페이지"><a class="pagination-nav__link pagination-nav__link--prev" href=/mingtoon-docs/platforms/warudo><div class=pagination-nav__sublabel>이전</div><div class=pagination-nav__label>Warudo</div></a><a class="pagination-nav__link pagination-nav__link--next" href=/mingtoon-docs/reference/basics><div class=pagination-nav__sublabel>다음</div><div class=pagination-nav__label>기본 설정</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href=#routes class="table-of-contents__link toc-highlight">만드는 방법 세 가지</a><li><a href=#requirements class="table-of-contents__link toc-highlight">1. 준비물</a><ul><li><a href=#1-1-쓰는-warudo에-따라-정합니다 class="table-of-contents__link toc-highlight">1-1. 쓰는 WARUDO에 따라 정합니다</a><li><a href=#1-2-설치-순서 class="table-of-contents__link toc-highlight">1-2. 설치 순서</a><li><a href=#requirements-settings class="table-of-contents__link toc-highlight">1-3. 빌드 전에 한 번 맞춰 둘 것</a></ul><li><a href=#route-mingtoon class="table-of-contents__link toc-highlight">2. 방법 1. MingToon <code>WARUDO로 빌드</code></a><ul><li><a href=#2-1-빌드-창-열기 class="table-of-contents__link toc-highlight">2-1. 빌드 창 열기</a><li><a href=#2-2-빌드-창에서-정할-것 class="table-of-contents__link toc-highlight">2-2. 빌드 창에서 정할 것</a><li><a href=#2-3-직접-안-해도-되는-것 class="table-of-contents__link toc-highlight">2-3. 직접 안 해도 되는 것</a><li><a href=#2-4-끝났는지-보는-법 class="table-of-contents__link toc-highlight">2-4. 끝났는지 보는 법</a></ul><li><a href=#route-mod-mate class="table-of-contents__link toc-highlight">3. 방법 2. WARUDO Mod Mate</a><li><a href=#route-sdk class="table-of-contents__link toc-highlight">4. 방법 3. WARUDO SDK만 쓰기</a><ul><li><a href=#4-1-캐릭터-설정 class="table-of-contents__link toc-highlight">4-1. 캐릭터 설정</a><li><a href=#4-2-모드-만들기와-빌드 class="table-of-contents__link toc-highlight">4-2. 모드 만들기와 빌드</a></ul><li><a href=#load class="table-of-contents__link toc-highlight">5. 만든 파일 위치와 WARUDO에서 불러오기</a><li><a href=#verify class="table-of-contents__link toc-highlight">6. 잘 됐는지 확인</a><ul><li><a href=#6-1-처음-불러왔을-때 class="table-of-contents__link toc-highlight">6-1. 처음 불러왔을 때</a><li><a href=#6-2-warudo-environment의-조명-설정 class="table-of-contents__link toc-highlight">6-2. WARUDO Environment의 조명 설정</a><li><a href=#6-3-효과가-안-보일-때-확인할-것 class="table-of-contents__link toc-highlight">6-3. 효과가 안 보일 때 확인할 것</a></ul><li><a href=#troubleshooting class="table-of-contents__link toc-highlight">7. 문제 해결</a><li><a href=#다음 class="table-of-contents__link toc-highlight">다음</a></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class=footer__title>문서</div><ul class="footer__items clean-list"><li class=footer__item><a class=footer__link-item href=/mingtoon-docs/>소개</a><li class=footer__item><a class=footer__link-item href=/mingtoon-docs/getting-started/installation>설치</a><li class=footer__item><a class=footer__link-item href=/mingtoon-docs/platforms/compatibility>지원 환경</a></ul></div><div class="theme-layout-footer-column col footer__col"><div class=footer__title>지원</div><ul class="footer__items clean-list"><li class=footer__item><a class=footer__link-item href=/mingtoon-docs/legal/third-party-credits>서드파티 차용 및 라이선스</a><li class=footer__item><a href=mailto:studioraming@gmail.com target=_blank rel="noopener noreferrer" class=footer__link-item>기업 문의 · 이메일<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><li class=footer__item><a href=https://discord.gg/Zsj6pkWKKs target=_blank rel="noopener noreferrer" class=footer__link-item>버그 제보 채널 · Discord<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a></ul></div></div><div class="footer__bottom text--center"><div class=footer__copyright>© 2026 StudioRaming. MingToon 0.1.17.</div></div></div></footer></div></body>
