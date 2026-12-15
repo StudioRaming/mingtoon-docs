@@ -22,8 +22,7 @@ sidebar_position: 2
 
 You are fine when the **Make a MingToon copy** screen opens at the top of the Inspector. The step guide reads **Meshes · Look · Done**. If MLC is installed it reads **Meshes · Look · MLC · Done**.
 
-![The first screen of the setup wizard opened at the top of the Inspector](/img/placeholder.png)
-<!-- CAPTURE: getting-started/first-material-01-wizard-open.png | Hierarchy에서 아바타 루트를 우클릭해 Convert to MingToon...을 누른 뒤 Inspector 위쪽에 마법사 첫 화면과 단계 표시가 열린 상태 | 1200x700 -->
+![The first screen of the setup wizard opened at the top of the Inspector](/img/getting-started/first-material-01-wizard-open.png)
 
 :::note[Other ways to open it]
 The same wizard opens when you add MingToon Manager for the first time with `Add Component` in the Inspector.
@@ -43,8 +42,7 @@ The first card shows `Slots to convert: N · Keep: N`. If N is 0 the wrong targe
 If you are converting only hair and clothing, leave both cards empty.
 When empty, only the face flag the source material itself declares is read and everything else stays **Regular**. Faces are not guessed from names.
 
-![The Meshes step with the face mesh and body mesh cards filled in](/img/placeholder.png)
-<!-- CAPTURE: getting-started/first-material-02-meshes.png | 메쉬 단계에서 변환할 오브젝트 카드에 슬롯 수가 뜨고 얼굴 메쉬·몸 메쉬 카드가 채워진 상태 | 1200x700 -->
+![The Meshes step with the face mesh and body mesh cards filled in](/img/getting-started/first-material-02-meshes.png)
 
 ## 3. Pick a look
 
@@ -58,8 +56,7 @@ Basic Toon is the reference look with depth effects on. With **Lighter (Low)** o
 
 In the **Materials to convert** list you can change the role per slot. Touch it only when the face shares one mesh with the body.
 
-![The Look step showing the Look card and the Materials to convert list](/img/placeholder.png)
-<!-- CAPTURE: getting-started/first-material-03-look.png | 모양 단계에서 룩 카드(베이직툰 선택, 가볍게 Low 꺼짐, 색감 선택…)와 바뀔 머티리얼 목록이 보이는 상태 | 1200x700 -->
+![The Look step showing the Look card and the Materials to convert list](/img/getting-started/first-material-03-look.png)
 
 ## 4. Create the copy
 
@@ -88,8 +85,7 @@ The title of the done screen is **Your MingToon copy is ready**.
 
 The scene has not been saved. Save it after you check.
 
-![The done screen and the MingToon copy placed in the scene](/img/placeholder.png)
-<!-- CAPTURE: getting-started/first-material-04-done.png | 완료 화면(바뀐 슬롯 수, 프리팹 경로, Manager에서 꾸미기 버튼)과 Hierarchy에 복사본이 원본 옆에 놓이고 원본은 꺼진 상태 | 1200x700 -->
+![The done screen and the MingToon copy placed in the scene](/img/getting-started/first-material-04-done.png)
 
 ## 7. Fine-tune in Manager
 

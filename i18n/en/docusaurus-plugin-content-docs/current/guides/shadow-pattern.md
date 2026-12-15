@@ -15,8 +15,7 @@ It turns shadows into the dense dots of a printed comic.
 The deeper the shadow, the larger the dots.
 You can also use lines or crosshatching instead of dots.
 
-![A character with the shadow pattern off next to one with it on](/img/placeholder.png)
-<!-- CAPTURE: guides/shadow-pattern-01-on-off.png | 같은 캐릭터 상반신, 그림자 패턴 끈 상태(전) / 켠 상태(후) 2컷 | 1200x700 -->
+![A character with the shadow pattern off next to one with it on](/img/guides/shadow-pattern-01-on-off.png)
 
 ## When to use it
 
@@ -60,8 +59,7 @@ The default of 78 degrees avoids the grid for the same reason.
 In Mesh they subtract camera stability, and in Screen they add it.
 At 1 in Screen, the size you set up close is kept at a distance.
 
-![The same raised-arm pose in Mesh space and Screen space](/img/placeholder.png)
-<!-- CAPTURE: guides/shadow-pattern-02-mesh-vs-screen.png | 팔을 든 같은 포즈, 패턴 기준 Mesh(전) / Screen(후) 2컷 | 1200x700 -->
+![The same raised-arm pose in Mesh space and Screen space](/img/guides/shadow-pattern-02-mesh-vs-screen.png)
 
 ## Mesh space needs a rest pose anchor
 

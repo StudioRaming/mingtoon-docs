@@ -17,8 +17,7 @@ sidebar_position: 11
 マスクのチャンネル・反転・リマップ・境界とテクスチャの色補正は別の設定です。
 簡易では代表スロットを短い行で表示し、詳細ではカードとその詳細設定を編集します。
 
-![펼친 텍스처 슬롯 하나에 네 덩어리를 번호로 표시한 인스펙터](/img/placeholder.png)
-<!-- CAPTURE: guides/texture-modules-01-slot-anatomy.png | 노멀 레이어 슬롯 하나를 전부 펼친 인스펙터 + 맵 행/텍스처 세부 설정/UV·움직임/마스크 네 덩어리에 1~4 번호 콜아웃 | 1200x700 -->
+![펼친 텍스처 슬롯 하나에 네 덩어리를 번호로 표시한 인스펙터](/img/guides/texture-modules-01-slot-anatomy.png)
 
 ## マップ行
 

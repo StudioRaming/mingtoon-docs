@@ -50,8 +50,7 @@ AnimationClip은 자동으로 분석합니다. 따로 표시하지 않아도 됩
 
 Manager **꾸미기** 탭의 **경량 셰이더 베이크 (에디터 전용)** 섹션을 펼칩니다. 맨 위에 **이 아바타의 수동 베이크 최적화 방식** 이 있습니다. 업로드와 같은 결과를 미리 보려면 [빌드 시 자동 최적화](/workflow/build-optimization)의 **이 아바타의 빌드·업로드 최적화 방식** 과 같게 맞추세요. 이 선택은 수동 Bake에만 적용됩니다. 그다음 **하위 MingToon을 경량 셰이더로 베이크** 를 누릅니다.
 
-![MingToon Manager 꾸미기 탭에서 경량 셰이더 베이크 섹션과 베이크 버튼, 그 위의 경고 문구가 보이는 화면](/img/placeholder.png)
-<!-- CAPTURE: workflow/bake-and-restore-01-bake-button.png | MingToon Manager 「꾸미기」 탭에서 「경량 셰이더 베이크 (에디터 전용)」 섹션을 펼친 상태. 수동 베이크 최적화 방식 선택, 베이크 버튼과 바로 위 경고 블록이 보이게 | 1200x700 -->
+![MingToon Manager 꾸미기 탭에서 경량 셰이더 베이크 섹션과 베이크 버튼, 그 위의 경고 문구가 보이는 화면](/img/workflow/bake-and-restore-01-bake-button.png)
 
 - `Assets/StudioRaming/MingToonGenerated` 아래에 셰이더·재질·텍스처·Manifest가 생깁니다.
 - Renderer의 현재 슬롯이 baked 재질로 바뀝니다.

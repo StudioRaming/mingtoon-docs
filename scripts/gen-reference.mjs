@@ -103,6 +103,8 @@ function uiLabel(english) {
 
 // ------------------------------------------------------------- shader types
 const shaderProps = readShaderProperties(path.join(ROOT, 'Shaders/MingToonBRP.shader'));
+const furCardProps = readShaderProperties(path.join(ROOT, 'Shaders/MingToonFurCardsBRP.shader'));
+const furShellProps = readShaderProperties(path.join(ROOT, 'Shaders/MingToonFurBRPCutout.shader'));
 // Layered modules draw one row per layer from a base name plus a two-digit
 // suffix ("_MatcapRotation" + "01"), so the base name has no declaration of its
 // own. Layer 01 carries the type, range and default for the whole family.
@@ -725,12 +727,13 @@ function tableRows(key) {
 // -------------------------------------------------------------- page layout
 const PAGES = [
   { file: 'reference/basics.md', sections: ['surface', 'surface_rendering', 'surface_alpha', 'stencil', 'rendering', 'technical', 'all_effects', 'render_disable'] },
-  { file: 'reference/light-and-shadow.md', sections: ['master_adjust', 'lighting', 'form_shadow', 'cast_shadow', 'shadow_pattern'] },
+  { file: 'reference/light-and-shadow.md', sections: ['master_adjust', 'lighting', 'shadow_color_hub', 'form_shadow', 'cast_shadow', 'shadow_pattern'] },
   { file: 'reference/rim.md', sections: ['rim_shade', 'fresnel_rim', 'edge_rim', 'front_light', 'backlight', 'shadow_reflection'] },
   { file: 'reference/depth-effects.md', sections: ['depth', 'rim', 'depth_shadow', 'ssao', 'inner_outline', 'translucency'] },
   { file: 'reference/detail-maps.md', sections: ['stack', 'normal_layers', 'matcap_layers', 'pbr', 'reflection', 'toon_specular', 'emission', 'occlusion', 'glitter'] },
   { file: 'reference/character.md', sections: ['face', 'character_height'] },
   { file: 'reference/outline.md', sections: ['normal_outline'] },
+  { file: 'reference/fur.md', sections: ['fur'] },
 ];
 
 // Layered modules repeat one row set per layer. The table lists the set once.
@@ -881,6 +884,7 @@ function pageShell(abs) {
 const LEGACY_ANCHORS = {
   surface: '기본-표면', surface_rendering: '표면-렌더링', surface_alpha: '알파와-컷아웃', stencil: '스텐실-설정',
   master_adjust: '마스터-조정', lighting: '라이팅', form_shadow: '형태-그림자', cast_shadow: '그림자-투영',
+  shadow_color_hub: '그림자-컬러-종합',
   shadow_pattern: '그림자-패턴-스크린톤', rim_shade: '림-셰이드', fresnel_rim: '림-라이트',
   front_light: '프런트-라이트', edge_rim: '엣지-림', backlight: '백라이트', shadow_reflection: '그림자-내부-반사',
   depth: '깊이-효과-마스터', rim: '뎁스-림라이트', depth_shadow: '뎁스-그림자', ssao: 'ssao-화면-공간-차폐',
@@ -888,6 +892,7 @@ const LEGACY_ANCHORS = {
   normal_layers: '노말맵-최대-5장', matcap_layers: '매트캡-최대-5장', pbr: 'pbr-표면', reflection: '반사',
   toon_specular: '툰-스페큘러', emission: '이미션', occlusion: '오클루전', glitter: '글리터',
   face: '페이스헤어-셰이딩', character_height: '캐릭터-높이-그라데이션', normal_outline: '노멀-아웃라인',
+  fur: '털-퍼',
 };
 
 function sectionTitle(sec, lang) {
@@ -908,6 +913,92 @@ function rowCondition(gate, lang) {
       `Shown when ${catalogueLabel('prop.' + gate).en} is on.`,
       `${catalogueLabel('prop.' + gate).ja}をオンにすると表示されます。`) : null);
   return note ? `${{ ko: '표시 조건: ', en: 'Visibility: ', ja: '表示条件：' }[lang]}${pick(note, lang)}` : '';
+}
+
+
+function collectFurRows(secSource) {
+  const furFile = 'Editor/InspectorUx/MingToonShaderGUI.Fur.cs';
+  const furText = SRC.src(path.join(ROOT, furFile));
+  const lineOf = (needle) => {
+    const idx = furText.indexOf(needle);
+    return idx >= 0 ? `${furFile}:${furText.slice(0, idx).split('\n').length}` : secSource;
+  };
+  const enumType = (keys, defKey) => ({
+    kind: TYPE_WORDS.enum,
+    range: Object.fromEntries(LANGS.map((l) => [l, keys.map((k) => pick(catalogueLabel(k), l)).join(' / ')])),
+    def: catalogueLabel(defKey),
+  });
+  const cardLabel = triple('입체 털 (카드 코트)', '3D Card Coat Fur', '立体ファー（カードコート）');
+  const shellLabel = triple('쉘 털 (실시간 셰이더)', 'Shell Fur (Real-Time Shader)', 'シェルファー（リアルタイムシェーダー）');
+  const makeRow = (purposeKey, purposeLabel, prop, key, propsMap, typeOverride, needle) => ({
+    prop,
+    label: catalogueLabel(key),
+    tooltip: catalogueTooltip(key),
+    group: null,
+    purposeKey,
+    purposeLabel,
+    source: lineOf(needle || prop),
+    typeOverride: typeOverride || (propsMap && propsMap.has(prop) ? describeType(propsMap.get(prop)) : null),
+  });
+
+  const rows = [
+    // Card Coat (DrawFurBody)
+    makeRow('card_coat', cardLabel, '_FurBakeLength', 'fur.length', furCardProps, {
+      kind: TYPE_WORDS.float,
+      range: { ko: '룩 기본값 × 0.4 ~ 2.2 cm (고급 × 0.1 ~ 5)', en: '0.4× ~ 2.2× look default cm (Advanced 0.1× ~ 5×)', ja: 'ルック基準 × 0.4 ~ 2.2 cm (詳細 × 0.1 ~ 5)' },
+      def: { ko: '룩 기본값', en: 'Look default', ja: 'ルック既定値' },
+    }, 'case "fur_length"'),
+    makeRow('card_coat', cardLabel, '_FurBakeDensity', 'fur.density', furCardProps, {
+      kind: TYPE_WORDS.float,
+      range: { ko: '0.45 ~ 1.6 (고급 0.15 ~ 3)', en: '0.45 ~ 1.6 (Advanced 0.15 ~ 3)', ja: '0.45 ~ 1.6 (詳細 0.15 ~ 3)' },
+      def: '1',
+    }, 'case "fur_density"'),
+    makeRow('card_coat', cardLabel, '_FurBakeThick', 'fur.thickness', furCardProps, {
+      kind: TYPE_WORDS.float,
+      range: { ko: '0.7 ~ 1.6 (고급 0.4 ~ 2.5)', en: '0.7 ~ 1.6 (Advanced 0.4 ~ 2.5)', ja: '0.7 ~ 1.6 (詳細 0.4 ~ 2.5)' },
+      def: '1',
+    }, '_FurBakeThick'),
+    makeRow('card_coat', cardLabel, '_FurLengthMask', 'fur.length_mask', furCardProps, null, 'DrawFurLengthMaskRow'),
+    makeRow('card_coat', cardLabel, '_FurToonShapeA', 'fur.shape', furCardProps,
+      enumType(['fur.shape.round', 'fur.shape.spiky', 'fur.shape.flame', 'fur.shape.stubby', 'fur.shape.pompom'], 'fur.shape.round'), 'DrawFurShapeRow'),
+    makeRow('card_coat', cardLabel, '_FurToonShapeRatio', 'fur.shape_mix', furCardProps, null, '_FurToonShapeRatio'),
+    makeRow('card_coat', cardLabel, '_FurShadeFollow', 'fur.shade_follow', furCardProps, null, '_FurShadeFollow'),
+    makeRow('card_coat', cardLabel, '_FurAO', 'fur.root_dark', furCardProps, null, '_FurAO'),
+    makeRow('card_coat', cardLabel, '_FurVariation', 'fur.variation', furCardProps, null, '_FurVariation'),
+    makeRow('card_coat', cardLabel, '_FurGradientOn', 'fur.gradient', furCardProps, null, 'DrawFurGradientRows'),
+    makeRow('card_coat', cardLabel, '_FurGradStrength', 'fur.gradient_amount', furCardProps, null, '_FurGradStrength'),
+    makeRow('card_coat', cardLabel, '_FurRootDark', 'fur.root_level', furCardProps, null, '_FurRootDark'),
+    makeRow('card_coat', cardLabel, '_FurSheen', 'fur.sheen', furCardProps, null, '_FurSheen'),
+    makeRow('card_coat', cardLabel, '_FurTipDitherStrength', 'fur.soft_tip', furCardProps, null, 'DrawFurSoftTipRow'),
+    makeRow('card_coat', cardLabel, '_FurQuality', 'fur.quality', furCardProps,
+      enumType(['fur.quality.high', 'fur.quality.medium', 'fur.quality.low'], 'fur.quality.high'), 'DrawFurQualityRow'),
+
+    // Shell Fur (DrawShellFurBody)
+    makeRow('shell', shellLabel, '_FurVector.w', 'fur.shell.length', furShellProps, {
+      kind: TYPE_WORDS.float,
+      range: '0 ~ 30',
+      def: '1',
+    }, 'DrawShellLengthRow'),
+    makeRow('shell', shellLabel, '_FurLayerNum', 'fur.shell.layers', furShellProps,
+      enumType(['fur.shell.layers.1', 'fur.shell.layers.2', 'fur.shell.layers.3'], 'fur.shell.layers.2'), 'DrawShellLayerCountRow'),
+    makeRow('shell', shellLabel, '_FurAO', 'fur.root_dark', furShellProps, null, 'DrawShellFloatRow(editor, ps, "_FurAO"'),
+    makeRow('shell', shellLabel, '_FurGravity', 'fur.shell.gravity', furShellProps, null, '_FurGravity'),
+    makeRow('shell', shellLabel, '_FurRandomize', 'fur.shell.randomize', furShellProps, null, '_FurRandomize'),
+    makeRow('shell', shellLabel, '_FurCutoutLength', 'fur.shell.cutout_length', furShellProps, null, '_FurCutoutLength'),
+    makeRow('shell', shellLabel, '_FurLengthMask', 'fur.length_mask', furShellProps, null, 'DrawShellTextureRow(editor, ps, "_FurLengthMask"'),
+    makeRow('shell', shellLabel, '_FurMask', 'fur.shell.mask', furShellProps, null, '_FurMask'),
+    makeRow('shell', shellLabel, '_FurNoiseMask', 'fur.shell.noise_mask', furShellProps, null, '_FurNoiseMask'),
+    makeRow('shell', shellLabel, '_FurNoiseScale', 'fur.shell.noise_scale', furShellProps, null, '_FurNoiseScale'),
+    makeRow('shell', shellLabel, '_FurVector', 'fur.shell.direction', furShellProps, null, 'DrawShellDirectionRow'),
+    makeRow('shell', shellLabel, '_FurVectorTex', 'fur.shell.vector_map', furShellProps, null, '_FurVectorTex'),
+    makeRow('shell', shellLabel, '_FurVectorScale', 'fur.shell.vector_scale', furShellProps, null, '_FurVectorScale'),
+    makeRow('shell', shellLabel, '_FurVertexColorVector', 'fur.shell.vertex_dir', furShellProps, null, '_FurVertexColorVector'),
+    makeRow('shell', shellLabel, '_FurRootOffset', 'fur.shell.root_offset', furShellProps, null, '_FurRootOffset'),
+    makeRow('shell', shellLabel, '_FurShellCull', 'fur.shell.cull', furShellProps,
+      enumType(['fur.shell.cull.off', 'fur.shell.cull.front', 'fur.shell.cull.back'], 'fur.shell.cull.back'), 'DrawShellCullRow'),
+    makeRow('shell', shellLabel, '_FurAlphaToCoverage', 'fur.shell.a2c', furShellProps, null, '_FurAlphaToCoverage'),
+  ];
+  return rows.filter((r) => hasText(r.label));
 }
 
 function run() {
@@ -946,6 +1037,15 @@ function run() {
         if (!l) continue;
         seen.add(head);
         rows.push({ prop: head, label: l, tooltip: catalogueTooltip('prop.' + head), group: null, source: sec.source });
+      }
+      if (key === 'fur') {
+        for (const r of collectFurRows(sec.source)) {
+          rows.push(r);
+          report.sourceMap.push({ page: page.file, section: key, prop: r.prop,
+            label: r.label, rowId: null, gate: null, role: null, source: r.source });
+        }
+        sections.push({ key, label, simple: SIMPLE_NAMES.get(sec.master), rows, layered: null });
+        continue;
       }
       const drawRows = sectionRows(sec.callText).map((r) => ({ ...r, prop: canonicalProp(r.prop) }))
         .filter((r) => !PROPERTY_OWNERS.has(r.prop) || PROPERTY_OWNERS.get(r.prop) === key);
@@ -1065,15 +1165,17 @@ function run() {
       for (const id of shell.anchors) if (!emitted.has(id)) out.push(`<span id="${id}"></span>`, '');
       if (page.file === 'reference/detail-maps.md') {
         const file = path.join(ROOT, 'Editor/MingAuthoringMaskPacks.cs'), text = SRC.src(file);
-        const packs = callsIn(text).filter((c) => c.name === 'Pack' && /^_Ming/.test(firstLiteral(c.args[0]?.raw || '') || ''));
+        const packConsts = new Map([...text.matchAll(/const\s+string\s+(\w+)\s*=\s*"([^"]+)"/g)].map((m) => [m[1], m[2]]));
+        const resolvePackArg = (raw) => firstLiteral(raw) || packConsts.get((raw || '').trim()) || '';
+        const packs = callsIn(text).filter((c) => c.name === 'Pack' && /^_Ming/.test(resolvePackArg(c.args[0]?.raw || '')));
         out.push(`## ${pick(triple('마스크 팩', 'Mask Packs', 'マスクパック'), lang)} {#마스크-팩}`, '',
-          pick(triple('레이어·뎁스·림의 27개 마스크 슬롯은 최대 9개의 RGB 팩에 저장됩니다. A 채널은 사용하지 않습니다. 편집용 셰이더와 베이크된 셰이더가 같은 팩을 읽으며, 활성 입력이 없는 팩은 만들지 않습니다. 팩은 PNG로 저장하고 BC7·밉맵 설정으로 임포트합니다.',
-            'The 27 layer, depth and rim mask slots are stored in up to nine RGB packs, without an alpha channel. Editable and baked shaders read the same packs; packs with no active input are not generated. Packs are saved as PNG and imported as BC7 with mipmaps.',
-            'レイヤー・デプス・リムの27マスクスロットを最大9つのRGBパックに保存し、Aチャンネルは使いません。編集用とベイク済みシェーダーは同じパックを読み、有効な入力のないパックは生成しません。PNGで保存し、BC7・ミップマップ設定でインポートします。'), lang), '',
+          pick(triple('레이어·뎁스·림의 30개 마스크 슬롯은 최대 10개의 RGB 팩에 저장됩니다. A 채널은 사용하지 않습니다. 편집용 셰이더와 베이크된 셰이더가 같은 팩을 읽으며, 활성 입력이 없는 팩은 만들지 않습니다. 팩은 PNG로 저장하고 BC7·밉맵 설정으로 임포트합니다.',
+            'The 30 layer, depth and rim mask slots are stored in up to ten RGB packs, without an alpha channel. Editable and baked shaders read the same packs; packs with no active input are not generated. Packs are saved as PNG and imported as BC7 with mipmaps.',
+            'レイヤー・デプス・リムの30マスクスロットを最大10個のRGBパックに保存し、Aチャンネルは使いません。編集用とベイク済みシェーダーは同じパックを読み、有効な入力のないパックは生成しません。PNGで保存し、BC7・ミップマップ設定でインポートします。'), lang), '',
           `| ${{ ko: '팩', en: 'Pack', ja: 'パック' }[lang]} | R | G | B |`, '|---|---|---|---|');
-        for (const c of packs) out.push(`| ${c.args.map((a) => `\`${firstLiteral(a.raw)}\``).join(' | ')} |`);
+        for (const c of packs) out.push(`| ${c.args.map((a) => `\`${resolvePackArg(a.raw)}\``).join(' | ')} |`);
         out.push('');
-        report.maskPacks = packs.map((c) => ({ property: firstLiteral(c.args[0].raw), slots: c.args.slice(1).map((a) => firstLiteral(a.raw)), source: sourceLocation(file, text, c.at) }));
+        report.maskPacks = packs.map((c) => ({ property: resolvePackArg(c.args[0].raw), slots: c.args.slice(1).map((a) => resolvePackArg(a.raw)), source: sourceLocation(file, text, c.at) }));
       }
       out.push(shell.tail, '');
 

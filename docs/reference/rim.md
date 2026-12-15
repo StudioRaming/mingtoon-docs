@@ -20,15 +20,18 @@ sidebar_position: 3
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
 | **림 셰이드 사용** | `_RimShadeEnabled` | 켜기/끄기 | - | 꺼짐 | 실루엣 안쪽 음영 띠를 형태 그림자 마스크에 더합니다 |
-| **림 셰이드 색상** | `_RimShadeColor` | 색상 | - | 흰색 | 림 셰이드 영역에만 칠하는 색입니다 |
+| **림 셰이드 색상** | `_RimShadeColor` | 색상 | - | 0.8518, 0.8518, 0.9245, 1 | 림 셰이드 영역에만 칠하는 색입니다 |
 | **림 셰이드 합성 모드** | `_RimShadeColorBlendMode` | 선택 | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
-| **블렌드 불투명도** | `_RimShadeColorBlendOpacity` | 실수 | 0 ~ 1 | 0 | 림 셰이드 색을 얼마나 적용할지입니다 |
-| **밝기** | `_RimShadeColorBrightness` | 실수 | 0 ~ 1 | 0.8 | 림 셰이드 색의 밝기입니다 |
+| **블렌드 불투명도** | `_RimShadeColorBlendOpacity` | 실수 | 0 ~ 1 | 1 | 림 셰이드 색을 얼마나 적용할지입니다 |
+| **밝기** | `_RimShadeColorBrightness` | 실수 | 0 ~ 1 | 1 | 림 셰이드 색의 밝기입니다 |
+| **림 셰이드 겹침 심도 (0 = 통합 그림자와 한 색)** | `_RimShadeUnifiedOverlap` | 실수 | 0 ~ 1 | 0.5 | 통합 그림자 모드에서 림 셰이드가 기존 형태 그림자와 겹칠 때 같은 통합 색으로 합칠지(0), 더 진하게… |
 | **림 그림자 마스크 사용** | `_RimShadeMaskEnabled` | 켜기/끄기 | - | 꺼짐 | - |
 | **그림자 기여 강도** | `_RimShadeIntensity` | 실수 | 0 ~ 1 | 1 | 실루엣 안쪽 음영 띠의 세기입니다 |
 | **폭** | `_RimShadeWidth` | 실수 | 0 ~ 1 | 0.2 | 0이면 영역이 없고 1이면 전체 영역을 사용합니다 |
 | **반전** | `_RimShadeAreaInvert` | 켜기/끄기 | - | 꺼짐 | - |
 | **흐리게** | `_RimShadeSoftness` | 실수 | 0 ~ 1 | 0.4 | 0은 딱딱한 경계, 1은 선택한 폭 안의 부드러운 그라데이션입니다 |
+| **광원 방향 영향** | `_RimShadeLightDirectionInfluence` | 실수 | -1 ~ 1 | 0 | 0이면 실루엣 둘레에 균일하게 들어가고, 양수(+)는 광원 쪽, 음수(-)는 그림자/반대쪽 가장자리에 림… |
+| **시점 기준** | `_RimShadeViewStrength` | 실수 | 0 ~ 1 | 1 | 림 셰이드가 따라갈 기준 축입니다 |
 | **노멀맵 영향** | `_RimShadeNormalInfluence` | 실수 | 0 ~ 1 | 1 | 0 = 메쉬 노멀, 1 = 스택된 노멀맵 전체 적용 |
 
 ## 그림자 반사광 {#그림자-내부-반사}
@@ -41,7 +44,7 @@ sidebar_position: 3
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **그림자 반사광 색상** | `_ShadowReflectionColor` | 색상 | - | 1.5, 1.5, 1.5, 1 | HDR 그림자 반사광 색입니다 |
+| **그림자 반사광 색상** | `_ShadowReflectionColor` | 색상 | - | 1.498, 1.498, 1.498, 1 | HDR 그림자 반사광 색입니다 |
 | **그림자 반사광 합성 모드** | `_ShadowReflectionBlendMode` | 선택 | Normal / Multiply / Add / Screen / Color / Overlay | Add | Normal·Multiply·Add·Screen·Color·Overlay 중 그림자 내부 반사를 섞는… |
 | **블렌드 불투명도** | `_ShadowReflectionBlendOpacity` | 실수 | 0 ~ 1 | 1 | 그림자 내부반사 레이어가 결과에 섞이는 비율입니다 |
 | **색 순도** | `_ShadowReflectionColorPurity` | 실수 | 0 ~ 10 | 1 | 베이스 색과 그림자 내부 반사 틴트가 합쳐진 뒤의 색 순도입니다 |
@@ -74,7 +77,7 @@ sidebar_position: 3
 | **씬 조명 영향** | `_ShadowReflectionSceneLightInfluence` | 실수 | 0 ~ 1 | 1 | 0이면 씬 밝기와 무관한 반사, 1이면 씬 조명에 따라 함께 어두워지는 반사입니다 |
 | **환경광 색 영향** | `_ShadowReflectionAmbientInfluence` | 실수 | 0 ~ 1 | 1 | 0은 라이트 프로브와 환경 SH 색을 무시하고, 1은 환경 색을 그림자 내부 반사에 완전히 더합니다 |
 | **추가광원 영향** | `_ShadowReflectionAdditionalLightInfluence` | 실수 | 0 ~ 1 | 0.5 | 0은 점광원·스포트라이트의 영향을 무시하고, 1은 각 광원의 방향·색·그림자·감쇠를 반사에 완전히 적용합니다 |
-| **캐스트 섀도우 안 표시량** | `_ShadowReflectionCastShadowVisibility` | 실수 | 0 ~ 1 | 1 | 0 = 투영 그림자 안에서 내부 반사를 숨김, 1 = 그대로 표시(기본값) |
+| **캐스트 섀도우 안 표시량** | `_ShadowReflectionCastShadowVisibility` | 실수 | 0 ~ 1 | 0.3 | 0 = 투영 그림자 안에서 내부 반사를 숨김, 1 = 그대로 표시(기본값) |
 | **깊이 그림자 안 표시량** | `_ShadowReflectionDepthShadowVisibility` | 실수 | 0 ~ 1 | 0 | 0 = 뎁스 그림자 안에서 내부 반사를 숨김(기본값), 1 = 그대로 표시 |
 | **마스크 강도** | `_ShadowReflectionMaskStrength` | 실수 | 0 ~ 1 | 1 | 프레넬 림의 마스크 맵을 엣지림·그림자내부반사·백라이트가 함께 씁니다 |
 
@@ -131,7 +134,7 @@ sidebar_position: 3
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **엣지 림 사용** | `_EdgeRimEnabled` | 켜기/끄기 | - | 켜짐 | 조명을 따라가는 가장자리 림을 그리며, 주광이 표면 뒤에 있으면 역광 부스트가 실루엣을 강하게 만듭니다 |
+| **엣지 림 사용** | `_EdgeRimEnabled` | 켜기/끄기 | - | 꺼짐 | 조명을 따라가는 가장자리 림을 그리며, 주광이 표면 뒤에 있으면 역광 부스트가 실루엣을 강하게 만듭니다 |
 
 ### 엣지림 핵심 {#엣지-림-edge_core}
 
@@ -143,30 +146,30 @@ sidebar_position: 3
 | **색 순도** | `_EdgeRimColorPurity` | 실수 | 0 ~ 10 | 1 | 베이스 색과 엣지 림 틴트가 합쳐진 뒤의 색 순도입니다 |
 | **마스크 강도** | `_EdgeRimMaskStrength` | 실수 | 0 ~ 1 | 1 | 프레넬 림의 마스크 맵을 엣지림·그림자내부반사·백라이트가 함께 씁니다 |
 | **베이스 색상 영향** | `_EdgeRimBaseColorInfluence` | 실수 | 0 ~ 1 | 0.5 | 0은 엣지 림 색을 그대로 쓰고 1은 베이스 맵 색을 완전히 곱합니다 |
-| **강도** | `_EdgeRimStrength` | 실수 | 0 ~ 10 | 2 | 엣지 림과 역광 부스트의 밝기 배수이며 0이면 색·경계 설정을 바꿔도 보이지 않습니다 |
+| **강도** | `_EdgeRimStrength` | 실수 | 0 ~ 10 | 5 | 엣지 림과 역광 부스트의 밝기 배수이며 0이면 색·경계 설정을 바꿔도 보이지 않습니다 |
 
 ### 모양과 범위 {#엣지-림-edge_shape}
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **가장자리 폭 (픽셀)** | `_EdgeRimWidthPixels` | 실수 | 0 ~ 32 | 0 | 그라데이션이 최소 이 픽셀 수보다 얇아지지 |
+| **가장자리 폭 (픽셀)** | `_EdgeRimWidthPixels` | 실수 | 0 ~ 32 | 32 | 그라데이션이 최소 이 픽셀 수보다 얇아지지 |
 | **범위** | `_EdgeRimBorder` | 실수 | 0 ~ 1 | 0.5 | 0이면 영역이 없고 1이면 전체 영역을 사용합니다 |
-| **가장자리 고정** | `_EdgeRimContourTightness` | 실수 | 0 ~ 1 | 0 | 위 경계는 1-\|N·V\| 임계값이라 |
+| **가장자리 고정** | `_EdgeRimContourTightness` | 실수 | 0 ~ 1 | 1 | 위 경계는 1-\|N·V\| 임계값이라 |
 | **반전** | `_EdgeRimAreaInvert` | 켜기/끄기 | - | 꺼짐 | 엣지 림이 적용되는 영역의 안팎을 바꿉니다 |
-| **흐리게** | `_EdgeRimSoftness` | 실수 | 0 ~ 1 | 0.3 | 0은 딱딱한 경계, 1은 선택한 폭 안의 부드러운 그라데이션입니다 |
+| **흐리게** | `_EdgeRimSoftness` | 실수 | 0 ~ 1 | 0 | 0은 딱딱한 경계, 1은 선택한 폭 안의 부드러운 그라데이션입니다 |
 
 ### 조명 반응 {#엣지-림-edge_response}
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **지향성** | `_EdgeRimDirectivity` | 실수 | 0 ~ 1 | 0 | 광원 방향을 얼마나 엄격히 따를지 정합니다 |
-| **광원 방향 반응** | `_EdgeRimLightDirectionInfluence` | 실수 | 0 ~ 1 | 0 | 림이 어디에 지는지를 광원 방향이 |
-| **시점 강도** | `_EdgeRimViewStrength` | 실수 | 0 ~ 1 | 0 | 시선 방향을 엣지 림 형태에 반영하는 세기입니다 |
-| **노멀 영향도** | `_EdgeRimNormalInfluence` | 실수 | 0 ~ 1 | 1 | 0은 메시 노멀, 1은 쌓인 노멀맵을 엣지 림 경계에 사용합니다 |
+| **지향성** | `_EdgeRimDirectivity` | 실수 | 0 ~ 1 | 0.5 | 광원 방향을 얼마나 엄격히 따를지 정합니다 |
+| **광원 방향 반응** | `_EdgeRimLightDirectionInfluence` | 실수 | 0 ~ 1 | 1 | 림이 어디에 지는지를 광원 방향이 |
+| **시점 강도** | `_EdgeRimViewStrength` | 실수 | 0 ~ 1 | 1 | 시선 방향을 엣지 림 형태에 반영하는 세기입니다 |
+| **노멀 영향도** | `_EdgeRimNormalInfluence` | 실수 | 0 ~ 1 | 0 | 0은 메시 노멀, 1은 쌓인 노멀맵을 엣지 림 경계에 사용합니다 |
 | **씬 조명 영향** | `_EdgeRimSceneLightInfluence` | 실수 | 0 ~ 1 | 1 | 씬 조명 밝기에 엣지 림이 함께 어두워지는 정도입니다 |
 | **그림자 안 표시량** | `_EdgeRimShadowVisibility` | 실수 | 0 ~ 1 | 0.5 | 그림자 안에서 엣지 림을 얼마나 남길지 정합니다 |
-| **역광 강도 부스트** | `_EdgeRimBacklightIntensityBoost` | 실수 | 0 ~ 4 | 0 | 깊이 림의 역광 부스트와 같은 |
-| **역광 폭 부스트** | `_EdgeRimBacklightWidthBoost` | 실수 | 0 ~ 4 | 0 | 역광일 때 강도만 올리면 |
+| **역광 강도 부스트** | `_EdgeRimBacklightIntensityBoost` | 실수 | 0 ~ 4 | 2 | 깊이 림의 역광 부스트와 같은 |
+| **역광 폭 부스트** | `_EdgeRimBacklightWidthBoost` | 실수 | 0 ~ 4 | 0.5 | 역광일 때 강도만 올리면 |
 
 ## 역광 {#백라이트}
 
@@ -224,7 +227,7 @@ sidebar_position: 3
 | **프런트 라이트 색상** | `_FrontLightColor` | 색상 | - | 흰색 | HDR 정면 강조광 색입니다 |
 | **프런트 라이트 합성 모드** | `_FrontLightBlendMode` | 선택 | Normal / Multiply / Add / Screen / Color / Overlay | Overlay | Normal·Multiply·Add·Screen·Color·Overlay 중 프런트 라이트를 표면에 섞는… |
 | **블렌드 불투명도** | `_FrontLightBlendOpacity` | 실수 | 0 ~ 1 | 0.1 | 프런트 라이트가 최종 색에 섞이는 비율입니다 |
-| **색 순도** | `_FrontLightColorPurity` | 실수 | 0 ~ 10 | 1 | 베이스 색과 프런트 라이트 틴트가 합쳐진 뒤의 색 순도입니다 |
+| **색 순도** | `_FrontLightColorPurity` | 실수 | 0 ~ 10 | 2 | 베이스 색과 프런트 라이트 틴트가 합쳐진 뒤의 색 순도입니다 |
 | **베이스 색상 영향** | `_FrontLightBaseColorInfluence` | 실수 | 0 ~ 1 | 0 | 0은 강조광 색을 그대로 쓰고 1은 베이스 맵 색을 완전히 곱합니다 |
 | **강도** | `_FrontLightStrength` | 실수 | 0 ~ 10 | 0.3 | 정면 강조광의 밝기 배수이며 0이면 영역·색 설정도 화면에 기여하지 않습니다 |
 | **하이라이트 중심 강도** | `_FrontLightCoreIntensity` | 실수 | 0 ~ 2 | 1 | 중심부에 추가하는 밝기입니다 |

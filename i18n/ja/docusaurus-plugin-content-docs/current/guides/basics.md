@@ -95,11 +95,9 @@ sidebar_position: 2
 
 ポイントライト・スポットライトの影響は**追加ライト受信量**で調整します。
 
-![暗いシーンで最終最小明るさが既定値のとき、形が潰れたキャラクター](/img/placeholder.png)
-<!-- CAPTURE: guides/basics-01-brightness-before.png | 어두운 씬에서 최종 최소 밝기 0.2로 렌더해 캐릭터가 거의 검게 묻힌 상태 | 1200x700 -->
+![暗いシーンで最終最小明るさが既定値のとき、形が潰れたキャラクター](/img/guides/basics-01-brightness-before.png)
 
-![同じシーンで最終最小明るさを上げ、形が見えるキャラクター](/img/placeholder.png)
-<!-- CAPTURE: guides/basics-02-brightness-after.png | 같은 씬과 같은 카메라에서 최종 최소 밝기만 0.5로 올린 상태 | 1200x700 -->
+![同じシーンで最終最小明るさを上げ、形が見えるキャラクター](/img/guides/basics-02-brightness-after.png)
 
 ### 4. 共通マップ {#4-공통-맵}
 

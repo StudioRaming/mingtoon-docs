@@ -75,7 +75,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **VRC Light Volumes** | `_LightVolumesEnabled` | Toggle | - | BRP Off, URP On | Reads lighting from Light Volumes placed in the world or scene Visibility: Shown for BRP or URP materials. |
+| **VRC Light Volumes** | `_LightVolumesEnabled` | Toggle | - | Off | Reads lighting from Light Volumes placed in the world or scene Visibility: Shown for BRP or URP materials. |
 | **Volume Intensity** | `_LightVolumesIntensity` | Float | 0 ~ 4 | 1 | Scales all of the indirect light read from the world's volumes Visibility: Shown for BRP or URP materials. |
 | **Normal Bias** | `_LightVolumesNormalBias` | Float | 0 ~ 0.25 | 0.01 | Pushes the point where the volume is sampled along the surface normal Visibility: Shown for BRP or URP materials. |
 | **Volume Specular** | `_LightVolumesSpecularMode` | Enum | Off / Dominant / Full | Off | Builds an environment highlight out of the volume's directional component Visibility: Shown for BRP or URP materials. |
@@ -109,8 +109,8 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **Soften Near The Ceiling** | `_BrightnessSoftKnee` | Float | 0 ~ 1 | 0.2 | Controls how smoothly the main and additional scene lights |
-| **Emissive Brightness Maximum** | `_AddedLightBrightnessMaximum` | Float | 0 ~ 8 | 3 | Always applies a final-output ceiling to every additive effect |
+| **Soften Near The Ceiling** | `_BrightnessSoftKnee` | Float | 0 ~ 1 | 0.28 | Controls how smoothly the main and additional scene lights |
+| **Emissive Brightness Maximum** | `_AddedLightBrightnessMaximum` | Float | 0 ~ 8 | 2.4 | Always applies a final-output ceiling to every additive effect |
 | **Rim Light Floor** | `_EdgeRimLightResponseFloor` | Float | 0 ~ 1 | 0.5 | The minimum light multiplier the light-following edge rim and Depth Rim Light… |
 
 ### Virtual Light {#라이팅-virtual_light}
@@ -130,6 +130,14 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Yaw Offset** | `_MingVirtualLightYawOffset` | Float | -180 ~ 180 | 0 | Added on top of the yaw above Visibility: Shown when Ming Light Controller is installed. |
 | **Pitch Offset** | `_MingVirtualLightPitchOffset` | Float | -89 ~ 89 | 0 | Added on top of the pitch above Visibility: Shown when Ming Light Controller is installed. |
 
+## Shadow Color Overview {#그림자-컬러-종합}
+
+| Inspector label | Property | Type | Range | Default | What it does |
+|---|---|---|---|---|---|
+| **Depth Shadow** | `_DepthShadowEnabled` | Toggle | - | On | A lightweight character shadow drawn by shifting the screen-depth silhouette of… |
+| **Rim Shade** | `_RimShadeEnabled` | Toggle | - | Off | Configure the shaded band along silhouettes |
+| **SSAO (Screen Space Occlusion)** | `_SsaoEnabled` | Toggle | - | Off | Re-reads the camera depth texture per pixel to darken creases and contact areas |
+
 ## Shadow (Form Shadow) {#형태-그림자}
 
 <span id="그림자-색상"></span>
@@ -143,8 +151,8 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
 | **Use Unified Shadow** | `_UnifiedShadowEnabled` | Toggle | - | On | Displays form, cast, and depth shadows with the single unified color below |
-| **Unified Shadow Color** | `_MingUnifiedShadowColor` | Color | - | 0.8, 0.69, 0.69, 1 | The single color every shadow converges on |
-| **Chroma** | `_MingUnifiedShadowTone` | Float | Four values | 2, 1, 0, 0 | How much of the base color the shadow keeps |
+| **Unified Shadow Color** | `_MingUnifiedShadowColor` | Color | - | 0.8, 0.79, 0.86, 1 | The single color every shadow converges on |
+| **Chroma** | `_MingUnifiedShadowTone` | Float | Four values | 1.25, 1, 0, 0 | How much of the base color the shadow keeps |
 | **Gamma** | `_MingUnifiedShadowGamma` | Float | 0.1 ~ 3 | 1 | Applies gamma to the shadow value axis after chroma and level while preserving… |
 
 ### Shadow Color Map {#형태-그림자-shadow_color_map}
@@ -163,21 +171,21 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **1st Shadow Color** | `_FormShadowColor` | Color | - | White | Color of the 1st form shadow |
 | **1st Shadow Brightness** | `_FormShadowBrightness` | Float | 0 ~ 1 | 0.8 | Brightness multiplier on the first form-shadow color |
 | **1st Shadow Blend Mode** | `_FormShadowColorBlendMode` | Enum | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
-| **1st Shadow Blend Amount** | `_FormShadowColorBlendOpacity` | Float | 0 ~ 1 | 1 | How strongly the 1st shadow color blends into the result |
+| **Blend Opacity** | `_FormShadowColorBlendOpacity` | Float | 0 ~ 1 | 1 | How strongly the 1st shadow color blends into the result |
 | **1st Shadow Coverage** | `_FormShadowMidPoint` | Float | -1 ~ 1 | 0 | Where the 1st shadow boundary sits |
-| **1st Shadow Blur** | `_FormShadowSoftness` | Float | 0.001 ~ 2 | 0.3 | Width of the terminator blur |
+| **1st Shadow Blur** | `_FormShadowSoftness` | Float | 0.001 ~ 2 | 0.1 | Width of the terminator blur |
 
 ### Second Shadow {#형태-그림자-second_shadow}
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **Enable 2nd Shadow** | `_FormShadow2ndEnabled` | Toggle | - | Off | Adds a second, deeper shadow band for a three-tone cel look Visibility: Shown while Unified Shadow is off. |
+| **Enable 2nd Shadow** | `_FormShadow2ndEnabled` | Toggle | - | On | Adds a second, deeper shadow band for a three-tone cel look Visibility: Shown while Unified Shadow is off. |
 | **2nd Shadow Color** | `_FormShadow2ndColor` | Color | - | White | Color of the 2nd, deeper form shadow Visibility: Shown while Unified Shadow is off. |
 | **2nd Shadow Brightness** | `_FormShadow2ndBrightness` | Float | 0 ~ 1 | 0.6 | Brightness multiplier on the second form-shadow color Visibility: Shown while Unified Shadow is off. |
 | **2nd Shadow Blend Mode** | `_FormShadow2ndColorBlendMode` | Enum | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | Visibility: Shown while Unified Shadow is off. |
 | **Blend Opacity** | `_FormShadow2ndColorBlendOpacity` | Float | 0 ~ 1 | 1 | How strongly the 2nd shadow color blends into the result Visibility: Shown while Unified Shadow is off. |
-| **2nd Shadow Coverage** | `_FormShadow2ndMidPoint` | Float | -1 ~ 1 | -0.6 | Boundary of the 2nd shadow Visibility: Shown while Unified Shadow is off. |
-| **2nd Shadow Blur** | `_FormShadow2ndSoftness` | Float | 0.001 ~ 2 | 0.8 | Width of the second shadow's edge blur Visibility: Shown while Unified Shadow is off. |
+| **2nd Shadow Coverage** | `_FormShadow2ndMidPoint` | Float | -1 ~ 1 | -0.7 | Boundary of the 2nd shadow Visibility: Shown while Unified Shadow is off. |
+| **2nd Shadow Blur** | `_FormShadow2ndSoftness` | Float | 0.001 ~ 2 | 0.2 | Width of the second shadow's edge blur Visibility: Shown while Unified Shadow is off. |
 
 ### Shadow Response {#형태-그림자-response}
 
@@ -194,14 +202,14 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
 | **Use Shadow Boundary** | `_ShadowBorderEnabled` | Toggle | - | On | Enables the colored boundary effect between lit and shadowed regions |
-| **Boundary Color** | `_ShadowBorderColor` | Color | - | 1, 0.53, 0.31, 1 | Color laid along the 1st shadow boundary - typically a faint warm red on skin… |
-| **Boundary Blend Mode** | `_ShadowBorderColorBlendMode` | Enum | Normal / Multiply / Add / Screen / Color / Overlay / Gradation | Color | How the boundary color is laid over the lit side |
+| **Boundary Color** | `_ShadowBorderColor` | Color | - | 1, 0.5334, 0.3098, 1 | Color laid along the 1st shadow boundary - typically a faint warm red on skin… |
+| **Boundary Blend Mode** | `_ShadowBorderColorBlendMode` | Enum | StudioRaming.MingToon.MingBoundaryBlendMode | 5 | How the boundary color is laid over the lit side |
 | **Blend Opacity** | `_ShadowBorderColorBlendOpacity` | Float | 0 ~ 1 | 1 | How strongly the boundary color blends in |
 | **Boundary Overlay Mode** | `_ShadowBorderOverlay` | Toggle | - | Off | Whether the boundary color band straddles the terminator or stays inside the… |
-| **Boundary Width** | `_ShadowBorderWidth` | Float | 0 ~ 2 | 0.5 | Width of the colored band laid on the terminator |
-| **Boundary Blur** | `_ShadowBorderBlur` | Float | 0.001 ~ 2 | 0.5 | Blur width at the edge of the boundary band |
-| **Boundary Intensity** | `_ShadowBorderStrength` | Float | 0 ~ 1 | 0.3 | Opacity of the boundary band |
-| **Boundary Base Map Mix** | `_ShadowBorderBaseColorMix` | Float | 0 ~ 1 | 0.5 | 0 draws the boundary in the flat color you picked; 1 blends it with the Base Map… |
+| **Boundary Width** | `_ShadowBorderWidth` | Float | 0 ~ 2 | 0.1 | Width of the colored band laid on the terminator |
+| **Boundary Blur** | `_ShadowBorderBlur` | Float | 0.001 ~ 2 | 0.15 | Blur width at the edge of the boundary band |
+| **Boundary Intensity** | `_ShadowBorderStrength` | Float | 0 ~ 1 | 0.22 | Opacity of the boundary band |
+| **Boundary Base Map Mix** | `_ShadowBorderBaseColorMix` | Float | 0 ~ 1 | 0.85 | 0 draws the boundary in the flat color you picked; 1 blends it with the Base Map… |
 
 ## Cast Shadow {#그림자-투영}
 
@@ -213,11 +221,17 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
+| **Cast Shadow onto Others** | `_CastShadowCastEnabled` | Toggle | - | On | Controls whether this material casts real-time projected shadows (including… |
 | **Cast Shadow Tint** | `_CastShadowColor` | Color | - | White | Tint applied to received cast shadows |
 | **Cast Shadow Brightness** | `_CastShadowBrightness` | Float | 0 ~ 1 | 0.8 | Brightness multiplier on the cast-shadow color |
 | **Cast Shadow Blend Mode** | `_CastShadowColorBlendMode` | Enum | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
 | **Blend Opacity** | `_CastShadowColorBlendOpacity` | Float | 0 ~ 1 | 1 | How strongly the cast shadow tint blends into the result |
+| **Cast Overlap Depth (0 = flat unified)** | `_CastShadowUnifiedOverlap` | Float | 0 ~ 1 | 0.5 | Under Unified Shadow, controls whether Cast Shadow overlapping Form Shadow… |
 | **Receive Intensity** | `_CastShadowReceiveStrength` | Float | 0 ~ 1 | 1 | How much real-time cast shadow this surface receives |
+| **Suppress Self Cast (Same Material)** | `_CastShadowIgnoreSameMaterial` | Toggle | - | On | Suppresses close-fit self-cast shadows within the same material (eye sockets… |
+| **Side-Light Suppression Angle (°)** | `_CastShadowMaxSideAngle` | Float | 15 ~ 90 | 35 | Clamps horizontal side-light cast-shadow projection around the character's… |
+| **Upper-Light Suppression Angle (°)** | `_CastShadowMaxUpperAngle` | Float | 0 ~ 90 | 40 | Clamps upward light elevation for cast-shadow projection (0°-90°) to avoid… |
+| **Lower-Light Suppression Angle (°)** | `_CastShadowMaxLowerAngle` | Float | 0 ~ 90 | 10 | Clamps under-lighting cast-shadow projection angle (0°-90°) to prevent unnatural… |
 | **PBR / Toon Blend** | `_CastShadowToonBlend` | Float | 0 ~ 1 | 0 | 0 keeps Unity's soft shadow falloff; 1 snaps it into a hard toon band |
 | **Cast Toon Band Softness** | `_CastShadowSoftness` | Float | 0.001 ~ 1 | 0.001 | Adjusts the PBR-to-toon transition width of the cast-shadow band |
 
@@ -228,20 +242,15 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Enable Projection Feather** | `_CastProjectionFeatherEnabled` | Toggle | - | Off | Disables the additional projection-edge samples when off |
 | **Projection Feather Radius** | `_CastProjectionFeatherRadius` | Float | 0 ~ 20 | 0.5 | Sets the feather radius as a camera-stable width: it is distance-corrected so… |
 | **Projection Feather Intensity** | `_CastProjectionFeatherStrength` | Float | 0 ~ 100 | 100 | Controls projection-edge feather amount from 0 to 100 percent |
-
-### Shadow Response {#그림자-투영-response}
-
-| Inspector label | Property | Type | Range | Default | What it does |
-|---|---|---|---|---|---|
-| **Unify With Depth Shadow** | `_LinkDepthShadowToCastShadow` | Toggle | - | Off | Ties the depth shadow to the cast-shadow color so overlapping areas do not… |
-| **Cast Indirect Lift** | `_CastShadowIndirectLift` | Float | 0 ~ 1 | 0 | Adds the ambient (SH) light back into cast shadows as an additive floor, so they… |
-
-### Shadow Options {#그림자-투영-shadow_options}
-
-| Inspector label | Property | Type | Range | Default | What it does |
-|---|---|---|---|---|---|
 | **Cast Edge Feather Quality** | `_CastProjectionFeatherQuality` | Enum | Light3Tap / Standard5Tap / High9Tap | Light3Tap | Light uses 3 taps, Standard 5, and High 9: one center tap plus a golden-angle… |
-| **Suppress Self Cast Shadow** | `_SelfShadowCasterBiasEnabled` | Toggle | - | Off | Reduces the real-time shadow a mesh casts onto itself |
+
+### Advanced Options {#그림자-투영-shadow_options}
+
+| Inspector label | Property | Type | Range | Default | What it does |
+|---|---|---|---|---|---|
+| **Cast Indirect Lift** | `_CastShadowIndirectLift` | Float | 0 ~ 1 | 0 | Adds the ambient (SH) light back into cast shadows as an additive floor, so they… |
+| **Unify With Depth Shadow** | `_LinkDepthShadowToCastShadow` | Toggle | - | Off | Ties the depth shadow to the cast-shadow color so overlapping areas do not… Visibility: Shown while Unified Shadow is off. |
+| **Push Self Cast Bias** | `_SelfShadowCasterBiasEnabled` | Toggle | - | Off | Reduces the real-time shadow a mesh casts onto itself |
 | **Self Shadow Caster Bias** | `_SelfShadowCasterBias` | Float | 0 ~ 0.1 | 0 | How far the shadow caster is pushed off the surface |
 | **Suppress Backlit Silhouette** | `_CastShadowBackfaceSuppression` | Toggle | - | On | Skips cast shadow on faces turned away from the light |
 | **Backlit Suppression Offset** | `_CastShadowBackfaceSuppressionOffset` | Float | 0 ~ 1 | 0.25 | How far past the form-shadow boundary, toward the dark side, backlit suppression… |
@@ -262,7 +271,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Pattern Rotation** | `_ShadowPatternRotation` | Float | 0 ~ 360 | 78 | Angle of the pattern grid |
 | **Pattern Edge Softness** | `_ShadowPatternSoftness` | Float | 0 ~ 0.5 | 0.14 | The blur width at the mark's edge |
 | **Pattern Target** | `_ShadowPatternTarget` | Enum | Form / Depth / Both | Form | Apply the pattern to form shadow, depth shadow, or both |
-| **Pattern Space** | `_ShadowPatternSpace` | Enum | Mesh / Screen | Mesh | Mesh sticks the pattern to the surface so it travels with the character |
+| **Pattern Space** | `_ShadowPatternSpace` | Enum | Mesh / Screen | Screen | Mesh sticks the pattern to the surface so it travels with the character |
 | **Distance Compensation** | `_ShadowPatternDistanceCompensation` | Float | 0 ~ 1 | 1 | At 1 the cell count is fully locked to the mesh |
 | **FOV / Projection Compensation** | `_ShadowPatternProjectionCompensation` | Float | 0 ~ 1 | 0.5 | At 1 the same mesh region keeps its pattern density across perspective FOV and… |
 | **Keep Pattern in Full Shadow** | `_ShadowPatternFullShadowEnabled` | Toggle | - | On | Off lets the dots merge into a solid fill as shadow deepens |

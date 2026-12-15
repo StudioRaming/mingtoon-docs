@@ -24,10 +24,10 @@ This applies unchanged to the MingToon copy the [Setup Wizard](/workflow/setup-w
 4. Open `StudioRaming/MingToonOptimizeReport.txt` next to the project folder.
 5. On VRChat, check your own view, a mirror and the Photo Camera separately.
 
-In a VRChat project, `[MingToon] VRChat build hook compiled and registered.` appears in the Console once per session.
+In a VRChat project, `[MingToon] Build optimization over ...` and `[MingToon] final check: ...` appear in the Console when you run an avatar upload or Build & Test.
 
 ![The MingToon Manager's Optimize tab showing the automatic upload optimization settings card](/img/placeholder.png)
-<!-- CAPTURE: workflow/build-optimization-01-optimize-tab.png | MingToon Manager 「가볍게」 탭의 「업로드 자동 최적화 설정」 카드 전체. 토글 3개가 보이는 상태 | 1200x700 -->
+<!-- CAPTURE: workflow/build-optimization-01-optimize-tab.png -->
 
 ## Where to turn it on and off
 

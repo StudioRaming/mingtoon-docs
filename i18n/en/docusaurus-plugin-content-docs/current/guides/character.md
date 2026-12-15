@@ -14,11 +14,10 @@ sidebar_position: 8
 A face has real curvature at the nose and the eye sockets.
 Using the same shadow settings as the body almost always looks messy.
 
-In Full, **Face & Outlines → Face / Hair Shading** runs **Face Area** → **Face Normals (Proxy)** → **SDF Shading** → **Face Form Shadow** → **Shadow Mode** → **Advanced (Forward Axis & Depth)**.
+In Full, **Face & Outlines → Face Shading** runs **Face Area** → **Face Normals (Proxy)** → **SDF Shading** → **Face Form Shadow** → **Shadow Mode** → **Advanced (Forward Axis & Depth)**.
 The face proxy and SDF also work on hair materials.
 
-![A face with a nose shadow next to one cleaned up with face shading](/img/placeholder.png)
-<!-- CAPTURE: guides/character-01-face-shading-before-after.png | 같은 얼굴 정면, 페이스 셰이딩 끔(전) / 켬(후) 2컷 | 1200x700 -->
+![A face with a nose shadow next to one cleaned up with face shading](/img/guides/character-01-face-shading-before-after.png)
 
 ## When to use it
 
@@ -102,8 +101,7 @@ Picking a value sets the two toggles **Face Depth Shadow Assist** and **Face Cas
 | **Depth Shadow (Face Corrected)** | Helps Depth Shadow fall softly on the face | Animation look |
 | **Custom** | A state you tuned yourself | Shown automatically when you leave the two combinations above |
 
-![A forehead with the Depth Shadow face correction off next to one with it on](/img/placeholder.png)
-<!-- CAPTURE: guides/character-02-bang-shadow-before-after.png | 앞머리가 있는 얼굴 정면, 그림자 방식 리얼 그림자(전) / 뎁스 그림자 얼굴 보정(후) 2컷 | 1200x700 -->
+![A forehead with the Depth Shadow face correction off next to one with it on](/img/guides/character-02-bang-shadow-before-after.png)
 
 **Depth Shadow (Face Corrected)** needs camera depth to be visible.
 Depth is the camera's measurement of what is how far in front.

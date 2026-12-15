@@ -30,8 +30,7 @@ sidebar_position: 12
 숫자가 보이면 성공입니다.
 0이면 아래 [흔한 문제](#흔한-문제)를 보세요.
 
-![일괄 설정 패널의 범위·필터 행과 미리보기 머티리얼 수](/img/placeholder.png)
-<!-- CAPTURE: guides/bulk-editing-01-panel.png | 일괄 설정 보기의 범위/비활성 오브젝트 포함/머티리얼 종류/표면 종류 행 + 미리보기 머티리얼 수 + 공통 외형 그룹 | 1200x700 -->
+![일괄 설정 패널의 범위·필터 행과 미리보기 머티리얼 수](/img/guides/bulk-editing-01-panel.png)
 
 ## 켜는 법
 

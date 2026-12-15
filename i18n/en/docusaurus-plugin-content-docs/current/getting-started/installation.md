@@ -28,7 +28,7 @@ A 2021.3 project has no upload optimization at all.
 One project cannot cover both VRChat and Warudo, so split them.
 
 ![Unity Hub project list showing editor version 2022.3.22f1](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-01-unity-version.png | Unity Hub 프로젝트 목록에서 대상 프로젝트의 Editor Version 칸이 2022.3.22f1인 상태 | 1200x700 -->
+<!-- CAPTURE: getting-started/installation-01-unity-version.png -->
 
 ## 2. Install with the Atelier Manager
 
@@ -42,7 +42,7 @@ MingToon is installed and updated only through the Atelier Manager for Unity.
 Instead of dragging the file, you can use `Package Manager > + > Add package from git URL` (`Install package from git URL` in Unity 6) with `https://github.com/StudioRaming/Onairdeck-Unity-Manager.git`. Git must be installed on the PC.
 
 ![The Project window right after Unity imported the MingToon package and finished compiling](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-02-import-done.png | Project 창에 MingToon 패키지가 들어오고 진행 바가 사라진 직후 상태 | 1200x700 -->
+<!-- CAPTURE: getting-started/installation-02-import-done.png -->
 
 Updates also go through the Atelier Manager. When a new manager version is out, a notice appears at the top of the manager; press `Update`. New MingToon versions are also updated from the manager list.
 In a project updated through the Atelier Manager, the `StudioRaming > MingToon > Update` menu is not shown. The manager handles the update check and installation.
@@ -60,7 +60,7 @@ This does not compile every lighting, shadow, instancing, or upload variant.
 2. Open a material after it finishes. Combinations outside the prepared set may still compile on their first draw.
 
 ![The MingToon warm-up progress bar in the middle of the Unity screen](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-02b-warmup-bar.png | 패키지 임포트 또는 업데이트 직후 MingToon 워밍업 진행 바(첫 화면 준비 X / Y 컴파일 완료)가 뜬 상태 | 1200x700 -->
+<!-- CAPTURE: getting-started/installation-02b-warmup-bar.png -->
 
 This work starts in one of two cases.
 
@@ -88,22 +88,22 @@ You are fine if `StudioRaming/MingToon/MingToon BRP` is there.
 The URP shader is not in the BRP core. It is in the URP add-on, which is offered first as a pre-release to commercial licence holders.
 
 ![The Inspector shader dropdown showing the MingToon BRP entry](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-03-shader-list.png | 재질 Inspector의 Shader 드롭다운을 펼쳐 StudioRaming/MingToon/MingToon BRP가 보이는 상태 | 1200x700 -->
+<!-- CAPTURE: getting-started/installation-03-shader-list.png -->
 
 ## 5. Check the VRChat integration
 
-This applies only to VRChat targets. After the reload finishes, the Console must contain the line below.
+This applies only to VRChat targets. Starting from 0.1.16, MingToon no longer prints a registration line on every script reload; instead, it logs build optimization lines like the following during an avatar upload or Build & Test.
 
 ```text
-[MingToon] VRChat build hook compiled and registered.
+[MingToon] Build optimization over ...: N candidate material(s), ... switched, ...
+[MingToon] final check: ...
 ```
 
-![The Console window showing one MingToon build hook registration log line](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-04-hook-log.png | Console 창에서 [MingToon] VRChat build hook compiled and registered. 한 줄이 보이는 상태 | 1200x700 -->
+![The Console window showing MingToon build hook optimization logs](/img/placeholder.png)
+<!-- CAPTURE: getting-started/installation-04-hook-log.png -->
 
-:::danger[If this line is missing]
-The VRChat build hook is not present.
-Uploading will not run the automatic optimization.
+:::danger[If no log appears during upload]
+Check your Unity version (2022.3.22f1) and VRChat SDK installation, then run `StudioRaming > MingToon > Validate Project`.
 :::
 
 ## 6. Validate the project
@@ -114,13 +114,13 @@ Continuing in that state makes materials render magenta (pink).
 If the editor is 2021.3 and the VRC SDK is present, you get a `MING-VRC-UNITY-VERSION` warning.
 
 ![The result window after running Validate Project](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-05-validate.png | Validate Project를 실행해 결과 목록이 표시된 창 | 1200x700 -->
+<!-- CAPTURE: getting-started/installation-05-validate.png -->
 
 ## Check that it worked
 
 - The Console has no red errors.
 - The shader list contains `StudioRaming/MingToon/MingToon BRP`.
-- The build hook log is present if you target VRChat.
+- For VRChat targets, `Validate Project` passes without errors and upload logs build optimization lines.
 - `Validate Project` reports no errors.
 
 If any of the four does not match, go to [Troubleshooting](/troubleshooting#install).

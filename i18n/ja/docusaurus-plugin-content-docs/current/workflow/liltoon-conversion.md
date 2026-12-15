@@ -82,8 +82,7 @@ N が 0 のとき、または変換できるものがないという案内が出
 
 すでに MingToon のマテリアルにルックだけを書き直すときは、同じ場所の**この見た目を適用**を使います。**適用範囲**で `このアバターの全マテリアル` と `選択したマテリアルのみ` のどちらかを選び、確認ウィンドウを通して書き込みます。プリセットが持つ値は上書きされるので、Undo を準備してください。
 
-![変換前の lilToon アバターと変換後の MingToon アバターを並べた比較](/img/placeholder.png)
-<!-- CAPTURE: workflow/liltoon-conversion-01-before-after.png | 같은 아바타 전신을 변환 전 lilToon과 변환 후 MingToon으로 나란히 렌더한 2분할 | 1200x700 -->
+![変換前の lilToon アバターと変換後の MingToon アバターを並べた比較](/img/workflow/liltoon-conversion-01-before-after.png)
 
 :::note[順番は変換 → ルック → 色調です]
 元を変換し、ルックプリセットを適用し、色調プリセットを最後に書きます。
@@ -119,8 +118,7 @@ lilToon の新規変換では、トゥーンスペキュラの合成不透明度
 
 ## 変換後の確認
 
-![変換前後のマテリアル Inspector を並べ、サーフェスモードとテクスチャを照合した画面](/img/placeholder.png)
-<!-- CAPTURE: workflow/liltoon-conversion-02-slot-check.png | 원본 재질과 변환된 MingToon 재질의 Inspector를 나란히 열어 표면 모드·텍스처·타일링을 대조한 2분할 | 1200x700 -->
+![変換前後のマテリアル Inspector を並べ、サーフェスモードとテクスチャを照合した画面](/img/workflow/liltoon-conversion-02-slot-check.png)
 
 - Renderer が新しい MingToon マテリアルを使い、元のアセットも残っているか
 - 不透明・カットアウト・半透明・透明の結果が元と同じか

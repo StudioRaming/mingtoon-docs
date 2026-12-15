@@ -22,8 +22,7 @@ sidebar_position: 2
 
 Inspector 위쪽에 **MingToon 복사본 만들기** 화면이 열리면 정상입니다. 단계 표시는 **메쉬 · 모양 · 완료**입니다. MLC가 설치되어 있으면 **메쉬 · 모양 · MLC · 완료**입니다.
 
-![Inspector 위쪽에 열린 변환 마법사의 첫 화면](/img/placeholder.png)
-<!-- CAPTURE: getting-started/first-material-01-wizard-open.png | Hierarchy에서 아바타 루트를 우클릭해 Convert to MingToon...을 누른 뒤 Inspector 위쪽에 마법사 첫 화면과 단계 표시가 열린 상태 | 1200x700 -->
+![Inspector 위쪽에 열린 변환 마법사의 첫 화면](/img/getting-started/first-material-01-wizard-open.png)
 
 :::note[다른 여는 방법]
 Inspector의 `Add Component`로 MingToon Manager를 처음 붙일 때도 같은 마법사가 열립니다.
@@ -43,8 +42,7 @@ Project 창의 프리팹 우클릭이나 Manager의 **복사본 만들기**로�
 헤어와 의상만 변환한다면 두 카드를 비워 두세요.
 비워 두면 원본 재질이 직접 가진 얼굴 플래그만 읽고 나머지는 **Regular**로 남습니다. 이름으로 얼굴을 추측하지 않습니다.
 
-![얼굴 메쉬와 몸 메쉬 카드가 채워진 메쉬 단계](/img/placeholder.png)
-<!-- CAPTURE: getting-started/first-material-02-meshes.png | 메쉬 단계에서 변환할 오브젝트 카드에 슬롯 수가 뜨고 얼굴 메쉬·몸 메쉬 카드가 채워진 상태 | 1200x700 -->
+![얼굴 메쉬와 몸 메쉬 카드가 채워진 메쉬 단계](/img/getting-started/first-material-02-meshes.png)
 
 ## 3. 룩 고르기
 
@@ -58,8 +56,7 @@ Project 창의 프리팹 우클릭이나 Manager의 **복사본 만들기**로�
 
 **바뀔 머티리얼** 목록에서 슬롯마다 역할을 바꿀 수 있습니다. 얼굴이 몸과 한 메쉬에 있을 때만 손대면 됩니다.
 
-![룩 카드와 바뀔 머티리얼 목록이 보이는 모양 단계](/img/placeholder.png)
-<!-- CAPTURE: getting-started/first-material-03-look.png | 모양 단계에서 룩 카드(베이직툰 선택, 가볍게 Low 꺼짐, 색감 선택…)와 바뀔 머티리얼 목록이 보이는 상태 | 1200x700 -->
+![룩 카드와 바뀔 머티리얼 목록이 보이는 모양 단계](/img/getting-started/first-material-03-look.png)
 
 ## 4. 복사본 만들기
 
@@ -88,8 +85,7 @@ MLC가 없으면 이 단계는 건너뜁니다. 자세한 화면은 [변환 마�
 
 씬은 저장되지 않았습니다. 확인한 뒤 저장하세요.
 
-![완료 화면과 씬에 놓인 MingToon 복사본](/img/placeholder.png)
-<!-- CAPTURE: getting-started/first-material-04-done.png | 완료 화면(바뀐 슬롯 수, 프리팹 경로, Manager에서 꾸미기 버튼)과 Hierarchy에 복사본이 원본 옆에 놓이고 원본은 꺼진 상태 | 1200x700 -->
+![완료 화면과 씬에 놓인 MingToon 복사본](/img/getting-started/first-material-04-done.png)
 
 ## 7. Manager에서 다듬기
 

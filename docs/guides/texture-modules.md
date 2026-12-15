@@ -17,8 +17,7 @@ sidebar_position: 11
 마스크의 채널·반전·리맵·경계와 텍스처의 색 보정은 별개입니다.
 간단 모드는 대표 슬롯을 한 줄로 보여 주고, 전체 설정에서는 카드와 상세를 편집합니다.
 
-![펼친 텍스처 슬롯 하나에 네 덩어리를 번호로 표시한 인스펙터](/img/placeholder.png)
-<!-- CAPTURE: guides/texture-modules-01-slot-anatomy.png | 노멀 레이어 슬롯 하나를 전부 펼친 인스펙터 + 맵 행/텍스처 세부 설정/UV·움직임/마스크 네 덩어리에 1~4 번호 콜아웃 | 1200x700 -->
+![펼친 텍스처 슬롯 하나에 네 덩어리를 번호로 표시한 인스펙터](/img/guides/texture-modules-01-slot-anatomy.png)
 
 ## 맵 행
 

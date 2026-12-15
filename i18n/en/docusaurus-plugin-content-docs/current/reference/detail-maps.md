@@ -145,7 +145,7 @@ Up to 5 normal layers. Adding a layer repeats the fields below once per layer.
 | **Specular Color Map (RGB)** | `_SpecularColorMap` | Texture | - | None | - |
 | **PBR Specular Tint** | `_SpecColor` | Color | - | 0.04, 0.04, 0.04, 1 | - |
 | **Use Packed Mask** | `_PbrMaskMapEnabled` | Toggle | - | Off | Reads metallic, occlusion and smoothness from one packed texture by channel |
-| **PBR Packed Mask** | `_MaskMap` | Texture | - | None | Default packing is R = metallic, G = occlusion, A = smoothness |
+| **Metallic Map** | `_MaskMap` | Texture | - | None | Default packing is R = metallic, G = occlusion, A = smoothness |
 
 ### Surface Values {#pbr-표면-surface}
 
@@ -153,22 +153,32 @@ Up to 5 normal layers. Adding a layer repeats the fields below once per layer.
 |---|---|---|---|---|---|
 | **Metallic** | `_Metallic` | Float | 0 ~ 1 | 0 | 0 is dielectric, 1 is metal |
 | **Specular Intensity** | `_PbrSpecularStrength` | Float | 0 ~ 2 | 1 | Range 0-2; default 1 |
-| **Smoothness** | `_Smoothness` | Float | 0 ~ 1 | 0.5 | Higher values give smaller, sharper reflections |
+| **Smoothness** | `_Smoothness` | Float | 0 ~ 1 | 0.19 | Higher values give smaller, sharper reflections |
 
-### Toon Response {#pbr-표면-toon_response}
+### Reflection & Highlight {#pbr-표면-reflection_controls}
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
+| **Direct Highlight Intensity** | `_PbrDirectStrength` | Float | 0 ~ 4 | 0 | Range 0-4; default 1 |
+| **Toon Base Preservation** | `_PbrBasePreservation` | Float | 0 ~ 1 | 0 | Range 0-1; default 0 |
+| **Studio Reflection Fallback** | `_PbrStudioFallback` | Float | 0 ~ 1 | 0 | Range 0-1; default 0 |
 | **Highlight Toon Amount** | `_PbrDirectToonAmount` | Float | 0 ~ 1 | 0 | Range 0-1; default 0 |
 | **Highlight Toon Threshold** | `_PbrDirectToonThreshold` | Float | 0 ~ 1 | 0.5 | Range 0-1; default 0.5 |
+| **Visible In Shadow** | `_PbrShadowVisibility` | Float | 0 ~ 1 | 1 | Range 0-1; default 0 |
+| **Normal Map Influence** | `_PbrNormalInfluence` | Float | 0 ~ 1 | 1 | Range 0-1; default 1 |
 
-### Surface Response {#pbr-표면-response}
+### PBR Region Layers {#pbr-표면-region_layers}
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **Direct Highlight Intensity** | `_PbrDirectStrength` | Float | 0 ~ 4 | 1 | Range 0-4; default 1 |
-| **Normal Map Influence** | `_PbrNormalInfluence` | Float | 0 ~ 1 | 1 | Range 0-1; default 1 |
-| **Visible In Shadow** | `_PbrShadowVisibility` | Float | 0 ~ 1 | 0 | Range 0-1; default 0 |
+| **Enable Region Mask** | `_RegionMaskEnabled` | Toggle | - | Off | Off by default |
+| **No Region Mask** | `_RegionMask` | Texture | - | None | Packed (_RegionMask) |
+| **Smoothness ±** | `_RegionSmoothness` | Float | Four values | 0, 0, 0, 0 | Tightens or loosens the highlight in this region |
+| **Metallic ±** | `_RegionMetallic` | Float | Four values | 0, 0, 0, 0 | Range -1-1; default 0 |
+| **Direct Highlight ±** | `_RegionDirect` | Float | Four values | 0, 0, 0, 0 | Range -4-4; default 0 |
+| **Environment Reflection ±** | `_RegionReflection` | Float | Four values | 0, 0, 0, 0 | This is how a world reflection is kept off skin and |
+| **Toon Specular Intensity ±** | `_RegionSpecularStrength` | Float | Four values | 0, 0, 0, 0 | Range -8-8; default 0 |
+| **Toon Specular Smoothness ±** | `_RegionSpecularSmoothness` | Float | Four values | 0, 0, 0, 0 | Range -1-1; default 0 |
 
 ### Surface Masks {#pbr-표면-surface_masks}
 
@@ -182,13 +192,7 @@ Up to 5 normal layers. Adding a layer repeats the fields below once per layer.
 | **Smoothness Channel** | `_PbrSmoothnessChannel` | Enum | R / G / B / A | A | Which channel of the packed mask holds smoothness |
 | **Roughness / Invert** | `_PbrSmoothnessInvert` | Toggle | - | Off | Turn this on when the texture stores roughness instead of smoothness; the… |
 | **Invert Specular Color Map** | `_PbrSpecularInvert` | Toggle | - | Off | Inverts the RGB of the specular color map |
-| **Enable Region Mask** | `_RegionMaskEnabled` | Toggle | - | Off | Off by default |
-| **Region Mask (RGBA = 4 Regions)** | `_RegionMask` | Texture | - | None | - |
-| **Smoothness ±** | `_RegionSmoothness` | Float | Four values | 0, 0, 0, 0 | Tightens or loosens the highlight in this region |
-| **Metallic ±** | `_RegionMetallic` | Float | Four values | 0, 0, 0, 0 | Range -1-1; default 0 |
-| **Environment Reflection ±** | `_RegionReflection` | Float | Four values | 0, 0, 0, 0 | This is how a world reflection is kept off skin and |
-| **Toon Specular Intensity ±** | `_RegionSpecularStrength` | Float | Four values | 0, 0, 0, 0 | Range -8-8; default 0 |
-| **Toon Specular Smoothness ±** | `_RegionSpecularSmoothness` | Float | Four values | 0, 0, 0, 0 | Range -1-1; default 0 |
+| **Enable Reflection** | `_ReflectionEnabled` | Toggle | - | Off | Enables main-light, additional-light, and environment reflection plus the… |
 
 ## MatCap (up to 5) {#매트캡-최대-5장}
 
@@ -232,10 +236,10 @@ Up to 5 matcap layers. Adding a layer repeats the fields below once per layer.
 | **Main Light Specular** | `_ReflectionApplySpecular` | Toggle | - | On | Applies the reflection color and mask to the main light's direct highlight |
 | **Additional Light Specular** | `_ReflectionApplySpecularAdditional` | Toggle | - | On | Applies reflection to direct highlights from point, spot, and other additional… |
 | **Environment Reflection** | `_ReflectionApplyEnvironment` | Toggle | - | On | Applies reflection probes, skybox reflection, and the material cubemap |
-| **Reflection Tint** | `_PbrReflectionTint` | Color | - | White | HDR tint for environment reflection; default is (1, 1, 1) |
+| **Reflection Tint** | `_PbrReflectionTint` | Color | - | 0.7642, 0.8237, 1, 1 | HDR tint for environment reflection; default is (1, 1, 1) |
 | **Use Reflection Color Map** | `_ReflectionColorTexEnabled` | Toggle | - | Off | Uses the texture as the reflection colour map |
 | **Reflection Color Map / Mask** | `_ReflectionColorTex` | Texture | - | None | A map multiplied into the reflection colour |
-| **Reflection Color** | `_ReflectionColor` | Color | - | White | HDR post-lobe colour (lilToon's Reflection Color converts to it) |
+| **Reflection Color** | `_ReflectionColor` | Color | - | 0.7642, 0.8237, 1, 0.107 | HDR post-lobe colour (lilToon's Reflection Color converts to it) |
 | **Reflection Blend Mode** | `_ReflectionBlendMode` | Enum | Normal / Multiply / Add / Screen / Color / Overlay | Add | How the reflection colour is composited onto the surface |
 | **Use Cubemap** | `_ReflectionCubeTexEnabled` | Toggle | - | Off | Whether the material's own cubemap feeds the reflection |
 | **Reflection Cubemap** | `_ReflectionCubeTex` | Texture | - | None | Material cubemap sampled when the reflection probe is empty or Override… |
@@ -266,8 +270,8 @@ Up to 5 matcap layers. Adding a layer repeats the fields below once per layer.
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
 | **Reflection Anti-Aliasing (GSAA)** | `_ReflectionGsaaStrength` | Float | 0 ~ 1 | 0 | Range 0-1; default 0 |
-| **Dielectric Reflectance** | `_ReflectionReflectance` | Float | 0 ~ 1 | 0.04 | Range 0-1; default 0.04 |
-| **Apply Surface Transparency** | `_ReflectionApplyTransparency` | Toggle | - | Off | Multiplies surface alpha into the reflection colour alpha |
+| **Dielectric Reflectance** | `_ReflectionReflectance` | Float | 0 ~ 1 | 0 | Range 0-1; default 0.04 |
+| **Apply Surface Transparency** | `_ReflectionApplyTransparency` | Toggle | - | On | Multiplies surface alpha into the reflection colour alpha |
 | **Override Reflection Probe** | `_ReflectionCubeOverride` | Toggle | - | Off | Uses the material cubemap even when a scene reflection probe exists |
 | **Fresnel Power** | `_PbrFresnelPower` | Float | 1 ~ 8 | 5 | Range 1-8; default 5 |
 
@@ -288,7 +292,7 @@ Up to 5 matcap layers. Adding a layer repeats the fields below once per layer.
 | **Base Color Influence** | `_ToonSpecularBaseColorInfluence` | Float | 0 ~ 1 | 0 | Range 0-1; default 0 |
 | **Highlight Color Source** | `_ToonSpecularTintMode` | Enum | Single Color / Mask Texture Color | Single Color | Single Color uses only the color you set |
 | **Mask Color Amount** | `_ToonSpecularTintStrength` | Float | 0 ~ 1 | 1 | At 0 the highlight keeps the color you set; at 1 the mask color is applied in… |
-| **Intensity** | `_ToonSpecularStrength` | Float | 0 ~ 8 | 0.5 | Range 0-8; default 0.5 |
+| **Intensity** | `_ToonSpecularStrength` | Float | 0 ~ 8 | 1 | Range 0-8; default 0.5 |
 
 ### Shape & Range {#툰-스페큘러-toon_shape}
 
@@ -381,7 +385,7 @@ Up to 5 matcap layers. Adding a layer repeats the fields below once per layer.
 
 ## Mask Packs {#마스크-팩}
 
-The 27 layer, depth and rim mask slots are stored in up to nine RGB packs, without an alpha channel. Editable and baked shaders read the same packs; packs with no active input are not generated. Packs are saved as PNG and imported as uncompressed linear (sRGB off) textures, with mipmaps when the source has them.
+The 30 layer, depth and rim mask slots are stored in up to ten RGB packs, without an alpha channel. Editable and baked shaders read the same packs; packs with no active input are not generated. Packs are saved as PNG and imported as BC7 with mipmaps.
 
 | Pack | R | G | B |
 |---|---|---|---|
@@ -394,6 +398,8 @@ The 27 layer, depth and rim mask slots are stored in up to nine RGB packs, witho
 | `_MingSurfaceMaskPack6` | `_NormalMask03` | `_NormalMask04` | `_NormalMask05` |
 | `_MingDepthMaskPack` | `_DepthEffectMask` | `_DepthRimMask` | `_DepthShadowMask` |
 | `_MingRimMaskPack` | `_FresnelRimMask` | `_RimShadeMask` | `_ShadowReflectionMask` |
+| `_MingSurfaceMaskPack7` | `_AlphaMask` | `_OcclusionMap` | `_OutlineInnerEdgeMask` |
+| `_MingSurfaceMaskPack8` | `_SsaoMask` |
 
 ## Related pages
 

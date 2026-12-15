@@ -15,7 +15,7 @@ sidebar_position: 6
 マップとマスクのスロット内の項目は、すべてのスロットで共通です。
 チャンネル・リマップ・フェザー・マスクUVは [テクスチャスロット共通UI](/guides/texture-modules) に一度だけ記載しています。
 
-## フェイス／ヘアシェーディング {#페이스헤어-셰이딩}
+## フェイスシェーディング {#페이스헤어-셰이딩}
 
 | インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
 |---|---|---|---|---|---|
@@ -51,7 +51,7 @@ sidebar_position: 6
 | **顔SDF影を使用** | `_FaceSdfEnabled` | オン/オフ | - | オフ | 既定はオフです |
 | **SDFマップ形式** | `_FaceSdfMode` | 選択 | Packed RGBA / Single Channel Mirrored U | Packed RGBA | Packed RGBA(0、既定)はR/G=左右、B/A=上下です |
 | **単一チャンネルSDFマップ（R/グレースケール、左右ミラー）** | `_FaceSdfMap` | テクスチャ | - | なし | 4方向SDFマップ (RG左右 / BA上下) |
-| **SDF座標** | `_FaceMapUvMode` | 実数 | - | 1 | Base UV(0)は元のUV島、Baked Front UV7(1、既定)は連続正面投影です |
+| **SDF座標** | `_FaceMapUvMode` | 実数 | - | 0 | Base UV(0)は元のUV島、Baked Front UV7(1、既定)は連続正面投影です |
 | **SDF影の量** | `_FaceSdfShadowAmount` | 実数 | 0 ~ 1 | 1 | SDF暗部の最終強度です |
 | **境界オフセット** | `_FaceSdfThresholdOffset` | 実数 | -1 ~ 1 | 0 | 影開始のしきい値を移動します |
 | **境界の柔らかさ** | `_FaceSdfSoftness` | 実数 | 0.001 ~ 0.5 | 0.04 | 明暗の遷移幅です |
@@ -95,7 +95,6 @@ sidebar_position: 6
 | **カメラ深度から顔を除外（実験的）** | `_FaceDepthSourceExcluded` | オン/オフ | - | オフ | 既定はオフです |
 | **SDFテスト表示** | `_FaceSdfTestMode` | オン/オフ | - | オフ | 既定はオフです |
 | **テスト表示チャンネル** | `_FaceSdfTestChannel` | 選択 | R / G / B / A / Maximum | Maximum | R=左、G=右、B=上、A=下です |
-| **受信面プッシュバック** | `_DepthShadowReceiverPushback` | 実数 | 0 ~ 0.1 | 0 | デプスシャドウがオンのとき、このマテリアルのカメラ深度記録とデプス影の判定用受信面を一緒に奥へ押します |
 
 ## キャラクター高さグラデーション {#캐릭터-높이-그라데이션}
 

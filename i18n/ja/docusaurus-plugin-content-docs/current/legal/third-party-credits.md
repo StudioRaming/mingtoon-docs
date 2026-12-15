@@ -26,7 +26,7 @@ MingToon が独自に作成した周辺コードには MingToon EULA が適用�
 
 ## lilToon
 
-- Project: lilToon 2.3.4 (`jp.lilxyzw.liltoon`)
+- Project: lilToon (`jp.lilxyzw.liltoon`): 2.3.4 for the converter and UV router, 2.4.1 for the fur shells
 - Author: lilxyzw
 - Copyright: Copyright (c) 2020-present lilxyzw
 - License: MIT License
@@ -39,13 +39,21 @@ MingToon의 lilToon 재질 변환기와 선택형 UV 라우터는 lilToon의 프
 UV0~UV3 선택, ST, 스크롤·회전, 데칼 위치·복제·반전, 스프라이트 시트 프레임 선택,
 메인·2nd·3rd 표면 레이어와 두 발광 레이어의 독립 마스크 변환입니다.
 
-글리터(Glitter)의 반짝임 위상, 대비·감쇠, 입자 커버리지, 법선·조명 방향에 따른 반응과
-무작위 색상 처리 일부도 lilToon의 `lilCalcGlitter` 구현을 수정·차용합니다.
-해당 계산은 MingToon의 레이어·마스크 및 BRP·URP 처리에 맞게 연결한 변경판입니다.
-
 이 구현은 밍툰의 BRP·URP 공용 모듈과 변환 데이터 모델에 맞춰 다시 구성한 변경판입니다.
 원본 lilToon이라고 표시하지 않으며, 사용하지 않는 재질은 해당 선택형 경로를 켜지 않습니다.
-AnimationClip 커브 재작성, Fur, Gem, 굴절은 이 차용 범위에 포함되지 않습니다.
+AnimationClip 커브 재작성, Gem, 굴절은 이 차용 범위에 포함되지 않습니다.
+
+MingToon Fur(`MingToonFur*` 셰이더)는 lilToon 2.4.1의 퍼 모델 중 털 방향(퍼 벡터,
+방향 맵, 버텍스 컬러 방향), 중력 처짐, 무작위 기울기, 길이 마스크, 뿌리 오프셋,
+뿌리 어둡게, 프레넬 지수와 어두운 쪽 보정을 가진 림 항을 밍툰 구조에 맞게
+수정·차용합니다. 셸 적층, 털 노이즈 텍스처, 라이팅은 밍툰 자체 구현이며
+lilToon의 퍼 셰이더 파일, 텍스처, 에디터 코드는 동봉하지 않습니다.
+
+밍툰 매니저의 lilToon 퍼 변환(lilToon 2.3.4의 Fur, FurTwoPass, FurCutout 재질)은 이 재질의
+프로퍼티 의미(퍼 벡터의 길이, 길이 마스크, 퍼 마스크, 뿌리 어둡게, 림의 프레넬 지수,
+털결 노이즈 텍스처의 타일링)를 읽어 밍툰 퍼 코트의 길이, 길이 마스크, 뿌리 어둡게, 림,
+밀도로 옮깁니다. 변환 계수는 같은 메시와 조명에서 두 결과를 비교해 측정한 값이며,
+lilToon의 셰이더 코드와 텍스처는 변환기에 포함되지 않습니다.
 
 ### Adapted and modified scope
 
@@ -56,16 +64,26 @@ scrolling and rotation; decal placement, copy and flip modes; sprite-sheet
 frame selection; and independent-mask conversion for the main, 2nd and 3rd
 surface layers and both emission layers.
 
-Parts of Glitter's sparkle phase, contrast and attenuation, particle coverage,
-normal/light-direction response, and random-colour processing are also adapted
-from lilToon's `lilCalcGlitter`. These calculations are integrated with
-MingToon's layer, mask, and BRP/URP processing.
-
 This is a modified implementation rebuilt around MingToon's shared BRP/URP
 modules and conversion data model. It is not represented as the original
 lilToon implementation, and materials that do not enable this optional path do
-not use it. AnimationClip curve rewriting, Fur, Gem and refraction are outside
-this adapted scope.
+not use it. AnimationClip curve rewriting, Gem and refraction are outside this
+adapted scope.
+
+MingToon Fur (the `MingToonFur*` shaders) adapts the fur model of lilToon 2.4.1:
+the strand direction (fur vector, direction map, vertex colour direction),
+gravity sag, random lean, length mask, root offset, root darkening, and the rim
+term with its fresnel power and dark side boost. The shell stack, the strand
+noise texture and the lighting are MingToon's own. lilToon's fur shader files,
+textures and editor code are not bundled.
+
+The MingToon Manager's lilToon fur conversion (lilToon 2.3.4 Fur, FurTwoPass and
+FurCutout materials) reads the property meanings of those materials (fur vector
+length, length mask, fur mask, root darkening, the rim's fresnel power, the tiling
+of the strand noise map) and carries them to the length, length mask, root
+darkening, rim and density of a MingToon Fur coat. The conversion factors were
+measured by comparing the two results on the same mesh and light; lilToon's shader
+code and textures are not part of the converter.
 
 ### 採用・変更範囲
 
@@ -75,14 +93,23 @@ MingToon の lilToon マテリアル変換と任意の UV ルーターは、lilT
 デカールの配置・複製・反転、スプライトシートのフレーム選択、メイン・2nd・3rd
 表面レイヤーと2つの発光レイヤーに対する独立マスク変換です。
 
-グリッター（Glitter）のきらめきの位相、コントラスト・減衰、粒子のカバレッジ、
-法線・ライト方向に応じた反応、ランダムカラー処理の一部も、lilToon の
-`lilCalcGlitter` を改変・採用しています。これらの計算は MingToon のレイヤー、
-マスクおよび BRP・URP の処理に合わせて組み込んだ変更版です。
-
 これは MingToon の BRP・URP 共通モジュールと変換データモデルに合わせて再構成した
 変更版です。元の lilToon 実装として表示せず、この任意経路を有効にしないマテリアルは
-使用しません。AnimationClip カーブの書き換え、Fur、Gem、屈折は対象外です。
+使用しません。AnimationClip カーブの書き換え、Gem、屈折は対象外です。
+
+MingToon Fur(`MingToonFur*` シェーダー)は lilToon 2.4.1 のファーモデルのうち、
+毛の向き(ファーベクトル、方向マップ、頂点カラー方向)、重力のたわみ、ランダムな
+傾き、長さマスク、ルートオフセット、根元の暗化、フレネル指数と暗部補正を持つ
+リム項を MingToon 向けに改変・採用しています。シェルの積層、毛のノイズテクスチャ、
+ライティングは MingToon 独自の実装で、lilToon のファーシェーダーファイル、
+テクスチャ、エディターコードは同梱しません。
+
+MingToon マネージャーの lilToon ファー変換(lilToon 2.3.4 の Fur、FurTwoPass、FurCutout
+マテリアル)は、これらのマテリアルのプロパティの意味(ファーベクトルの長さ、長さマスク、
+ファーマスク、根元の暗化、リムのフレネル指数、毛並みノイズのタイリング)を読み取り、
+MingToon Fur コートの長さ、長さマスク、根元の暗化、リム、密度に移します。変換係数は同じ
+メッシュと照明で両方の結果を比べて測定した値で、lilToon のシェーダーコードとテクスチャは
+変換器に含まれません。
 
 ### lilToon MIT License (original text)
 
@@ -173,11 +200,3 @@ freely, subject to the following restrictions:
 Report a missing third-party attribution to `studioraming@gmail.com`.
 
 記載漏れがある場合は `studioraming@gmail.com` までご連絡ください。
-
----
-
-기법 출처와 적용 범위는 [참고자료](/legal/references)에 있습니다.
-
-Technique references and their scope are listed in [References](/legal/references).
-
-技法の出典と適用範囲は [参考資料](/legal/references) にあります。

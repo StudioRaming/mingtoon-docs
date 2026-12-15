@@ -15,10 +15,6 @@
     "message": "パッチノート",
     "description": "Navbar item with label 패치노트"
   },
-  "item.label.v0.1.16-hotfix.10": {
-    "message": "v0.1.16-hotfix.10",
-    "description": "Navbar item with label v0.1.16-hotfix.10"
-  },
   "item.label.Official website": {
     "message": "公式サイト",
     "description": "Navbar link to the official website"
@@ -26,5 +22,9 @@
   "item.label.Atelier": {
     "message": "Atelier",
     "description": "Navbar link to the Atelier store page"
+  },
+  "item.label.v0.1.17": {
+    "message": "v0.1.17",
+    "description": "Navbar item with label v0.1.17"
   }
 }

@@ -144,7 +144,7 @@ sidebar_position: 5
 | **스페큘러 컬러 맵 (RGB)** | `_SpecularColorMap` | 텍스처 | - | 없음 | - |
 | **PBR 스페큘러 색상** | `_SpecColor` | 색상 | - | 0.04, 0.04, 0.04, 1 | - |
 | **패킹 마스크 사용** | `_PbrMaskMapEnabled` | 켜기/끄기 | - | 꺼짐 | 금속도·오클루전·매끄러움을 한 장의 텍스처에서 채널별로 읽습니다 |
-| **PBR 패킹 마스크** | `_MaskMap` | 텍스처 | - | 없음 | 기본 배치는 R=금속도, G=오클루전, A=매끄러움입니다 |
+| **금속도 맵 (Metallic)** | `_MaskMap` | 텍스처 | - | 없음 | 기본 배치는 R=금속도, G=오클루전, A=매끄러움입니다 |
 
 ### 표면 값 {#pbr-표면-surface}
 
@@ -152,24 +152,34 @@ sidebar_position: 5
 |---|---|---|---|---|---|
 | **금속도** | `_Metallic` | 실수 | 0 ~ 1 | 0 | 0은 비금속, 1은 금속입니다 |
 | **반사광 강도** | `_PbrSpecularStrength` | 실수 | 0 ~ 2 | 1 | 스페큘러 반사의 세기이며 0으로 두면 직접 하이라이트와 환경 반사가 함께 사라지므로, 매끄러움과 반사 강도를… |
-| **매끄러움** | `_Smoothness` | 실수 | 0 ~ 1 | 0.5 | 높을수록 반사가 작고 선명해집니다 |
+| **매끄러움** | `_Smoothness` | 실수 | 0 ~ 1 | 0.19 | 높을수록 반사가 작고 선명해집니다 |
 
-### 툰 반응 {#pbr-표면-toon_response}
+### 반사광 · 하이라이트 수치 {#pbr-표면-reflection_controls}
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
+| **직접 하이라이트 강도** | `_PbrDirectStrength` | 실수 | 0 ~ 4 | 0 | 광원에서 직접 오는 하이라이트의 세기이며 0이면 하이라이트 계산 자체를 건너뛰므로 매끄러움을 올려도 반짝임이… |
+| **툰 베이스 색 보존율** | `_PbrBasePreservation` | 실수 | 0 ~ 1 | 0 | 0이면 물리 PBR 에너지 보존(금속/반사만큼 확산광 감쇠), 1로 올릴수록 툰 원색을 유지한 채 PBR… |
+| **스튜디오 반사광 폴백** | `_PbrStudioFallback` | 실수 | 0 ~ 1 | 0 | 리플렉션 프로브가 없거나 아주 어두운 월드에서 금속·가죽이 죽지 않도록 깔끔한 내장 스튜디오 소프트박스… |
 | **하이라이트 툰화** | `_PbrDirectToonAmount` | 실수 | 0 ~ 1 | 0 | 0이면 물리 그대로의 GGX 로브 - 부드럽게 번진 얼룩입니다 |
 | **하이라이트 툰 경계** | `_PbrDirectToonThreshold` | 실수 | 0 ~ 1 | 0.5 | 로브의 어디를 잘라 하이라이트 모양으로 삼을지 |
+| **그림자 안 표시** | `_PbrShadowVisibility` | 실수 | 0 ~ 1 | 1 | 그림자에 들어간 부분에서 PBR 하이라이트를 얼마나 남길지 정하며, 0이면 그림자 안에서 완전히 사라지고… |
+| **노멀 맵 영향** | `_PbrNormalInfluence` | 실수 | 0 ~ 1 | 1 | 직접광 하이라이트 로브가 쌓인 노멀맵을 얼마나 따를지 정합니다 |
 
-### 표면 반응 {#pbr-표면-response}
+### 부위별 PBR 레이어 (리전 마스크) {#pbr-표면-region_layers}
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **직접광 하이라이트 강도** | `_PbrDirectStrength` | 실수 | 0 ~ 4 | 1 | 광원에서 직접 오는 하이라이트의 세기이며 0이면 하이라이트 계산 자체를 건너뛰므로 매끄러움을 올려도 반짝임이… |
-| **노멀 맵 영향** | `_PbrNormalInfluence` | 실수 | 0 ~ 1 | 1 | 직접광 하이라이트 로브가 쌓인 노멀맵을 얼마나 따를지 정합니다 |
-| **그림자 안 표시** | `_PbrShadowVisibility` | 실수 | 0 ~ 1 | 0 | 그림자에 들어간 부분에서 PBR 하이라이트를 얼마나 남길지 정하며, 0이면 그림자 안에서 완전히 사라지고… |
+| **영역 마스크 사용** | `_RegionMaskEnabled` | 켜기/끄기 | - | 꺼짐 | 한 장의 RGBA 텍스처를 네 개의 영역 마스크로 나눠 재질 값을 보정합니다 |
+| **리전 마스크 없음** | `_RegionMask` | 텍스처 | - | 없음 | 패킹됨 (_RegionMask) |
+| **매끄러움 ±** | `_RegionSmoothness` | 실수 | 네 값 | 0, 0, 0, 0 | 이 영역만 하이라이트를 조이거나 풀어줍니다 |
+| **금속도 ±** | `_RegionMetallic` | 실수 | 네 값 | 0, 0, 0, 0 | 범위 -1-1, 기본값 0인 R/G/B/A 영역별 금속도 가산값입니다 |
+| **직사 하이라이트 ±** | `_RegionDirect` | 실수 | 네 값 | 0, 0, 0, 0 | 범위 -4-4, 기본값 0인 R/G/B/A 영역별 직사광 하이라이트 가산값입니다 |
+| **환경반사 ±** | `_RegionReflection` | 실수 | 네 값 | 0, 0, 0, 0 | 피부와 천에서 월드 반사를 걷어내는 값입니다 |
+| **툰 스페큘러 강도 ±** | `_RegionSpecularStrength` | 실수 | 네 값 | 0, 0, 0, 0 | 범위 -8-8, 기본값 0인 영역별 툰 스페큘러 강도 가산값입니다 |
+| **툰 스페큘러 매끄러움 ±** | `_RegionSpecularSmoothness` | 실수 | 네 값 | 0, 0, 0, 0 | 범위 -1-1, 기본값 0인 영역별 툰 스페큘러 매끄러움 가산값입니다 |
 
-### 표면 마스크 {#pbr-표면-surface_masks}
+### 고급 마스크 옵션 {#pbr-표면-surface_masks}
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
@@ -181,13 +191,7 @@ sidebar_position: 5
 | **매끄러움 채널** | `_PbrSmoothnessChannel` | 선택 | R / G / B / A | A | 패킹 마스크에서 매끄러움을 읽을 채널입니다 |
 | **러프니스 / 반전** | `_PbrSmoothnessInvert` | 켜기/끄기 | - | 꺼짐 | 매끄러움 대신 거칠기(러프니스) 맵을 넣었을 때 켭니다 |
 | **스페큘러 컬러 맵 반전** | `_PbrSpecularInvert` | 켜기/끄기 | - | 꺼짐 | 스페큘러 컬러 맵의 RGB를 반전합니다 |
-| **영역 마스크 사용** | `_RegionMaskEnabled` | 켜기/끄기 | - | 꺼짐 | 한 장의 RGBA 텍스처를 네 개의 영역 마스크로 나눠 재질 값을 보정합니다 |
-| **리전 마스크 (RGBA = 4영역)** | `_RegionMask` | 텍스처 | - | 없음 | - |
-| **매끄러움 ±** | `_RegionSmoothness` | 실수 | 네 값 | 0, 0, 0, 0 | 이 영역만 하이라이트를 조이거나 풀어줍니다 |
-| **금속도 ±** | `_RegionMetallic` | 실수 | 네 값 | 0, 0, 0, 0 | 범위 -1-1, 기본값 0인 R/G/B/A 영역별 금속도 가산값입니다 |
-| **환경반사 ±** | `_RegionReflection` | 실수 | 네 값 | 0, 0, 0, 0 | 피부와 천에서 월드 반사를 걷어내는 값입니다 |
-| **툰 스페큘러 강도 ±** | `_RegionSpecularStrength` | 실수 | 네 값 | 0, 0, 0, 0 | 범위 -8-8, 기본값 0인 영역별 툰 스페큘러 강도 가산값입니다 |
-| **툰 스페큘러 매끄러움 ±** | `_RegionSpecularSmoothness` | 실수 | 네 값 | 0, 0, 0, 0 | 범위 -1-1, 기본값 0인 영역별 툰 스페큘러 매끄러움 가산값입니다 |
+| **반사 사용** | `_ReflectionEnabled` | 켜기/끄기 | - | 꺼짐 | PBR 표면과 별개로 직접광·추가광·환경반사, 반사 색상 맵과 큐브맵을 켭니다 |
 
 ## 매트캡 (최대 5장) {#매트캡-최대-5장}
 
@@ -211,7 +215,7 @@ sidebar_position: 5
 | **형태·AO 그림자 안 표시량** | `_MatcapShadowVisibility01` | 실수 | 0 ~ 1 | 0.28 | 0이면 형태 그림자와 오클루전 안에서 숨기고, 1이면 그대로 표시합니다 |
 | **캐스트·깊이 그림자 안 표시량** | `_MatcapCastDepthShadowVisibility01` | 실수 | 0 ~ 1 | 0.28 | 0이면 캐스트 섀도우와 뎁스 그림자 안에서 숨기고, 1이면 그대로 표시합니다 |
 | **조명 밝기 연동** | `_MatcapLightBrightnessInfluence01` | 실수 | 0 ~ 1 | 1 | 0 = 현재 밝기 고정, 1 = 메인 조명이 어두워질수록 매트캡 기여 감소 |
-| **매트캡 / 메시 UV 투영** | `_MatcapProjectionBlend01` | 실수 | 0 ~ 1 | 0 | 0이면 시선 기준 매트캡 투영, 1이면 메시 UV에 고정됩니다 |
+| **매트캡 / 메쉬 UV 투영** | `_MatcapProjectionBlend01` | 실수 | 0 ~ 1 | 0 | 0이면 시선 기준 매트캡 투영, 1이면 메시 UV에 고정됩니다 |
 | **매트캡 회전** | `_MatcapRotation01` | 실수 | -180 ~ 180 | 0 | 맷캡 구를 그 중심을 기준으로 돌립니다 |
 | **매트캡 원형 마스크 반경** | `_MatcapCircleRadius01` | 실수 | 0 ~ 1 | 0 | 맷캡 중심에서 이 반경 바깥을 잘라내 구형 하이라이트를 원형으로 다듬습니다 |
 | **매트캡 원형 마스크 페더** | `_MatcapCircleFeather01` | 실수 | 0 ~ 1 | 0.25 | 원형 마스크 경계를 안쪽으로 부드럽게 흐립니다 |
@@ -231,10 +235,10 @@ sidebar_position: 5
 | **직접광 반사** | `_ReflectionApplySpecular` | 켜기/끄기 | - | 켜짐 | 주광원의 직접광 하이라이트에 반사 색상과 마스크를 적용합니다 |
 | **추가광 반사** | `_ReflectionApplySpecularAdditional` | 켜기/끄기 | - | 켜짐 | 포인트·스폿 등 추가광의 직접 하이라이트에 반사를 적용합니다 |
 | **환경 반사** | `_ReflectionApplyEnvironment` | 켜기/끄기 | - | 켜짐 | 리플렉션 프로브·스카이박스·재질 큐브맵의 반사를 적용합니다 |
-| **환경반사 틴트** | `_PbrReflectionTint` | 색상 | - | 흰색 | HDR 환경반사 색 보정입니다 |
+| **환경반사 틴트** | `_PbrReflectionTint` | 색상 | - | 0.7642, 0.8237, 1, 1 | HDR 환경반사 색 보정입니다 |
 | **반사 색상 맵 사용** | `_ReflectionColorTexEnabled` | 켜기/끄기 | - | 꺼짐 | 텍스처를 반사 색상 맵으로 사용합니다 |
 | **반사 색상 맵 / 마스크** | `_ReflectionColorTex` | 텍스처 | - | 없음 | 반사 색상에 곱해지는 맵입니다 |
-| **반사 색상** | `_ReflectionColor` | 색상 | - | 흰색 | 직접 하이라이트와 환경반사에 함께 곱해지는 HDR 색입니다(릴툰의 반사 색상은 변환할 때 이 값이 됩니다) |
+| **반사 색상** | `_ReflectionColor` | 색상 | - | 0.7642, 0.8237, 1, 0.107 | 직접 하이라이트와 환경반사에 함께 곱해지는 HDR 색입니다(릴툰의 반사 색상은 변환할 때 이 값이 됩니다) |
 | **반사 합성 모드** | `_ReflectionBlendMode` | 선택 | Normal / Multiply / Add / Screen / Color / Overlay | Add | 반사 색상을 표면에 합성하는 방식입니다 |
 | **큐브맵 사용** | `_ReflectionCubeTexEnabled` | 켜기/끄기 | - | 꺼짐 | 재질 전용 큐브맵을 반사에 사용할지 정합니다 |
 | **반사 큐브맵** | `_ReflectionCubeTex` | 텍스처 | - | 없음 | 리플렉션 프로브가 비어 있거나 큐브맵 강제 사용을 켰을 때 샘플하는 재질 전용 큐브맵입니다 |
@@ -265,8 +269,8 @@ sidebar_position: 5
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
 | **반사 계단 완화 (GSAA)** | `_ReflectionGsaaStrength` | 실수 | 0 ~ 1 | 0 | 노멀이 픽셀마다 얼마나 빨리 변하는지를 재서 환경반사의 매끄러움을 그만큼 낮춥니다 |
-| **기본 반사율** | `_ReflectionReflectance` | 실수 | 0 ~ 1 | 0.04 | 비금속 표면의 기본 반사율(F0)이며 반사 전용 모드와 Metallic 워크플로의 비금속 부분에 사용됩니다 |
-| **투명도 반사 적용** | `_ReflectionApplyTransparency` | 켜기/끄기 | - | 꺼짐 | 켜면 표면 알파를 반사 색상 알파에 곱합니다 |
+| **기본 반사율** | `_ReflectionReflectance` | 실수 | 0 ~ 1 | 0 | 비금속 표면의 기본 반사율(F0)이며 반사 전용 모드와 Metallic 워크플로의 비금속 부분에 사용됩니다 |
+| **투명도 반사 적용** | `_ReflectionApplyTransparency` | 켜기/끄기 | - | 켜짐 | 켜면 표면 알파를 반사 색상 알파에 곱합니다 |
 | **리플렉션 프로브 덮어쓰기** | `_ReflectionCubeOverride` | 켜기/끄기 | - | 꺼짐 | 켜면 씬의 리플렉션 프로브가 있어도 재질 큐브맵을 사용합니다 |
 | **프레넬 지수** | `_PbrFresnelPower` | 실수 | 1 ~ 8 | 5 | 스치는 각도에서 밝아지는 정도의 감쇠입니다 |
 
@@ -287,7 +291,7 @@ sidebar_position: 5
 | **베이스 색상 영향** | `_ToonSpecularBaseColorInfluence` | 실수 | 0 ~ 1 | 0 | 0이면 하이라이트가 지정한 색 그대로 나오고, 올릴수록 그 자리의 베이스 색을 머금습니다 |
 | **하이라이트 색 방식** | `_ToonSpecularTintMode` | 선택 | Single Color / Mask Texture Color | Single Color | Single Color는 지정한 색 하나만 사용합니다 |
 | **마스크 색 적용량** | `_ToonSpecularTintStrength` | 실수 | 0 ~ 1 | 1 | 0이면 지정한 색 그대로, 1이면 마스크 색을 완전히 적용합니다 |
-| **강도** | `_ToonSpecularStrength` | 실수 | 0 ~ 8 | 0.5 | 하이라이트의 밝기입니다 |
+| **강도** | `_ToonSpecularStrength` | 실수 | 0 ~ 8 | 1 | 하이라이트의 밝기입니다 |
 
 ### 모양과 범위 {#툰-스페큘러-toon_shape}
 
@@ -380,7 +384,7 @@ sidebar_position: 5
 
 ## 마스크 팩 {#마스크-팩}
 
-레이어·뎁스·림의 27개 마스크 슬롯은 최대 9개의 RGB 팩에 저장됩니다. A 채널은 사용하지 않습니다. 편집용 셰이더와 베이크된 셰이더가 같은 팩을 읽으며, 활성 입력이 없는 팩은 만들지 않습니다. 팩은 PNG로 저장하고 비압축 선형(sRGB 끔) 텍스처로 임포트합니다. 원본에 밉맵이 있으면 밉맵도 만듭니다.
+레이어·뎁스·림의 30개 마스크 슬롯은 최대 10개의 RGB 팩에 저장됩니다. A 채널은 사용하지 않습니다. 편집용 셰이더와 베이크된 셰이더가 같은 팩을 읽으며, 활성 입력이 없는 팩은 만들지 않습니다. 팩은 PNG로 저장하고 BC7·밉맵 설정으로 임포트합니다.
 
 | 팩 | R | G | B |
 |---|---|---|---|
@@ -393,6 +397,8 @@ sidebar_position: 5
 | `_MingSurfaceMaskPack6` | `_NormalMask03` | `_NormalMask04` | `_NormalMask05` |
 | `_MingDepthMaskPack` | `_DepthEffectMask` | `_DepthRimMask` | `_DepthShadowMask` |
 | `_MingRimMaskPack` | `_FresnelRimMask` | `_RimShadeMask` | `_ShadowReflectionMask` |
+| `_MingSurfaceMaskPack7` | `_AlphaMask` | `_OcclusionMap` | `_OutlineInnerEdgeMask` |
+| `_MingSurfaceMaskPack8` | `_SsaoMask` |
 
 ## 관련 페이지
 

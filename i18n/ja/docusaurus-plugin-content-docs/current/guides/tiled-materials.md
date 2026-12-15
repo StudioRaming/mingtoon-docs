@@ -38,8 +38,7 @@ sidebar_position: 17
 ボタンが押せれば成功です。
 グレーになっている場合は、上の2つの枠のどちらかが空です。
 
-![타일드 머티리얼 컴포저 창의 머티리얼 칸, 마스크 칸, 네 지역 카드](/img/placeholder.png)
-<!-- CAPTURE: guides/tiled-materials-01-window.png | 타일드 머티리얼 컴포저 창 전체 — MingToon 머티리얼/패킹된 지역 마스크 + 01 천 카드 펼침 + 하단 적용 버튼 | 1200x700 -->
+![타일드 머티리얼 컴포저 창의 머티리얼 칸, 마스크 칸, 네 지역 카드](/img/guides/tiled-materials-01-window.png)
 
 ## 使い方
 

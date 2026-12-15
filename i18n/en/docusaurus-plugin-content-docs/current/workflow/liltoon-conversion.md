@@ -82,8 +82,7 @@ Use it to change only the materials in place without the wizard, or to move a fe
 
 To rewrite only the look onto materials that are already MingToon, use **Apply this look** in the same place. Pick `All materials on this avatar` or `Only selected materials` under **Apply to**, and go through the confirmation window. Values the preset owns are overwritten, so have Undo ready.
 
-![A lilToon avatar before conversion next to the MingToon avatar after conversion](/img/placeholder.png)
-<!-- CAPTURE: workflow/liltoon-conversion-01-before-after.png | 같은 아바타 전신을 변환 전 lilToon과 변환 후 MingToon으로 나란히 렌더한 2분할 | 1200x700 -->
+![A lilToon avatar before conversion next to the MingToon avatar after conversion](/img/workflow/liltoon-conversion-01-before-after.png)
 
 :::note[The order is convert → look → color]
 Convert the source first, apply the look preset, then apply the color preset last.
@@ -119,8 +118,7 @@ Check the four items below yourself after converting.
 
 ## Checking after conversion
 
-![The material Inspectors before and after conversion, side by side, comparing surface mode and textures](/img/placeholder.png)
-<!-- CAPTURE: workflow/liltoon-conversion-02-slot-check.png | 원본 재질과 변환된 MingToon 재질의 Inspector를 나란히 열어 표면 모드·텍스처·타일링을 대조한 2분할 | 1200x700 -->
+![The material Inspectors before and after conversion, side by side, comparing surface mode and textures](/img/workflow/liltoon-conversion-02-slot-check.png)
 
 - Does the Renderer use the new MingToon material, with the source asset still present
 - Do opaque, cutout, semi-transparent, and transparent give the same result as the source

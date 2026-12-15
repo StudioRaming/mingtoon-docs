@@ -10,8 +10,7 @@ sidebar_position: 90
 
 [インストール](#install) · [変換](#conversion) · [変換ウィザード](#wizard) · [影](#shadow) · [デプスエフェクト](#depth) · [アウトライン](#outline) · [顔](#face) · [VRChat](#vrchat) · [WARUDO](#warudo) · [性能](#performance) · [ベイクと復元](#bake)
 
-![インスペクター最上部の全エフェクトスイッチと、その下のセクションマスタートグルが一緒に見える画面](/img/placeholder.png)
-<!-- CAPTURE: troubleshooting/troubleshooting-01-master-chain.png | 인스펙터 상단 전체 효과 스위치 + 한 섹션의 마스터 토글 + 그 안의 강도 슬라이더가 한 화면에 보이는 상태 | 1200x700 -->
+![インスペクター最上部の全エフェクトスイッチと、その下のセクションマスタートグルが一緒に見える画面](/img/troubleshooting/troubleshooting-01-master-chain.png)
 
 ## どの値も効かない {#아무-값도-안-먹힌다}
 
@@ -263,7 +262,7 @@ Ming Light Controller がインストールされているときだけ、この�
 ### アップロードしたのに最適化がかかっていないようです
 
 1. Unity のバージョンが 2022.3.22f1 かを確認します。2021.3 では VRChat のフックがコンパイルされません。
-2. Console に `[MingToon] VRChat build hook compiled and registered.` があるかを見ます。
+2. アップロード・Build & Test 時に Console に `[MingToon] Build optimization over ...` または `[MingToon] final check: ...` が出ているかを確認します。
 3. MingToon Manager の**開始**タブの**アップロードの準備**セクションで、`ビルド・アップロード時に自動最適化（全体共通）: オン` の行を見ます。`オフ` なら **軽量化タブで変更** を押し、**軽量化**タブでオンにします。
 4. プロジェクトフォルダーの隣の `StudioRaming/MingToonOptimizeReport.txt` を開きます。
 

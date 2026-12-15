@@ -22,8 +22,7 @@ sidebar_position: 2
 
 Inspector の上部に **MingToon のコピーを作成** の画面が開けば正常です。段階の表示は**メッシュ · 見た目 · 完了**です。MLC がインストールされていれば**メッシュ · 見た目 · MLC · 完了**です。
 
-![Inspector の上部に開いた変換ウィザードの最初の画面](/img/placeholder.png)
-<!-- CAPTURE: getting-started/first-material-01-wizard-open.png | Hierarchy에서 아바타 루트를 우클릭해 Convert to MingToon...을 누른 뒤 Inspector 위쪽에 마법사 첫 화면과 단계 표시가 열린 상태 | 1200x700 -->
+![Inspector の上部に開いた変換ウィザードの最初の画面](/img/getting-started/first-material-01-wizard-open.png)
 
 :::note[ほかの開き方]
 Inspector の `Add Component` で MingToon Manager をはじめて付けたときも、同じウィザードが開きます。
@@ -43,8 +42,7 @@ Project ウィンドウのプレハブを右クリックするか、Manager の*
 ヘアと衣装だけを変換するなら、2 枚のカードは空のままにします。
 空のままなら、元のマテリアル自身が持つ顔フラグだけを読み、残りは **Regular** のままです。名前から顔を推測することはしません。
 
-![顔のメッシュと体のメッシュのカードが埋まったメッシュの段階](/img/placeholder.png)
-<!-- CAPTURE: getting-started/first-material-02-meshes.png | 메쉬 단계에서 변환할 오브젝트 카드에 슬롯 수가 뜨고 얼굴 메쉬·몸 메쉬 카드가 채워진 상태 | 1200x700 -->
+![顔のメッシュと体のメッシュのカードが埋まったメッシュの段階](/img/getting-started/first-material-02-meshes.png)
 
 ## 3. ルックを選ぶ
 
@@ -58,8 +56,7 @@ Project ウィンドウのプレハブを右クリックするか、Manager の*
 
 **変換するマテリアル**の一覧で、枠ごとに役割を変えられます。顔が体と同じメッシュにあるときだけ触れば十分です。
 
-![ルックカードと変換するマテリアルの一覧が見える見た目の段階](/img/placeholder.png)
-<!-- CAPTURE: getting-started/first-material-03-look.png | 모양 단계에서 룩 카드(베이직툰 선택, 가볍게 Low 꺼짐, 색감 선택…)와 바뀔 머티리얼 목록이 보이는 상태 | 1200x700 -->
+![ルックカードと変換するマテリアルの一覧が見える見た目の段階](/img/getting-started/first-material-03-look.png)
 
 ## 4. コピーを作成する
 
@@ -88,8 +85,7 @@ MLC がなければこの段階は飛ばします。画面の詳しい説明は[
 
 シーンは保存されていません。確認してから保存してください。
 
-![完了画面と、シーンに置かれた MingToon のコピー](/img/placeholder.png)
-<!-- CAPTURE: getting-started/first-material-04-done.png | 완료 화면(바뀐 슬롯 수, 프리팹 경로, Manager에서 꾸미기 버튼)과 Hierarchy에 복사본이 원본 옆에 놓이고 원본은 꺼진 상태 | 1200x700 -->
+![完了画面と、シーンに置かれた MingToon のコピー](/img/getting-started/first-material-04-done.png)
 
 ## 7. Manager で整える
 

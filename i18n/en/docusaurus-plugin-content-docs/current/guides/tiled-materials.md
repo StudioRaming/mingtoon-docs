@@ -42,8 +42,7 @@ If the button is pressable, it worked.
 
 If it is gray, one of the two fields above is empty.
 
-![The Tiled Material Composer window with its material field, mask field and four region cards](/img/placeholder.png)
-<!-- CAPTURE: guides/tiled-materials-01-window.png | 타일드 머티리얼 컴포저 창 전체 — MingToon 머티리얼/패킹된 지역 마스크 + 01 천 카드 펼침 + 하단 적용 버튼 | 1200x700 -->
+![The Tiled Material Composer window with its material field, mask field and four region cards](/img/guides/tiled-materials-01-window.png)
 
 ## How to use it
 

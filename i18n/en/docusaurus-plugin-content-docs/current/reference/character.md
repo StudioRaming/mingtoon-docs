@@ -16,7 +16,7 @@ The fields inside map and mask slots are the same in every slot.
 
 Channel, remap, feather and mask UV are written once in the [Shared Texture Slot UI](/guides/texture-modules).
 
-## Face / Hair Shading {#페이스헤어-셰이딩}
+## Face Shading {#페이스헤어-셰이딩}
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
@@ -52,7 +52,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Enable Face SDF Shadow** | `_FaceSdfEnabled` | Toggle | - | Off | Off by default |
 | **SDF Map Format** | `_FaceSdfMode` | Enum | Packed RGBA / Single Channel Mirrored U | Packed RGBA | Packed RGBA (0, default) stores left/right in R/G and up/down in B/A |
 | **Single-channel SDF Map (R/grayscale, mirrored left/right)** | `_FaceSdfMap` | Texture | - | None | Four-Direction SDF Map (RG Left/Right, BA Up/Down) |
-| **SDF Coordinates** | `_FaceMapUvMode` | Float | - | 1 | Base Texture UV (0) follows existing UV islands |
+| **SDF Coordinates** | `_FaceMapUvMode` | Float | - | 0 | Base Texture UV (0) follows existing UV islands |
 | **SDF Shadow Amount** | `_FaceSdfShadowAmount` | Float | 0 ~ 1 | 1 | Final SDF dark-region strength |
 | **Boundary Offset** | `_FaceSdfThresholdOffset` | Float | -1 ~ 1 | 0 | Moves when the shadow starts |
 | **Boundary Softness** | `_FaceSdfSoftness` | Float | 0.001 ~ 0.5 | 0.04 | Lit-to-shadow transition width |
@@ -96,7 +96,6 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Exclude Face From Camera Depth (Experimental)** | `_FaceDepthSourceExcluded` | Toggle | - | Off | Off by default |
 | **SDF Test Preview** | `_FaceSdfTestMode` | Toggle | - | Off | Off by default |
 | **Test Preview Channel** | `_FaceSdfTestChannel` | Enum | R / G / B / A / Maximum | Maximum | R=left, G=right, B=up and A=down |
-| **Receiver Depth Pushback** | `_DepthShadowReceiverPushback` | Float | 0 ~ 0.1 | 0 | While Depth Shadow is enabled, pushes back both this material's camera-depth… |
 
 ## Character Height Gradient {#캐릭터-높이-그라데이션}
 

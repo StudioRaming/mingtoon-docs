@@ -63,8 +63,7 @@ Reading it as is makes the character use someone else's silhouette as its own sh
 It paints which depth the shader was looking at in solid colors. The whole look changes.
 Black is no depth, red is not this screen's buffer, and yellow is normal.
 
-![Diagnostic colors compared on a screen without depth and a screen with depth](/img/placeholder.png)
-<!-- CAPTURE: guides/depth-effects-06-availability-diagnostic.png | 깊이 가용성을 Diagnostic으로 둔 같은 캐릭터, 깊이 없는 카메라에서 검정(전) / 깊이 켠 카메라에서 노랑(후) 2컷 | 1200x700 -->
+![Diagnostic colors compared on a screen without depth and a screen with depth](/img/guides/depth-effects-06-availability-diagnostic.png)
 
 ## Try it in 30 seconds
 
@@ -100,8 +99,7 @@ It draws a light line of even thickness outside the silhouette.
 
 You succeeded when an even line of light follows the silhouette.
 
-![A silhouette with Depth Rim Light off next to one with it on](/img/placeholder.png)
-<!-- CAPTURE: guides/depth-effects-02-depth-rim-before-after.png | 어두운 배경의 캐릭터 상반신, 뎁스 림라이트 끔(전) / 켬(후) 2컷 | 1200x700 -->
+![A silhouette with Depth Rim Light off next to one with it on](/img/guides/depth-effects-02-depth-rim-before-after.png)
 
 | Inspector label | What it changes | Suggested starting value | Raise it / lower it |
 |---|---|---|---|
@@ -122,8 +120,7 @@ It pushes the silhouette of the object in front away from the light to draw a sh
 
 You succeeded when a bang-shaped shadow appears on the forehead.
 
-![A forehead with Depth Shadow off next to one with it on](/img/placeholder.png)
-<!-- CAPTURE: guides/depth-effects-04-depth-shadow-before-after.png | 앞머리가 있는 얼굴 정면 클로즈업, 뎁스 그림자 끔(전) / 켬(후) 2컷 | 1200x700 -->
+![A forehead with Depth Shadow off next to one with it on](/img/guides/depth-effects-04-depth-shadow-before-after.png)
 
 | Inspector label | What it changes | Suggested starting value | Raise it / lower it |
 |---|---|---|---|
@@ -148,7 +145,7 @@ Turning Depth Shadow off or returning the value to 0 restores the original setti
 
 ## SSAO (Screen Space Occlusion) {#ssao-화면-공간-차폐}
 
-It softly darkens folds and places where surfaces meet.
+Uses `2x2` sub-texel bilinear blending and a continuous penumbra curve to softly darken folds and contact areas without halftone grain or banding. Contact shadows stay steady without camera-motion sizzle, keeping thin hair tips and skin boundaries smooth.
 
 1. Turn on **SSAO Enabled** on the body material.
 2. Set **SSAO Intensity** to 1.
@@ -157,8 +154,7 @@ It softly darkens folds and places where surfaces meet.
 
 You succeeded when the place where clothing meets the body darkens.
 
-![A collar with SSAO off next to the same collar with it on](/img/placeholder.png)
-<!-- CAPTURE: guides/depth-effects-03-ssao-before-after.png | 옷깃과 목이 만나는 부분 클로즈업, SSAO 끔(전) / 켬(후) 2컷 | 1200x700 -->
+![A collar with SSAO off next to the same collar with it on](/img/guides/depth-effects-03-ssao-before-after.png)
 
 | Inspector label | What it changes | Suggested starting value | Raise it / lower it |
 |---|---|---|---|

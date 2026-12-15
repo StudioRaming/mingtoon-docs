@@ -15,8 +15,7 @@ An SDF is an image that pre-draws the order in which face shadows move.
 As the light turns sideways, the area next to the nose is covered first, then the rest in order.
 The transition is far cleaner than using the face curvature directly.
 
-![A face with SDF off next to one with SDF on, with the light turned sideways](/img/placeholder.png)
-<!-- CAPTURE: guides/face-sdf-01-before-after.png | 광원을 왼쪽 45도에 둔 같은 얼굴, SDF 끔(전) / 켬(후) 2컷 | 1200x700 -->
+![A face with SDF off next to one with SDF on, with the light turned sideways](/img/guides/face-sdf-01-before-after.png)
 
 Tell these three apart first.
 

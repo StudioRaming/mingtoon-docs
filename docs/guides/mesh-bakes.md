@@ -41,8 +41,7 @@ MingToon은 그중 세 칸에 셰이더가 읽을 값을 미리 적어 둡니다
 각진 부분에서 끊기던 아웃라인이 이어지면 성공입니다.
 아무 변화가 없으면 [베이크 문제 해결](/troubleshooting#bake)로 가세요.
 
-![밍툰 매니저의 아웃라인 스무스 노멀 UV8 패널과 개별 베이크 버튼](/img/placeholder.png)
-<!-- CAPTURE: guides/mesh-bakes-01-uv8-panel.png | Manager 꾸미기 탭의 아웃라인 스무스 노멀 UV8 패널 + 상태 표시 + 개별 베이크 버튼 | 1200x700 -->
+![밍툰 매니저의 아웃라인 스무스 노멀 UV8 패널과 개별 베이크 버튼](/img/guides/mesh-bakes-01-uv8-panel.png)
 
 ## 자주 만지는 값
 

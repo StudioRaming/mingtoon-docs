@@ -25,8 +25,7 @@ MingToon は VRChat と Warudo のアバター向けキャラクタートゥー�
 
 ## 何が変わるのか
 
-![同じアバターの顔を変換前と変換後で並べてレンダリングした比較画像](/img/placeholder.png)
-<!-- CAPTURE: intro/intro-01-before-after.png | 같은 아바타의 상반신을 변환 전 원본 셰이더와 변환 후 MingToon으로 나란히 렌더한 2분할 | 1200x700 -->
+![同じアバターの顔を変換前と変換後で並べてレンダリングした比較画像](/img/intro/intro-01-before-after.png)
 
 ### 影を 3 種類に分けて使います
 

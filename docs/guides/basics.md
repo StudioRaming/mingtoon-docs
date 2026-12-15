@@ -95,11 +95,9 @@ sidebar_position: 2
 
 포인트·스폿 라이트의 영향은 **추가 광원 수신량**으로 조정합니다.
 
-![어두운 씬에서 최종 최소 밝기가 기본값일 때 형태가 묻힌 캐릭터](/img/placeholder.png)
-<!-- CAPTURE: guides/basics-01-brightness-before.png | 어두운 씬에서 최종 최소 밝기 0.2로 렌더해 캐릭터가 거의 검게 묻힌 상태 | 1200x700 -->
+![어두운 씬에서 최종 최소 밝기가 기본값일 때 형태가 묻힌 캐릭터](/img/guides/basics-01-brightness-before.png)
 
-![같은 씬에서 최종 최소 밝기를 올려 형태가 보이는 캐릭터](/img/placeholder.png)
-<!-- CAPTURE: guides/basics-02-brightness-after.png | 같은 씬과 같은 카메라에서 최종 최소 밝기만 0.5로 올린 상태 | 1200x700 -->
+![같은 씬에서 최종 최소 밝기를 올려 형태가 보이는 캐릭터](/img/guides/basics-02-brightness-after.png)
 
 ### 4. 공통 맵 {#4-공통-맵}
 

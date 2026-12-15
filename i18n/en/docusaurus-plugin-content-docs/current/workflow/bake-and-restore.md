@@ -50,8 +50,7 @@ If they are not found as something to preserve, turning them on later will not w
 
 Expand the **Lightweight Shader Bake (Editor Only)** section in the Manager's **Look** tab. At its top is **This avatar's manual bake optimization mode**. To preview what an upload produces, match it to **This avatar's build and upload optimization mode** in [Automatic Optimization On Build](/workflow/build-optimization). This choice applies only to the manual Bake. Then press **Bake Child MingToon Materials to Lightweight Shaders**.
 
-![The MingToon Manager's Look tab showing the lightweight shader bake section, its button and the warning above it](/img/placeholder.png)
-<!-- CAPTURE: workflow/bake-and-restore-01-bake-button.png | MingToon Manager 「꾸미기」 탭에서 「경량 셰이더 베이크 (에디터 전용)」 섹션을 펼친 상태. 수동 베이크 최적화 방식 선택, 베이크 버튼과 바로 위 경고 블록이 보이게 | 1200x700 -->
+![The MingToon Manager's Look tab showing the lightweight shader bake section, its button and the warning above it](/img/workflow/bake-and-restore-01-bake-button.png)
 
 - Shaders, materials, textures and a manifest are created under `Assets/StudioRaming/MingToonGenerated`.
 - The Renderer's current slots are changed to the baked materials.

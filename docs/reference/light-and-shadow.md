@@ -74,7 +74,7 @@ sidebar_position: 2
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **VRC 라이트 볼륨** | `_LightVolumesEnabled` | 켜기/끄기 | - | BRP 꺼짐, URP 켜짐 | 월드나 씬에 배치한 Light Volumes에서 조명을 읽습니다 표시 조건: BRP 또는 URP 재질에서 표시됩니다. |
+| **VRC 라이트 볼륨** | `_LightVolumesEnabled` | 켜기/끄기 | - | 꺼짐 | 월드나 씬에 배치한 Light Volumes에서 조명을 읽습니다 표시 조건: BRP 또는 URP 재질에서 표시됩니다. |
 | **볼륨 강도** | `_LightVolumesIntensity` | 실수 | 0 ~ 4 | 1 | 월드가 놓은 볼륨에서 읽어 온 간접광 전체에 곱해집니다 표시 조건: BRP 또는 URP 재질에서 표시됩니다. |
 | **노멀 바이어스** | `_LightVolumesNormalBias` | 실수 | 0 ~ 0.25 | 0.01 | 볼륨을 읽는 지점을 표면 노멀 방향으로 밀어냅니다 표시 조건: BRP 또는 URP 재질에서 표시됩니다. |
 | **볼륨 스페큘러** | `_LightVolumesSpecularMode` | 선택 | Off / Dominant / Full | Off | 볼륨의 방향 성분으로 환경 하이라이트를 만듭니다 표시 조건: BRP 또는 URP 재질에서 표시됩니다. |
@@ -108,8 +108,8 @@ sidebar_position: 2
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **상한 근처에서 부드럽게** | `_BrightnessSoftKnee` | 실수 | 0 ~ 1 | 0.2 | 주 조명과 추가 실광원이 밝기 상한에 가까워질 때 얼마나 |
-| **발광 상한** | `_AddedLightBrightnessMaximum` | 실수 | 0 ~ 8 | 3 | 모든 가산 효과(림·엣지 림·프런트라이트·내부반사 |
+| **상한 근처에서 부드럽게** | `_BrightnessSoftKnee` | 실수 | 0 ~ 1 | 0.28 | 주 조명과 추가 실광원이 밝기 상한에 가까워질 때 얼마나 |
+| **발광 상한** | `_AddedLightBrightnessMaximum` | 실수 | 0 ~ 8 | 2.4 | 모든 가산 효과(림·엣지 림·프런트라이트·내부반사 |
 | **림 조명 하한** | `_EdgeRimLightResponseFloor` | 실수 | 0 ~ 1 | 0.5 | 빛을 따라가는 엣지 림과 뎁스 림라이트가 어두운 곳에서도 유지하는 최소 조명 배율입니다 |
 
 ### 가상 광원 {#라이팅-virtual_light}
@@ -129,6 +129,14 @@ sidebar_position: 2
 | **좌우 오프셋** | `_MingVirtualLightYawOffset` | 실수 | -180 ~ 180 | 0 | 위 좌우 각도에 더해집니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
 | **상하 오프셋** | `_MingVirtualLightPitchOffset` | 실수 | -89 ~ 89 | 0 | 위 상하 각도에 더해집니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
 
+## 그림자 컬러 종합 {#그림자-컬러-종합}
+
+| 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
+|---|---|---|---|---|---|
+| **깊이 그림자** | `_DepthShadowEnabled` | 켜기/끄기 | - | 켜짐 | 앞 물체의 화면 깊이 실루엣을 조명 반대 방향으로 밀어 그리는 가벼운 캐릭터 그림자입니다 |
+| **림 셰이드** | `_RimShadeEnabled` | 켜기/끄기 | - | 꺼짐 | 윤곽 안쪽의 음영 띠를 설정합니다 |
+| **SSAO (화면 공간 차폐)** | `_SsaoEnabled` | 켜기/끄기 | - | 꺼짐 | 카메라 깊이 텍스처를 픽셀마다 다시 읽어 접히는 곳과 맞닿는 자리를 어둡게 합니다 |
+
 ## 그림자 (형태 그림자) {#형태-그림자}
 
 <span id="그림자-색상"></span>
@@ -142,8 +150,8 @@ sidebar_position: 2
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
 | **통합 그림자 사용** | `_UnifiedShadowEnabled` | 켜기/끄기 | - | 켜짐 | 형태·캐스트·뎁스 그림자를 아래의 통합 색상 하나로 표시합니다 |
-| **통합 그림자 색상** | `_MingUnifiedShadowColor` | 색상 | - | 0.8, 0.69, 0.69, 1 | 모든 그림자가 수렴할 색입니다 |
-| **색 순도** | `_MingUnifiedShadowTone` | 실수 | 네 값 | 2, 1, 0, 0 | 그림자가 베이스 색을 얼마나 물고 갈지입니다 |
+| **통합 그림자 색상** | `_MingUnifiedShadowColor` | 색상 | - | 0.8, 0.79, 0.86, 1 | 모든 그림자가 수렴할 색입니다 |
+| **색 순도** | `_MingUnifiedShadowTone` | 실수 | 네 값 | 1.25, 1, 0, 0 | 그림자가 베이스 색을 얼마나 물고 갈지입니다 |
 | **감마** | `_MingUnifiedShadowGamma` | 실수 | 0.1 ~ 3 | 1 | 순도와 명도를 적용한 그림자 색의 밝기 축에 감마를 적용합니다 |
 
 ### 그림자 컬러맵 {#형태-그림자-shadow_color_map}
@@ -162,21 +170,21 @@ sidebar_position: 2
 | **1차 그림자 색** | `_FormShadowColor` | 색상 | - | 흰색 | 1차 형태 그림자의 색입니다 |
 | **1차 그림자 밝기** | `_FormShadowBrightness` | 실수 | 0 ~ 1 | 0.8 | 1차 형태 그림자 색의 밝기 배수입니다 |
 | **1차 그림자 합성 모드** | `_FormShadowColorBlendMode` | 선택 | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
-| **1차 그림자 혼합량** | `_FormShadowColorBlendOpacity` | 실수 | 0 ~ 1 | 1 | 1차 그림자 색이 결과에 섞이는 비율입니다 |
+| **블렌드 불투명도** | `_FormShadowColorBlendOpacity` | 실수 | 0 ~ 1 | 1 | 1차 그림자 색이 결과에 섞이는 비율입니다 |
 | **1차 그림자 범위** | `_FormShadowMidPoint` | 실수 | -1 ~ 1 | 0 | 1차 그림자가 시작되는 경계 위치입니다 |
-| **1차 그림자 흐리게** | `_FormShadowSoftness` | 실수 | 0.001 ~ 2 | 0.3 | 명암 경계의 번짐 폭입니다 |
+| **1차 그림자 흐리게** | `_FormShadowSoftness` | 실수 | 0.001 ~ 2 | 0.1 | 명암 경계의 번짐 폭입니다 |
 
 ### 2차 그림자 {#형태-그림자-second_shadow}
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **2차 그림자 사용** | `_FormShadow2ndEnabled` | 켜기/끄기 | - | 꺼짐 | 가장 어두운 쪽에 두 번째 그림자 단계를 추가해 3단 셀 음영을 만듭니다 표시 조건: 통합 그림자 사용을 껐을 때 표시됩니다. |
+| **2차 그림자 사용** | `_FormShadow2ndEnabled` | 켜기/끄기 | - | 켜짐 | 가장 어두운 쪽에 두 번째 그림자 단계를 추가해 3단 셀 음영을 만듭니다 표시 조건: 통합 그림자 사용을 껐을 때 표시됩니다. |
 | **2차 그림자 색** | `_FormShadow2ndColor` | 색상 | - | 흰색 | 2차(더 깊은) 형태 그림자의 색입니다 표시 조건: 통합 그림자 사용을 껐을 때 표시됩니다. |
 | **2차 그림자 밝기** | `_FormShadow2ndBrightness` | 실수 | 0 ~ 1 | 0.6 | 2차 형태 그림자 색의 밝기 배수입니다 표시 조건: 통합 그림자 사용을 껐을 때 표시됩니다. |
 | **2차 그림자 합성 모드** | `_FormShadow2ndColorBlendMode` | 선택 | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | 표시 조건: 통합 그림자 사용을 껐을 때 표시됩니다. |
 | **블렌드 불투명도** | `_FormShadow2ndColorBlendOpacity` | 실수 | 0 ~ 1 | 1 | 2차 그림자 색이 결과에 섞이는 비율입니다 표시 조건: 통합 그림자 사용을 껐을 때 표시됩니다. |
-| **2차 그림자 범위** | `_FormShadow2ndMidPoint` | 실수 | -1 ~ 1 | -0.6 | 2차 그림자의 경계 위치입니다 표시 조건: 통합 그림자 사용을 껐을 때 표시됩니다. |
-| **2차 그림자 흐리게** | `_FormShadow2ndSoftness` | 실수 | 0.001 ~ 2 | 0.8 | 2차 그림자 경계의 번짐 폭입니다 표시 조건: 통합 그림자 사용을 껐을 때 표시됩니다. |
+| **2차 그림자 범위** | `_FormShadow2ndMidPoint` | 실수 | -1 ~ 1 | -0.7 | 2차 그림자의 경계 위치입니다 표시 조건: 통합 그림자 사용을 껐을 때 표시됩니다. |
+| **2차 그림자 흐리게** | `_FormShadow2ndSoftness` | 실수 | 0.001 ~ 2 | 0.2 | 2차 그림자 경계의 번짐 폭입니다 표시 조건: 통합 그림자 사용을 껐을 때 표시됩니다. |
 
 ### 그림자 반응 {#형태-그림자-response}
 
@@ -193,14 +201,14 @@ sidebar_position: 2
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
 | **그림자 경계 사용** | `_ShadowBorderEnabled` | 켜기/끄기 | - | 켜짐 | 명부와 그림자 사이의 색 경계 효과 전체를 켜거나 끕니다 |
-| **경계 색상** | `_ShadowBorderColor` | 색상 | - | 1, 0.53, 0.31, 1 | 1차 그림자 경계선에 얹는 색입니다 |
-| **경계 블렌드 모드** | `_ShadowBorderColorBlendMode` | 선택 | Normal / Multiply / Add / Screen / Color / Overlay / Gradation | Color | 경계 색을 밝은 면 위에 어떤 방식으로 얹을지 정합니다 |
+| **경계 색상** | `_ShadowBorderColor` | 색상 | - | 1, 0.5334, 0.3098, 1 | 1차 그림자 경계선에 얹는 색입니다 |
+| **경계 블렌드 모드** | `_ShadowBorderColorBlendMode` | 선택 | StudioRaming.MingToon.MingBoundaryBlendMode | 5 | 경계 색을 밝은 면 위에 어떤 방식으로 얹을지 정합니다 |
 | **블렌드 불투명도** | `_ShadowBorderColorBlendOpacity` | 실수 | 0 ~ 1 | 1 | 경계 색이 섞이는 비율입니다 |
 | **경계 오버레이 모드** | `_ShadowBorderOverlay` | 켜기/끄기 | - | 꺼짐 | 경계 색 띠를 명암 경계 양쪽에 걸칠지, 그림자 쪽 안에만 남길지 정합니다 |
-| **경계 폭** | `_ShadowBorderWidth` | 실수 | 0 ~ 2 | 0.5 | 명암 경계에 얹히는 색 띠의 폭입니다 |
-| **경계 블러** | `_ShadowBorderBlur` | 실수 | 0.001 ~ 2 | 0.5 | 경계 색 띠 가장자리의 번짐 폭입니다 |
-| **경계 강도** | `_ShadowBorderStrength` | 실수 | 0 ~ 1 | 0.3 | 경계 색 띠의 불투명도입니다 |
-| **경계 베이스 맵 혼합** | `_ShadowBorderBaseColorMix` | 실수 | 0 ~ 1 | 0.5 | 0이면 지정한 경계 색이 단색으로 나오고, 1이면 베이스 맵 색과 섞여 부위마다 다른 경계색이 됩니다 |
+| **경계 폭** | `_ShadowBorderWidth` | 실수 | 0 ~ 2 | 0.1 | 명암 경계에 얹히는 색 띠의 폭입니다 |
+| **경계 블러** | `_ShadowBorderBlur` | 실수 | 0.001 ~ 2 | 0.15 | 경계 색 띠 가장자리의 번짐 폭입니다 |
+| **경계 강도** | `_ShadowBorderStrength` | 실수 | 0 ~ 1 | 0.22 | 경계 색 띠의 불투명도입니다 |
+| **경계 베이스 맵 혼합** | `_ShadowBorderBaseColorMix` | 실수 | 0 ~ 1 | 0.85 | 0이면 지정한 경계 색이 단색으로 나오고, 1이면 베이스 맵 색과 섞여 부위마다 다른 경계색이 됩니다 |
 
 ## 캐스트 섀도우 {#그림자-투영}
 
@@ -212,11 +220,17 @@ sidebar_position: 2
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
+| **다른 곳에 그림자 드리우기** | `_CastShadowCastEnabled` | 켜기/끄기 | - | 켜짐 | 이 머티리얼이 다른 표면(얼굴·몸·옷 등)에 실시간 투영 그림자(클로즈핏 포함)를 드리울지 정합니다 |
 | **캐스트 그림자 색** | `_CastShadowColor` | 색상 | - | 흰색 | 받은 캐스트 섀도우에 입히는 색입니다 |
 | **캐스트 그림자 밝기** | `_CastShadowBrightness` | 실수 | 0 ~ 1 | 0.8 | 캐스트 그림자 색의 밝기 배수입니다 |
 | **캐스트 섀도우 합성 모드** | `_CastShadowColorBlendMode` | 선택 | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
 | **블렌드 불투명도** | `_CastShadowColorBlendOpacity` | 실수 | 0 ~ 1 | 1 | 캐스트 그림자 색이 결과에 섞이는 비율입니다 |
+| **캐스트 겹침 심도 (0 = 통합 그림자와 한 색)** | `_CastShadowUnifiedOverlap` | 실수 | 0 ~ 1 | 0.5 | 통합 그림자 모드에서 캐스트 섀도우가 형태 그림자와 겹칠 때 한 색으로 자연스럽게 합칠지(0), 더 진하게… |
 | **수신 강도** | `_CastShadowReceiveStrength` | 실수 | 0 ~ 1 | 1 | 다른 물체와 자기 자신이 드리우는 실시간 그림자를 얼마나 받을지 정합니다 |
+| **셀프 캐스팅 방지 (같은 머티리얼)** | `_CastShadowIgnoreSameMaterial` | 켜기/끄기 | - | 켜짐 | 같은 머티리얼이 스스로에게 드리우는 클로즈핏 캐스트 그림자(눈구멍·코 등 오목한 부위 얼룩)를 깔끔히… |
+| **측광 억제 각도 (°)** | `_CastShadowMaxSideAngle` | 실수 | 15 ~ 90 | 35 | 옆에서 비추는 조명의 캐스트 섀도우 투영 각도를 캐릭터 정면/후면 기준으로 제한합니다(15°~90°) |
+| **상단광 억제 각도 (°)** | `_CastShadowMaxUpperAngle` | 실수 | 0 ~ 90 | 40 | 위에서 비추는 조명의 캐스트 섀도우 최대 하향 각도를 제한합니다(0°~90°) |
+| **하단광 억제 각도 (°)** | `_CastShadowMaxLowerAngle` | 실수 | 0 ~ 90 | 10 | 아래에서 올려 비추는 조명의 캐스트 섀도우 최대 각도를 제한합니다(0°~90°) |
 | **PBR / 툰 혼합** | `_CastShadowToonBlend` | 실수 | 0 ~ 1 | 0 | 0이면 유니티 기본 그림자처럼 부드럽게 감쇠하고, 1이면 툰 밴드로 딱 잘립니다 |
 | **캐스트 툰 밴드 흐리게** | `_CastShadowSoftness` | 실수 | 0.001 ~ 1 | 0.001 | 캐스트 그림자의 PBR/툰 전환 밴드 폭을 조정합니다 |
 
@@ -227,20 +241,15 @@ sidebar_position: 2
 | **투영 페더 사용** | `_CastProjectionFeatherEnabled` | 켜기/끄기 | - | 꺼짐 | 끄면 추가 투영 경계 샘플을 사용하지 않습니다 |
 | **투영 페더 반경** | `_CastProjectionFeatherRadius` | 실수 | 0 ~ 20 | 0.5 | 투영 경계를 부드럽게 할 반경입니다 |
 | **투영 페더 강도** | `_CastProjectionFeatherStrength` | 실수 | 0 ~ 100 | 100 | 0~100% 범위에서 투영 경계 페더 적용량을 조정합니다 |
-
-### 그림자 반응 {#그림자-투영-response}
-
-| 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
-|---|---|---|---|---|---|
-| **깊이 그림자와 통합** | `_LinkDepthShadowToCastShadow` | 켜기/끄기 | - | 꺼짐 | 뎁스 그림자가 캐스트 그림자와 같은 색을 쓰도록 묶어 두 그림자가 겹치는 자리에서 두 번 어두워지는 것을… |
-| **캐스트 간접광 보정** | `_CastShadowIndirectLift` | 실수 | 0 ~ 1 | 0 | 환경광(SH)을 캐스트 그림자에 가산 바닥으로 더해, 밝은 환경에서 그림자가 검게 뚫리지 않게 합니다 |
-
-### 그림자 옵션 {#그림자-투영-shadow_options}
-
-| 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
-|---|---|---|---|---|---|
 | **캐스트 경계 페더 품질** | `_CastProjectionFeatherQuality` | 선택 | Light3Tap / Standard5Tap / High9Tap | Light3Tap | 저사양은 3탭, 표준은 5탭, 고사양은 9탭입니다 |
-| **셀프 캐스트 섀도우 억제** | `_SelfShadowCasterBiasEnabled` | 켜기/끄기 | - | 꺼짐 | 메시가 자기 자신에게 드리우는 실시간 그림자를 줄입니다 |
+
+### 고급 옵션 {#그림자-투영-shadow_options}
+
+| 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
+|---|---|---|---|---|---|
+| **캐스트 간접광 보정** | `_CastShadowIndirectLift` | 실수 | 0 ~ 1 | 0 | 환경광(SH)을 캐스트 그림자에 가산 바닥으로 더해, 밝은 환경에서 그림자가 검게 뚫리지 않게 합니다 |
+| **깊이 그림자와 통합** | `_LinkDepthShadowToCastShadow` | 켜기/끄기 | - | 꺼짐 | 뎁스 그림자가 캐스트 그림자와 같은 색을 쓰도록 묶어 두 그림자가 겹치는 자리에서 두 번 어두워지는 것을… 표시 조건: 통합 그림자 사용을 껐을 때 표시됩니다. |
+| **셀프 캐스팅 밀어내기** | `_SelfShadowCasterBiasEnabled` | 켜기/끄기 | - | 꺼짐 | 메시가 자기 자신에게 드리우는 실시간 그림자를 줄입니다 |
 | **셀프 섀도우 캐스터 바이어스** | `_SelfShadowCasterBias` | 실수 | 0 ~ 0.1 | 0 | 그림자 캐스터를 표면에서 얼마나 밀어낼지 정합니다 |
 | **역광 실루엣 억제** | `_CastShadowBackfaceSuppression` | 켜기/끄기 | - | 켜짐 | 광원을 등진 면에는 캐스트 그림자를 그리지 않습니다 |
 | **캐스트 억제 오프셋** | `_CastShadowBackfaceSuppressionOffset` | 실수 | 0 ~ 1 | 0.25 | 역광 실루엣 억제가 캐스트 그림자를 지우기 시작하는 지점을 형태 그림자 경계보다 얼마나 어두운 쪽으로 밀지… |
@@ -261,7 +270,7 @@ sidebar_position: 2
 | **패턴 회전** | `_ShadowPatternRotation` | 실수 | 0 ~ 360 | 78 | 패턴 격자의 각도입니다 |
 | **패턴 경계 흐리게** | `_ShadowPatternSoftness` | 실수 | 0 ~ 0.5 | 0.14 | 점 가장자리의 번짐 폭입니다 |
 | **패턴 적용 대상** | `_ShadowPatternTarget` | 선택 | Form / Depth / Both | Form | 폼 그림자, 뎁스 그림자, 또는 둘 다에 적용합니다 |
-| **패턴 기준** | `_ShadowPatternSpace` | 선택 | Mesh / Screen | Mesh | Mesh는 패턴이 표면에 붙어 캐릭터와 함께 움직입니다 |
+| **패턴 기준** | `_ShadowPatternSpace` | 선택 | Mesh / Screen | Screen | Mesh는 패턴이 표면에 붙어 캐릭터와 함께 움직입니다 |
 | **거리 보정** | `_ShadowPatternDistanceCompensation` | 실수 | 0 ~ 1 | 1 | 1이면 패턴 셀 수가 메쉬에 완전히 고정됩니다 |
 | **화각 / 투영 보정** | `_ShadowPatternProjectionCompensation` | 실수 | 0 ~ 1 | 0.5 | 1이면 원근 화각과 직교 카메라 크기가 바뀌어도 같은 메쉬 부위의 패턴 밀도를 유지합니다 |
 | **가장 어두운 곳에도 패턴 유지** | `_ShadowPatternFullShadowEnabled` | 켜기/끄기 | - | 켜짐 | 끄면 그림자가 깊어질수록 점이 합쳐져 결국 단색으로 채워집니다 |

@@ -31,8 +31,7 @@ If the image you added shows on top of the base color, it worked.
 
 If nothing changes, go to [conversion troubleshooting](/troubleshooting#conversion).
 
-![A pattern placed in Additional Texture layer 01, layered over the outfit](/img/placeholder.png)
-<!-- CAPTURE: guides/detail-maps-01-surface-stack.png | 표면 스택 사용 켜짐 + 레이어 수 1 + 레이어 01에 문양 텍스처가 들어간 인스펙터와 결과 | 1200x700 -->
+![A pattern placed in Additional Texture layer 01, layered over the outfit](/img/guides/detail-maps-01-surface-stack.png)
 
 ## How to turn them on — all three modules follow the same order {#켜는-법--세-모듈이-모두-같은-순서}
 
@@ -81,9 +80,7 @@ Turn on **Enable PBR Surface** and choose a **Workflow**.
 
 Metallic builds the reflection color from **Metallic**; Specular specifies the color directly.
 
-Turn on **Use Packed Mask** to read per channel from a single texture.
-
-The default layout is R for metallic, G for occlusion, A for smoothness.
+Turn on **Use Packed Mask** to read per channel from a single texture (default layout: R=Metallic, G=AO, A=Smoothness). If your maps are separate grayscale textures, place them into the **Separate Maps** cards to auto-pack `_MaskMap`, with unified **Studio Reflection** fallback for dark scenes.
 
 :::caution[If you turn Use Packed Mask off]
 Every channel and invert setting below is ignored.
@@ -119,16 +116,15 @@ The mask is already being read, so this costs no extra texture read.
 Split the areas inside one material into four RGBA regions and adjust each separately.
 
 1. Turn on **Enable Region Mask**.
-2. Put an RGBA texture into the region mask slot.
-3. Raise each region's adjustment a little at a time from 0.
+2. Assign grayscale masks to up to 4 **PBR Region Layers** (auto-packed into `_RegionMask`) or plug in a ready-made RGBA mask directly.
+3. Tune per-region metallic, roughness, and specular adjustments independently.
 
 :::caution[There has to be something to adjust]
 The region mask adjusts surface response.
 If PBR Surface and Toon Specular are both off, nothing happens.
 :::
 
-![Four RGBA channels of a region mask dividing an outfit into cloth, leather, metal and label](/img/placeholder.png)
-<!-- CAPTURE: guides/detail-maps-02-region-mask.png | 영역 마스크 사용 켜짐 + RGBA 마스크 텍스처와 네 영역 보정 슬라이더 | 1200x700 -->
+![Four RGBA channels of a region mask dividing an outfit into cloth, leather, metal and label](/img/guides/detail-maps-02-region-mask.png)
 
 ## Glow and sparkle {#발광과-반짝임}
 

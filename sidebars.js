@@ -28,6 +28,7 @@ const sidebars = {
         'guides/rim',
         'guides/depth-effects',
         'guides/detail-maps',
+        'guides/fur',
         'guides/character',
         'guides/outline',
         'guides/mesh-bakes',
@@ -74,6 +75,7 @@ const sidebars = {
         'reference/detail-maps',
         'reference/character',
         'reference/outline',
+        'reference/fur',
         'reference/validator',
       ],
     },
@@ -102,6 +104,8 @@ const sidebars = {
       },
       // Preview pages remain direct-link archives, not user-facing entries.
       items: [
+        'changelog/v0.1.17',
+        'changelog/v0.1.16-hotfix.11',
         'changelog/v0.1.16-hotfix.10',
         'changelog/v0.1.16-hotfix.9',
         'changelog/v0.1.16-hotfix.7',

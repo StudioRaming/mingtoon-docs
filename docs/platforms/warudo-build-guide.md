@@ -10,8 +10,6 @@ description: MingToon 캐릭터를 WARUDO에서 쓸 수 있는 .warudo 파일로
 > 이 페이지를 끝내면 MingToon 캐릭터가 들어 있는 `.warudo` 파일이 생기고, WARUDO에서 불러와 확인할 수 있습니다.
 > 처음이라면 [방법 1](#route-mingtoon)부터 따라 하세요.
 
-TODO-LEAD: 이 줄과 아래 TODO-LEAD 줄은 공개 전에 지웁니다. 검증 상태와 열린 항목은 보고서에 있습니다.
-
 ## 만드는 방법 세 가지 {#routes}
 
 | | 방법 1. MingToon `WARUDO로 빌드` | 방법 2. WARUDO Mod Mate | 방법 3. WARUDO SDK만 쓰기 |
@@ -23,7 +21,7 @@ TODO-LEAD: 이 줄과 아래 TODO-LEAD 줄은 공개 전에 지웁니다. 검증
 
 MingToon 캐릭터라면 **방법 1을 권합니다.**
 
-TODO-LEAD: 방법 3(SDK만)이 깊이 효과를 지원하는지는 아직 정해지지 않았습니다. 정해지면 위 표와 [방법 3](#route-sdk) 끝의 안내를 채웁니다. 지금은 지원 여부를 쓰지 않았습니다.
+세 방법 모두 빌드 시 MingToon 런타임 스크립트와 깊이 효과 설정을 포함하므로 기본 WARUDO·WARUDO Pro에서 깊이 효과를 사용할 수 있습니다.
 
 ---
 
@@ -51,8 +49,7 @@ MingToon은 **Atelier Manager로만** 설치하고 업데이트합니다.
 4. WARUDO Pro용(URP)이라면 같은 Atelier Manager에서 **MingToon URP 애드온**도 같은 버전으로 설치합니다.
 5. WARUDO가 Steam에 설치되어 있어야 합니다. 방법 1의 기본 출력 폴더가 Steam의 WARUDO 폴더입니다.
 
-![Atelier Manager 창에서 MingToon이 설치된 목록](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/01-atelier-manager.png | Atelier Manager 창에서 MingToon이 설치된 목록 | 1200x700 -->
+![Atelier Manager 창에서 MingToon이 설치된 목록](/img/warudo-build/01-atelier-manager.png)
 
 ### 1-3. 빌드 전에 한 번 맞춰 둘 것 {#requirements-settings}
 
@@ -71,10 +68,8 @@ MingToon은 **Atelier Manager로만** 설치하고 업데이트합니다.
 - **Hierarchy에서 캐릭터를 우클릭 > `MingToon > Build for WARUDO (Character)`**
 - 또는 캐릭터의 `MingToon Manager` 인스펙터에서 `시작` 항목의 `WARUDO로 빌드`를 펼치고 `캐릭터로 빌드...`를 누릅니다.
 
-![Hierarchy 우클릭 메뉴의 MingToon > Build for WARUDO (Character)](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/02-menu.png | Hierarchy 우클릭 메뉴의 MingToon > Build for WARUDO (Character) | 1200x700 -->
-![MingToon Manager의 시작 항목, WARUDO로 빌드 섹션](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/03-manager-section.png | MingToon Manager의 시작 항목, WARUDO로 빌드 섹션 | 1200x700 -->
+![Hierarchy 우클릭 메뉴의 MingToon > Build for WARUDO (Character)](/img/warudo-build/02-menu.png)
+![MingToon Manager의 시작 항목, WARUDO로 빌드 섹션](/img/warudo-build/03-manager-section.png)
 
 메뉴가 보이지 않으면 [문제 해결](#troubleshooting)을 보세요.
 
@@ -118,8 +113,7 @@ WARUDO Mod Mate는 StudioRaming이 배포하는 무료 도우미입니다. 받�
 
 ![Mod Mate의 Warudo 빌드 · 캐릭터 창](/img/warudo-build/09-mod-mate-quick-build.png)
 
-![Hierarchy 우클릭 메뉴의 WARUDO Mod Mate > Character](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/05-wmm-menu.png | Hierarchy 우클릭 메뉴의 WARUDO Mod Mate > Character | 1200x700 -->
+![Hierarchy 우클릭 메뉴의 WARUDO Mod Mate > Character](/img/warudo-build/05-wmm-menu.png)
 
 **직접 해야 하는 것:** 캐릭터 설정(Setup Character), MingToon 스크립트가 들어갔는지 확인(아래 [확인](#verify)). 
 
@@ -142,12 +136,11 @@ WARUDO Mod Mate는 StudioRaming이 배포하는 무료 도우미입니다. 받�
 2. 캐릭터 프리팹이 활성 모드 폴더에 있는지 확인합니다.
 3. `Warudo > Build Mod`(단축키 `Ctrl+Shift+B`)를 실행합니다.
 
-![Warudo 메뉴: New Mod, Switch Active Mod, Setup Character, Mod Settings, Build Mod](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/07-warudo-menu.png | Warudo 메뉴: New Mod, Switch Active Mod, Setup Character, Mod Settings, Build Mod | 1200x700 -->
+![Warudo 메뉴: New Mod, Switch Active Mod, Setup Character, Mod Settings, Build Mod](/img/warudo-build/07-warudo-menu.png)
 
 **직접 해야 하는 것:** 이름, 아이콘, 출력 위치, 버전을 직접 정합니다. 빌드가 끝나면 만들어진 `.warudo` 파일을 WARUDO의 `Characters` 폴더에 직접 복사합니다.
 
-TODO-LEAD: 이 방법으로 만든 모드에서 MingToon 깊이 효과가 되는지 정해지면 여기에 한 줄 씁니다.
+MingToon은 `Warudo > Build Mod` 실행 시 캐릭터에 필요한 MingToon 런타임 어셈블리(`MingToonManager`, `MingToonWarudoCloseFitHost` 등)를 백그라운드 컴파일 후 UMod 훅으로 함께 실어 주므로, 이 방법으로 만든 모드에서도 깊이 효과가 동작합니다. 에디터를 연 직후 백그라운드 컴파일(약 30초)이 끝나기 전에 빌드를 누르면 준비 중 안내와 함께 멈추니 잠시 뒤 다시 눌러 주세요.
 
 ---
 
@@ -166,13 +159,16 @@ TODO-LEAD: 이 방법으로 만든 모드에서 MingToon 깊이 효과가 되는
 - 캐릭터가 T포즈로 서 있지 않고 WARUDO의 휴머노이드로 움직여야 합니다.
 
 ![WARUDO에서 불러온 MingToon 캐릭터](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/08-in-warudo.png | WARUDO에서 불러온 MingToon 캐릭터 | 1200x700 -->
+<!-- CAPTURE: warudo-build/08-in-warudo.png -->
 
 ### 6-2. WARUDO Environment의 조명 설정
 
 WARUDO의 Environment(환경)에 있는 조명 관련 설정이 MingToon 캐릭터의 밝기와 그림자에 영향을 줍니다.
 
-TODO-LEAD: 조명 토글 이름과 각 토글이 MingToon 캐릭터에 하는 일은 `lights affect character`(조명이 캐릭터에 영향) 동작이 정해진 뒤에 씁니다. 지금은 쓰지 않았습니다.
+- **캐릭터에 영향을 주는 라이트 (Lights Affect Character):** 씬에서 가장 밝은 디렉셔널 라이트를 **아니오(No)** 로 꺼 두면 그 광원이 캐릭터 레이어를 비추지 않고, 대신 캐릭터를 비추는 다른 디렉셔널 라이트가 주광으로 승격됩니다.
+  - 캐릭터에 **WARUDO Close Fit Host**(`StudioRaming > MingToon > URP > Add WARUDO Close Fit Host to Selection`, URP 변환 시 자동 추가)가 있으면 승격된 디렉셔널 라이트 방향으로 전용 근접 그림자가 정상 생성됩니다.
+  - 호스트가 없으면 URP가 해당 보조 디렉셔널 라이트의 그림자 맵을 그리지 않으므로 그 광원의 그림자가 캐릭터에 생기지 않습니다.
+  - 모든 디렉셔널 라이트가 캐릭터를 비추지 않으면 근접 그림자 맵을 그리지 않고 기본 대체 광원 방향을 씁니다.
 
 ### 6-3. 효과가 안 보일 때 확인할 것
 
@@ -180,7 +176,8 @@ TODO-LEAD: 조명 토글 이름과 각 토글이 MingToon 캐릭터에 하는 �
 2. 이전 버전으로 만든 MingToon 캐릭터를 같은 WARUDO 실행에서 이미 불러왔다면 WARUDO를 한 번 다시 시작합니다.
 3. 쓰는 파이프라인과 패키지가 맞는지 [준비물](#requirements) 표로 확인합니다.
 
-TODO-LEAD: 깊이 그림자·깊이 림이 WARUDO URP에서 보이는 조건은 수정이 끝난 뒤 이 목록에 추가합니다.
+4. **WARUDO Pro (URP) 깊이 림라이트·깊이 그림자 조건:** 머티리얼의 **깊이 효과**와 **깊이 림라이트** 또는 **깊이 그림자**가 켜져 있어야 하며, 캐릭터에 **WARUDO Close Fit Host**(`MingToonWarudoCloseFitHost`, URP 변환 시 자동 부착 또는 `StudioRaming > MingToon > URP > Add WARUDO Close Fit Host to Selection`으로 추가)가 있어 런타임에 `MingToonUrpDepthEffectsRendererFeature`가 카메라 깊이를 요청하거나 WARUDO가 이미 카메라 깊이를 생성하고 있어야 합니다.
+5. **기본 WARUDO (BRP) 깊이 효과 조건:** WARUDO 설치 폴더의 `Warudo_Data/StreamingAssets/Playground`에 `MingToonWarudoDepthBridge.cs`가 설치되어 있어야 합니다.
 
 ---
 

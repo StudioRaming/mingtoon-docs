@@ -24,7 +24,6 @@ sidebar_position: 1
 | **아웃라인 컬링** | `_OutlineHullCull` | 선택 | Off / Front / Back | Front | - |
 | **뒷면 라이팅 노멀 뒤집기** | `_FlipBackfaceNormal` | 켜기/끄기 | - | 켜짐 | - |
 | **깊이 기록** | `_ZWrite` | 실수 | - | 1 | 표면을 그릴 때 깊이 버퍼에 깊이를 기록합니다 |
-| **카메라 깊이 기록** | `_DepthShadowCastEnabled` | 켜기/끄기 | - | 켜짐 | 이 재질을 카메라 깊이 텍스처에 기록할지 정합니다 |
 | **블렌드 프리셋** | `_MingBlendPreset` | 실수 | - | 0 | - |
 | **소스 합성** | `_SrcBlend` | 실수 | - | 1 | - |
 | **대상 합성** | `_DstBlend` | 실수 | - | 0 | - |

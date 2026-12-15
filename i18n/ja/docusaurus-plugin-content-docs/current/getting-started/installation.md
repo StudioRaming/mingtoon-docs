@@ -28,7 +28,7 @@ MingToon の VRChat ビルドフックは 2022.3 以上でのみコンパイル�
 1 つのプロジェクトで VRChat と Warudo の両方には対応できないので、分けてください。
 
 ![Unity Hub のプロジェクト一覧でエディターバージョンが 2022.3.22f1 と表示された画面](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-01-unity-version.png | Unity Hub 프로젝트 목록에서 대상 프로젝트의 Editor Version 칸이 2022.3.22f1인 상태 | 1200x700 -->
+<!-- CAPTURE: getting-started/installation-01-unity-version.png -->
 
 ## 2. Atelier Manager でインストールします
 
@@ -42,7 +42,7 @@ MingToon のインストールと更新は、Unity 用の Atelier Manager だけ
 ファイルをドラッグする代わりに、`Package Manager > + > Add package from git URL`（Unity 6 は `Install package from git URL`）に `https://github.com/StudioRaming/Onairdeck-Unity-Manager.git` を入力しても構いません。PC に Git が必要です。
 
 ![Unity が MingToon パッケージをインポートしてコンパイルを終えた直後の Project ウィンドウ](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-02-import-done.png | Project 창에 MingToon 패키지가 들어오고 진행 바가 사라진 직후 상태 | 1200x700 -->
+<!-- CAPTURE: getting-started/installation-02-import-done.png -->
 
 更新も Atelier Manager で行います。新しいマネージャーのバージョンが出ると、マネージャーの上部にお知らせが表示されるので `Update` を押します。MingToon の新バージョンもマネージャーの一覧から更新します。
 Atelier Manager で更新するプロジェクトでは、`StudioRaming > MingToon > Update` メニューは表示されません。更新の確認とインストールはマネージャーが行います。
@@ -60,7 +60,7 @@ MingToon の初回追加や更新では、Unity がスクリプトを再コン�
 2. 終了後にマテリアルを開きます。準備範囲外の組み合わせは初回描画時に追加コンパイルされる場合があります。
 
 ![Unity 画面の中央に MingToon ウォームアップの進行バーが出た様子](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-02b-warmup-bar.png | 패키지 임포트 또는 업데이트 직후 MingToon 워밍업 진행 바(첫 화면 준비 X / Y 컴파일 완료)가 뜬 상태 | 1200x700 -->
+<!-- CAPTURE: getting-started/installation-02b-warmup-bar.png -->
 
 この作業が始まるのは次の 2 つのうちどれかのときです。
 
@@ -88,22 +88,22 @@ MingToon の初回追加や更新では、Unity がスクリプトを再コン�
 URP シェーダーは BRP コアには含まれていません。商用ライセンスをお持ちの方に先行提供される URP アドオンに含まれます。
 
 ![Inspector のシェーダードロップダウンに MingToon BRP 項目が見える画面](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-03-shader-list.png | 재질 Inspector의 Shader 드롭다운을 펼쳐 StudioRaming/MingToon/MingToon BRP가 보이는 상태 | 1200x700 -->
+<!-- CAPTURE: getting-started/installation-03-shader-list.png -->
 
 ## 5. VRChat 連携を確認します
 
-VRChat が対象の場合のみ該当します。リロードが終わったあと、Console に次の行があるはずです。
+VRChat が対象の場合のみ該当します。0.1.16 以降ではスクリプト再読み込みごとの登録ログは出力されず、実際のアップロードや Build & Test 時に以下のような最適化ログが Console に出力されます。
 
 ```text
-[MingToon] VRChat build hook compiled and registered.
+[MingToon] Build optimization over ...: N candidate material(s), ... switched, ...
+[MingToon] final check: ...
 ```
 
-![Console ウィンドウに MingToon のビルドフック登録ログが 1 行出た画面](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-04-hook-log.png | Console 창에서 [MingToon] VRChat build hook compiled and registered. 한 줄이 보이는 상태 | 1200x700 -->
+![Console ウィンドウに MingToon のビルドフック最適化ログが出た画面](/img/placeholder.png)
+<!-- CAPTURE: getting-started/installation-04-hook-log.png -->
 
-:::danger[この行がない場合]
-VRChat ビルドフックがない状態です。
-アップロードしても自動最適化がかかりません。
+:::danger[アップロード時にログが一切出ない場合]
+Unity バージョン（2022.3.22f1）と VRChat SDK の導入状態を確認し、`StudioRaming > MingToon > Validate Project` を実行してください。
 :::
 
 ## 6. プロジェクトを検証します
@@ -114,13 +114,13 @@ VRChat ビルドフックがない状態です。
 エディターが 2021.3 で VRC SDK がある場合は `MING-VRC-UNITY-VERSION` 警告が出ます。
 
 ![Validate Project の実行結果ウィンドウ](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-05-validate.png | Validate Project를 실행해 결과 목록이 표시된 창 | 1200x700 -->
+<!-- CAPTURE: getting-started/installation-05-validate.png -->
 
 ## うまくいったかの確認
 
 - Console に赤いエラーがありません。
 - シェーダー一覧に `StudioRaming/MingToon/MingToon BRP` があります。
-- VRChat が対象ならビルドフックのログが出ています。
+- VRChat が対象なら `Validate Project` にエラーがなく、アップロード時にビルド最適化ログが出ます。
 - `Validate Project` の結果にエラーがありません。
 
 4 つのうち 1 つでも合わなければ[トラブルシューティング](/troubleshooting#install)へ進んでください。

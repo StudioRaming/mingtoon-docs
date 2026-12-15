@@ -19,7 +19,7 @@ sidebar_position: 4
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **깊이 효과** | `_DepthEffectsEnabled` | 켜기/끄기 | - | 꺼짐 | 뎁스 림라이트·뎁스 그림자 등 깊이 효과 전체의 마스터 스위치입니다 |
+| **깊이 효과** | `_DepthEffectsEnabled` | 켜기/끄기 | - | 켜짐 | 뎁스 림라이트·뎁스 그림자 등 깊이 효과 전체의 마스터 스위치입니다 |
 
 ### 깊이 핵심 {#깊이-효과-마스터-depth_core}
 
@@ -27,18 +27,6 @@ sidebar_position: 4
 |---|---|---|---|---|---|
 | **깊이 가용성** | `_DepthAvailabilityMode` | 선택 | Auto / Force On / Force Off / Diagnostic | Auto | 깊이 텍스처가 있는지 판정하는 방식입니다 |
 | **마스터 폭** | `_DepthWidth` | 실수 | 0 ~ 16 | 1 | 뎁스 림라이트와 뎁스 그림자의 화면 오프셋에 공통으로 곱해지는 배수입니다 |
-
-### 마스크 {#깊이-효과-마스터-depth_mask}
-
-| 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
-|---|---|---|---|---|---|
-| **깊이 그림자 마스크** | `_DepthShadowMaskEnabled` | 켜기/끄기 | - | 꺼짐 | 뎁스 그림자를 특정 부위로 제한하는 마스크를 켭니다 |
-| **깊이 그림자 마스크** | `_DepthShadowMask` | 텍스처 | - | 없음 | - |
-| **깊이 그림자 마스크 UV** | `_DepthShadowMask_UVMode` | 선택 | UV0 / UV1 / UV2 / UV3 | UV0 | - |
-| **채널** | `_DepthShadowMaskChannel` | 선택 | R / G / B / A / Luminance | R | 뎁스 그림자 마스크에서 읽을 채널입니다 |
-| **반전** | `_DepthShadowMaskInvert` | 켜기/끄기 | - | 꺼짐 | 뎁스 그림자 마스크의 흑백을 뒤집어 적용 부위를 반대로 만듭니다 |
-| **영향도** | `_DepthShadowMaskStrength` | 실수 | 0 ~ 1 | 1 | 마스크가 뎁스 그림자를 깎는 정도입니다 |
-| **SSAO 마스크 세기** | `_SsaoMaskStrength` | 실수 | 0 ~ 1 | 0 | 뎁스 그림자 마스크를 그대로 빌려 SSAO가 들어갈 범위를 제한합니다 |
 
 ### 모양과 범위 {#깊이-효과-마스터-depth_shape}
 
@@ -69,7 +57,7 @@ sidebar_position: 4
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **깊이 림라이트** | `_DepthRimEnabled` | 켜기/끄기 | - | 꺼짐 | 실루엣의 깊이 차이로 그리는 깊이 림라이트를 켜고 끕니다 |
+| **깊이 림라이트** | `_DepthRimEnabled` | 켜기/끄기 | - | 켜짐 | 실루엣의 깊이 차이로 그리는 깊이 림라이트를 켜고 끕니다 |
 
 ### 깊이 림 핵심 {#뎁스-림라이트-rim_core}
 
@@ -77,7 +65,7 @@ sidebar_position: 4
 |---|---|---|---|---|---|
 | **프레넬 적용** | `_DepthRimFresnelEnabled` | 켜기/끄기 | - | 켜짐 | 뎁스 림으로 찾은 영역에 프레넬 영역을 곱해 안쪽 경계를 점차 풀어 줍니다 |
 | **림 색상** | `_DepthRimColor` | 색상 | - | 흰색 | 뎁스 림의 색입니다 |
-| **색 순도** | `_DepthRimColorPurity` | 실수 | 0 ~ 10 | 1 | 베이스 색과 뎁스 림 틴트가 합쳐진 뒤의 색 순도입니다 |
+| **색 순도** | `_DepthRimColorPurity` | 실수 | 0 ~ 10 | 10 | 베이스 색과 뎁스 림 틴트가 합쳐진 뒤의 색 순도입니다 |
 | **깊이 림 합성 모드** | `_DepthRimColorBlendMode` | 선택 | Normal / Multiply / Add / Screen / Color / Overlay | Add | - |
 | **블렌드 불투명도** | `_DepthRimColorBlendOpacity` | 실수 | 0 ~ 1 | 1 | 림 색이 결과에 섞이는 비율입니다 |
 | **림 강도** | `_DepthRimIntensity` | 실수 | 0 ~ 8 | 1 | 뎁스 림의 밝기 배수입니다 |
@@ -124,38 +112,51 @@ sidebar_position: 4
 | **베이스 색 혼합** | `_DepthRimBaseColorMix` | 실수 | 0 ~ 1 | 0.5 | 0이면 지정한 림 색이 단색으로 나오고, 1이면 베이스 맵 색을 곱해 부위마다 다른 림 색이 됩니다 |
 | **깊이 림 내부선 억제** | `_DepthRimStabilityEnabled` | 켜기/끄기 | - | 켜짐 | - |
 | **깊이 림 억제 범위** | `_DepthRimStabilityRange` | 실수 | 0 ~ 1 | 0.2 | - |
-| **림 샘플 품질** | `_DepthRimSampleQuality` | 선택 | Low1Tap / Standard2Tap / High4Tap | Standard2Tap | 뎁스 림이 픽셀당 읽는 깊이 샘플 수를 고릅니다 |
+| **림 샘플 품질** | `_DepthRimSampleQuality` | 선택 | Low1Tap / Standard2Tap / High4Tap | Low1Tap | 뎁스 림이 픽셀당 읽는 깊이 샘플 수를 고릅니다 |
 
 ## 깊이 그림자 {#뎁스-그림자}
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **깊이 그림자** | `_DepthShadowEnabled` | 켜기/끄기 | - | 꺼짐 | 깊이 차이로 만드는 깊이 그림자를 켜고 끕니다 |
+| **깊이 그림자** | `_DepthShadowEnabled` | 켜기/끄기 | - | 켜짐 | 깊이 차이로 만드는 깊이 그림자를 켜고 끕니다 |
 
 ### 깊이 그림자 핵심 {#뎁스-그림자-depth_shadow_core}
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **깊이 그림자 색 (곱하기)** | `_DepthShadowColor` | 색상 | - | 흰색 | 통합 그림자 색에 곱해져요 |
+| **다른 곳에 깊이 그림자 드리우기** | `_DepthShadowCastEnabled` | 켜기/끄기 | - | 켜짐 | 이 재질을 MingToon 카메라 깊이 필드에 포함할지 정합니다 |
+| **깊이 그림자 색** | `_DepthShadowColor` | 색상 | - | 흰색 | 뎁스 그림자의 색입니다 |
 | **깊이 그림자 합성 모드** | `_DepthShadowColorBlendMode` | 선택 | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
 | **화면 공간 그림자 겹침 심도** | `_DepthShadowColorBlendOpacity` | 실수 | 0 ~ 1 | 0.5 | 뎁스 그림자와 SSAO가 다른 그림자와 겹친 부분만 추가로 진하게 하는 양입니다 |
-| **그림자 밝기** | `_DepthShadowBrightness` | 실수 | 0 ~ 1 | 0.6 | 뎁스 그림자 색의 밝기 배수입니다 |
+| **그림자 밝기** | `_DepthShadowBrightness` | 실수 | 0 ~ 1 | 1 | 뎁스 그림자 색의 밝기 배수입니다 |
 | **깊이 그림자 강도** | `_DepthShadowStrength` | 실수 | 0 ~ 1 | 1 | - |
-| **깊이 그림자 바이어스** | `_DepthShadowSelfReject` | 실수 | 0 ~ 1 | 0.03 | 앞 물체와 판정용 수신면 사이에 필요한 최소 간격입니다 |
+| **셀프 캐스팅 바이어스** | `_DepthShadowSelfReject` | 실수 | 0 ~ 1 | 0.1 | 앞 물체와 판정용 수신면 사이에 필요한 최소 간격입니다 |
+| **수신면 밀기** | `_DepthShadowReceiverPushback` | 실수 | 0 ~ 0.1 | 0 | 깊이 그림자가 켜져 있을 때 이 재질의 카메라 깊이 기록과 깊이 그림자 판정용 수신면을 함께 뒤로 밉니다 |
+
+### 마스크 {#뎁스-그림자-depth_shadow_mask}
+
+| 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
+|---|---|---|---|---|---|
+| **깊이 그림자 마스크** | `_DepthShadowMaskEnabled` | 켜기/끄기 | - | 꺼짐 | 뎁스 그림자를 특정 부위로 제한하는 마스크를 켭니다 |
+| **깊이 그림자 마스크** | `_DepthShadowMask` | 텍스처 | - | 없음 | - |
+| **깊이 그림자 마스크 UV** | `_DepthShadowMask_UVMode` | 선택 | UV0 / UV1 / UV2 / UV3 | UV0 | - |
+| **채널** | `_DepthShadowMaskChannel` | 선택 | R / G / B / A / Luminance | R | 뎁스 그림자 마스크에서 읽을 채널입니다 |
+| **반전** | `_DepthShadowMaskInvert` | 켜기/끄기 | - | 꺼짐 | 뎁스 그림자 마스크의 흑백을 뒤집어 적용 부위를 반대로 만듭니다 |
+| **영향도** | `_DepthShadowMaskStrength` | 실수 | 0 ~ 1 | 1 | 마스크가 뎁스 그림자를 깎는 정도입니다 |
 
 ### 모양과 범위 {#뎁스-그림자-depth_shadow_shape}
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **깊이 그림자 폭** | `_DepthShadowWidth` | 실수 | 0 ~ 10 | 3 | - |
-| **깊이 그림자 늘림** | `_DepthShadowDepthStretch` | 실수 | 0 ~ 4 | 0.75 | - |
-| **깊이 커브** | `_DepthShadowDepthCurve` | 실수 | 0 ~ 1 | 0 | 깊이 늘림이 거리에 따라 늘어나는 모양입니다 |
+| **깊이 그림자 폭** | `_DepthShadowWidth` | 실수 | 0 ~ 10 | 1.5 | - |
+| **깊이 그림자 늘림** | `_DepthShadowDepthStretch` | 실수 | 0 ~ 4 | 4 | - |
+| **깊이 커브** | `_DepthShadowDepthCurve` | 실수 | 0 ~ 1 | 0.5 | 깊이 늘림이 거리에 따라 늘어나는 모양입니다 |
 | **깊이 그림자 옅어짐** | `_DepthShadowDepthFalloff` | 실수 | 0 ~ 1 | 0.5 | - |
 | **깊이 그림자 각도 폭 하한** | `_DepthShadowSpreadFloorWidth` | 실수 | 0 ~ 1 | 0.35 | - |
 | **깊이 그림자 각도 길이 하한** | `_DepthShadowSpreadFloorLength` | 실수 | 0 ~ 1 | 0.35 | - |
-| **깊이 그림자 흐리게** | `_DepthShadowSoftness` | 실수 | 0.001 ~ 0.05 | 0.05 | - |
+| **깊이 그림자 흐리게** | `_DepthShadowSoftness` | 실수 | 0.001 ~ 0.05 | 0.001 | - |
 | **블러** | `_DepthShadowBlur` | 실수 | 0 ~ 0.02 | 0 | 다 그려진 그림자의 가장자리를 이 반경(m)만큼 사방으로 부드럽게 번지게 합니다 |
-| **깊이 그림자 추가 흐리게** | `_DepthShadowDepthBlurExtra` | 실수 | 0 ~ 4 | 0 | - |
+| **깊이 그림자 추가 흐리게** | `_DepthShadowDepthBlurExtra` | 실수 | 0 ~ 4 | 4 | - |
 
 ### 조명 반응 {#뎁스-그림자-depth_shadow_response}
 
@@ -182,16 +183,25 @@ sidebar_position: 4
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
 | **SSAO 사용** | `_SsaoEnabled` | 켜기/끄기 | - | 꺼짐 | 카메라 깊이 텍스처를 방사형으로 읽어 접히는 곳과 맞닿는 자리를 부드럽게 어둡게 합니다 |
+| **SSAO 마스크 사용** | `_SsaoMaskEnabled` | 켜기/끄기 | - | 꺼짐 | 깊이 그림자 마스크와 분리된 독립 SSAO 마스크를 켭니다 |
+| **SSAO 마스크** | `_SsaoMask` | 텍스처 | - | 없음 | SSAO가 적용될 영역을 제한하는 흑백 마스크입니다 |
+| **SSAO 마스크 UV** | `_SsaoMask_UVMode` | 선택 | UV0 / UV1 / UV2 / UV3 | UV0 | SSAO 마스크를 샘플링할 UV 채널입니다 |
+| **채널** | `_SsaoMaskChannel` | 선택 | R / G / B / A / Luminance | R | SSAO 마스크에서 읽을 채널입니다 |
+| **반전** | `_SsaoMaskInvert` | 켜기/끄기 | - | 꺼짐 | SSAO 마스크의 흑백을 뒤집습니다 |
+| **SSAO 마스크 세기** | `_SsaoMaskStrength` | 실수 | 0 ~ 1 | 0 | 독립 SSAO 마스크가 차폐를 빼는 강도입니다 |
 | **SSAO 틴트** | `_SsaoColor` | 색상 | - | 흰색 | 차폐가 들어간 자리에만 곱해지는 색입니다 |
-| **색 순도** | `_SsaoColorPurity` | 실수 | 0 ~ 10 | 1 | SSAO가 상속한 그림자 색에 틴트를 곱한 뒤의 색 순도입니다 |
+| **색 순도** | `_SsaoColorPurity` | 실수 | 0 ~ 10 | 1.56 | SSAO가 상속한 그림자 색에 틴트를 곱한 뒤의 색 순도입니다 |
 | **색상 밝기** | `_SsaoColorBrightness` | 실수 | 0 ~ 4 | 1 | 순도를 적용한 뒤의 SSAO 색 밝기 배수입니다 |
-| **SSAO 강도** | `_SsaoIntensity` | 실수 | 0 ~ 2 | 1 | 효과의 세기입니다 |
-| **SSAO 바이어스** | `_SsaoBias` | 실수 | 0 ~ 1 | 0.4 | 자기면을 차폐로 오인하지 않게 하는 여유값을 SSAO 반경의 비율로 지정합니다(0.4 = 반경의 40%) |
-| **SSAO 반경** | `_SsaoRadius` | 실수 | 0.001 ~ 0.05 | 0.005 | 차폐를 찾는 월드 반경입니다(0.001~0.05m) |
-| **접촉 감쇠** | `_SsaoFadeRange` | 실수 | 0.25 ~ 4 | 1 | 앞을 가로막은 것이 얼마나 가까워야 차폐로 인정할지를 `SSAO 반경`의 배수로 지정합니다 |
-| **SSAO 대비** | `_SsaoPower` | 실수 | 0.5 ~ 4 | 1 | 차폐의 대비입니다 |
-| **공용 품질** | `_ScreenSpaceShadowQuality` | 실수 | 0 ~ 2 | 0 | 뎁스 그림자 꼬리와 SSAO가 함께 쓰는 깊이 샘플 단계입니다 |
 | **색상 감마** | `_SsaoColorGamma` | 실수 | 0.1 ~ 3 | 1 | 순도와 밝기 뒤에 적용하는 SSAO 색의 감마입니다 |
+| **SSAO 겹침 심도 (0 = 통합 그림자와 한 색)** | `_SsaoUnifiedOverlap` | 실수 | 0 ~ 1 | 0 | 통합 그림자 모드에서 기존 그림자 위에 SSAO가 겹칠 때 같은 색으로 머물지(0), 더 진하게… |
+| **SSAO 강도** | `_SsaoIntensity` | 실수 | 0 ~ 2 | 2 | 효과의 세기입니다 |
+| **SSAO 바이어스** | `_SsaoBias` | 실수 | 0 ~ 1 | 0.35 | 자기면을 차폐로 오인하지 않게 하는 여유값을 SSAO 반경의 비율로 지정합니다(0.4 = 반경의 40%) |
+| **SSAO 대비** | `_SsaoPower` | 실수 | 0.5 ~ 4 | 2.15 | 차폐의 대비입니다 |
+| **SSAO 반경** | `_SsaoRadius` | 실수 | 0.001 ~ 0.15 | 0.018 | 차폐를 찾는 월드 반경입니다(0.001~0.15m) |
+| **접촉 감쇠** | `_SsaoFadeRange` | 실수 | 0.25 ~ 4 | 4 | 앞을 가로막은 것이 얼마나 가까워야 차폐로 인정할지를 `SSAO 반경`의 배수로 지정합니다 |
+| **SSAO 블러** | `_SsaoBlur` | 실수 | 0 ~ 1 | 0.55 | SSAO 샘플을 픽셀마다 회전·분산해 계단식 경계(링)를 없애고 부드러운 그라데이션으로 퍼뜨립니다 |
+| **SSAO 노멀맵 영향** | `_SsaoNormalInfluence` | 실수 | 0 ~ 1 | 0.35 | 노멀맵으로 표현된 옷 주름·재봉선·장식 홈에도 SSAO 음영이 따라 맺히게 합니다 |
+| **공용 품질** | `_ScreenSpaceShadowQuality` | 실수 | 0 ~ 2 | 0 | 뎁스 그림자 꼬리와 SSAO가 함께 쓰는 깊이 샘플 단계입니다 |
 
 ## 이너 아웃라인 {#이너-아웃라인}
 
@@ -233,8 +243,6 @@ sidebar_position: 4
 | **흐리게** | `_OutlineInnerEdgeSoftness` | 실수 | 0.0001 ~ 1 | 0.02 | 안쪽 경계선의 공간 그라데이션 폭입니다 |
 | **깊이 바이어스** | `_OutlineInnerEdgeBias` | 실수 | 0 ~ 1 | 0.02 | 이 값보다 큰 깊이 차이만 경계로 인정합니다 |
 | **이너 아웃라인 카메라 안정성** | `_OutlineInnerEdgeCameraStabilization` | 실수 | 0 ~ 1 | 1 | - |
-
-<span id="sssss-실험적"></span>
 
 ## 관련 페이지
 

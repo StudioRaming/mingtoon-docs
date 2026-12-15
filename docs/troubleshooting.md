@@ -10,8 +10,7 @@ sidebar_position: 90
 
 [설치](#install) · [변환](#conversion) · [변환 마법사](#wizard) · [그림자](#shadow) · [뎁스 효과](#depth) · [아웃라인](#outline) · [얼굴](#face) · [VRChat](#vrchat) · [WARUDO](#warudo) · [성능](#performance) · [베이크와 복원](#bake)
 
-![인스펙터 맨 위의 전체 효과 스위치와 그 아래 섹션 마스터 토글이 함께 보이는 화면](/img/placeholder.png)
-<!-- CAPTURE: troubleshooting/troubleshooting-01-master-chain.png | 인스펙터 상단 전체 효과 스위치 + 한 섹션의 마스터 토글 + 그 안의 강도 슬라이더가 한 화면에 보이는 상태 | 1200x700 -->
+![인스펙터 맨 위의 전체 효과 스위치와 그 아래 섹션 마스터 토글이 함께 보이는 화면](/img/troubleshooting/troubleshooting-01-master-chain.png)
 
 ## 아무 값도 안 먹힌다 {#아무-값도-안-먹힌다}
 
@@ -263,7 +262,7 @@ Ming Light Controller가 설치되어 있어야 이 단계가 나타납니다. �
 ### 업로드했는데 최적화가 안 걸린 것 같아요
 
 1. Unity 버전이 2022.3.22f1인지 확인합니다. 2021.3에서는 VRChat 훅이 컴파일되지 않습니다.
-2. Console에 `[MingToon] VRChat build hook compiled and registered.` 가 있는지 봅니다.
+2. 업로드·Build & Test 시 Console에 `[MingToon] Build optimization over ...` 또는 `[MingToon] final check: ...` 로그가 찍히는지 확인합니다.
 3. MingToon Manager **시작** 탭 **업로드 준비** 섹션의 `빌드/업로드 시 자동 최적화 (전체 공통): 켜짐` 줄을 봅니다. `꺼짐`이면 **가볍게 탭에서 바꾸기**를 눌러 **가볍게** 탭에서 켭니다.
 4. 프로젝트 폴더 옆 `StudioRaming/MingToonOptimizeReport.txt`를 엽니다.
 

@@ -38,8 +38,7 @@ Fine-tuning after the wizard happens in [MingToon Manager](/workflow/character-m
 2. Press `MingToon > Convert to MingToon...`.
 3. You succeeded when the **Make a MingToon copy** screen opens at the top of the Inspector.
 
-![The first screen of the setup wizard opened at the top of the Inspector](/img/placeholder.png)
-<!-- CAPTURE: workflow/setup-wizard-01-overview.png | 아바타 루트를 고른 Inspector 위쪽에 마법사 첫 화면(변환할 오브젝트·얼굴 메쉬·몸 메쉬 카드와 단계 표시)이 열린 상태 | 1200x700 -->
+![The first screen of the setup wizard opened at the top of the Inspector](/img/workflow/setup-wizard-01-overview.png)
 
 ## How to open it {#open}
 

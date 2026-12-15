@@ -20,7 +20,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **Depth Effects** | `_DepthEffectsEnabled` | Toggle | - | Off | Master switch for every depth effect - Depth Rim Light and depth shadow |
+| **Depth Effects** | `_DepthEffectsEnabled` | Toggle | - | On | Master switch for every depth effect - Depth Rim Light and depth shadow |
 
 ### Depth Core {#깊이-효과-마스터-depth_core}
 
@@ -28,18 +28,6 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 |---|---|---|---|---|---|
 | **Depth Availability** | `_DepthAvailabilityMode` | Enum | Auto / Force On / Force Off / Diagnostic | Auto | How the shader decides whether a depth texture exists |
 | **Master Width** | `_DepthWidth` | Float | 0 ~ 16 | 1 | A shared multiplier on the screen offset used by both Depth Rim Light and Depth… |
-
-### Mask {#깊이-효과-마스터-depth_mask}
-
-| Inspector label | Property | Type | Range | Default | What it does |
-|---|---|---|---|---|---|
-| **Depth Shadow Mask** | `_DepthShadowMaskEnabled` | Toggle | - | Off | Enables a mask that limits the depth shadow to chosen areas - use it to erase… |
-| **Depth Shadow Mask** | `_DepthShadowMask` | Texture | - | None | - |
-| **Depth Shadow Mask UV Source** | `_DepthShadowMask_UVMode` | Enum | UV0 / UV1 / UV2 / UV3 | UV0 | - |
-| **Channel** | `_DepthShadowMaskChannel` | Enum | R / G / B / A / Luminance | R | Which channel of the depth shadow mask to read |
-| **Invert** | `_DepthShadowMaskInvert` | Toggle | - | Off | Flips the depth shadow mask black-for-white so the shadow applies to the… |
-| **Intensity** | `_DepthShadowMaskStrength` | Float | 0 ~ 1 | 1 | How far the mask cuts the depth shadow |
-| **SSAO Mask Intensity** | `_SsaoMaskStrength` | Float | 0 ~ 1 | 0 | Restricts where the occlusion lands by borrowing the Depth Shadow Mask as it is |
 
 ### Shape & Range {#깊이-효과-마스터-depth_shape}
 
@@ -70,7 +58,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **Depth Rim Light** | `_DepthRimEnabled` | Toggle | - | Off | Toggles the Depth Rim Light, drawn from silhouette depth differences |
+| **Depth Rim Light** | `_DepthRimEnabled` | Toggle | - | On | Toggles the Depth Rim Light, drawn from silhouette depth differences |
 
 ### Depth Rim Core {#뎁스-림라이트-rim_core}
 
@@ -78,7 +66,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 |---|---|---|---|---|---|
 | **Apply Fresnel** | `_DepthRimFresnelEnabled` | Toggle | - | On | Multiplies the detected depth rim by a Fresnel area so its inner edge can fade… |
 | **Rim Color** | `_DepthRimColor` | Color | - | White | Color of the depth rim |
-| **Color Purity** | `_DepthRimColorPurity` | Float | 0 ~ 10 | 1 | Saturation after the base color and depth-rim tint are composed |
+| **Color Purity** | `_DepthRimColorPurity` | Float | 0 ~ 10 | 10 | Saturation after the base color and depth-rim tint are composed |
 | **Depth Rim Blend Mode** | `_DepthRimColorBlendMode` | Enum | Normal / Multiply / Add / Screen / Color / Overlay | Add | - |
 | **Blend Opacity** | `_DepthRimColorBlendOpacity` | Float | 0 ~ 1 | 1 | How strongly the rim color blends in |
 | **Rim Intensity** | `_DepthRimIntensity` | Float | 0 ~ 8 | 1 | Brightness multiplier for the depth rim |
@@ -125,38 +113,51 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Mix Base Color** | `_DepthRimBaseColorMix` | Float | 0 ~ 1 | 0.5 | 0 draws the rim in the flat color you picked; 1 multiplies it by the Base Map so… |
 | **Depth Rim Internal Edge Suppression** | `_DepthRimStabilityEnabled` | Toggle | - | On | - |
 | **Depth Rim Stability Range** | `_DepthRimStabilityRange` | Float | 0 ~ 1 | 0.2 | - |
-| **Rim Sample Quality** | `_DepthRimSampleQuality` | Enum | Low1Tap / Standard2Tap / High4Tap | Standard2Tap | Chooses how many depth samples the depth rim reads per pixel |
+| **Rim Sample Quality** | `_DepthRimSampleQuality` | Enum | Low1Tap / Standard2Tap / High4Tap | Low1Tap | Chooses how many depth samples the depth rim reads per pixel |
 
 ## Depth Shadow {#뎁스-그림자}
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **Depth Shadow** | `_DepthShadowEnabled` | Toggle | - | Off | Toggles the depth-based depth shadow |
+| **Depth Shadow** | `_DepthShadowEnabled` | Toggle | - | On | Toggles the depth-based depth shadow |
 
 ### Depth Shadow Core {#뎁스-그림자-depth_shadow_core}
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **Depth Shadow Color (Multiply)** | `_DepthShadowColor` | Color | - | White | Multiplies the unified shadow color |
+| **Cast Depth Shadow onto Others** | `_DepthShadowCastEnabled` | Toggle | - | On | Controls whether this material writes to MingToon's camera-depth field |
+| **Depth Shadow Color** | `_DepthShadowColor` | Color | - | White | Color of the depth shadow - the depth-based shadow hair drops on the face |
 | **Depth Shadow Blend Mode** | `_DepthShadowColorBlendMode` | Enum | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
 | **Screen-Space Shadow Overlap Depth** | `_DepthShadowColorBlendOpacity` | Float | 0 ~ 1 | 0.5 | Extra depth applied only where Depth Shadow or SSAO overlaps another shadow |
-| **Shadow Brightness** | `_DepthShadowBrightness` | Float | 0 ~ 1 | 0.6 | Brightness multiplier on the depth shadow color; lower is darker |
+| **Shadow Brightness** | `_DepthShadowBrightness` | Float | 0 ~ 1 | 1 | Brightness multiplier on the depth shadow color; lower is darker |
 | **Depth Shadow Strength** | `_DepthShadowStrength` | Float | 0 ~ 1 | 1 | - |
-| **Depth Shadow Bias** | `_DepthShadowSelfReject` | Float | 0 ~ 1 | 0.03 | Minimum gap between a blocker and the comparison receiver: 1 is 10 cm and 0.03… |
+| **Depth Shadow Self Bias** | `_DepthShadowSelfReject` | Float | 0 ~ 1 | 0.1 | Minimum gap between a blocker and the comparison receiver: 1 is 10 cm and 0.03… |
+| **Receiver Depth Pushback** | `_DepthShadowReceiverPushback` | Float | 0 ~ 0.1 | 0 | While Depth Shadow is enabled, pushes back both this material's camera-depth… |
+
+### Mask {#뎁스-그림자-depth_shadow_mask}
+
+| Inspector label | Property | Type | Range | Default | What it does |
+|---|---|---|---|---|---|
+| **Depth Shadow Mask** | `_DepthShadowMaskEnabled` | Toggle | - | Off | Enables a mask that limits the depth shadow to chosen areas - use it to erase… |
+| **Depth Shadow Mask** | `_DepthShadowMask` | Texture | - | None | - |
+| **Depth Shadow Mask UV Source** | `_DepthShadowMask_UVMode` | Enum | UV0 / UV1 / UV2 / UV3 | UV0 | - |
+| **Channel** | `_DepthShadowMaskChannel` | Enum | R / G / B / A / Luminance | R | Which channel of the depth shadow mask to read |
+| **Invert** | `_DepthShadowMaskInvert` | Toggle | - | Off | Flips the depth shadow mask black-for-white so the shadow applies to the… |
+| **Intensity** | `_DepthShadowMaskStrength` | Float | 0 ~ 1 | 1 | How far the mask cuts the depth shadow |
 
 ### Shape & Range {#뎁스-그림자-depth_shadow_shape}
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **Depth Shadow Width** | `_DepthShadowWidth` | Float | 0 ~ 10 | 3 | - |
-| **Depth Shadow Depth Stretch** | `_DepthShadowDepthStretch` | Float | 0 ~ 4 | 0.75 | - |
-| **Depth Curve** | `_DepthShadowDepthCurve` | Float | 0 ~ 1 | 0 | How the depth push grows with distance |
+| **Depth Shadow Width** | `_DepthShadowWidth` | Float | 0 ~ 10 | 1.5 | - |
+| **Depth Shadow Depth Stretch** | `_DepthShadowDepthStretch` | Float | 0 ~ 4 | 4 | - |
+| **Depth Curve** | `_DepthShadowDepthCurve` | Float | 0 ~ 1 | 0.5 | How the depth push grows with distance |
 | **Depth Shadow Depth Falloff** | `_DepthShadowDepthFalloff` | Float | 0 ~ 1 | 0.5 | - |
 | **Depth Shadow Angle Width Floor** | `_DepthShadowSpreadFloorWidth` | Float | 0 ~ 1 | 0.35 | - |
 | **Depth Shadow Angle Length Floor** | `_DepthShadowSpreadFloorLength` | Float | 0 ~ 1 | 0.35 | - |
-| **Depth Shadow Softness** | `_DepthShadowSoftness` | Float | 0.001 ~ 0.05 | 0.05 | - |
+| **Depth Shadow Softness** | `_DepthShadowSoftness` | Float | 0.001 ~ 0.05 | 0.001 | - |
 | **Blur** | `_DepthShadowBlur` | Float | 0 ~ 0.02 | 0 | Softens the edge of the finished shadow by this radius in metres, in every… |
-| **Depth Shadow Depth Extra Blur** | `_DepthShadowDepthBlurExtra` | Float | 0 ~ 4 | 0 | - |
+| **Depth Shadow Depth Extra Blur** | `_DepthShadowDepthBlurExtra` | Float | 0 ~ 4 | 4 | - |
 
 ### Light Response {#뎁스-그림자-depth_shadow_response}
 
@@ -183,16 +184,25 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
 | **SSAO Enabled** | `_SsaoEnabled` | Toggle | - | Off | Reads the camera depth texture radially to soften creases and contact areas |
+| **Enable SSAO Mask** | `_SsaoMaskEnabled` | Toggle | - | Off | Enables the standalone SSAO Mask (separate from Depth Shadow Mask) to… |
+| **SSAO Mask** | `_SsaoMask` | Texture | - | None | Grayscale mask controlling where SSAO applies |
+| **SSAO Mask UV** | `_SsaoMask_UVMode` | Enum | UV0 / UV1 / UV2 / UV3 | UV0 | UV channel used to sample the SSAO mask |
+| **Channel** | `_SsaoMaskChannel` | Enum | R / G / B / A / Luminance | R | Channel to read from the SSAO mask |
+| **Invert** | `_SsaoMaskInvert` | Toggle | - | Off | Inverts the SSAO mask |
+| **SSAO Mask Intensity** | `_SsaoMaskStrength` | Float | 0 ~ 1 | 0 | How strongly the standalone SSAO Mask removes occlusion |
 | **SSAO Tint** | `_SsaoColor` | Color | - | White | A color multiplied into the occluded areas only |
-| **Color Purity** | `_SsaoColorPurity` | Float | 0 ~ 10 | 1 | Saturation of the shadow color SSAO inherits, taken after the tint is multiplied… |
+| **Color Purity** | `_SsaoColorPurity` | Float | 0 ~ 10 | 1.56 | Saturation of the shadow color SSAO inherits, taken after the tint is multiplied… |
 | **Color Brightness** | `_SsaoColorBrightness` | Float | 0 ~ 4 | 1 | Brightness multiplier for the SSAO color after Purity |
-| **SSAO Intensity** | `_SsaoIntensity` | Float | 0 ~ 2 | 1 | How strong the effect is |
-| **SSAO Bias** | `_SsaoBias` | Float | 0 ~ 1 | 0.4 | Slack that keeps the receiver's own surface from counting as occlusion, as a… |
-| **SSAO Radius** | `_SsaoRadius` | Float | 0.001 ~ 0.05 | 0.005 | World-space search radius (0.001-0.05 m) |
-| **Contact Falloff** | `_SsaoFadeRange` | Float | 0.25 ~ 4 | 1 | How close an occluder has to be to count, given as a MULTIPLE of `SSAO Radius` |
-| **SSAO Contrast** | `_SsaoPower` | Float | 0.5 ~ 4 | 1 | Contrast of the occlusion |
-| **Shared Quality** | `_ScreenSpaceShadowQuality` | Float | 0 ~ 2 | 0 | Depth-sample tier shared by the Depth Shadow tail and SSAO: Low 4, Standard 8… |
 | **Color Gamma** | `_SsaoColorGamma` | Float | 0.1 ~ 3 | 1 | Gamma applied to the SSAO color after Purity and Brightness |
+| **SSAO Overlap Depth (0 = flat unified)** | `_SsaoUnifiedOverlap` | Float | 0 ~ 1 | 0 | Under Unified Shadow, controls whether SSAO overlapping an existing shadow stays… |
+| **SSAO Intensity** | `_SsaoIntensity` | Float | 0 ~ 2 | 2 | How strong the effect is |
+| **SSAO Bias** | `_SsaoBias` | Float | 0 ~ 1 | 0.35 | Slack that keeps the receiver's own surface from counting as occlusion, as a… |
+| **SSAO Contrast** | `_SsaoPower` | Float | 0.5 ~ 4 | 2.15 | Contrast of the occlusion |
+| **SSAO Radius** | `_SsaoRadius` | Float | 0.001 ~ 0.15 | 0.018 | World-space search radius (0.001-0.15 m) |
+| **Contact Falloff** | `_SsaoFadeRange` | Float | 0.25 ~ 4 | 4 | How close an occluder has to be to count, given as a MULTIPLE of `SSAO Radius` |
+| **SSAO Blur** | `_SsaoBlur` | Float | 0 ~ 1 | 0.55 | Spreads and jitters SSAO taps across pixels to remove stepped contour rings and… |
+| **SSAO Normal Map Influence** | `_SsaoNormalInfluence` | Float | 0 ~ 1 | 0.35 | Lets SSAO react to creases and wrinkles authored in the normal map |
+| **Shared Quality** | `_ScreenSpaceShadowQuality` | Float | 0 ~ 2 | 0 | Depth-sample tier shared by the Depth Shadow tail and SSAO: Low 4, Standard 8… |
 
 ## Inner Outline {#이너-아웃라인}
 
@@ -234,8 +244,6 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Softness** | `_OutlineInnerEdgeSoftness` | Float | 0.0001 ~ 1 | 0.02 | Spatial feather across the inner edge |
 | **Depth Bias** | `_OutlineInnerEdgeBias` | Float | 0 ~ 1 | 0.02 | Only depth differences larger than this count as an edge |
 | **Inner Edge Camera Stabilization** | `_OutlineInnerEdgeCameraStabilization` | Float | 0 ~ 1 | 1 | - |
-
-<span id="sssss-실험적"></span>
 
 ## Related pages
 

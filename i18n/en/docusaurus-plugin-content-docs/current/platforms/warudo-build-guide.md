@@ -10,8 +10,6 @@ description: Steps to turn a MingToon character into a .warudo file you can use 
 > By the end of this page, you will have a `.warudo` file that contains your MingToon character, and you can load it in WARUDO and check it.
 > If this is your first time, start with [Method 1](#route-mingtoon).
 
-TODO-LEAD: This line and the TODO-LEAD lines below will be removed before publishing. The verification status and open items are in the report.
-
 ## Three ways to build {#routes}
 
 | | Method 1. MingToon `Build for WARUDO` | Method 2. WARUDO Mod Mate | Method 3. WARUDO SDK only |
@@ -23,7 +21,7 @@ TODO-LEAD: This line and the TODO-LEAD lines below will be removed before publis
 
 For a MingToon character, **we recommend Method 1.**
 
-TODO-LEAD: It is not decided yet whether Method 3 (SDK only) supports depth effects. Once it is decided, I will fill in the table above and the note at the end of [Method 3](#route-sdk). For now, I have not written whether it is supported.
+All three methods include the MingToon runtime scripts and depth-effect hooks during the build, so depth effects work in both Basic WARUDO and WARUDO Pro.
 
 ---
 
@@ -50,8 +48,7 @@ Install and update MingToon **only through Atelier Manager.**
 4. If you use WARUDO Pro (URP), also install the **MingToon URP add-on** in the same Atelier Manager, at the same version.
 5. WARUDO must be installed through Steam. The default output folder for Method 1 is the WARUDO folder in Steam.
 
-![Atelier Manager window showing MingToon in the installed list](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/01-atelier-manager.png | Atelier Manager window showing MingToon in the installed list | 1200x700 -->
+![Atelier Manager window showing MingToon in the installed list](/img/warudo-build/01-atelier-manager.png)
 
 ### 1-3. Settings to check once before building {#requirements-settings}
 
@@ -70,10 +67,8 @@ Place the character in the scene and open the window in one of these two ways. I
 - **Right-click the character in the Hierarchy > `MingToon > Build for WARUDO (Character)`**
 - Or, in the `MingToon Manager` Inspector of the character, expand the `Build for WARUDO` section under the `Start` item and press `Build as Character...`.
 
-![Hierarchy right-click menu showing MingToon > Build for WARUDO (Character)](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/02-menu.png | Hierarchy right-click menu showing MingToon > Build for WARUDO (Character) | 1200x700 -->
-![MingToon Manager Start item, Build for WARUDO section](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/03-manager-section.png | MingToon Manager Start item, Build for WARUDO section | 1200x700 -->
+![Hierarchy right-click menu showing MingToon > Build for WARUDO (Character)](/img/warudo-build/02-menu.png)
+![MingToon Manager Start item, Build for WARUDO section](/img/warudo-build/03-manager-section.png)
 
 If the menu does not appear, see [Troubleshooting](#troubleshooting).
 
@@ -117,8 +112,7 @@ WARUDO Mod Mate is a free helper distributed by StudioRaming. Where to get it an
 
 ![Warudo Build · Character window of Mod Mate](/img/warudo-build/09-mod-mate-quick-build.png)
 
-![Hierarchy right-click menu showing WARUDO Mod Mate > Character](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/05-wmm-menu.png | Hierarchy right-click menu showing WARUDO Mod Mate > Character | 1200x700 -->
+![Hierarchy right-click menu showing WARUDO Mod Mate > Character](/img/warudo-build/05-wmm-menu.png)
 
 **What you do yourself:** Character setup (Setup Character), and checking that the MingToon scripts were added (see [Verify](#verify) below).
 
@@ -141,12 +135,11 @@ WARUDO Mod Mate is a free helper distributed by StudioRaming. Where to get it an
 2. Check that the character prefab is in the active mod folder.
 3. Run `Warudo > Build Mod` (shortcut `Ctrl+Shift+B`).
 
-![Warudo menu: New Mod, Switch Active Mod, Setup Character, Mod Settings, Build Mod](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/07-warudo-menu.png | Warudo menu: New Mod, Switch Active Mod, Setup Character, Mod Settings, Build Mod | 1200x700 -->
+![Warudo menu: New Mod, Switch Active Mod, Setup Character, Mod Settings, Build Mod](/img/warudo-build/07-warudo-menu.png)
 
 **What you do yourself:** Set the name, icon, output location, and version. When the build finishes, copy the `.warudo` file you created into the `Characters` folder of WARUDO yourself.
 
-TODO-LEAD: When it is decided whether MingToon depth effects work on a mod made this way, add one line here.
+When you run `Warudo > Build Mod`, MingToon compiles the character’s runtime assemblies (`MingToonManager`, `MingToonWarudoCloseFitHost`, etc.) in the background and attaches them via a UMod hook, so depth effects also work on mods built this way. If you start a build right after opening the editor before the ~30-second background compile finishes, it pauses with a notice—wait a moment and click Build Mod again.
 
 ---
 
@@ -165,13 +158,16 @@ TODO-LEAD: When it is decided whether MingToon depth effects work on a mod made 
 - The character should not stand in a T-pose. It should move as a WARUDO humanoid.
 
 ![MingToon character loaded in WARUDO](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/08-in-warudo.png | MingToon character loaded in WARUDO | 1200x700 -->
+<!-- CAPTURE: warudo-build/08-in-warudo.png -->
 
 ### 6-2. Lighting settings in WARUDO Environment
 
 Lighting settings in WARUDO's Environment affect the brightness and shadows of the MingToon character.
 
-TODO-LEAD: The lighting toggle names and what each toggle does to a MingToon character will be written after the behavior of `lights affect character` is decided. Nothing is written for now.
+- **Lights Affect Character:** When the scene’s brightest directional light has **Lights Affect Character** set to **No**, it excludes the character layer and MingToon promotes the strongest directional light that does reach the character into the main-light slot.
+  - If the character has **WARUDO Close Fit Host** (added automatically during URP conversion, or via `StudioRaming > MingToon > URP > Add WARUDO Close Fit Host to Selection`), MingToon draws a dedicated close-fit shadow map along that promoted directional light.
+  - Without the host, URP draws no shadow map for that secondary directional light, so that light casts no shadow on the character.
+  - When no directional light reaches the character at all, no close-fit shadow map is drawn and MingToon uses its fallback light direction.
 
 ### 6-3. What to check when an effect does not show
 
@@ -179,7 +175,8 @@ TODO-LEAD: The lighting toggle names and what each toggle does to a MingToon cha
 2. If you already loaded a MingToon character built with an older version in the same WARUDO session, restart WARUDO once.
 3. Check that your pipeline and packages match, using the table in [Requirements](#requirements).
 
-TODO-LEAD: Add the conditions under which depth shadows and depth rim are visible in WARUDO URP after the fix is finished.
+4. **WARUDO Pro (URP) Depth Rim Light & Depth Shadow conditions:** The material must have **Depth Effects** and **Depth Rim Light** / **Depth Shadow** enabled, and either the character must have **WARUDO Close Fit Host** (`MingToonWarudoCloseFitHost`, attached automatically on URP conversion or added via `StudioRaming > MingToon > URP > Add WARUDO Close Fit Host to Selection`) so `MingToonUrpDepthEffectsRendererFeature` requests the camera depth texture at runtime, or WARUDO must already be rendering camera depth.
+5. **Basic WARUDO (BRP) depth conditions:** `MingToonWarudoDepthBridge.cs` must be installed in `Warudo_Data/StreamingAssets/Playground` inside the WARUDO installation folder.
 
 ---
 

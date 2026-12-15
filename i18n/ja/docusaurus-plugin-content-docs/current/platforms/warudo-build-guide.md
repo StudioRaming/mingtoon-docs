@@ -10,8 +10,6 @@ description: MingToonキャラクターをWARUDOで使える.warudoファイル�
 > このページを終えると、MingToonキャラクターが入った`.warudo`ファイルが作成され、WARUDOで読み込んで確認できるようになります。
 > 初めての場合は、[方法 1](#route-mingtoon)から進めてください。
 
-TODO-LEAD: この行と下のTODO-LEAD行は、公開前に削除します。検証の状況と未確定の項目は報告書に記載しています。
-
 ## 作成方法は3つ {#routes}
 
 | | 方法 1. MingToon `WARUDO 用ビルド` | 方法 2. WARUDO Mod Mate | 方法 3. WARUDO SDKのみ使用 |
@@ -23,7 +21,7 @@ TODO-LEAD: この行と下のTODO-LEAD行は、公開前に削除します。検
 
 MingToonキャラクターであれば、**方法 1をおすすめします。**
 
-TODO-LEAD: 方法 3（SDKのみ）が深度エフェクトに対応するかは、まだ決まっていません。決まったら上の表と[方法 3](#route-sdk)の末尾の案内を追記します。現時点では対応の有無は記載していません。
+3 つの方法はいずれもビルド時に MingToon のランタイムスクリプトと深度フックを組み込むため、通常版 WARUDO・WARUDO Pro の両方で深度エフェクトを使用できます。
 
 ---
 
@@ -51,8 +49,7 @@ MingToonは**Atelier Managerのみで**インストールおよびアップデ�
 4. WARUDO Pro用（URP）の場合は、同じAtelier Managerで**MingToon URPアドオン**も同じバージョンでインストールします。
 5. WARUDOがSteamにインストールされている必要があります。方法 1の既定の出力フォルダーは、SteamのWARUDOフォルダーです。
 
-![Atelier Managerのウィンドウで、MingToonがインストールされた一覧](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/01-atelier-manager.png | Atelier Managerのウィンドウで、MingToonがインストールされた一覧 | 1200x700 -->
+![Atelier Managerのウィンドウで、MingToonがインストールされた一覧](/img/warudo-build/01-atelier-manager.png)
 
 ### 1-3. ビルド前に一度設定しておくこと {#requirements-settings}
 
@@ -71,10 +68,8 @@ MingToonは**Atelier Managerのみで**インストールおよびアップデ�
 - **Hierarchyでキャラクターを右クリック > `MingToon > Build for WARUDO (Character)`**
 - または、キャラクターの`MingToon Manager`インスペクターで`開始`項目の`WARUDO 用ビルド`を展開し、`キャラクターとしてビルド...`を押します。
 
-![Hierarchyの右クリックメニューのMingToon > Build for WARUDO (Character)](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/02-menu.png | Hierarchyの右クリックメニューのMingToon > Build for WARUDO (Character) | 1200x700 -->
-![MingToon Managerの開始項目、WARUDO 用ビルドセクション](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/03-manager-section.png | MingToon Managerの開始項目、WARUDO 用ビルドセクション | 1200x700 -->
+![Hierarchyの右クリックメニューのMingToon > Build for WARUDO (Character)](/img/warudo-build/02-menu.png)
+![MingToon Managerの開始項目、WARUDO 用ビルドセクション](/img/warudo-build/03-manager-section.png)
 
 メニューが表示されない場合は[トラブルシューティング](#troubleshooting)をご覧ください。
 
@@ -118,8 +113,7 @@ WARUDO Mod Mateは、StudioRamingが配布している無料の補助ツール�
 
 ![Mod MateのWarudo ビルド · キャラクターウィンドウ](/img/warudo-build/09-mod-mate-quick-build.png)
 
-![Hierarchyの右クリックメニューのWARUDO Mod Mate > Character](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/05-wmm-menu.png | Hierarchyの右クリックメニューのWARUDO Mod Mate > Character | 1200x700 -->
+![Hierarchyの右クリックメニューのWARUDO Mod Mate > Character](/img/warudo-build/05-wmm-menu.png)
 
 **自分で行うこと:** キャラクター設定（Setup Character）、MingToonスクリプトが組み込まれているかの確認（下記の[確認](#verify)）。 
 
@@ -142,12 +136,11 @@ WARUDO Mod Mateは、StudioRamingが配布している無料の補助ツール�
 2. キャラクターのプレハブがアクティブなモッドフォルダーにあるか確認します。
 3. `Warudo > Build Mod`（ショートカット `Ctrl+Shift+B`）を実行します。
 
-![Warudoメニュー: New Mod, Switch Active Mod, Setup Character, Mod Settings, Build Mod](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/07-warudo-menu.png | Warudoメニュー: New Mod, Switch Active Mod, Setup Character, Mod Settings, Build Mod | 1200x700 -->
+![Warudoメニュー: New Mod, Switch Active Mod, Setup Character, Mod Settings, Build Mod](/img/warudo-build/07-warudo-menu.png)
 
 **自分で行うこと:** 名前、アイコン、出力先、バージョンを自分で決めます。ビルドが終わったら、作成された`.warudo`ファイルをWARUDOの`Characters`フォルダーに手動でコピーします。
 
-TODO-LEAD: この方法で作成したモッドでMingToonの深度エフェクトが機能するかが決まったら、ここに1行書きます。
+`Warudo > Build Mod` 実行時、MingToon はキャラクターに必要なランタイムアセンブリ（`MingToonManager`、`MingToonWarudoCloseFitHost` など）をバックグラウンドでコンパイルし UMod フック経由で同梱するため、この方法で作成したモッドでも深度エフェクトが機能します。エディター起動直後のバックグラウンドコンパイル（約 30 秒）完了前にビルドを押した場合は準備中の案内で停止するので、少し待ってから再度ビルドを押してください。
 
 ---
 
@@ -166,13 +159,16 @@ TODO-LEAD: この方法で作成したモッドでMingToonの深度エフェク�
 - キャラクターがTポーズで立っているのではなく、WARUDOのヒューマノイドとして動く必要があります。
 
 ![WARUDOで読み込んだMingToonキャラクター](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/08-in-warudo.png | WARUDOで読み込んだMingToonキャラクター | 1200x700 -->
+<!-- CAPTURE: warudo-build/08-in-warudo.png -->
 
 ### 6-2. WARUDO Environmentの照明設定
 
 WARUDOのEnvironment（環境）にある照明関連の設定は、MingToonキャラクターの明るさと影に影響します。
 
-TODO-LEAD: 照明のトグル名と、各トグルがMingToonキャラクターに与える作用は、`lights affect character`（照明がキャラクターに影響）の動作が決まった後に書きます。現時点では記載していません。
+- **キャラクターに影響するライト（Lights Affect Character）:** シーン内で最も明るい指向性ライトが **いいえ（No）** に設定されているとキャラクターレイヤーを照らさず、キャラクターを照らす別の強い指向性ライトが主光源枠へ昇格します。
+  - キャラクターに **WARUDO Close Fit Host**（URP 変換時に自動追加、または `StudioRaming > MingToon > URP > Add WARUDO Close Fit Host to Selection` で追加）があれば、昇格した指向性ライト方向に専用の近接シャドウマップが描かれます。
+  - ホストがない場合、URP はその副次的な指向性ライトのシャドウマップを描かないため、キャラクターに影が落ちません。
+  - どの指向性ライトもキャラクターに届かない場合は近接シャドウマップを描かず、代替のフォールバック光源方向を使用します。
 
 ### 6-3. エフェクトが見えないときに確認すること
 
@@ -180,7 +176,8 @@ TODO-LEAD: 照明のトグル名と、各トグルがMingToonキャラクター�
 2. 以前のバージョンで作成したMingToonキャラクターを、同じWARUDOの起動中に既に読み込んでいた場合は、WARUDOを一度再起動します。
 3. 使用しているパイプラインとパッケージが合っているか、[準備物](#requirements)の表で確認します。
 
-TODO-LEAD: 深度の影・深度リムがWARUDO URPで表示される条件は、修正が終わった後にこの一覧へ追加します。
+4. **WARUDO Pro（URP）での深度リムライト・深度シャドウ表示条件:** マテリアルの**深度エフェクト**と**深度リムライト**または**深度シャドウ**がオンになっており、キャラクターに **WARUDO Close Fit Host**（`MingToonWarudoCloseFitHost`：URP 変換時に自動付与、または `StudioRaming > MingToon > URP > Add WARUDO Close Fit Host to Selection` で追加）が付いていて実行時に `MingToonUrpDepthEffectsRendererFeature` がカメラ深度を要求しているか、WARUDO 側がすでにカメラ深度を描画している必要があります。
+5. **通常版 WARUDO（BRP）での深度表示条件:** WARUDO インストール先の `Warudo_Data/StreamingAssets/Playground` に `MingToonWarudoDepthBridge.cs` が導入されている必要があります。
 
 ---
 

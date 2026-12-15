@@ -27,8 +27,7 @@ sidebar_position: 5
 **역광**은 빛이 표면 뒤에서 감겨 들어오는 띠를 따로 그리는 모듈입니다.
 둘은 같은 빛을 쓰지만 화면에서 맡는 역할이 다릅니다.
 
-![림을 모두 끈 캐릭터와 림 라이트만 켠 캐릭터 비교](/img/placeholder.png)
-<!-- CAPTURE: guides/rim-01-off-vs-rim-light.png | 어두운 배경의 같은 캐릭터, 림 전부 끔(전) / 림 라이트만 켬(후) 2컷 | 1200x700 -->
+![림을 모두 끈 캐릭터와 림 라이트만 켠 캐릭터 비교](/img/guides/rim-01-off-vs-rim-light.png)
 
 ## 언제 쓰나요
 
@@ -93,8 +92,7 @@ sidebar_position: 5
 그림자가 평평한 검은 덩어리로 죽는 것을 막습니다.
 어두운 옷이나 대비가 강한 캐릭터에서 효과가 큽니다.
 
-![그림자 반사광를 끈 어두운 옷과 켠 어두운 옷 비교](/img/placeholder.png)
-<!-- CAPTURE: guides/rim-02-shadow-interior-reflection.png | 어두운 옷 클로즈업, 그림자 반사광 끔(전) / 켬(후) 2컷 | 1200x700 -->
+![그림자 반사광를 끈 어두운 옷과 켠 어두운 옷 비교](/img/guides/rim-02-shadow-interior-reflection.png)
 
 어디까지를 그림자 안으로 볼지는 이 모듈에만 있는 항목이 정합니다.
 

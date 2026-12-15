@@ -15,8 +15,7 @@ sidebar_position: 4
 影が深くなるほど点が大きくなります。
 点の代わりに線やクロスハッチに変えることもできます。
 
-![シャドウパターンをオフにしたキャラクターとオンにしたキャラクターの比較](/img/placeholder.png)
-<!-- CAPTURE: guides/shadow-pattern-01-on-off.png | 같은 캐릭터 상반신, 그림자 패턴 끈 상태(전) / 켠 상태(후) 2컷 | 1200x700 -->
+![シャドウパターンをオフにしたキャラクターとオンにしたキャラクターの比較](/img/guides/shadow-pattern-01-on-off.png)
 
 ## いつ使いますか
 
@@ -60,8 +59,7 @@ sidebar_position: 4
 Mesh ではカメラの安定性を引き、Screen では足します。
 Screen で 1 なら、近くで決めた大きさが遠くでも保たれます。
 
-![Mesh 基準と Screen 基準で腕を上げた同じポーズの比較](/img/placeholder.png)
-<!-- CAPTURE: guides/shadow-pattern-02-mesh-vs-screen.png | 팔을 든 같은 포즈, 패턴 기준 Mesh(전) / Screen(후) 2컷 | 1200x700 -->
+![Mesh 基準と Screen 基準で腕を上げた同じポーズの比較](/img/guides/shadow-pattern-02-mesh-vs-screen.png)
 
 ## Mesh 基準にはレストポーズアンカーが必要です
 

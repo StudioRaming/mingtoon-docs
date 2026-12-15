@@ -15,8 +15,7 @@ sidebar_position: 4
 그림자가 깊어질수록 점이 커집니다.
 점 대신 선이나 교차선으로 바꿀 수도 있습니다.
 
-![그림자 패턴을 끈 캐릭터와 켠 캐릭터 비교](/img/placeholder.png)
-<!-- CAPTURE: guides/shadow-pattern-01-on-off.png | 같은 캐릭터 상반신, 그림자 패턴 끈 상태(전) / 켠 상태(후) 2컷 | 1200x700 -->
+![그림자 패턴을 끈 캐릭터와 켠 캐릭터 비교](/img/guides/shadow-pattern-01-on-off.png)
 
 ## 언제 쓰나요
 
@@ -60,8 +59,7 @@ sidebar_position: 4
 Mesh에서는 카메라 안정성을 빼고, Screen에서는 더합니다.
 Screen에서 1이면 가까이서 정한 크기가 멀리서도 유지됩니다.
 
-![Mesh 기준과 Screen 기준에서 팔을 든 같은 포즈 비교](/img/placeholder.png)
-<!-- CAPTURE: guides/shadow-pattern-02-mesh-vs-screen.png | 팔을 든 같은 포즈, 패턴 기준 Mesh(전) / Screen(후) 2컷 | 1200x700 -->
+![Mesh 기준과 Screen 기준에서 팔을 든 같은 포즈 비교](/img/guides/shadow-pattern-02-mesh-vs-screen.png)
 
 ## Mesh 기준에는 레스트 포즈 앵커가 필요합니다
 

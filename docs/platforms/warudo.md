@@ -47,7 +47,7 @@ VRChat은 Unity 2022.3.22f1, WARUDO는 2021.3.45f2를 씁니다. 대상별로 �
 플러그인 목록에 `MingToon Warudo Depth Bridge`가 보이면 성공입니다.
 
 ![WARUDO 설치 폴더의 Warudo_Data/StreamingAssets/Playground 안에 MingToonWarudoDepthBridge.cs 파일이 놓인 탐색기 화면](/img/placeholder.png)
-<!-- CAPTURE: platforms/warudo-01-playground-folder.png | Warudo_Data/StreamingAssets/Playground 폴더에 MingToonWarudoDepthBridge.cs가 있는 탐색기 + 옆에 WARUDO 플러그인 목록 | 1200x700 -->
+<!-- CAPTURE: platforms/warudo-01-playground-folder.png -->
 
 ### 무엇을 공급하나
 

@@ -15,7 +15,7 @@ sidebar_position: 6
 맵과 마스크 슬롯 안의 항목은 모든 슬롯이 같습니다.
 채널·리맵·페더·마스크 UV는 [텍스처 슬롯 공통 UI](/guides/texture-modules)에 한 번만 적었습니다.
 
-## 페이스/헤어 셰이딩 {#페이스헤어-셰이딩}
+## 페이스 셰이딩 {#페이스헤어-셰이딩}
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
@@ -51,7 +51,7 @@ sidebar_position: 6
 | **SDF 얼굴 그림자 사용** | `_FaceSdfEnabled` | 켜기/끄기 | - | 꺼짐 | 방향성 SDF로 얼굴 형태 그림자를 만듭니다 |
 | **SDF 맵 형식** | `_FaceSdfMode` | 선택 | Packed RGBA / Single Channel Mirrored U | Packed RGBA | Packed RGBA(0, 기본값)는 R/G=좌우, B/A=상하입니다 |
 | **단일 채널 SDF 맵 (R/그레이스케일, 좌우 미러)** | `_FaceSdfMap` | 텍스처 | - | 없음 | 4방향 SDF 맵 (RG 좌우 / BA 상하) |
-| **SDF 좌표** | `_FaceMapUvMode` | 실수 | - | 1 | Base Texture UV(0)는 기존 UV 섬, Baked Front UV7(1, 기본값)은 정면 연속… |
+| **SDF 좌표** | `_FaceMapUvMode` | 실수 | - | 0 | Base Texture UV(0)는 기존 UV 섬, Baked Front UV7(1, 기본값)은 정면 연속… |
 | **SDF 그림자 양** | `_FaceSdfShadowAmount` | 실수 | 0 ~ 1 | 1 | SDF 어두운 영역의 최종 강도입니다 |
 | **경계 이동** | `_FaceSdfThresholdOffset` | 실수 | -1 ~ 1 | 0 | 그림자가 시작되는 시점을 이동합니다 |
 | **경계 흐리게** | `_FaceSdfSoftness` | 실수 | 0.001 ~ 0.5 | 0.04 | 밝음과 그림자 전환 폭입니다 |
@@ -95,7 +95,6 @@ sidebar_position: 6
 | **카메라 깊이에서 얼굴 제외 (실험적)** | `_FaceDepthSourceExcluded` | 켜기/끄기 | - | 꺼짐 | 자동 보정이 켜져 있을 때 얼굴 영역 픽셀을 카메라 깊이 텍스처에 기록하지 않습니다 |
 | **SDF 테스트 표시** | `_FaceSdfTestMode` | 켜기/끄기 | - | 꺼짐 | 조명을 무시하고 원본 SDF를 그레이스케일로 표시해 정렬·채널을 진단합니다 |
 | **테스트 표시 채널** | `_FaceSdfTestChannel` | 선택 | R / G / B / A / Maximum | Maximum | R=좌, G=우, B=위, A=아래입니다 |
-| **수신면 밀기** | `_DepthShadowReceiverPushback` | 실수 | 0 ~ 0.1 | 0 | 깊이 그림자가 켜져 있을 때 이 재질의 카메라 깊이 기록과 깊이 그림자 판정용 수신면을 함께 뒤로 밉니다 |
 
 ## 캐릭터 높이 그라데이션 {#캐릭터-높이-그라데이션}
 

@@ -25,8 +25,7 @@ MingToon은 VRChat과 Warudo 아바타를 위한 캐릭터 툰 셰이더입니�
 
 ## 무엇이 달라지나
 
-![같은 아바타 얼굴을 변환 전과 변환 후로 나란히 렌더한 비교 이미지](/img/placeholder.png)
-<!-- CAPTURE: intro/intro-01-before-after.png | 같은 아바타의 상반신을 변환 전 원본 셰이더와 변환 후 MingToon으로 나란히 렌더한 2분할 | 1200x700 -->
+![같은 아바타 얼굴을 변환 전과 변환 후로 나란히 렌더한 비교 이미지](/img/intro/intro-01-before-after.png)
 
 ### 그림자를 세 종류로 나눠 씁니다
 

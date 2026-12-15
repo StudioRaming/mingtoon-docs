@@ -24,10 +24,10 @@ sidebar_position: 2
 4. プロジェクトフォルダーの横の `StudioRaming/MingToonOptimizeReport.txt` を開きます。
 5. VRChatの場合は、自分の画面・ミラー・Photo Cameraをそれぞれ確認します。
 
-VRChatプロジェクトでは、Consoleに `[MingToon] VRChat build hook compiled and registered.` がセッションごとに1回出ます。
+VRChat プロジェクトでは、アバターのアップロードまたは Build & Test 実行時に Console に `[MingToon] Build optimization over ...` および `[MingToon] final check: ...` が出力されます。
 
 ![MingToon Manager の軽量化タブでアップロード時の自動最適化の設定カードが見える画面](/img/placeholder.png)
-<!-- CAPTURE: workflow/build-optimization-01-optimize-tab.png | MingToon Manager 「가볍게」 탭의 「업로드 자동 최적화 설정」 카드 전체. 토글 3개가 보이는 상태 | 1200x700 -->
+<!-- CAPTURE: workflow/build-optimization-01-optimize-tab.png -->
 
 ## どこでオン・オフを切り替えるか
 

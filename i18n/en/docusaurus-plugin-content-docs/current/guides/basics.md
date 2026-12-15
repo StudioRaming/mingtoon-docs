@@ -95,11 +95,9 @@ Do not try to fix darkness by raising **Preserve Base Map Color** alone. It does
 
 Adjust the influence of point and spot lights with **Additional Light Reception**.
 
-![A character whose shape is lost in a dark scene at the default Minimum Final Brightness](/img/placeholder.png)
-<!-- CAPTURE: guides/basics-01-brightness-before.png | 어두운 씬에서 최종 최소 밝기 0.2로 렌더해 캐릭터가 거의 검게 묻힌 상태 | 1200x700 -->
+![A character whose shape is lost in a dark scene at the default Minimum Final Brightness](/img/guides/basics-01-brightness-before.png)
 
-![The same scene with Minimum Final Brightness raised so the shape is visible](/img/placeholder.png)
-<!-- CAPTURE: guides/basics-02-brightness-after.png | 같은 씬과 같은 카메라에서 최종 최소 밝기만 0.5로 올린 상태 | 1200x700 -->
+![The same scene with Minimum Final Brightness raised so the shape is visible](/img/guides/basics-02-brightness-after.png)
 
 ### 4. Shared maps {#4-공통-맵}
 

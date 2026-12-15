@@ -36,8 +36,7 @@ Open **Cost Details** from the load menu at the top of the Full Inspector. The d
 | **Upload breakdown · peak selected material** | Module contributions of the heaviest selected material |
 | **Module share of upload total** | Share of total upload cost including the base shader and corrections |
 
-![The cost estimate panel showing cost after upload and the expanded breakdown](/img/placeholder.png)
-<!-- CAPTURE: internals/module-cost-01-panel.png | 재질 인스펙터 하단의 부하 예상 패널을 펼친 상태, 다섯 줄이 모두 보이게 | 1000x520 -->
+![The cost estimate panel showing cost after upload and the expanded breakdown](/img/internals/module-cost-01-panel.png)
 
 The model calculates the authoring state and the estimated baked state separately.
 Instruction count, always-executed texture reads, register usage and pass count go into it.

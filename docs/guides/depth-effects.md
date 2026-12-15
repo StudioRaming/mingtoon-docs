@@ -63,8 +63,7 @@ VRChat 일반 플레이어 화면은 아바타가 깊이를 강제할 수 없습
 셰이더가 어떤 깊이를 보고 있었는지 단색으로 칠해 줍니다. 룩이 통째로 바뀝니다.
 검정은 깊이 없음, 빨강은 이 화면의 버퍼가 아님, 노랑은 정상입니다.
 
-![깊이가 없는 화면과 있는 화면의 Diagnostic 색 비교](/img/placeholder.png)
-<!-- CAPTURE: guides/depth-effects-06-availability-diagnostic.png | 깊이 가용성을 Diagnostic으로 둔 같은 캐릭터, 깊이 없는 카메라에서 검정(전) / 깊이 켠 카메라에서 노랑(후) 2컷 | 1200x700 -->
+![깊이가 없는 화면과 있는 화면의 Diagnostic 색 비교](/img/guides/depth-effects-06-availability-diagnostic.png)
 
 ## 30초 만에 켜 보기
 
@@ -100,8 +99,7 @@ VRChat 일반 플레이어 화면은 아바타가 깊이를 강제할 수 없습
 
 실루엣을 따라 균일한 빛 선이 생기면 성공입니다.
 
-![깊이 림라이트를 끈 실루엣과 켠 실루엣 비교](/img/placeholder.png)
-<!-- CAPTURE: guides/depth-effects-02-depth-rim-before-after.png | 어두운 배경의 캐릭터 상반신, 깊이 림라이트 끔(전) / 켬(후) 2컷 | 1200x700 -->
+![깊이 림라이트를 끈 실루엣과 켠 실루엣 비교](/img/guides/depth-effects-02-depth-rim-before-after.png)
 
 | 인스펙터 라벨 | 뭘 바꾸는지 | 추천 시작값 | 올리면 / 내리면 |
 |---|---|---|---|
@@ -122,8 +120,7 @@ VRChat 일반 플레이어 화면은 아바타가 깊이를 강제할 수 없습
 
 이마에 앞머리 모양 그림자가 생기면 성공입니다.
 
-![깊이 그림자를 끈 이마와 켠 이마 비교](/img/placeholder.png)
-<!-- CAPTURE: guides/depth-effects-04-depth-shadow-before-after.png | 앞머리가 있는 얼굴 정면 클로즈업, 깊이 그림자 끔(전) / 켬(후) 2컷 | 1200x700 -->
+![깊이 그림자를 끈 이마와 켠 이마 비교](/img/guides/depth-effects-04-depth-shadow-before-after.png)
 
 | 인스펙터 라벨 | 뭘 바꾸는지 | 추천 시작값 | 올리면 / 내리면 |
 |---|---|---|---|
@@ -148,7 +145,7 @@ VRChat 일반 플레이어 화면은 아바타가 깊이를 강제할 수 없습
 
 ## SSAO (화면 공간 차폐) {#ssao-화면-공간-차폐}
 
-접히는 곳과 맞닿는 자리를 부드럽게 어둡게 합니다.
+2×2 서브텍셀 보간과 연속 페넘브라 곡선을 적용해 접히는 곳과 맞닿는 자리를 노이즈나 점무늬 없이 부드럽게 어둡게 합니다. 카메라나 캐릭터가 움직여도 접촉 음영이 자글거리거나 기어 다니지 않으며, 가는 머리카락 끝과 피부 경계도 매끄럽게 이어집니다.
 
 1. 몸 재질에서 **SSAO 사용** 을 켭니다.
 2. **SSAO 강도** 를 1로 둡니다.
@@ -157,8 +154,7 @@ VRChat 일반 플레이어 화면은 아바타가 깊이를 강제할 수 없습
 
 옷이 몸에 닿는 자리가 어두워지면 성공입니다.
 
-![SSAO를 끈 옷깃과 켠 옷깃 비교](/img/placeholder.png)
-<!-- CAPTURE: guides/depth-effects-03-ssao-before-after.png | 옷깃과 목이 만나는 부분 클로즈업, SSAO 끔(전) / 켬(후) 2컷 | 1200x700 -->
+![SSAO를 끈 옷깃과 켠 옷깃 비교](/img/guides/depth-effects-03-ssao-before-after.png)
 
 | 인스펙터 라벨 | 뭘 바꾸는지 | 추천 시작값 | 올리면 / 내리면 |
 |---|---|---|---|

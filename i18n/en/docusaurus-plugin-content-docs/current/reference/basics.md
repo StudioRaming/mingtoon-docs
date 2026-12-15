@@ -25,7 +25,6 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Outline Cull Mode** | `_OutlineHullCull` | Enum | Off / Front / Back | Front | - |
 | **Flip Backface Lighting Normal** | `_FlipBackfaceNormal` | Toggle | - | On | - |
 | **Depth Write** | `_ZWrite` | Float | - | 1 | Writes the surface depth to the depth buffer while drawing |
-| **Camera Depth Contribution** | `_DepthShadowCastEnabled` | Toggle | - | On | Controls whether this material is written to the camera-depth texture |
 | **Blend Preset** | `_MingBlendPreset` | Float | - | 0 | - |
 | **Source Blend** | `_SrcBlend` | Float | - | 1 | - |
 | **Destination Blend** | `_DstBlend` | Float | - | 0 | - |

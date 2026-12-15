@@ -82,8 +82,7 @@ N이 0이거나 바꿀 재질이 없다는 안내가 뜨면 [변환되지 않는
 
 이미 MingToon인 재질에 룩만 다시 쓰려면 같은 자리의 **이 모양 적용**을 씁니다. **적용 범위**에서 `이 아바타의 모든 머티리얼`과 `지금 선택한 머티리얼` 중 하나를 고르고, 확인 창을 거쳐 씁니다. 프리셋이 소유한 값은 덮어써지니 Undo를 준비하세요.
 
-![변환 전 lilToon 아바타와 변환 후 MingToon 아바타를 나란히 놓은 비교](/img/placeholder.png)
-<!-- CAPTURE: workflow/liltoon-conversion-01-before-after.png | 같은 아바타 전신을 변환 전 lilToon과 변환 후 MingToon으로 나란히 렌더한 2분할 | 1200x700 -->
+![변환 전 lilToon 아바타와 변환 후 MingToon 아바타를 나란히 놓은 비교](/img/workflow/liltoon-conversion-01-before-after.png)
 
 :::note[적용 순서는 변환 → 룩 → 색감입니다]
 먼저 원본을 변환하고, 룩 프리셋을 적용한 뒤, 색감 프리셋을 마지막에 씁니다.
@@ -119,8 +118,7 @@ lilToon 새 변환에서 툰 스페큘러 합성 불투명도를 이전 보정�
 
 ## 변환 후 확인
 
-![변환 전후 재질 Inspector를 나란히 놓고 표면 모드와 텍스처를 대조한 화면](/img/placeholder.png)
-<!-- CAPTURE: workflow/liltoon-conversion-02-slot-check.png | 원본 재질과 변환된 MingToon 재질의 Inspector를 나란히 열어 표면 모드·텍스처·타일링을 대조한 2분할 | 1200x700 -->
+![변환 전후 재질 Inspector를 나란히 놓고 표면 모드와 텍스처를 대조한 화면](/img/workflow/liltoon-conversion-02-slot-check.png)
 
 - Renderer가 새 MingToon 재질을 쓰고 원본 에셋도 남아 있는가
 - 불투명·컷아웃·반투명·투명의 결과가 원본과 같은가

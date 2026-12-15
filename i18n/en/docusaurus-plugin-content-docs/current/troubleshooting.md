@@ -10,8 +10,7 @@ Look up your symptom as it is. Most of the time there is one cause. If a higher 
 
 [Installation](#install) · [Conversion](#conversion) · [Setup Wizard](#wizard) · [Shadows](#shadow) · [Depth effects](#depth) · [Outline](#outline) · [Face](#face) · [VRChat](#vrchat) · [WARUDO](#warudo) · [Performance](#performance) · [Bake and restore](#bake)
 
-![The All Effects switch at the top of the inspector with a section master toggle below it](/img/placeholder.png)
-<!-- CAPTURE: troubleshooting/troubleshooting-01-master-chain.png | 인스펙터 상단 전체 효과 스위치 + 한 섹션의 마스터 토글 + 그 안의 강도 슬라이더가 한 화면에 보이는 상태 | 1200x700 -->
+![The All Effects switch at the top of the inspector with a section master toggle below it](/img/troubleshooting/troubleshooting-01-master-chain.png)
 
 ## No value has any effect {#아무-값도-안-먹힌다}
 
@@ -263,7 +262,7 @@ If **Depth Availability** is `Force Off`, Depth Shadow is never drawn. If **Real
 ### I uploaded and optimization does not seem to have run
 
 1. Check that the Unity version is 2022.3.22f1. The VRChat hook does not compile on 2021.3.
-2. Check that the Console contains `[MingToon] VRChat build hook compiled and registered.`
+2. Check that the Console prints `[MingToon] Build optimization over ...` or `[MingToon] final check: ...` during upload / Build & Test.
 3. In the **Prepare for upload** section of the MingToon Manager's **Start** tab, look at the `Optimize On Build / Upload (Applies To Everything): On` line. If it says `Off`, press **Change in Optimize** and turn it on in the **Optimize** tab.
 4. Open `StudioRaming/MingToonOptimizeReport.txt` next to the project folder.
 

@@ -21,15 +21,18 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
 | **Enable Rim Shade** | `_RimShadeEnabled` | Toggle | - | Off | Off by default |
-| **Rim Shade Color** | `_RimShadeColor` | Color | - | White | Color painted only where Rim Shade covers |
+| **Rim Shade Color** | `_RimShadeColor` | Color | - | 0.8518, 0.8518, 0.9245, 1 | Color painted only where Rim Shade covers |
 | **Rim Shade Color Blend Mode** | `_RimShadeColorBlendMode` | Enum | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
-| **Blend Opacity** | `_RimShadeColorBlendOpacity` | Float | 0 ~ 1 | 0 | How much of the Rim Shade color is applied |
-| **Brightness** | `_RimShadeColorBrightness` | Float | 0 ~ 1 | 0.8 | Brightness of the Rim Shade color |
+| **Blend Opacity** | `_RimShadeColorBlendOpacity` | Float | 0 ~ 1 | 1 | How much of the Rim Shade color is applied |
+| **Brightness** | `_RimShadeColorBrightness` | Float | 0 ~ 1 | 1 | Brightness of the Rim Shade color |
+| **Rim Shade Overlap Depth (0 = flat unified)** | `_RimShadeUnifiedOverlap` | Float | 0 ~ 1 | 0.5 | Under Unified Shadow, controls whether Rim Shade overlapping Form Shadow stays… |
 | **Enable Rim Shade Mask** | `_RimShadeMaskEnabled` | Toggle | - | Off | - |
 | **Shadow Contribution Intensity** | `_RimShadeIntensity` | Float | 0 ~ 1 | 1 | Range 0-1; default 1 |
 | **Width** | `_RimShadeWidth` | Float | 0 ~ 1 | 0.2 | Range 0-1; default 0.2 |
 | **Rim Shade Area Invert** | `_RimShadeAreaInvert` | Toggle | - | Off | - |
 | **Softness** | `_RimShadeSoftness` | Float | 0 ~ 1 | 0.4 | Range 0-1; default 0.4 |
+| **Light Direction Influence** | `_RimShadeLightDirectionInfluence` | Float | -1 ~ 1 | 0 | 0 keeps rim shade uniform around the silhouette; positive pushes it toward the… |
+| **View Alignment** | `_RimShadeViewStrength` | Float | 0 ~ 1 | 1 | Axis placing the rim shade band |
 | **Normal Map Influence** | `_RimShadeNormalInfluence` | Float | 0 ~ 1 | 1 | 0 = mesh normal, 1 = fully stacked normal maps |
 
 ## Reflection in Shadow (Shadow Reflection) {#그림자-내부-반사}
@@ -42,7 +45,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **Shadow Reflection Color** | `_ShadowReflectionColor` | Color | - | 1.5, 1.5, 1.5, 1 | HDR color for the shadow-interior reflection; default is (3.81, 3.81, 3.81) |
+| **Shadow Reflection Color** | `_ShadowReflectionColor` | Color | - | 1.498, 1.498, 1.498, 1 | HDR color for the shadow-interior reflection; default is (3.81, 3.81, 3.81) |
 | **Shadow Reflection Blend Mode** | `_ShadowReflectionBlendMode` | Enum | Normal / Multiply / Add / Screen / Color / Overlay | Add | Chooses Normal, Multiply, Add, Screen, Color, or Overlay for the shadow… |
 | **Blend Opacity** | `_ShadowReflectionBlendOpacity` | Float | 0 ~ 1 | 1 | How strongly the shadow interior reflection layer blends in |
 | **Color Purity** | `_ShadowReflectionColorPurity` | Float | 0 ~ 10 | 1 | Saturation after the base color and shadow-reflection tint are composed |
@@ -75,7 +78,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Scene Light Influence** | `_ShadowReflectionSceneLightInfluence` | Float | 0 ~ 1 | 1 | 0 keeps the reflection independent of scene brightness; 1 dims it with scene… |
 | **Ambient Color Influence** | `_ShadowReflectionAmbientInfluence` | Float | 0 ~ 1 | 1 | Range 0-1; default 1 |
 | **Additional Light Influence** | `_ShadowReflectionAdditionalLightInfluence` | Float | 0 ~ 1 | 0.5 | Range 0-1; default 0.5 |
-| **Visibility in Cast Shadow** | `_ShadowReflectionCastShadowVisibility` | Float | 0 ~ 1 | 1 | 0 hides the interior reflection inside the cast shadow; 1 keeps it fully visible… |
+| **Visibility in Cast Shadow** | `_ShadowReflectionCastShadowVisibility` | Float | 0 ~ 1 | 0.3 | 0 hides the interior reflection inside the cast shadow; 1 keeps it fully visible… |
 | **Visibility in Depth Shadow** | `_ShadowReflectionDepthShadowVisibility` | Float | 0 ~ 1 | 0 | 0 hides the interior reflection inside the depth shadow (default); 1 keeps it… |
 | **Mask Strength** | `_ShadowReflectionMaskStrength` | Float | 0 ~ 1 | 1 | The Fresnel Rim's mask map is shared by the edge rim, the shadow interior |
 
@@ -132,7 +135,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **Enable Edge Rim** | `_EdgeRimEnabled` | Toggle | - | On | On by default |
+| **Enable Edge Rim** | `_EdgeRimEnabled` | Toggle | - | Off | On by default |
 
 ### Edge Rim Core {#엣지-림-edge_core}
 
@@ -144,30 +147,30 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Color Purity** | `_EdgeRimColorPurity` | Float | 0 ~ 10 | 1 | Saturation after the base color and edge-rim tint are composed |
 | **Mask Strength** | `_EdgeRimMaskStrength` | Float | 0 ~ 1 | 1 | The Fresnel Rim's mask map is shared by the edge rim, the shadow interior |
 | **Base Color Influence** | `_EdgeRimBaseColorInfluence` | Float | 0 ~ 1 | 0.5 | Range 0-1; default 0.5 |
-| **Intensity** | `_EdgeRimStrength` | Float | 0 ~ 10 | 2 | Range 0-10; default 2 |
+| **Intensity** | `_EdgeRimStrength` | Float | 0 ~ 10 | 5 | Range 0-10; default 2 |
 
 ### Shape & Range {#엣지-림-edge_shape}
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **Edge Width (Pixels)** | `_EdgeRimWidthPixels` | Float | 0 ~ 32 | 0 | Keeps the gradient from ever being thinner than |
+| **Edge Width (Pixels)** | `_EdgeRimWidthPixels` | Float | 0 ~ 32 | 32 | Keeps the gradient from ever being thinner than |
 | **Coverage** | `_EdgeRimBorder` | Float | 0 ~ 1 | 0.5 | Range 0-1; default 0.5 |
-| **Contour Tightness** | `_EdgeRimContourTightness` | Float | 0 ~ 1 | 0 | Range 0-1; default 0 |
+| **Contour Tightness** | `_EdgeRimContourTightness` | Float | 0 ~ 1 | 1 | Range 0-1; default 0 |
 | **Invert** | `_EdgeRimAreaInvert` | Toggle | - | Off | Exchanges the inside and outside of the edge-rim area |
-| **Softness** | `_EdgeRimSoftness` | Float | 0 ~ 1 | 0.3 | Range 0-1; default 0.3 |
+| **Softness** | `_EdgeRimSoftness` | Float | 0 ~ 1 | 0 | Range 0-1; default 0.3 |
 
 ### Light Response {#엣지-림-edge_response}
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **Directivity** | `_EdgeRimDirectivity` | Float | 0 ~ 1 | 0 | Range 0-1; default 0 |
-| **Light Direction Influence** | `_EdgeRimLightDirectionInfluence` | Float | 0 ~ 1 | 0 | Range 0-1; default 0 |
-| **View Intensity** | `_EdgeRimViewStrength` | Float | 0 ~ 1 | 0 | Range 0-1; default 0 |
-| **Normal Influence** | `_EdgeRimNormalInfluence` | Float | 0 ~ 1 | 1 | Range 0-1; default 1 |
+| **Directivity** | `_EdgeRimDirectivity` | Float | 0 ~ 1 | 0.5 | Range 0-1; default 0 |
+| **Light Direction Influence** | `_EdgeRimLightDirectionInfluence` | Float | 0 ~ 1 | 1 | Range 0-1; default 0 |
+| **View Intensity** | `_EdgeRimViewStrength` | Float | 0 ~ 1 | 1 | Range 0-1; default 0 |
+| **Normal Influence** | `_EdgeRimNormalInfluence` | Float | 0 ~ 1 | 0 | Range 0-1; default 1 |
 | **Scene Light Influence** | `_EdgeRimSceneLightInfluence` | Float | 0 ~ 1 | 1 | Range 0-1; default 1 |
 | **Shadow Visibility** | `_EdgeRimShadowVisibility` | Float | 0 ~ 1 | 0.5 | Range 0-1; default 0.5 |
-| **Backlit Intensity Boost** | `_EdgeRimBacklightIntensityBoost` | Float | 0 ~ 4 | 0 | Range 0-4; default 0 |
-| **Backlit Width Boost** | `_EdgeRimBacklightWidthBoost` | Float | 0 ~ 4 | 0 | Range 0-4; default 0 |
+| **Backlit Intensity Boost** | `_EdgeRimBacklightIntensityBoost` | Float | 0 ~ 4 | 2 | Range 0-4; default 0 |
+| **Backlit Width Boost** | `_EdgeRimBacklightWidthBoost` | Float | 0 ~ 4 | 0.5 | Range 0-4; default 0 |
 
 ## Backlight {#백라이트}
 
@@ -225,7 +228,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Front Light Color** | `_FrontLightColor` | Color | - | White | HDR front-light color; default is (1, 1, 1) |
 | **Front Light Blend Mode** | `_FrontLightBlendMode` | Enum | Normal / Multiply / Add / Screen / Color / Overlay | Overlay | Chooses Normal, Multiply, Add, Screen, Color, or Overlay for the front light |
 | **Blend Opacity** | `_FrontLightBlendOpacity` | Float | 0 ~ 1 | 0.1 | How strongly the front light blends into the final color |
-| **Color Purity** | `_FrontLightColorPurity` | Float | 0 ~ 10 | 1 | Saturation after the base color and front-light tint are composed |
+| **Color Purity** | `_FrontLightColorPurity` | Float | 0 ~ 10 | 2 | Saturation after the base color and front-light tint are composed |
 | **Base Color Influence** | `_FrontLightBaseColorInfluence` | Float | 0 ~ 1 | 0 | Range 0-1; default 0 |
 | **Intensity** | `_FrontLightStrength` | Float | 0 ~ 10 | 0.3 | Range 0-10; default 0.3 |
 | **Highlight Core Intensity** | `_FrontLightCoreIntensity` | Float | 0 ~ 2 | 1 | Range 0-2; default 1 |

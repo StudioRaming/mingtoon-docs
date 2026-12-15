@@ -28,7 +28,7 @@ VRChatではその深度をワールドとホストが決めます。アバタ�
 6. ゲーム内で自分の画面・ミラー・Photo Cameraをそれぞれ確認します。
 
 ![밍툰 매니저 시작하기 탭의 4. 빌드 · 업로드 자동처리 섹션이 보이는 화면](/img/placeholder.png)
-<!-- CAPTURE: platforms/vrchat-01-build-upload.png | 밍툰 매니저 「시작하기」 탭의 「4. 빌드 · 업로드 자동처리」 섹션 전체. 전체 공통 토글, 이 캐릭터 최적화 방식, 깊이 라이트 설정이 보이는 상태 | 1200x700 -->
+<!-- CAPTURE: platforms/vrchat-01-build-upload.png -->
 
 → [MingToonマネージャー](/workflow/character-manager#내보내기--검증)
 

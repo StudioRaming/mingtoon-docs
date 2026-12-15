@@ -20,8 +20,7 @@ Each uses different sliders, so tell them apart first.
 | Projected shadow | **Cast Shadow** | Real-time shadows cast by other objects and by itself |
 | Depth shadow | **Depth Shadow** | Bang shadows drawn from screen depth |
 
-![A character with only Form Shadow on, next to one with all three shadows on](/img/placeholder.png)
-<!-- CAPTURE: guides/light-and-shadow-01-three-shadows.png | 같은 캐릭터 상반신, 형태 그림자만 / 투영 그림자만 / 뎁스 그림자만 켠 3컷 | 1200x700 -->
+![A character with only Form Shadow on, next to one with all three shadows on](/img/guides/light-and-shadow-01-three-shadows.png)
 
 ## When to use it
 
@@ -39,8 +38,7 @@ Each uses different sliders, so tell them apart first.
 You succeeded when the light and shade boundary falls into a single line.
 If nothing changes, go to [Troubleshooting](/troubleshooting#shadow).
 
-![A face at 1st Shadow Blur 0.3 next to the same face at 0.01](/img/placeholder.png)
-<!-- CAPTURE: guides/light-and-shadow-02-blur-before-after.png | 같은 얼굴, 1차 그림자 번짐 0.3(전) / 0.01(후) 2컷 | 1200x700 -->
+![A face at 1st Shadow Blur 0.3 next to the same face at 0.01](/img/guides/light-and-shadow-02-blur-before-after.png)
 
 ## How to turn it on
 
@@ -53,7 +51,7 @@ Set the character of the look with this one value, then move on.
 ### 2. Collect shadow colors into one {#통합-그림자--겹칠-때-새까매지는-문제}
 
 When the three shadows overlap in one place, it darkens three times.
-Turning on **Enable Unified Shadow** inside **Form Shadow** collapses them into one color.
+Use the **Shadow Color Hub** at the top of the **Shadow** tab (or **Enable Unified Shadow** inside **Form Shadow**) to manage 1st, 2nd, Cast, and Depth Shadow colors together in one place.
 The alpha of **Unified Shadow Color** is the amount applied. Alpha 0 changes nothing.
 
 :::note[What unifying keeps and what it ignores]
@@ -76,7 +74,7 @@ Boundary color settings stay in the same location in both modes.
 
 If **Receive Intensity** in the **Cast Shadow** section is 0, every value below it is ignored.
 Set this value to 1 first.
-If the shadow flows too softly, raise **PBR / Toon Blend** to 1 to cut it into toon bands.
+If the shadow flows too softly, raise **PBR / Toon Blend** to 1 to cut it into toon bands. Each material can independently toggle **Cast Shadow onto Others / Receive / Same-Material Self-Cast**, and you can directly tune **Side-Light / Upper-Light / Lower-Light Suppression Angle (°)** so Close-Fit never stretches harshly regardless of character rotation.
 
 ### 5. Handling dark worlds {#라이팅--어두운-씬에서-검게-뭉칠-때}
 

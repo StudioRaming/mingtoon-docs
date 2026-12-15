@@ -41,8 +41,7 @@ MingToonマネージャーの **UVチャンネルの使用状況** がUV4・UV7�
 角張った部分で途切れていたアウトラインがつながれば成功です。
 何も変わらない場合は [ベイクのトラブルシューティング](/troubleshooting#bake) へ進んでください。
 
-![밍툰 매니저의 아웃라인 스무스 노멀 UV8 패널과 개별 베이크 버튼](/img/placeholder.png)
-<!-- CAPTURE: guides/mesh-bakes-01-uv8-panel.png | 밍툰 매니저 3단계의 아웃라인 스무스 노멀 UV8 패널 + 상태 표시 + 개별 베이크 버튼 | 1200x700 -->
+![밍툰 매니저의 아웃라인 스무스 노멀 UV8 패널과 개별 베이크 버튼](/img/guides/mesh-bakes-01-uv8-panel.png)
 
 ## よく触る値
 

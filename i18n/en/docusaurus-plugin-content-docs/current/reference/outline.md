@@ -28,7 +28,7 @@ If the legacy outline compatibility gate is off, use Enable Outline Compatibilit
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **Outline Color** | `_OutlineHullColor` | Color | - | 0.75, 0.6, 0.6, 1 | Color of the Normal Outline |
+| **Outline Color** | `_OutlineHullColor` | Color | - | 0.6626, 0.6548, 0.7799, 1 | Color of the Normal Outline |
 | **Color Gamma** | `_OutlineHullColorGamma` | Float | 0.1 ~ 3 | 1 | Applies gamma to the outline color value axis while preserving hue and… |
 | **Outline Color Blend** | `_OutlineHullColorBlendMode` | Enum | Normal / Multiply | Multiply | How the outline tint is combined with its base color |
 | **Outline Tint Strength** | `_OutlineHullColorBlendOpacity` | Float | 0 ~ 1 | 1 | Tint strength for the selected blend mode on the outline base color |
@@ -56,11 +56,21 @@ If the legacy outline compatibility gate is off, use Enable Outline Compatibilit
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
 | **Light Volume Colour Influence** | `_OutlineHullSceneLightInfluence` | Float | 0 ~ 1 | 1 | How much of the world Light Volume's base colour and brightness (L0) multiplies… |
-| **Follow Base Map** | `_OutlineHullFollowBase` | Toggle | - | Off | Uses the RGB from the base map and all texture layers composited together as the… |
-| **Follow Alpha** | `_OutlineHullFollowAlpha` | Toggle | - | On | On, the outline uses the source surface alpha |
+| **Follow Base Map** | `_OutlineHullFollowBase` | Toggle | - | On | Uses the RGB from the base map and all texture layers composited together as the… |
+| **Follow Alpha** | `_OutlineHullFollowAlpha` | Toggle | - | Off | On, the outline uses the source surface alpha |
 | **Apply Lighting** | `_OutlineIncludeFormShadow` | Toggle | - | On | Applies form shadow, rim, and front light to the outline |
 | **Front Light Color** | `_OutlineLitColor` | Color | - | White | Color mixed into the front light when Apply Lighting is on |
-| **Front Light Strength** | `_OutlineLitColorStrength` | Float | 0 ~ 1 | 0 | How much front light color is mixed using saturate(N·L), the clamped dot product… |
+| **Front Light Intensity** | `_OutlineLitColorStrength` | Float | 0 ~ 1 | 0 | How much front light color is mixed using saturate(N·L), the clamped dot product… |
+
+### Line Boil {#노멀-아웃라인-line_boil}
+
+| Inspector label | Property | Type | Range | Default | What it does |
+|---|---|---|---|---|---|
+| **Outline Line Boil** | `_OutlineBoilEnabled` | Toggle | - | Off | Steps outline thickness on a quantized cel clock in 3D object space for a… |
+| **Amount** | `_OutlineBoilAmount` | Float | 0 ~ 1 | 0.25 | How strongly line boil varies the outline width |
+| **Frame Rate (FPS)** | `_OutlineBoilFps` | Float | 1 ~ 24 | 8 | How many times per second the line boil pattern steps to the next cel frame |
+| **Pattern Scale** | `_OutlineBoilScale` | Float | 1 ~ 100 | 25 | Spatial frequency of the 3D object-space boil noise |
+| **Apply To Inner Edge** | `_OutlineBoilInnerEdge` | Toggle | - | On | When enabled, Inner Depth Edge boils in lockstep with the outer hull using the… |
 
 ### Outline Options {#노멀-아웃라인-outline_options}
 

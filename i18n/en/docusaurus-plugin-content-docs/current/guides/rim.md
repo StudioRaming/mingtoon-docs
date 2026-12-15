@@ -27,8 +27,7 @@ None of the six read screen depth, so they show up anywhere.
 **Backlight** is the module that draws the band where light wraps around from behind the surface.
 They use the same light, but they do different jobs on screen.
 
-![A character with every rim off next to one with only Rim Light on](/img/placeholder.png)
-<!-- CAPTURE: guides/rim-01-off-vs-rim-light.png | 어두운 배경의 같은 캐릭터, 림 전부 끔(전) / 림 라이트만 켬(후) 2컷 | 1200x700 -->
+![A character with every rim off next to one with only Rim Light on](/img/guides/rim-01-off-vs-rim-light.png)
 
 ## When to use it
 
@@ -93,8 +92,7 @@ A reflection band visible only inside shadows.
 It keeps shadows from dying into a flat black block.
 The effect is largest on dark clothing and high-contrast characters.
 
-![Dark clothing with Shadow Reflection off next to the same clothing with it on](/img/placeholder.png)
-<!-- CAPTURE: guides/rim-02-shadow-interior-reflection.png | 어두운 옷 클로즈업, 그림자 내부 반사 끔(전) / 켬(후) 2컷 | 1200x700 -->
+![Dark clothing with Shadow Reflection off next to the same clothing with it on](/img/guides/rim-02-shadow-interior-reflection.png)
 
 Items that exist only in this module decide how far in counts as inside a shadow.
 

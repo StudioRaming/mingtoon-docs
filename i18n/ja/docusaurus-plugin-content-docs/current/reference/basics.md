@@ -24,7 +24,6 @@ sidebar_position: 1
 | **アウトラインカリングモード** | `_OutlineHullCull` | 選択 | Off / Front / Back | Front | - |
 | **背面ライティング法線を反転** | `_FlipBackfaceNormal` | オン/オフ | - | オン | - |
 | **深度書き込み** | `_ZWrite` | 実数 | - | 1 | 描画時に表面の深度を深度バッファへ書き込みます |
-| **カメラ深度への記録** | `_DepthShadowCastEnabled` | オン/オフ | - | オン | このマテリアルをカメラ深度テクスチャへ記録するかを決めます |
 | **ブレンドプリセット** | `_MingBlendPreset` | 実数 | - | 0 | - |
 | **ソースブレンド** | `_SrcBlend` | 実数 | - | 1 | - |
 | **デスティネーションブレンド** | `_DstBlend` | 実数 | - | 0 | - |

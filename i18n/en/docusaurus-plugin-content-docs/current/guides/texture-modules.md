@@ -17,8 +17,7 @@ Supported color adjustment, effects, placement, UV and channel controls appear i
 Mask channel, inversion, remap and boundary controls are separate from texture color adjustments.
 Simple shows representative slots in compact rows; Full provides the cards and their details.
 
-![One expanded texture slot with its four blocks numbered in the inspector](/img/placeholder.png)
-<!-- CAPTURE: guides/texture-modules-01-slot-anatomy.png | 노멀 레이어 슬롯 하나를 전부 펼친 인스펙터 + 맵 행/텍스처 세부 설정/UV·움직임/마스크 네 덩어리에 1~4 번호 콜아웃 | 1200x700 -->
+![One expanded texture slot with its four blocks numbered in the inspector](/img/guides/texture-modules-01-slot-anatomy.png)
 
 ## The map row
 

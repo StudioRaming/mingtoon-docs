@@ -47,7 +47,7 @@ Do not put it in the character mod folder or add it to a prefab as a component.
 If `MingToon Warudo Depth Bridge` shows in the plugin list, it worked.
 
 ![File Explorer with MingToonWarudoDepthBridge.cs inside Warudo_Data/StreamingAssets/Playground in the WARUDO install folder](/img/placeholder.png)
-<!-- CAPTURE: platforms/warudo-01-playground-folder.png | Warudo_Data/StreamingAssets/Playground 폴더에 MingToonWarudoDepthBridge.cs가 있는 탐색기 + 옆에 WARUDO 플러그인 목록 | 1200x700 -->
+<!-- CAPTURE: platforms/warudo-01-playground-folder.png -->
 
 ### What it supplies
 

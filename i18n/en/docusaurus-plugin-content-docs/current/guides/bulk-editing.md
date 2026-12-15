@@ -33,8 +33,7 @@ If you see a number, it worked.
 
 If it is 0, see [common problems](#흔한-문제) below.
 
-![The Bulk Settings panel's scope and filter rows and the preview material count](/img/placeholder.png)
-<!-- CAPTURE: guides/bulk-editing-01-panel.png | 일괄 설정 보기의 범위/비활성 오브젝트 포함/머티리얼 종류/표면 종류 행 + 미리보기 머티리얼 수 + 공통 외형 그룹 | 1200x700 -->
+![The Bulk Settings panel's scope and filter rows and the preview material count](/img/guides/bulk-editing-01-panel.png)
 
 ## How to use it
 

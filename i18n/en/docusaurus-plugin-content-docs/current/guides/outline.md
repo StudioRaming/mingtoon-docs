@@ -31,8 +31,7 @@ If you see a line outside the silhouette, it worked.
 
 If there is no line at all, go to [outline troubleshooting](/troubleshooting#outline).
 
-![The character's upper body side by side with the normal outline off and on](/img/placeholder.png)
-<!-- CAPTURE: guides/outline-01-before-after.png | 같은 캐릭터 상반신 2컷 — 왼쪽 노멀 아웃라인 사용 꺼짐, 오른쪽 켜짐에 폭 1 | 1200x700 -->
+![The character's upper body side by side with the normal outline off and on](/img/guides/outline-01-before-after.png)
 
 ## Normal Outline {#노멀-아웃라인}
 
@@ -111,8 +110,7 @@ Change the brush size with `[` and `]`, and finish with Esc.
 
 Adjust **Radius**, **Strength**, **Falloff** and **Paint Through Backfaces** in the overlay.
 
-![The outline width painting overlay in the Scene view over a painted mesh](/img/placeholder.png)
-<!-- CAPTURE: guides/outline-02-vertex-paint.png | 씬 뷰 아웃라인 두께 페인팅 오버레이 + 반경/강도/감쇠 행 + 칠한 자리의 굵기 차이 | 1200x700 -->
+![The outline width painting overlay in the Scene view over a painted mesh](/img/guides/outline-02-vertex-paint.png)
 
 :::danger[Vertex painting writes the mesh asset straight to disk]
 It is blocked in Play mode, because Unity will not undo it for you.
@@ -163,6 +161,21 @@ To print screentone on the line too, turn on **Outline Shadow Pattern**.
 
 In VRC Light Volume worlds the line brightness follows the volume level.
 BRP reads the volume once per vertex and passes only that scalar to the fragment, so it adds no per-pixel volume sample.
+
+## Line Boil {#라인-보일}
+
+Steps outline thickness on a quantized cel clock for a hand-drawn animation feel. Found in **Normal Outline** under the **Line Boil** group.
+
+1. Turn on **Outline Line Boil**.
+2. Adjust **Amount** (default `0.25`) to set how strongly the width wobbles.
+3. Set **Frame Rate (FPS)** (`1 ~ 24`; default `8` FPS matches classic 3s cel animation).
+4. Tune **Pattern Scale** (`1 ~ 100`, default `25`) for tighter ripples or broader swells along the stroke.
+5. Keep **Apply To Inner Edge** on to boil [Inner Depth Edge](/guides/depth-effects#내부-2d-경계) in lockstep using the same 3D noise and cel clock.
+
+Because the noise is anchored in 3D object space, camera motion does not make the pattern swim across the screen. **Protect Outline From DOF** remains active, and turning **Outline Line Boil** off incurs zero extra texture or GPU cost.
+
+![Comparison with Line Boil off and on](/img/guides/outline-03-line-boil-compare.png)
+![Line Boil motion stepping at 8 fps](/img/guides/outline-04-line-boil-motion.gif)
 
 ## More detail
 

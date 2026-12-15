@@ -15,8 +15,7 @@ SDF는 얼굴 그림자가 움직이는 순서를 미리 그려 둔 이미지입
 광원이 옆으로 돌면 코 옆부터 순서대로 덮이게 됩니다.
 얼굴 굴곡을 그대로 쓰는 것보다 훨씬 깔끔한 전환이 나옵니다.
 
-![광원을 옆으로 돌렸을 때 SDF를 끈 얼굴과 켠 얼굴 비교](/img/placeholder.png)
-<!-- CAPTURE: guides/face-sdf-01-before-after.png | 광원을 왼쪽 45도에 둔 같은 얼굴, SDF 끔(전) / 켬(후) 2컷 | 1200x700 -->
+![광원을 옆으로 돌렸을 때 SDF를 끈 얼굴과 켠 얼굴 비교](/img/guides/face-sdf-01-before-after.png)
 
 세 가지를 먼저 구분하세요.
 

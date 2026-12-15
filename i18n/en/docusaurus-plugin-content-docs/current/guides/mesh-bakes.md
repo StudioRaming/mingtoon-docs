@@ -44,8 +44,7 @@ If the outline that used to break at sharp corners is now continuous, it worked.
 
 If nothing changes, go to [bake troubleshooting](/troubleshooting#bake).
 
-![The MingToon Manager's Outline Smooth Normal UV8 panel and standalone bake button](/img/placeholder.png)
-<!-- CAPTURE: guides/mesh-bakes-01-uv8-panel.png | 밍툰 매니저 3단계의 아웃라인 스무스 노멀 UV8 패널 + 상태 표시 + 개별 베이크 버튼 | 1200x700 -->
+![The MingToon Manager's Outline Smooth Normal UV8 panel and standalone bake button](/img/guides/mesh-bakes-01-uv8-panel.png)
 
 ## Values you will touch often
 

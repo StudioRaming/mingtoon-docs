@@ -38,8 +38,7 @@ sidebar_position: 1
 2. `MingToon > Convert to MingToon...`을 누릅니다.
 3. Inspector 위쪽에 **MingToon 복사본 만들기** 화면이 열리면 성공입니다.
 
-![Inspector 위쪽에 열린 변환 마법사의 첫 화면](/img/placeholder.png)
-<!-- CAPTURE: workflow/setup-wizard-01-overview.png | 아바타 루트를 고른 Inspector 위쪽에 마법사 첫 화면(변환할 오브젝트·얼굴 메쉬·몸 메쉬 카드와 단계 표시)이 열린 상태 | 1200x700 -->
+![Inspector 위쪽에 열린 변환 마법사의 첫 화면](/img/workflow/setup-wizard-01-overview.png)
 
 ## 여는 방법 {#open}
 

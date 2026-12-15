@@ -28,7 +28,7 @@ MingToon의 VRChat 빌드 훅은 2022.3 이상에서만 컴파일됩니다.
 한 프로젝트로 VRChat과 Warudo를 함께 대응할 수 없으니 나누세요.
 
 ![Unity Hub 프로젝트 목록에서 에디터 버전이 2022.3.22f1로 표시된 화면](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-01-unity-version.png | Unity Hub 프로젝트 목록에서 대상 프로젝트의 Editor Version 칸이 2022.3.22f1인 상태 | 1200x700 -->
+<!-- CAPTURE: getting-started/installation-01-unity-version.png -->
 
 ## 2. Atelier Manager로 설치합니다
 
@@ -42,7 +42,7 @@ MingToon은 Unity용 Atelier Manager로만 설치하고 업데이트합니다.
 파일을 끌어다 놓는 대신 `Package Manager > + > Add package from git URL`(Unity 6은 `Install package from git URL`)에 `https://github.com/StudioRaming/Onairdeck-Unity-Manager.git`를 넣어도 됩니다. PC에 Git이 있어야 합니다.
 
 ![Unity가 MingToon 패키지를 임포트하고 컴파일을 마친 Project 창](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-02-import-done.png | Project 창에 MingToon 패키지가 들어오고 진행 바가 사라진 직후 상태 | 1200x700 -->
+<!-- CAPTURE: getting-started/installation-02-import-done.png -->
 
 업데이트도 Atelier Manager에서 합니다. 새 매니저 버전이 나오면 매니저 맨 위에 안내가 나오며 `Update`를 누릅니다. MingToon의 새 버전도 매니저 목록에서 올립니다.
 Atelier Manager로 올리는 프로젝트에서는 `StudioRaming > MingToon > Update` 메뉴가 보이지 않습니다. 업데이트 확인과 설치는 매니저가 맡습니다.
@@ -60,7 +60,7 @@ MingToon을 처음 넣거나 새 버전으로 올리면 Unity가 스크립트를
 2. 진행이 끝나면 재질을 엽니다. 준비 범위 밖의 조합은 처음 그릴 때 추가 컴파일될 수 있습니다.
 
 ![Unity 화면 가운데에 MingToon 워밍업 진행 바가 뜬 모습](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-02b-warmup-bar.png | 패키지 임포트 또는 업데이트 직후 MingToon 워밍업 진행 바(첫 화면 준비 X / Y 컴파일 완료)가 뜬 상태 | 1200x700 -->
+<!-- CAPTURE: getting-started/installation-02b-warmup-bar.png -->
 
 이 작업이 시작되는 때는 둘 중 하나입니다.
 
@@ -88,22 +88,22 @@ MingToon을 처음 넣거나 새 버전으로 올리면 Unity가 스크립트를
 URP 셰이더는 BRP 코어에 들어 있지 않고, 상업 라이선스 보유자에게 사전 릴리즈로 제공되는 URP 애드온에 들어 있습니다.
 
 ![Inspector 셰이더 드롭다운에 MingToon BRP 항목이 보이는 화면](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-03-shader-list.png | 재질 Inspector의 Shader 드롭다운을 펼쳐 StudioRaming/MingToon/MingToon BRP가 보이는 상태 | 1200x700 -->
+<!-- CAPTURE: getting-started/installation-03-shader-list.png -->
 
 ## 5. VRChat 연동을 확인합니다
 
-VRChat 대상만 해당합니다. 리로드가 끝난 뒤 Console에 아래 줄이 있어야 합니다.
+VRChat 대상만 해당합니다. 0.1.16 이후부터는 에디터 리로드마다 등록 로그를 따로 남기지 않고, 실제 업로드나 Build & Test 시점에 Console에 아래와 같은 빌드 최적화 로그를 출력합니다.
 
 ```text
-[MingToon] VRChat build hook compiled and registered.
+[MingToon] Build optimization over ...: N candidate material(s), ... switched, ...
+[MingToon] final check: ...
 ```
 
-![Console 창에 MingToon 빌드 훅 등록 로그가 한 줄 찍힌 화면](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-04-hook-log.png | Console 창에서 [MingToon] VRChat build hook compiled and registered. 한 줄이 보이는 상태 | 1200x700 -->
+![Console 창에 MingToon 빌드 훅 최적화 로그가 찍힌 화면](/img/placeholder.png)
+<!-- CAPTURE: getting-started/installation-04-hook-log.png -->
 
-:::danger[이 줄이 없다면]
-VRChat 빌드 훅이 없는 상태입니다.
-업로드해도 자동 최적화가 걸리지 않습니다.
+:::danger[업로드 시 로그가 전혀 찍히지 않는다면]
+Unity 버전(2022.3.22f1)과 VRChat SDK 설치 상태를 확인하고 `StudioRaming > MingToon > Validate Project`를 실행하세요.
 :::
 
 ## 6. 프로젝트를 검증합니다
@@ -114,13 +114,13 @@ VRChat 빌드 훅이 없는 상태입니다.
 에디터가 2021.3이고 VRC SDK가 있으면 `MING-VRC-UNITY-VERSION` 경고가 뜹니다.
 
 ![Validate Project 실행 결과 창](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-05-validate.png | Validate Project를 실행해 결과 목록이 표시된 창 | 1200x700 -->
+<!-- CAPTURE: getting-started/installation-05-validate.png -->
 
 ## 잘 됐는지 확인
 
 - Console에 빨간 오류가 없습니다.
 - 셰이더 목록에 `StudioRaming/MingToon/MingToon BRP`가 있습니다.
-- VRChat 대상이면 빌드 훅 로그가 찍혀 있습니다.
+- VRChat 대상이면 `Validate Project`에서 오류가 없고, 업로드 시 빌드 최적화 로그가 찍힙니다.
 - `Validate Project` 결과에 오류가 없습니다.
 
 넷 중 하나라도 어긋나면 [문제 해결](/troubleshooting#install)로 가세요.

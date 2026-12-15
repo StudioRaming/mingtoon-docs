@@ -28,7 +28,7 @@ Prepare the normal outline, Fresnel rim, form shadow and Face SDF as fallbacks.
 6. In game, check your own view, a mirror and the Photo Camera separately.
 
 ![The MingToon Manager's Get Started tab showing the 4. Build & upload automation section](/img/placeholder.png)
-<!-- CAPTURE: platforms/vrchat-01-build-upload.png | 밍툰 매니저 「시작하기」 탭의 「4. 빌드 · 업로드 자동처리」 섹션 전체. 전체 공통 토글, 이 캐릭터 최적화 방식, 깊이 라이트 설정이 보이는 상태 | 1200x700 -->
+<!-- CAPTURE: platforms/vrchat-01-build-upload.png -->
 
 → [MingToon Manager](/workflow/character-manager#내보내기--검증)
 

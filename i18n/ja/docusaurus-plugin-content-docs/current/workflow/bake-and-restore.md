@@ -50,8 +50,7 @@ AnimationClipは自動的に分析します。別途印を付ける必要はあ�
 
 Manager の **見た目** タブの **軽量シェーダーベイク（エディター専用）** セクションを展開します。一番上に **このアバターの手動ベイク最適化方式** があります。アップロードと同じ結果をプレビューするには、[ビルド時の自動最適化](/workflow/build-optimization)の **このアバターのビルド・アップロード最適化方式** と同じにしてください。この選択は手動 Bake にだけ適用されます。そのあと **子MingToonを軽量シェーダーへベイク** を押します。
 
-![MingToon Manager の見た目タブで軽量シェーダーベイクのセクションとベイクボタン、その上の警告文が見える画面](/img/placeholder.png)
-<!-- CAPTURE: workflow/bake-and-restore-01-bake-button.png | MingToon Manager 「꾸미기」 탭에서 「경량 셰이더 베이크 (에디터 전용)」 섹션을 펼친 상태. 수동 베이크 최적화 방식 선택, 베이크 버튼과 바로 위 경고 블록이 보이게 | 1200x700 -->
+![MingToon Manager の見た目タブで軽量シェーダーベイクのセクションとベイクボタン、その上の警告文が見える画面](/img/workflow/bake-and-restore-01-bake-button.png)
 
 - `Assets/StudioRaming/MingToonGenerated` の下にシェーダー・マテリアル・テクスチャ・Manifestが作られます。
 - Rendererの現在のスロットがbaked マテリアルに置き換わります。

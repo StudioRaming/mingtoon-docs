@@ -50,18 +50,16 @@ Mask Maker is an editor tool sold separately. It is not bundled with the MingToo
 |---|---|---|
 | Mask texture slot | `MM` | Paints that slot's mask directly in the Scene view |
 | `Normal Outline` | **Paint Outline Width in Scene View** | Paints the vertex colors that control line thickness |
-| `Face/Hair Shading` | **Start Painting Face Area** | Paints the range treated as the face into vertex colors |
+| `Face Shading` | **Start Painting Face Area** | Paints the range treated as the face into vertex colors |
 
 ![The inspector with an MM button attached to the right of a mask texture slot](/img/placeholder.png)
-<!-- CAPTURE: guides/mask-maker-01-mm-button.png | 인스펙터의 마스크 텍스처 슬롯 한 개를 확대한 화면. 슬롯 오른쪽 MM 버튼이 보이는 상태 | 1200x700 -->
+<!-- CAPTURE: guides/mask-maker-01-mm-button.png -->
 
 ### The MM button on mask slots {#mm-버튼}
 
 `MM` only attaches to mask-type texture slots.
 
-**Mask Image**, **PBR Packed Mask**, **Face Area Mask** and **SDF Applicability Mask** are the main ones.
-
-If you see `MM` next to a slot, it is supported. If you do not, that slot is not a target.
+**Mask Image**, **PBR Packed Mask** (plus Separate PBR Maps and PBR Region Layer masks), **Occlusion & Reflection Color masks**, **Face Area Mask**, **SDF Applicability Mask**, and **Shell/Card Fur length & shape masks** all include a direct `Mask Maker` button right on the slot header.
 
 :::tip[Use it with only one material selected]
 `MM` edits one slot on one material. It will not press with several materials selected.
@@ -77,7 +75,7 @@ If **Pressure Source** is not yet a vertex channel, the inspector tells you firs
 
 ### Painting the face area
 
-Start from the `Face/Hair Shading` tab. The painted values go into vertex color green (G).
+Start from the `Face Shading` tab. The painted values go into vertex color green (G).
 
 You need this information to treat the face range differently from the body.
 → [Face shading](/guides/character#페이스-셰이딩)
