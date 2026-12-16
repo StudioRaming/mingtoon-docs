@@ -226,7 +226,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Cast Shadow Brightness** | `_CastShadowBrightness` | Float | 0 ~ 1 | 0.8 | Brightness multiplier on the cast-shadow color |
 | **Cast Shadow Blend Mode** | `_CastShadowColorBlendMode` | Enum | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
 | **Blend Opacity** | `_CastShadowColorBlendOpacity` | Float | 0 ~ 1 | 1 | How strongly the cast shadow tint blends into the result |
-| **Cast Overlap Depth (0 = flat unified)** | `_CastShadowUnifiedOverlap` | Float | 0 ~ 1 | 0.5 | Under Unified Shadow, controls whether Cast Shadow overlapping Form Shadow… |
+| **Cast Overlap Depth (0 = flat unified)** | `_CastShadowUnifiedOverlap` | Float | 0 ~ 1 | 0 | Under Unified Shadow, controls whether Cast Shadow overlapping Form Shadow… |
 | **Receive Intensity** | `_CastShadowReceiveStrength` | Float | 0 ~ 1 | 1 | How much real-time cast shadow this surface receives |
 | **Suppress Self Cast (Same Material)** | `_CastShadowIgnoreSameMaterial` | Toggle | - | On | Suppresses close-fit self-cast shadows within the same material (eye sockets… |
 | **Side-Light Suppression Angle (°)** | `_CastShadowMaxSideAngle` | Float | 15 ~ 90 | 35 | Clamps horizontal side-light cast-shadow projection around the character's… |

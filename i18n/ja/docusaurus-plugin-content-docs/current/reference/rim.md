@@ -24,7 +24,7 @@ sidebar_position: 3
 | **リムシェード色合成モード** | `_RimShadeColorBlendMode` | 選択 | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
 | **ブレンド不透明度** | `_RimShadeColorBlendOpacity` | 実数 | 0 ~ 1 | 1 | リムシェードの色をどれだけ適用するかです |
 | **明るさ** | `_RimShadeColorBrightness` | 実数 | 0 ~ 1 | 1 | リムシェードの色の明るさです |
-| **リムシェード重なり深度 (0 = 統合影と同色)** | `_RimShadeUnifiedOverlap` | 実数 | 0 ~ 1 | 0.5 | 統合シャドウ時にリムシェードがフォーム影と重なった際、同色で揃える(0)かさらに濃く重ねる(1)かを調整します |
+| **リムシェード重なり深度 (0 = 統合影と同色)** | `_RimShadeUnifiedOverlap` | 実数 | 0 ~ 1 | 0 | 統合シャドウ時にリムシェードがフォーム影と重なった際、同色で揃える(0)かさらに濃く重ねる(1)かを調整します |
 | **リム影マスクを使用** | `_RimShadeMaskEnabled` | オン/オフ | - | オフ | - |
 | **影への寄与強度** | `_RimShadeIntensity` | 実数 | 0 ~ 1 | 1 | シルエット内側の陰影帯の強さで、0ではリムシェードの計算自体を飛ばすため幅と柔らかさを変えても変化しません |
 | **幅** | `_RimShadeWidth` | 実数 | 0 ~ 1 | 0.2 | 0では領域なし、1では領域全体を使います |

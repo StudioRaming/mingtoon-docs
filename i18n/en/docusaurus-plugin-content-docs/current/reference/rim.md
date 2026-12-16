@@ -25,7 +25,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Rim Shade Color Blend Mode** | `_RimShadeColorBlendMode` | Enum | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
 | **Blend Opacity** | `_RimShadeColorBlendOpacity` | Float | 0 ~ 1 | 1 | How much of the Rim Shade color is applied |
 | **Brightness** | `_RimShadeColorBrightness` | Float | 0 ~ 1 | 1 | Brightness of the Rim Shade color |
-| **Rim Shade Overlap Depth (0 = flat unified)** | `_RimShadeUnifiedOverlap` | Float | 0 ~ 1 | 0.5 | Under Unified Shadow, controls whether Rim Shade overlapping Form Shadow stays… |
+| **Rim Shade Overlap Depth (0 = flat unified)** | `_RimShadeUnifiedOverlap` | Float | 0 ~ 1 | 0 | Under Unified Shadow, controls whether Rim Shade overlapping Form Shadow stays… |
 | **Enable Rim Shade Mask** | `_RimShadeMaskEnabled` | Toggle | - | Off | - |
 | **Shadow Contribution Intensity** | `_RimShadeIntensity` | Float | 0 ~ 1 | 1 | Range 0-1; default 1 |
 | **Width** | `_RimShadeWidth` | Float | 0 ~ 1 | 0.2 | Range 0-1; default 0.2 |

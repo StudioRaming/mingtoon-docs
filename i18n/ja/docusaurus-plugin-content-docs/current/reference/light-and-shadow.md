@@ -225,7 +225,7 @@ sidebar_position: 2
 | **キャストシャドウの明るさ** | `_CastShadowBrightness` | 実数 | 0 ~ 1 | 0.8 | キャストシャドウ色の明るさ倍率です |
 | **キャストシャドウ合成モード** | `_CastShadowColorBlendMode` | 選択 | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
 | **ブレンド不透明度** | `_CastShadowColorBlendOpacity` | 実数 | 0 ~ 1 | 1 | キャストシャドウ色が結果に混ざる割合です |
-| **キャスト重なり深度 (0 = 統合影と同色)** | `_CastShadowUnifiedOverlap` | 実数 | 0 ~ 1 | 0.5 | 統合シャドウ時にキャスト影がフォーム影と重なった際、同色で馴染ませる(0)か濃く重ねる(1)かを決めます |
+| **キャスト重なり深度 (0 = 統合影と同色)** | `_CastShadowUnifiedOverlap` | 実数 | 0 ~ 1 | 0 | 統合シャドウ時にキャスト影がフォーム影と重なった際、同色で馴染ませる(0)か濃く重ねる(1)かを決めます |
 | **受信強度** | `_CastShadowReceiveStrength` | 実数 | 0 ~ 1 | 1 | 他のオブジェクトや自分自身が落とすリアルタイム影をどれだけ受けるかを決めます |
 | **セルフキャスト防止（同一マテリアル）** | `_CastShadowIgnoreSameMaterial` | オン/オフ | - | オン | 同じマテリアル同士の近接キャスト自己影（目元・鼻などのくぼみ）を除外し… |
 | **側光抑制角度 (°)** | `_CastShadowMaxSideAngle` | 実数 | 15 ~ 90 | 35 | 横からのライトによるキャスト影の投影角度をキャラクターの前後軸基準で制限します（15°〜90°） |

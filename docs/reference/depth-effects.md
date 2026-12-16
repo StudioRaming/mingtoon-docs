@@ -127,7 +127,7 @@ sidebar_position: 4
 | **다른 곳에 깊이 그림자 드리우기** | `_DepthShadowCastEnabled` | 켜기/끄기 | - | 켜짐 | 이 재질을 MingToon 카메라 깊이 필드에 포함할지 정합니다 |
 | **깊이 그림자 색** | `_DepthShadowColor` | 색상 | - | 흰색 | 뎁스 그림자의 색입니다 |
 | **깊이 그림자 합성 모드** | `_DepthShadowColorBlendMode` | 선택 | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
-| **화면 공간 그림자 겹침 심도** | `_DepthShadowColorBlendOpacity` | 실수 | 0 ~ 1 | 0.5 | 뎁스 그림자와 SSAO가 다른 그림자와 겹친 부분만 추가로 진하게 하는 양입니다 |
+| **화면 공간 그림자 겹침 심도** | `_DepthShadowColorBlendOpacity` | 실수 | 0 ~ 1 | 0 | 뎁스 그림자와 SSAO가 다른 그림자와 겹친 부분만 추가로 진하게 하는 양입니다 |
 | **그림자 밝기** | `_DepthShadowBrightness` | 실수 | 0 ~ 1 | 1 | 뎁스 그림자 색의 밝기 배수입니다 |
 | **깊이 그림자 강도** | `_DepthShadowStrength` | 실수 | 0 ~ 1 | 1 | - |
 | **셀프 캐스팅 바이어스** | `_DepthShadowSelfReject` | 실수 | 0 ~ 1 | 0.1 | 앞 물체와 판정용 수신면 사이에 필요한 최소 간격입니다 |

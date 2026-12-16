@@ -127,7 +127,7 @@ sidebar_position: 4
 | **他へ深度影を落とす** | `_DepthShadowCastEnabled` | オン/オフ | - | オン | このマテリアルをMingToonのカメラ深度へ書くかを決めます |
 | **デプスシャドウ色** | `_DepthShadowColor` | 色 | - | 白 | デプスシャドウの色です |
 | **デプスシャドウ合成モード** | `_DepthShadowColorBlendMode` | 選択 | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
-| **スクリーンスペース影の重なり深度** | `_DepthShadowColorBlendOpacity` | 実数 | 0 ~ 1 | 0.5 | デプスシャドウまたはSSAOが別の影と重なる部分だけを追加で濃くする量です |
+| **スクリーンスペース影の重なり深度** | `_DepthShadowColorBlendOpacity` | 実数 | 0 ~ 1 | 0 | デプスシャドウまたはSSAOが別の影と重なる部分だけを追加で濃くする量です |
 | **影の明るさ** | `_DepthShadowBrightness` | 実数 | 0 ~ 1 | 1 | デプスシャドウ色の明るさ倍率です |
 | **デプスシャドウ強度** | `_DepthShadowStrength` | 実数 | 0 ~ 1 | 1 | - |
 | **セルフキャストバイアス** | `_DepthShadowSelfReject` | 実数 | 0 ~ 1 | 0.1 | 遮蔽物と判定用受信面の間に必要な最小間隔です |

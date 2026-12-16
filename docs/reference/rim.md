@@ -24,7 +24,7 @@ sidebar_position: 3
 | **림 셰이드 합성 모드** | `_RimShadeColorBlendMode` | 선택 | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
 | **블렌드 불투명도** | `_RimShadeColorBlendOpacity` | 실수 | 0 ~ 1 | 1 | 림 셰이드 색을 얼마나 적용할지입니다 |
 | **밝기** | `_RimShadeColorBrightness` | 실수 | 0 ~ 1 | 1 | 림 셰이드 색의 밝기입니다 |
-| **림 셰이드 겹침 심도 (0 = 통합 그림자와 한 색)** | `_RimShadeUnifiedOverlap` | 실수 | 0 ~ 1 | 0.5 | 통합 그림자 모드에서 림 셰이드가 기존 형태 그림자와 겹칠 때 같은 통합 색으로 합칠지(0), 더 진하게… |
+| **림 셰이드 겹침 심도 (0 = 통합 그림자와 한 색)** | `_RimShadeUnifiedOverlap` | 실수 | 0 ~ 1 | 0 | 통합 그림자 모드에서 림 셰이드가 기존 형태 그림자와 겹칠 때 같은 통합 색으로 합칠지(0), 더 진하게… |
 | **림 그림자 마스크 사용** | `_RimShadeMaskEnabled` | 켜기/끄기 | - | 꺼짐 | - |
 | **그림자 기여 강도** | `_RimShadeIntensity` | 실수 | 0 ~ 1 | 1 | 실루엣 안쪽 음영 띠의 세기입니다 |
 | **폭** | `_RimShadeWidth` | 실수 | 0 ~ 1 | 0.2 | 0이면 영역이 없고 1이면 전체 영역을 사용합니다 |

@@ -225,7 +225,7 @@ sidebar_position: 2
 | **캐스트 그림자 밝기** | `_CastShadowBrightness` | 실수 | 0 ~ 1 | 0.8 | 캐스트 그림자 색의 밝기 배수입니다 |
 | **캐스트 섀도우 합성 모드** | `_CastShadowColorBlendMode` | 선택 | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
 | **블렌드 불투명도** | `_CastShadowColorBlendOpacity` | 실수 | 0 ~ 1 | 1 | 캐스트 그림자 색이 결과에 섞이는 비율입니다 |
-| **캐스트 겹침 심도 (0 = 통합 그림자와 한 색)** | `_CastShadowUnifiedOverlap` | 실수 | 0 ~ 1 | 0.5 | 통합 그림자 모드에서 캐스트 섀도우가 형태 그림자와 겹칠 때 한 색으로 자연스럽게 합칠지(0), 더 진하게… |
+| **캐스트 겹침 심도 (0 = 통합 그림자와 한 색)** | `_CastShadowUnifiedOverlap` | 실수 | 0 ~ 1 | 0 | 통합 그림자 모드에서 캐스트 섀도우가 형태 그림자와 겹칠 때 한 색으로 자연스럽게 합칠지(0), 더 진하게… |
 | **수신 강도** | `_CastShadowReceiveStrength` | 실수 | 0 ~ 1 | 1 | 다른 물체와 자기 자신이 드리우는 실시간 그림자를 얼마나 받을지 정합니다 |
 | **셀프 캐스팅 방지 (같은 머티리얼)** | `_CastShadowIgnoreSameMaterial` | 켜기/끄기 | - | 켜짐 | 같은 머티리얼이 스스로에게 드리우는 클로즈핏 캐스트 그림자(눈구멍·코 등 오목한 부위 얼룩)를 깔끔히… |
 | **측광 억제 각도 (°)** | `_CastShadowMaxSideAngle` | 실수 | 15 ~ 90 | 35 | 옆에서 비추는 조명의 캐스트 섀도우 투영 각도를 캐릭터 정면/후면 기준으로 제한합니다(15°~90°) |

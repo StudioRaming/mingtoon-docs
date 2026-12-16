@@ -128,7 +128,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Cast Depth Shadow onto Others** | `_DepthShadowCastEnabled` | Toggle | - | On | Controls whether this material writes to MingToon's camera-depth field |
 | **Depth Shadow Color** | `_DepthShadowColor` | Color | - | White | Color of the depth shadow - the depth-based shadow hair drops on the face |
 | **Depth Shadow Blend Mode** | `_DepthShadowColorBlendMode` | Enum | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
-| **Screen-Space Shadow Overlap Depth** | `_DepthShadowColorBlendOpacity` | Float | 0 ~ 1 | 0.5 | Extra depth applied only where Depth Shadow or SSAO overlaps another shadow |
+| **Screen-Space Shadow Overlap Depth** | `_DepthShadowColorBlendOpacity` | Float | 0 ~ 1 | 0 | Extra depth applied only where Depth Shadow or SSAO overlaps another shadow |
 | **Shadow Brightness** | `_DepthShadowBrightness` | Float | 0 ~ 1 | 1 | Brightness multiplier on the depth shadow color; lower is darker |
 | **Depth Shadow Strength** | `_DepthShadowStrength` | Float | 0 ~ 1 | 1 | - |
 | **Depth Shadow Self Bias** | `_DepthShadowSelfReject` | Float | 0 ~ 1 | 0.1 | Minimum gap between a blocker and the comparison receiver: 1 is 10 cm and 0.03… |

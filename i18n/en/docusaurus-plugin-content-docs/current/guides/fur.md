@@ -17,7 +17,7 @@ MingToon provides two fur approaches depending on what your mesh needs.
 | | Shell Fur (Real-Time Shader) | 3D Card Coat |
 |---|---|---|
 | **Shaders** | `MingToon Fur BRP/URP Cutout` · `Transparent` | `MingToon Fur Cards BRP/URP` |
-| **How it works** | Stacks real-time shell layers (6 · 10 · 16 layers) on the mesh without baking | Bakes 3D fur cards and strand meshes under a `FurCoat` child using one of 18 factory recipes |
+| **How it works** | Stacks real-time shell layers (6 · 10 · 16 layers) on the mesh without baking | Bakes 3D fur cards and strand meshes under a `FurCoat` child using one of 6 curated factory recipes |
 | **Best for** | Preserving `lilToon` Fur conversion results, short plush trim, hats, collars | Silhouette-rich pompoms, long strands, and stylized toon tufts |
 | **Cost profile** | Fragment cost proportional to **Shell layers** | Geometry cost based on baked triangle count and **Quality** (`High` / `Medium` / `Low`) |
 
@@ -40,13 +40,12 @@ You can bake a 3D Card Coat onto any plain MingToon material in one click.
 Baking card coats requires readable mesh geometry. If the model's Read/Write setting is off, the Inspector shows an inline **Enable Read/Write and re-bake** button alongside the diagnostic message.
 :::
 
-### 18 factory look recipes {#카드-코트-룩}
+### 6 curated factory look recipes {#카드-코트-룩}
 
-- **Plush & pompom:** `Pompom`, `Dense Plush`, `Short Velvet`, `Long Silky`, `Cotton Ball`, `Soft Plush White`, `Pattern Dense`
-- **Toon tufts:** `Spiky`, `Round Tufts`, `Spiky + Round`, `Toon Hard 2-Tone`, `Toon Soft 2-Tone`, `Toon Gradient`, `Spiky + Round, Soft Tips`, `Cartoon Plush`, `Pattern Tufts`
-- **Gradient bands:** `Gradient Band Fade`, `Gradient Band Contrast`
+- **Toon tufts:** `Round Tufts`, `Spiky`, `Spiky Round Mix`, `Cartoon Plush`, `Pattern Tufts`, `LongFoxFur`
+- Every curated preset preserves your fur colors, shadow colors, and `Edge Rim` state while keeping `Follow Fur Shading = 1`. `Length (cm)` scales down to `0 cm`.
 
-![Overview of the 18 factory Card Coat recipes](/img/guides/fur-02-card-recipes.png)
+![Overview of the curated factory Card Coat recipes](/img/guides/fur-02-card-recipes.png)
 
 ### Card Coat controls you will touch often {#자주-만지는-카드-코트-항목}
 
