@@ -4,32 +4,63 @@ title: Detail Maps
 sidebar_position: 7
 ---
 
-# Detail Maps
+# Detail Maps & Surface Materials
 
-> This page is for people turning on **detail maps** for the first time.
-> You layer patterns, bumps and gloss on top of the base color. It takes about 5 minutes.
+> This page covers **0.1.18 Detail Maps (`Effects` tab)** together with **Additional Texture, Normal Maps, MatCap, PBR, and Region Masks (`Basic` / `Material` tabs)** in one place.
+> Read it when you want to layer skin pores, veins, sequins, leather, or fabric grain, or fine-tune MatCap gloss and emission.
 
-## What is this
+## Detail Maps (0.1.18, `Effects` tab) {#디테일-맵-0118}
 
-With only a base map, cloth and metal look the same.
+Adds fine surface detail such as skin pores, veins, sequins, leather grain, and woven fabric—with **albedo, normal, and roughness/smoothness modulation**—in a single slot. Each slot uses **one shared mask**, keeping your texture budget lean.
 
-Detail maps add layers on top of it for patterns, bumps and gloss.
+![Comparison of the 5 Detail Maps factory presets](/img/guides/detail-maps-03-presets.png)
 
-## When to use it
+### Try it in 30 seconds (5 factory presets)
 
-- When you want to put a logo or pattern on an outfit
-- When you want only the metal trim to shine
+1. Select a material and open the **Detail Maps** section in the **Effects** tab.
+2. Pick a factory preset from the **Preset** dropdown at the top:
+   - `SkinPores` · `Veins` · `Sequins` · `Leather` · `Fabric`
+3. If needed, assign 1 texture to the **Mask** slot to restrict it to specific areas.
 
-## Turn it on in 30 seconds
+![Detail Maps inspector card and settings layout](/img/guides/detail-maps-06-inspector-card.png)
 
-1. Pick one converted material.
-2. Turn on **Enable Surface Stack**.
-3. Raise **Surface Stack Layer Count** to 1.
-4. Put an image into **Additional Texture** on layer 01.
+### Visibility conditions (Fresnel, Light Gate, MatCap Mask, Distance)
 
-If the image you added shows on top of the base color, it worked.
+Instead of painting detail uniformly across the whole surface, you can reveal it naturally with **angle, light, and distance conditions**.
 
-If nothing changes, go to [conversion troubleshooting](/troubleshooting#conversion).
+| Condition | What it does | Tip |
+|---|---|---|
+| **Fresnel Mode** | `Off` / `Outside Rim` (edges) / `Inside Center` (front-facing) | Useful for showing pores or veins only at certain viewing angles |
+| **Light Gate** | `Lit Only` / `Shadow Only` / `Specular Angle` | At **Amount (Strength)** `1.0`, it appears only in that region; below `1.0`, it stays faint overall and stronger in that region |
+| **MatCap Brightness Mask** | Uses only the bright portion of a MatCap image as the mask | Threshold and softness update live in the left preview |
+| **Distance Fade** | Keeps detail visible up close and fades it out smoothly with distance | Prevents shimmering on pores and fabric grain from far away |
+
+![Comparison of 3 Detail Maps visibility conditions](/img/guides/detail-maps-04-conditions.png)
+
+### Blend modes and channel layout
+
+- **Detail Albedo:** Choose Normal, Multiply, Add, Screen, Color, or Overlay blend modes.
+- **Detail Normal:** Tune micro-relief strength independently.
+- **Detail Roughness/Smoothness:** Modulate gloss using `Albedo Alpha`, `Albedo Luminance`, or `Constant` as the source.
+- **1 shared mask:** Albedo, normal, and roughness share one mask per slot instead of requiring separate mask textures.
+
+---
+
+## MatCap Brightness Threshold & Softness (`Material` tab) {#매트캡-밝기-경계}
+
+Starting in 0.1.18, the existing **MatCap layers** also include **Brightness Threshold** and **Softness** sliders. You can isolate only the highlights above a chosen brightness in your MatCap texture, and the result updates live in the left preview card.
+
+![Comparison of MatCap layer brightness threshold at 0.0 / 0.4 / 0.72](/img/guides/detail-maps-05-matcap-threshold.png)
+
+---
+
+## Existing Layer Modules (Additional Texture, Normal Maps, MatCap)
+
+| Module | Location (0.1.18) | Enable switch | Layer count field | Maximum |
+|---|---|---|---|---|
+| Additional Texture | **Basic** tab | **Enable Surface Stack** | **Surface Stack Layer Count** | 10 |
+| Normal Maps | **Material** tab | **Enable Normal Layers** | **Normal Layer Count** | 5 |
+| MatCap | **Material** tab | **Enable MatCap Layers** | **MatCap Layer Count** | 5 |
 
 ![A pattern placed in Additional Texture layer 01, layered over the outfit](/img/guides/detail-maps-01-surface-stack.png)
 
@@ -156,7 +187,7 @@ The rest of the Master Adjust rows come from Ming Light Controller.
 
 ## Normal Map Shadow {#노멀맵-그림자}
 
-Find this inside **Material & Gloss → Normal Maps** in Full. Normal layers must be enabled.
+Find this inside **Normal Maps** in the **Material** tab. Normal layers must be enabled.
 Use it to control relief shading separately from the form-shadow boundary.
 
 1. Enable a normal layer, assign a map and set its strength.

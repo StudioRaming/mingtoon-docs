@@ -10,11 +10,11 @@ sidebar_position: 91
 
 ## In one line
 
-MingToon is an Early Access product in development. What ships now is the Built-in pipeline (BRP) core, plus the URP add-on offered first to commercial licence holders (pre-release).
+MingToon is an Early Access product in development. On Atelier it ships as three packages: **MingToon Core (commercial)**, **MingToon Core (free, non-commercial)**, and **MingToon URP Add-on (commercial)**.
 
 Check the current version in the Atelier Manager list. Changes by version are in the [changelog](/changelog).
 
-This documentation describes version 0.1.16-hotfix.10. See the [0.1.16-hotfix.10 notes](/changelog/0.1.16-hotfix.10#v0116hotfix10) for the cumulative changes. This does not certify identical looks across every VRChat world or validated GPU performance figures.
+This documentation describes version **0.1.18**. See the [0.1.18 patch notes](/changelog/0.1.18) for the latest changes. It does not guarantee identical looks across every VRChat world or a specific frame rate on particular hardware.
 
 ## What to know before you ship
 
@@ -22,15 +22,14 @@ This documentation describes version 0.1.16-hotfix.10. See the [0.1.16-hotfix.10
 |---|---|
 | **Early Access** | Until the full release, features, screens and rendering results can change, and items can be added or removed. Changes are announced in the patch notes. [Licence guide](/legal/beta-license#early-access) |
 | **Separate products** | Face SDF Maker and Mask Maker are sold separately and are not included in this release. Ming Light Controller is included free with a commercial licence |
-| **Performance figures** | There are no validated GPU ms or SetPass improvement figures. We make no performance claims. Manager's `Current load` is an estimate, not GPU time. This version has no feature that measures GPU time |
-| **VRChat PC** | The main target. Verification is manual and release certification is not finished |
+| **Performance figures** | Results vary by PC specs and world, so we do not promise absolute GPU timings. Manager's `Current load` is an estimate, not actual GPU time |
+| **VRChat PC** | The main target. Automatic upload optimization and build hooks work; in-game appearance can vary with world lighting |
 | **VRChat Quest** | It does not run the MingToon shader directly |
-| **WARUDO** | `Build for WARUDO` makes character and prop mods. Runtime rendering checks for the current release are separate |
-| **URP** | The URP add-on is offered first as a pre-release to commercial licence holders. The supported range is Unity 2021.3 + URP 12.x. URP 13 and later, and URP in VRChat, are not supported |
+| **WARUDO** | Passes WARUDO Mod SDK 0.15.2 security checks and supports `Build for WARUDO`, Mod Mate, and SDK builds |
+| **URP** | **MingToon URP Add-on** supports Unity 2021.3 + URP 12.x. URP 13 and later, and URP in VRChat, are not supported |
 | **Depth effects** | Visible only when the host provides camera depth |
 | **lilToon conversion** | An interoperability tool. It does not clone another shader's result |
 | **VRC Light Volumes 3** | A native v3 path is included. Identical shadow appearance in every v3 and v2 world has not been confirmed |
-| **Light Volume cast shadows** | They can look different from earlier versions in v2 and v3 worlds |
 | **First conversion display** | A cyan placeholder can remain while asynchronous shader compilation is active. Check again after compilation settles |
 | **Outline smoothing** | Separately from material and slot conversion, the optional smoothing stage fails and rolls back that stage's mesh changes if any target lacks tangents. Original mesh data is preserved |
 
@@ -64,14 +63,4 @@ Non-commercial use is free. Monetized streams, videos or sales need a commercial
 
 ## Bug reports
 
-Please report bugs in the bug report channel of the [official Discord server](https://discord.gg/Zsj6pkWKKs).
-
-Including the following makes reproduction faster.
-
-1. Unity version and target platform (VRChat PC / WARUDO / general Unity)
-2. Render pipeline (BRP / URP 12.x)
-3. MingToon version (use the full version shown in Manager)
-4. The full Console log
-5. Steps to reproduce
-
-To search by symptom first, go to [Troubleshooting](/troubleshooting).
+See the bottom of [Troubleshooting](/troubleshooting) for what information to include and how to collect it. You can send it directly to the bug report channel on the [official Discord server](https://discord.gg/Zsj6pkWKKs).

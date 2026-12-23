@@ -1,8 +1,7 @@
 // @ts-check
 
-// The "룩 만들기" and "항목 레퍼런스" groups mirror the inspector's own workflow
-// grouping, so a control found on screen maps to one page here.
-//
+// Organized around the user's real workflow and the 0.1.18 8-tab Inspector
+// (기본 / 그림자 / 재질 / 림 / 효과 / 캐릭터 / 화면 / 고급).
 // Category labels are translated in
 // i18n/<locale>/docusaurus-plugin-content-docs/current.json.
 
@@ -14,36 +13,15 @@ const sidebars = {
       type: 'category',
       label: '시작하기',
       collapsed: false,
-      items: ['getting-started/installation', 'getting-started/first-material'],
-    },
-    {
-      type: 'category',
-      label: '룩 만들기',
-      collapsed: false,
       items: [
+        'getting-started/installation',
+        'getting-started/first-material',
         'guides/inspector',
-        'guides/basics',
-        'guides/light-and-shadow',
-        'guides/shadow-pattern',
-        'guides/rim',
-        'guides/depth-effects',
-        'guides/detail-maps',
-        'guides/fur',
-        'guides/character',
-        'guides/outline',
-        'guides/mesh-bakes',
-        'guides/texture-modules',
-        'guides/bulk-editing',
-        'guides/face-sdf',
-        'guides/add-ons',
-        'guides/mask-maker',
-        'guides/ming-light-controller',
-        'guides/tiled-materials',
       ],
     },
     {
       type: 'category',
-      label: '내보내기',
+      label: '변환 · 관리 · 내보내기',
       collapsed: false,
       items: [
         'workflow/setup-wizard',
@@ -55,13 +33,65 @@ const sidebars = {
     },
     {
       type: 'category',
+      label: '룩 만들기',
+      collapsed: false,
+      items: [
+        {
+          type: 'category',
+          label: '기본 · 그림자 · 림',
+          collapsed: false,
+          items: [
+            'guides/basics',
+            'guides/light-and-shadow',
+            'guides/shadow-pattern',
+            'guides/rim',
+          ],
+        },
+        {
+          type: 'category',
+          label: '재질 · 디테일 · 털',
+          collapsed: false,
+          items: [
+            'guides/detail-maps',
+            'guides/fur',
+            'guides/tiled-materials',
+            'guides/texture-modules',
+          ],
+        },
+        {
+          type: 'category',
+          label: '캐릭터 · 아웃라인 · 화면 효과',
+          collapsed: false,
+          items: [
+            'guides/character',
+            'guides/face-sdf',
+            'guides/outline',
+            'guides/depth-effects',
+          ],
+        },
+        {
+          type: 'category',
+          label: '작업 도구 · 애드온',
+          collapsed: true,
+          items: [
+            'guides/bulk-editing',
+            'guides/mesh-bakes',
+            'guides/add-ons',
+            'guides/mask-maker',
+            'guides/ming-light-controller',
+          ],
+        },
+      ],
+    },
+    {
+      type: 'category',
       label: '플랫폼',
       collapsed: false,
       items: [
         'platforms/vrchat',
-        'platforms/compatibility',
         'platforms/warudo',
         'platforms/warudo-build-guide',
+        'platforms/compatibility',
       ],
     },
     {
@@ -93,16 +123,12 @@ const sidebars = {
     {
       type: 'category',
       label: '패치노트',
-      // A generated index gives the navbar a link that never moves, however many
-      // versions pile up. Version pages sort by a negative version code, so the
-      // newest is first. Add one with: node scripts/new-patch-note.mjs <version>
       link: {
         type: 'generated-index',
         slug: '/changelog',
         title: '패치노트',
         description: '버전별 변경 사항입니다. 최신 버전이 위에 있습니다.',
       },
-      // Preview pages remain direct-link archives, not user-facing entries.
       items: [
         'changelog/v0.1.18',
         'changelog/v0.1.17',

@@ -114,6 +114,6 @@ sidebar_position: 17
 
 ## 더 자세히
 
-- [디테일 맵](/guides/detail-maps) — 적용 뒤 레이어 수와 세기 확인
+- [디테일 맵](/guides/detail-maps) — 0.1.18 디테일 맵 프리셋·조건 마스크·레이어 조정
 - [텍스처 슬롯 공통 UI](/guides/texture-modules) — 각 맵의 타일링 조정
 - [모듈과 성능 비용](/internals/module-cost) — 레이어를 늘렸을 때의 비용

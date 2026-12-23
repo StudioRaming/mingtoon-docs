@@ -46,7 +46,7 @@ MingToon conversion: success; 12 slot(s) replaced; 8 material(s) created; 0 excl
 | ShadowApproximation | Lossy | 그림자 수식이 다릅니다 | [형태 그림자 경계](/guides/light-and-shadow#1-형태-그림자-경계--가장-먼저) |
 | SourceDefaultsReplaced | Lossy | 원본 기본값이 MingToon 기본값으로 바뀌었습니다 | 원본이 기본값에 기대던 룩이면 달라집니다 |
 | SourceExcluded | Information | 변환 제외 규칙에 걸린 원본입니다 | 메시지의 제외 근거 |
-| SpecialSurfaceUnsupported | Unsupported | 퍼·젤리 같은 특수 표면은 대응이 없습니다 | 대안 없음 |
+| SpecialSurfaceUnsupported | Unsupported | 젤리 등 대응 규칙이 없는 특수 표면입니다 (털 효과는 `재질` 탭에서 별도 설정 가능 → [털 · 퍼](/guides/fur)) | 수동 조정 또는 대안 사용 |
 | UvApproximation | Lossy | UV 변형이 다릅니다 | 텍스처의 Tiling과 Offset |
 | ValueClamped | Lossy | 값이 MingToon 범위로 잘렸습니다 | 원본이 범위를 넘는 값을 쓰고 있었습니다 |
 

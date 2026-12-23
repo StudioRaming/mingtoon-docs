@@ -52,14 +52,13 @@ Mask Maker is an editor tool sold separately. It is not bundled with the MingToo
 | `Normal Outline` | **Paint Outline Width in Scene View** | Paints the vertex colors that control line thickness |
 | `Face Shading` | **Start Painting Face Area** | Paints the range treated as the face into vertex colors |
 
-![The inspector with an MM button attached to the right of a mask texture slot](/img/placeholder.png)
-<!-- CAPTURE: guides/mask-maker-01-mm-button.png -->
+![The inspector with a Mask Maker button attached to the right of a mask texture slot](/img/guides/mask-maker-01-mm-button.png)
 
 ### The MM button on mask slots {#mm-버튼}
 
-`MM` only attaches to mask-type texture slots.
+The `MM` / `Mask Maker` button only attaches to mask-type texture slots.
 
-**Mask Image**, **PBR Packed Mask** (plus Separate PBR Maps and PBR Region Layer masks), **Occlusion & Reflection Color masks**, **Face Area Mask**, **SDF Applicability Mask**, and **Shell/Card Fur length & shape masks** all include a direct `Mask Maker` button right on the slot header.
+**Mask Image**, **Detail Map shared mask (1 per slot)**, **PBR Packed Mask** (plus Separate PBR Maps and PBR Region Layer masks), **Occlusion & Reflection Color masks**, **Face Area Mask**, **SDF Applicability Mask**, and **Shell/Card Fur length & shape masks** can all be opened directly from the slot. Starting in 0.1.18, changes saved in Mask Maker reflect on the material immediately.
 
 :::tip[Use it with only one material selected]
 `MM` edits one slot on one material. It will not press with several materials selected.

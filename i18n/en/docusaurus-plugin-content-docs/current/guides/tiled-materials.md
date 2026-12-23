@@ -123,6 +123,6 @@ If you need different surface modes, you have to split the material.
 
 ## More detail
 
-- [Detail Maps](/guides/detail-maps) — checking the layer count and strength after applying
+- [Detail Maps](/guides/detail-maps) — 0.1.18 detail map presets, visibility conditions, and layer tuning
 - [Shared Texture Slot UI](/guides/texture-modules) — adjusting each map's tiling
 - [Modules and Performance Cost](/internals/module-cost) — the cost of adding layers

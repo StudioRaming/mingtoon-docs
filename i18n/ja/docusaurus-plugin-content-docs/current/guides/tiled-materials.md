@@ -38,7 +38,7 @@ sidebar_position: 17
 ボタンが押せれば成功です。
 グレーになっている場合は、上の2つの枠のどちらかが空です。
 
-![타일드 머티리얼 컴포저 창의 머티리얼 칸, 마스크 칸, 네 지역 카드](/img/guides/tiled-materials-01-window.png)
+![タイルドマテリアルコンポーザーウィンドウのマテリアル欄・マスク欄・4 つの領域カード](/img/guides/tiled-materials-01-window.png)
 
 ## 使い方
 
@@ -114,6 +114,6 @@ sidebar_position: 17
 
 ## さらに詳しく
 
-- [ディテールマップ](/guides/detail-maps) — 適用後のレイヤー数と強さの確認
+- [ディテールマップ](/guides/detail-maps) — 0.1.18 ディテールマップのプリセット・条件マスク・レイヤー調整
 - [テクスチャスロット共通UI](/guides/texture-modules) — 各マップのタイリング調整
 - [モジュールとパフォーマンスコスト](/internals/module-cost) — レイヤーを増やしたときのコスト

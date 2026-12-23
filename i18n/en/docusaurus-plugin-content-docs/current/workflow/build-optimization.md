@@ -26,8 +26,7 @@ This applies unchanged to the MingToon copy the [Setup Wizard](/workflow/setup-w
 
 In a VRChat project, `[MingToon] Build optimization over ...` and `[MingToon] final check: ...` appear in the Console when you run an avatar upload or Build & Test.
 
-![The MingToon Manager's Optimize tab showing the automatic upload optimization settings card](/img/placeholder.png)
-<!-- CAPTURE: workflow/build-optimization-01-optimize-tab.png -->
+![The MingToon Manager's Optimize tab showing the automatic upload optimization settings card](/img/workflow/build-optimization-01-optimize-tab.png)
 
 ## Where to turn it on and off
 
@@ -61,7 +60,7 @@ The method for a manual bake (an upload preview) is separate. You choose it in t
 5. It runs the platform-specific extra processing.
 6. It returns everything to its original state when it finishes, fails, or a domain reload happens.
 
-Generated shaders keep the same property contract as the editing shaders.
+Generated shaders keep the exact same property structure as the editing shaders, so material values remain compatible.
 
 Values that only change during a build are not folded into constants.
 A successful build remembers the generated profile and source cache and reuses them on the next build of the same avatar.
@@ -95,7 +94,7 @@ The analyzer follows AnimationClips, Animator Controllers and nested fields on c
 
 An opt-in keeps the switching possible but also keeps the related code. Turn it on only for materials you will actually change.
 
-### The VRChat depth Auto contract {#vrchat-깊이-자동-승격}
+### How VRChat depth Auto behaves {#vrchat-깊이-자동-승격}
 
 `Auto` reads the depth texture and Photo Camera state directly, per camera. The upload hook does not rewrite this value, so Auto ships as Auto.
 

@@ -12,8 +12,16 @@ sidebar_position: 2
 ## What is this
 
 You decide how transparent the character is, what color it is, and how strongly it reacts to light.
-These are split between the **Base Color & Transparency** group and the **Basic Settings** group in the inspector.
-Shadow boundaries and outlines are covered in other documents, not here.
+They all live together in the **Basic** tab of the inspector. As of 0.1.18, the sections appear in this six-step order:
+
+1. **Base Surface** — base map, HSVG, and tint color
+2. **Additional Texture** — pattern and logo layers placed over the base (up to 10)
+3. **Alpha** — cutout threshold and overall opacity
+4. **Surface Rendering** — Opaque / Cutout / Semi-Transparent / Transparent modes and double-sided display
+5. **Lighting** — lit brightness, indirect light, and final min/max brightness
+6. **Master Adjust** — global controls such as performance distance
+
+Shadow boundaries and outlines are covered in other tabs.
 
 ## When to use it
 
@@ -24,7 +32,7 @@ Shadow boundaries and outlines are covered in other documents, not here.
 ## Try it in 30 seconds
 
 1. Select a converted body material.
-2. Open **Lighting** in the **Basic Settings** group of the inspector.
+2. Open **Lighting** in the **Basic** tab of the inspector.
 3. Raise **Minimum Final Brightness** from 0.2 to 0.5.
 
 You succeeded when the dark side lifts.
@@ -50,7 +58,7 @@ Switching to Semi-Transparent alone does not guarantee depth effects.
 Also check the camera depth setup and the effect module. The steps are in [Depth Effects](/guides/depth-effects).
 
 **Transparent Depth Prepass** appears only on Transparent (3000).
-It handles transparent sorting and outlines, and it is a different contract from camera depth.
+It handles transparent sorting and outlines, and it is separate from the camera depth texture.
 
 **Camera Depth Contribution** decides whether other materials read this material as an occluder.
 Turning it off removes this material from other materials' Depth Shadow, SSAO, and Depth Rim Light.
@@ -87,7 +95,7 @@ Check by eye that it landed on the area you wanted, such as eyes or skin.
 
 ### 3. Brightness and light color
 
-Open **Lighting** in the **Basic Settings** group of the inspector and start from the items below.
+Open **Lighting** in the **Basic** tab of the inspector and start from the items below.
 
 If dark places go pure black, raise **Indirect Light Lift** and **Minimum Final Brightness**.
 If color blows out in bright places, lower **Lit Brightness** and **Maximum Final Brightness**.

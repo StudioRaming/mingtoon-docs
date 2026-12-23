@@ -46,25 +46,24 @@ MingToon は VRChat と Warudo のアバター向けキャラクタートゥー�
 VRC SDK のアップロードや WARUDO モードのビルドを実行すると、使う機能だけを残します。
 詳しくは[ビルド時の自動最適化](/workflow/build-optimization)をご覧ください。
 
-## インスペクターのグループと文書
+## インスペクターの 8 タブと文書
 
-詳細のグループは次の順番です。簡易で始める方法は[インスペクターの使い方](/guides/inspector)を参照してください。
+設定全体はよく使う順に **8 つのタブ**に整理されています。簡易モードから始める方法は[インスペクターの使い方](/guides/inspector)を参照してください。
 
-| インスペクターのグループ | 文書 |
-|---|---|
-| 基本設定 | [基本設定](/guides/basics) · [リファレンス](/reference/basics) |
-| 基本色と透明度 | [基本設定](/guides/basics) · [リファレンス](/reference/basics) |
-| 影 | [ライティングとシャドウ](/guides/light-and-shadow) · [リファレンス](/reference/light-and-shadow) |
-| 発光と特殊効果 | [ディテールマップ](/guides/detail-maps) · [リファレンス](/reference/detail-maps) |
-| 質感と光沢 | [ディテールマップ](/guides/detail-maps) · [リファレンス](/reference/detail-maps) |
-| リムと補助光 | [リム](/guides/rim) · [リファレンス](/reference/rim) |
-| 顔とアウトライン | [キャラクター表現](/guides/character) · [アウトライン](/guides/outline) |
-| スクリーン空間エフェクト | [深度エフェクト](/guides/depth-effects) · [リファレンス](/reference/depth-effects) |
-| 高度な描画設定 | [インスペクターの使い方](/guides/inspector) · [リファレンス](/reference/basics) |
+| インスペクターのタブ | 含まれる機能 | 文書 |
+|---|---|---|
+| **基本** | 基本サーフェス · 追加テクスチャ · アルファ · サーフェス描画 · ライティング · マスター調整 | [基本設定](/guides/basics) · [リファレンス](/reference/basics) |
+| **影** | フォームシャドウ · キャストシャドウ · 影の色 · スクリーントーンパターン | [ライティングとシャドウ](/guides/light-and-shadow) · [リファレンス](/reference/light-and-shadow) |
+| **質感** | ノーマルマップ · MatCap（明るさ境界・ぼかし含む） · PBR · トゥーンスペキュラ · 領域マスク · ファー（毛） | [質感 · ディテールマップ](/guides/detail-maps) · [ファー（毛）](/guides/fur) · [リファレンス](/reference/detail-maps) |
+| **リム** | リムライト · エッジリム · 逆光 · 正面光 · 影の反射光 | [リム](/guides/rim) · [リファレンス](/reference/rim) |
+| **効果** | **ディテールマップ（0.1.18）** · 発光 · グリッター | [ディテールマップ](/guides/detail-maps#디테일-맵-0118) · [リファレンス](/reference/detail-maps) |
+| **キャラクター** | フェイスシェーディング · 顔 SDF · **ヘアハイライト** · **前髪ステンシル透過** · ノーマルアウトライン · 高さグラデーション | [キャラクター表現](/guides/character) · [アウトライン](/guides/outline) |
+| **画面** | 深度リムライト · 深度シャドウ · SSAO（半径・バイアスを上部に配置） · インナーアウトライン | [深度エフェクト](/guides/depth-effects) · [リファレンス](/reference/depth-effects) |
+| **高度** | 全エフェクト · 描画無効化 · ステンシル · レンダーステート | [インスペクターの使い方](/guides/inspector) · [リファレンス](/reference/basics) |
 
 :::info[MingToon は開発中の Early Access 製品です]
 正式リリースまで、機能・画面・描画結果が変わったり、追加・削除されたりすることがあります。変更はパッチノートでお知らせします。
-非商用利用は無料です。収益化した配信・動画や販売には商用ライセンスが必要です。
+Unity Atelier Manager で **Core（無料、BRP）** · **Core（商用、BRP）** · **URP Addon** の 3 つのパッケージとして配布されています。非商用利用は無料です。収益化した配信・動画や販売には商用ライセンスが必要です。
 [現在の制限とリリース](/limitations)と[ライセンスのご案内](/legal/beta-license)を先にお読みください。
 :::
 

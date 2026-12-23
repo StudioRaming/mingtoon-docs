@@ -17,7 +17,12 @@ Add-ons only handle **creating** data. The side that **reads** that data is alwa
 
 So textures or vertex colors made with an external tool give the same result.
 
-## The three tools
+## Distinguishing tools and add-ons
+
+MingToon itself installs and runs without any extra tools. The **URP Add-on** is a render pipeline support package, and the three tools below are optional **Creator Tools** that make authoring assets easier.
+
+- **Render pipeline add-on**: **MingToon URP Add-on** (for Unity 2021.3 + URP 12.x / WARUDO Pro; install the same version alongside Core)
+- **Creator Tools (optional)**: Three editor tools that help create data — they only handle **creating** data, while the MingToon shader is the side that **reads** it.
 
 | Tool | What it creates | What to use instead |
 |---|---|---|

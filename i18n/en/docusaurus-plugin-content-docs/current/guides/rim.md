@@ -4,7 +4,7 @@ title: Rim
 sidebar_position: 5
 ---
 
-# Rim & Accent Light (Rim & Fill Lights)
+# Rim & Accent Light (`Rim` tab)
 
 > This page is for anyone turning on **Enable Fresnel Rim** for the first time.
 > It brightens or darkens the silhouette edge to separate it from the background. It takes about 5 minutes.

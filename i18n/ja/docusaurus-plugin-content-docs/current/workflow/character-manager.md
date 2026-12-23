@@ -7,12 +7,14 @@ sidebar_position: 1
 # MingToon Manager
 
 アバターのマテリアル選択、ルック、メッシュ準備、アップロード設定をまとめるコンポーネントです。
-変換後もアバタールートに残します。初回は[セットアップウィザード](/workflow/setup-wizard)から始めてください。
+変換後もアバタールートに残します。初回は[変換ウィザード](/workflow/setup-wizard)から始めてください。
+
+![MingToon Manager の開始タブ全体画面](/img/workflow/character-manager-01-overview.png)
 
 ## 30 秒で試す
 
 1. Hierarchyでアバタールートを選びます。
-2. `GameObject > MingToon > Add MingToon Manager`を選ぶとウィザードが開きます。
+2. `GameObject > MingToon > Add MingToon Manager`を選ぶと変換ウィザードが開きます。
 3. 案内に従って元を残し、MingToonのコピーを作成します。
 4. コピーのルートで**開始**タブと枠数を確認します。
 
@@ -110,4 +112,4 @@ Managerは表情メニュー・パラメーター・FXを直接インストー�
 新しい服が対象外ならRendererを再検索し、追加対象カードを確認します。
 Managerを削除するとキャッシュされた範囲が失われるため、アップロード前に対象を再準備します。
 
-[lilToonマテリアル変換](/workflow/liltoon-conversion) · [セットアップウィザード](/workflow/setup-wizard) · [複数マテリアル編集](/guides/bulk-editing) · [自動最適化](/workflow/build-optimization)
+[lilToonマテリアル変換](/workflow/liltoon-conversion) · [変換ウィザード](/workflow/setup-wizard) · [複数マテリアル編集](/guides/bulk-editing) · [自動最適化](/workflow/build-optimization)

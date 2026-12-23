@@ -28,22 +28,23 @@ Typing and selecting a suggestion are separate actions. Selecting a suggestion s
 Simple and Full edit the same material values. Switching modes preserves them.
 Search accepts Korean, English and Japanese labels and supported lilToon names.
 
-## The navigation bar and groups {#이동-막대와-그룹}
+## The navigation bar and 8 tabs {#이동-막대와-그룹}
 
-The header contains mode and collapse/expand controls, search and filters with a load estimate, and group jump tabs.
-Full places these nine groups below Quick Settings, in this order. A jump tab opens and moves to its group.
+The header contains view mode, collapse/expand controls, **Search features**, filters (favorites and changed values), load estimate, and the **tab navigation bar**.
+Full places these **8 tabs** in order to match your workflow:
 
-| Order | Group | Related guide |
-|---|---|---|
-| 1 | Basic Settings | [Basic Settings](/guides/basics) |
-| 2 | Base Color & Transparency | [Basic Settings](/guides/basics) |
-| 3 | Shadows | [Light and Shadow](/guides/light-and-shadow) |
-| 4 | Emission & Effects | [Detail Maps](/guides/detail-maps) |
-| 5 | Material & Gloss | [Detail Maps](/guides/detail-maps) |
-| 6 | Rim & Fill Lights | [Rim](/guides/rim) |
-| 7 | Face & Outlines | [Character Rendering](/guides/character) · [Outline](/guides/outline) |
-| 8 | Screen-space Effects | [Depth Effects](/guides/depth-effects) |
-| 9 | Advanced Rendering | [Basic Settings Reference](/reference/basics) |
+![0.1.18 MingToon 8-tab inspector header and Basic tab layout](/img/guides/inspector-01-tabs-overview.png)
+
+| Order | Tab | Key features | Related guide |
+|---|---|---|---|
+| 1 | **Basic** | Base Surface → Additional Texture → Alpha → Surface Rendering → Lighting → Master Adjust | [Basic Settings](/guides/basics) |
+| 2 | **Shadow** | Form Shadow · Cast Shadow · Shadow Color · Screentone Pattern | [Light and Shadow](/guides/light-and-shadow) |
+| 3 | **Material** | Normal Maps · MatCap (incl. Brightness Threshold & Softness) · PBR · Toon Specular · Region Mask · Fur | [Material & Detail Maps](/guides/detail-maps) · [Fur](/guides/fur) |
+| 4 | **Rim** | Rim Light · Edge Rim · Backlight · Front Light · Shadow Reflection | [Rim](/guides/rim) |
+| 5 | **Effects** | **Detail Maps (0.1.18)** · Emission · Glitter | [Detail Maps](/guides/detail-maps#디테일-맵-0118) |
+| 6 | **Character** | Face Shading · Face SDF · **Hair Highlight** · **Bang Stencil Overlay** · Normal Outline · Height Gradient | [Character Rendering](/guides/character) · [Outline](/guides/outline) |
+| 7 | **Screen** | Depth Rim Light · Depth Shadow · SSAO (Radius & Bias exposed at top) · Inner Outline | [Depth Effects](/guides/depth-effects) |
+| 8 | **Advanced** | All Effects · Render Disabled · Stencil · Render State | [Basic Settings Reference](/reference/basics) |
 
 ## Enable and expand are separate {#모듈-행}
 
@@ -57,7 +58,7 @@ Check the parent switch and [depth availability](/guides/depth-effects#깊이-�
 
 ## All Effects and Render Disabled {#전체-효과--가장-위의-마스터-스위치}
 
-**All Effects** and **Render Disabled** are in Advanced Rendering.
+**All Effects** and **Render Disabled** are in the **Advanced** tab.
 All Effects off skips effect processing while keeping the base surface, alpha and silhouette handling.
 Render Disabled separately prevents this material from being displayed.
 The top warning reports either state when it prevents the intended look.
@@ -70,12 +71,12 @@ A material opened for the first time starts with Quick Settings open and the oth
 
 The load display estimates cost from material settings. It is not GPU utilization or a measured FPS value.
 
-## Search, filters and presets
+## Search, filters and presets across all tabs
 
 Use **Favorites Only** and **Changed Values Only** to narrow the visible items.
-Changed values are compared with current factory defaults, including changes made by presets.
-Use the row's `⋯` menu for favorites, reset and related actions.
-Select a look preset and press **Apply**; save it through preset management.
+Changed values are compared with factory defaults, including changes made by presets.
+Use the row's `⋯` menu for favorites and resets.
+Starting in 0.1.18, **every tab—including Detail Maps and Hair Highlight—provides a preset dropdown and save button**. Start fast with factory presets, then save combinations you like as your own presets to reuse on other avatars.
 Changing the display language does not change material values.
 
 ## Material menu and section menu {#재질-메뉴와-섹션-메뉴}

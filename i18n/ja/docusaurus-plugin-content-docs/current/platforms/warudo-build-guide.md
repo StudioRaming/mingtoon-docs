@@ -34,8 +34,9 @@ MingToonキャラクターであれば、**方法 1をおすすめします。**
 | **WARUDO Pro** | **URP** (Universal Render Pipeline 12.x) | MingToon基本パッケージ + **MingToon URPアドオン** |
 | **通常版WARUDO** | **BRP** (Built-in Render Pipeline) | MingToon基本パッケージ |
 
-- Unityは**2021.3.45f2**、WARUDO Mod SDKは**0.14.3.10**を基準とします。
+- Unityは**2021.3.45f2**、WARUDO Mod SDKは**0.15.2**を基準とします。
 - URPアドオンは基本パッケージと**同じバージョン**である必要があります。異なる場合、Unity Consoleに1行の案内が表示されます。
+- 0.1.18 から `StudioRaming.MingToon.URP.Warudo` アセンブリは `System.Reflection` を使わず直接接続するため、WARUDO Mod SDK 0.15.2 の UMod コードセキュリティ検証をエラーなく通過します。
 - URPアドオンは商用ライセンス（Streaming/Creator）で入手できます。どのライセンスが必要かは[ライセンス案内](/legal/beta-license#which-license)をご覧ください。
 - VRChatプロジェクトと兼用することはできません。WARUDO専用のプロジェクトを別に作成してください。→ [インストール](/getting-started/installation)
 
@@ -86,7 +87,8 @@ MingToonは**Atelier Managerのみで**インストールおよびアップデ�
 
 ### 2-3. 自分で行う必要がないこと
 
-- キャラクターに必要なMingToonスクリプトは、モッドに自動的に組み込まれます。
+- キャラクターに必要なMingToonスクリプト（`MingToonWarudoCloseFitHost` など）は、モッドに自動的に組み込まれます。
+- URP では、前髪・顔のステンシル透過が表情パーツや後ろ髪の内側まで突き抜けないよう、ビルド時にサブメッシュを自動で 4 分割して処理します。ユーザーがレンダーキューを手で調整する必要はありません。
 - シーンとマテリアルは変わりません。ビルドが終わると、Mod Toolの設定も元に戻ります。
 - 衣装が独自のボーン（アーマチュア）を持つキャラクターも、ビルド用の複製で同じ名前の体のボーンに合わせ、ヒューマノイドとして読み込まれます。（0.1.16-hotfix.10から）
 - Atelier Managerの保護ファイル（`.srlock`）が作成された場合は、モッドファイルのすぐ横に移動します。
@@ -158,8 +160,7 @@ WARUDO Mod Mateは、StudioRamingが配布している無料の補助ツール�
 - キャラクターがマゼンタ（ピンク）や透明ではなく、MingToonのルック（影の階調、アウトライン）で表示されている必要があります。
 - キャラクターがTポーズで立っているのではなく、WARUDOのヒューマノイドとして動く必要があります。
 
-![WARUDOで読み込んだMingToonキャラクター](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/08-in-warudo.png -->
+![WARUDOで読み込んだMingToonキャラクター](/img/warudo-build/08-in-warudo.png)
 
 ### 6-2. WARUDO Environmentの照明設定
 

@@ -46,7 +46,7 @@ All 19 of them, in alphabetical order.
 | ShadowApproximation | Lossy | The shadow formula differs | [Form shadow border](/guides/light-and-shadow#1-형태-그림자-경계--가장-먼저) |
 | SourceDefaultsReplaced | Lossy | Source defaults were replaced by MingToon defaults | It will look different if the source relied on those defaults |
 | SourceExcluded | Information | The source was caught by a conversion exclusion rule | The exclusion reason in the message |
-| SpecialSurfaceUnsupported | Unsupported | Special surfaces such as fur and jelly have no counterpart | No alternative |
+| SpecialSurfaceUnsupported | Unsupported | Special surfaces without a mapping rule such as jelly (fur effects can be configured separately in the `Material` tab → [Fur](/guides/fur)) | Manual adjustment or alternative |
 | UvApproximation | Lossy | UV transforms differ | Tiling and Offset on the texture |
 | ValueClamped | Lossy | The value was clamped to MingToon's range | The source was using a value outside that range |
 

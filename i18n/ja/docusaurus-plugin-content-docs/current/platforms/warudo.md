@@ -15,20 +15,25 @@ sidebar_position: 3
 | 項目 | 値 |
 |---|---|
 | Unity | **2021.3.45f2** |
-| WARUDO Mod SDK | **0.14.3.10** |
+| WARUDO Mod SDK | **0.15.2** |
 | レンダーパイプライン | 通常版WARUDO: Built-in (BRP) · WARUDO Pro: URP 12.x (URPアドオンが必要) |
 
 :::danger[VRChatプロジェクトと兼用することはできません]
 VRChatはUnity 2022.3.22f1、WARUDOは2021.3.45f2を使います。対象ごとにプロジェクトを分けてください。
 :::
 
+:::note[BRP と URP は深度の供給方式が異なります]
+- **通常版 WARUDO (BRP)**: 下の **WARUDO Depth Bridge** を WARUDO 本体の `Playground` フォルダーにインストールします。
+- **WARUDO Pro (URP)**: Depth Bridge は不要です。キャラクターに自動で付く **WARUDO Close Fit Host**（`MingToonWarudoCloseFitHost`）と `MingToonUrpDepthEffectsRendererFeature` がカメラ深度を要求します。0.1.18 からは Mod SDK 0.15.2 のセキュリティ検査を通過するよう、`System.Reflection` なしで直接接続しています。
+:::
+
 ---
 
-## カメラ深度のインストール — WARUDO Depth Bridge {#warudo-depth-bridge}
+## カメラ深度のインストール — WARUDO Depth Bridge (BRP 専用) {#warudo-depth-bridge}
 
-デプスリムライト・デプスシャドウ・インナーアウトライン・SSAOには、WARUDOのカメラの深度テクスチャが必要です。
+深度リムライト・深度シャドウ・インナーアウトライン・SSAOには、WARUDOのカメラの深度テクスチャが必要です。
 
-パッケージには、その深度を供給する独立プラグインのソースが入っています。
+通常版 WARUDO (BRP) では、パッケージに含まれる独立プラグインのソースでその深度を供給します。WARUDO Pro (URP) ではこの手順を飛ばし、**WARUDO Close Fit Host** が付いているか確認してください。
 
 ### これはキャラクターではなくWARUDO本体にインストールします
 
@@ -46,8 +51,7 @@ VRChatはUnity 2022.3.22f1、WARUDOは2021.3.45f2を使います。対象ごと�
 
 プラグイン一覧に `MingToon Warudo Depth Bridge` が表示されれば成功です。
 
-![WARUDO 설치 폴더의 Warudo_Data/StreamingAssets/Playground 안에 MingToonWarudoDepthBridge.cs 파일이 놓인 탐색기 화면](/img/placeholder.png)
-<!-- CAPTURE: platforms/warudo-01-playground-folder.png -->
+![WARUDO のインストールフォルダー内の Warudo_Data/StreamingAssets/Playground に MingToonWarudoDepthBridge.cs が置かれたエクスプローラー画面](/img/platforms/warudo-01-playground-folder.png)
 
 ### 何を供給するのか
 
@@ -74,15 +78,12 @@ VRChatはUnity 2022.3.22f1、WARUDOは2021.3.45f2を使います。対象ごと�
 
 ## WARUDO 用ビルド {#build-for-warudo}
 
-MingToon が入ったオブジェクトを、そのまま WARUDO のキャラクター・小物モッド(`.warudo`)としてビルドします。`MingToon Manager` の `開始` 項目にある `WARUDO 用ビルド` セクションで `キャラクターとしてビルド...` または `小物としてビルド...` を押すか、`GameObject > MingToon > Build for WARUDO (Character)`・`(Prop)` メニュー(Hierarchy の右クリックにも出ます)を使います。ウィンドウが開くとオブジェクトごとにカードが 1 枚ずつ並び、複数を一度にビルドできます。
+MingToon が入ったオブジェクトを、そのまま WARUDO のキャラクター・小物モッド（`.warudo`）としてビルドする方法です。段階ごとの画面や Mod Mate・SDK 単体ビルドとの比較は[WARUDOキャラクターの作り方](/platforms/warudo-build-guide)にまとめています。
 
-- モッド名はオブジェクト名で、完成したモッドは Steam の WARUDO の `Characters`・`Props` フォルダーに入ります。出力フォルダー、バージョン、制作者、名前の規則(シーン名の前置き、日付、自動番号)はウィンドウで決めます。
-- カードごとに `種類`(小物/キャラクター)を選ぶと、1 つのウィンドウでキャラクターと小物をまとめてビルドできます。モッドのアイコンは Scene ビューを撮って入れ、カードの `アイコンを撮り直す` でそのオブジェクトだけ撮り直します。
-- 必要なもの: WARUDO Mod Tool が入ったプロジェクト、Steam にインストールした WARUDO、Mod Tool の Security 設定で `Allow Scripts In Mods` をオンにすること、アクティブなビルドターゲットを Windows 64-bit に合わせること(`File > Build Settings` で `PC, Mac & Linux Standalone`、Target Platform `Windows`、Architecture `Intel 64-bit` を選んで `Switch Platform`)。別のターゲットでは案内メッセージを表示し、何も書き込む前に止まります。エラーボックスの `今すぐ切り替え` を押すと、一度確認してからすぐに切り替えます。Mod Tool がないプロジェクトにはメニューとセクションが表示されません。
-- WARUDO を別の Steam ライブラリへ移した場合でも、`Managed` フォルダーがある実際のインストールを探します。既定の Steam フォルダーに空のフォルダーが残っていれば Console の警告で知らせます。
-- オブジェクトが使う MingToon のランタイムスクリプトは、モッドに自動で入ります。シーンとマテリアルは変わらず、ビルド後に Mod Tool の `ExportSettings.asset` を元に戻します。
-- 同じモッド名のファイルが既にある場合は、新しいビルドで置き換えるファイルを並べたウィンドウが開き、`置き換える` を押してからビルドが始まります。`同じ名前がある場合は番号を付ける (_2, _3)` をオンにしておくと、置き換えずに `_2` のような番号が付きます。
-- Mod Tool はビルド中に未保存のシーンとアセットを保存するため、未保存の変更があるとビルドの前に `保存してビルド` ウィンドウが開きます。
+- `MingToon Manager` の `開始` タブ **WARUDO 用ビルド** セクション、または Hierarchy 右クリックの `MingToon > Build for WARUDO (Character)`・`(Prop)` メニューからビルドウィンドウを開きます。
+- Windows 64-bit のビルドターゲットと Steam 版 WARUDO のインストールが必要で、オブジェクトが使う MingToon ランタイムスクリプト（`MingToonWarudoCloseFitHost` など）がモッドに自動で含まれます。
+- **前髪・顔のステンシル透過（URP）**: ビルド時に顔を覆う前髪マテリアルを 4 つのサブメッシュへ自動分割し、表情パーツや後ろ髪の内側が透けて見えないように処理します。ユーザーがステンシルキューを手で合わせる必要はありません。
+- **Mod SDK 0.15.2 セキュリティ検査対応（0.1.18）**: `StudioRaming.MingToon.URP.Warudo` アセンブリから `System.Reflection` 呼び出しを取り除き、UMod コードセキュリティ検証をエラーなく通過します。
 
 ---
 
@@ -137,10 +138,10 @@ WARUDOのBuilt-inでは、追加光が作る影の内部反射にフィルター
 
 ## 書き出しのチェックリスト
 
-1. Unity 2021.3.45f2を使い、通常版WARUDOはBRP、WARUDO ProはURP(URPアドオン込み)に合わせます。
-2. `MingToonWarudoDepthBridge.cs` がPlaygroundにインストールされています。
-3. `Warudo > Build Mod` のConsoleに最適化・復元のエラーがありません。
-4. メイン画面と実際の配信カメラで深度エフェクトを確認します。
+1. Unity 2021.3.45f2 と WARUDO Mod SDK 0.15.2 を使い、通常版WARUDOはBRP、WARUDO ProはURP(URPアドオン込み)に合わせます。
+2. 通常版 WARUDO (BRP) なら `MingToonWarudoDepthBridge.cs` が Playground にインストールされており、WARUDO Pro (URP) ならキャラクターに `MingToonWarudoCloseFitHost` が付いています。
+3. `Warudo > Build Mod` または `WARUDO 用ビルド` の Console に最適化・復元・セキュリティ検証のエラーがありません。
+4. メイン画面と実際の配信カメラで深度エフェクトと前髪ステンシル透過を確認します。
 5. シーンの照明を制御しにくい場合は **ベースカラー保持** と **最終最小明るさ** を調整します。
 
 ## 次へ

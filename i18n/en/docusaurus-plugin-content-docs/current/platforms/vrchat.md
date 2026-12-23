@@ -27,8 +27,7 @@ Prepare the normal outline, Fresnel rim, form shadow and Face SDF as fallbacks.
 5. After SDK processing, confirm `RuntimeComponentCount = 0` on the build clone.
 6. In game, check your own view, a mirror and the Photo Camera separately.
 
-![The MingToon Manager's Get Started tab showing the 4. Build & upload automation section](/img/placeholder.png)
-<!-- CAPTURE: platforms/vrchat-01-build-upload.png -->
+![The MingToon Manager's Start tab showing the Prepare for upload section](/img/platforms/vrchat-01-build-upload.png)
 
 → [MingToon Manager](/workflow/character-manager#내보내기--검증)
 
@@ -93,7 +92,7 @@ World authors can turn depth on with the Screen Camera setting in the [VRC Camer
 
 ### Choosing who can see it
 
-By default it is visible only to you and your friends. Turn on **Show Depth Effects To Non-Friends** in the `Get Started` tab to make it visible to everyone. It increases the rendering load on the other person.
+By default it is visible only to you and your friends. Turn on **Show Depth Effects To Non-Friends** in the **Prepare for upload** section of the `Start` tab to make it visible to everyone. It increases the rendering load on the other person.
 
 Turning depth effects off in game turns them off regardless of this setting.
 
@@ -112,7 +111,7 @@ The depth pass runs once per camera, but that pass redraws every renderer in the
 It does not work in mirrors, and Avatar Safety can turn the light off.
 :::
 
-Turn on **Remove depth light on build** under `4. Build & upload automation` in the `Get Started` tab to force it out. If the depth master is off, or all depth effects are off, it is dropped regardless of this toggle.
+Turn on **Remove depth light on build** in the **Prepare for upload** section of the `Start` tab to force it out. You can manage it alongside automatic optimization in the **Optimize** tab. If the depth master is off, or all depth effects are off, it is dropped regardless of this toggle.
 
 ### Face projected shadow fallback
 
@@ -123,12 +122,11 @@ Turn on **Remove depth light on build** under `4. Build & upload automation` in 
 Built-in VRChat avatars can use Light Volumes. Indirect light, specular and point light shadows come in.
 
 - The required variant is turned on automatically during avatar upload.
-- Version 0.1.12 distinguishes the legacy v2 buffer and the native v3 path. Matching shadows in every v3 world are not guaranteed.
+- Distinguishes the legacy v2 buffer and the native v3 path. Matching shadows in every v3 world are not guaranteed.
 - Outlines follow only the volume's base color and brightness. Point, spot, and area lights inside a volume do not affect outlines.
 - In worlds without Light Volumes it falls back to Unity light probes.
 - The **VRC Light Volumes** toggle in the inspector is for checking volume lighting in the editor. VRChat upload turns it on regardless of this setting.
 - The world's volume data determines the final result.
-- Known issue: VRC Light Volume cast-shadow appearance in v2 and v3 worlds still differs from 0.1.10.
 
 ## Using it with other build tools
 

@@ -7,13 +7,29 @@
     "message": "시작하기",
     "description": "The label for category '시작하기' in sidebar 'docsSidebar'"
   },
+  "sidebar.docsSidebar.category.변환 · 관리 · 내보내기": {
+    "message": "변환 · 관리 · 내보내기",
+    "description": "The label for category '변환 · 관리 · 내보내기' in sidebar 'docsSidebar'"
+  },
   "sidebar.docsSidebar.category.룩 만들기": {
     "message": "룩 만들기",
     "description": "The label for category '룩 만들기' in sidebar 'docsSidebar'"
   },
-  "sidebar.docsSidebar.category.내보내기": {
-    "message": "내보내기",
-    "description": "The label for category '내보내기' in sidebar 'docsSidebar'"
+  "sidebar.docsSidebar.category.기본 · 그림자 · 림": {
+    "message": "기본 · 그림자 · 림",
+    "description": "Sub-category under 룩 만들기"
+  },
+  "sidebar.docsSidebar.category.재질 · 디테일 · 털": {
+    "message": "재질 · 디테일 · 털",
+    "description": "Sub-category under 룩 만들기"
+  },
+  "sidebar.docsSidebar.category.캐릭터 · 아웃라인 · 화면 효과": {
+    "message": "캐릭터 · 아웃라인 · 화면 효과",
+    "description": "Sub-category under 룩 만들기"
+  },
+  "sidebar.docsSidebar.category.작업 도구 · 애드온": {
+    "message": "작업 도구 · 애드온",
+    "description": "Sub-category under 룩 만들기"
   },
   "sidebar.docsSidebar.category.플랫폼": {
     "message": "플랫폼",

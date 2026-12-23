@@ -60,6 +60,8 @@ That material stays editable and one line is written to the Console.
 | Texture reads for a mask proven to be all white | The result does not change |
 | Calculations on fixed numbers | They fold into constants |
 
+Starting from 0.1.18, URP also applies the **automatic 4-submesh split** for bangs stencil see-through during Bake, and reverts to the original mesh layout when restored to edit mode.
+
 ### Stage 3 — re-baking textures {#텍스처-최적화}
 
 The default stays **within the range that does not rewrite original pixels**.

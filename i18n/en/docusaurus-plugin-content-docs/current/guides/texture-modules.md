@@ -97,9 +97,13 @@ Values above **Remap End** become 1. Lower it and the boundary gets abrupt.
 
 Set the two to the same value and the boundary becomes completely hard.
 
-Turn on **Gradient Mode** to use a directional gradient without a texture.
-
+- Turn on **Gradient Mode** to use a directional gradient without a texture.
 While it is off, **Angle**, **Start**, **End** and **Center (UV)** are ignored.
+
+:::tip[Detail Map shared mask & live MatCap preview (0.1.18)]
+- **Detail Maps** in the `Effects` tab share **1 mask per slot** across albedo, normal, and roughness/smoothness to cut down on texture waste.
+- In **MatCap** layers and Detail Map MatCap masks, adjusting **Brightness Threshold** and **Softness** updates the left preview in the inspector live.
+:::
 
 ## Layer slots {#레이어-수}
 

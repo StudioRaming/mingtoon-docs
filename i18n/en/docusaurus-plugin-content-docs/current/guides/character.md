@@ -14,7 +14,7 @@ sidebar_position: 8
 A face has real curvature at the nose and the eye sockets.
 Using the same shadow settings as the body almost always looks messy.
 
-In Full, **Face & Outlines → Face Shading** runs **Face Area** → **Face Normals (Proxy)** → **SDF Shading** → **Face Form Shadow** → **Shadow Mode** → **Advanced (Forward Axis & Depth)**.
+In the **Character** tab, **Face Shading** runs **Face Area** → **Face Normals (Proxy)** → **SDF Shading** → **Face Form Shadow** → **Shadow Mode** → **Advanced (Forward Axis & Depth)**.
 The face proxy and SDF also work on hair materials.
 
 ![A face with a nose shadow next to one cleaned up with face shading](/img/guides/character-01-face-shading-before-after.png)
@@ -75,9 +75,8 @@ A proxy is an invisible reference shape used only for the shading calculation.
 5. Refine the center and radius with the face proxy tool in the SceneView.
 6. Set the transition width at the neck and hairline with **Proxy Edge Softness**.
 
-:::caution[If the proxy center is 0, 0, 0 the normals tilt]
-A proxy with no center set uses the head bone position (near the neck) instead. Press **Fit to Face**.
-A material that already had the proxy on with its center at 0, 0, 0 is not changed automatically. Turn **Use Proxy Normals** off and on again, or press **Fit to Face**, to fit it.
+:::caution[If the proxy center does not match, the normals tilt]
+Press **Fit to Face** to align the center, radius, and axis precisely to the face vertices. (0.1.18 also fixed a bug where center `(0, 0, 0, 1)` was ignored when `rootBone = Head`.)
 :::
 
 **Fit to Face** fits each renderer's own face even when you select materials from several renderers.
@@ -93,7 +92,7 @@ If Proxy Scale has a 0 or a negative value, the needed radius is above 2, or the
 
 The single **Shadow Mode** row in the **Shadow Mode** section decides this.
 Picking a value sets the two toggles **Face Depth Shadow Assist** and **Face Casts Real-Time Shadows** in one step.
-**Real Shadows (Same as Body)** turns the assist off and face casting on, and **Depth Shadow (Face Corrected)** turns both on.
+**Real Shadows (Same as Body)** turns the assist off and face casting on, and **Depth Shadow (Face Corrected)** turns both the assist and face casting on.
 
 | Value | Result | Where to use it |
 |---|---|---|
@@ -133,6 +132,25 @@ At the default 0 the picture is unchanged.
 | **Proxy Edge Softness** | The width over which the face area releases at the proxy boundary | Leave at the default (0.15) | Raising it carries on into the neck, and 0 cuts off sharply |
 | **Face Shadow Bias** | The value added to the minimum gap of the URP-only shadow that the face area receives | Leave at the default (0) | Raising it reduces eyelid and eyelash shadows and shortens the bang shadow |
 | **Low Color** | The color bleeding into the lower part of the character | A color darker than the base | White means no change |
+
+## Hair Highlight (0.1.18) {#헤어-하이라이트}
+
+Under **Hair Highlight** in the **Character** tab, you can add up to 2 layers of animated highlights (ring, silk, zigzag, and more) that flow across hair.
+
+- **Factory presets:** `AnimeRing`, `Illustic`, `SilkDual`, `SoftSheen`, `ZigzagStrands`
+- **Head-bone lock & split vertical view follow:** `HorizontalFollow = 1.0` keeps the highlight firmly anchored to the head bone so it does not jump when posing, while `VerticalFollow` (default `0.35`) and `archOffset` are split out so it follows naturally as the camera tilts up and down.
+- **Pre-render sync:** `MingToonManager` syncs the head orientation right before the camera renders so the highlight stays locked to the head without wobble or lag.
+
+![Comparison of Hair Highlight off vs on](/img/guides/character-03-hair-highlight.png)
+
+## Bang & Face Stencil Overlay (Automatic 4-Submesh Split on URP) {#스텐실-투과}
+
+Use this when you want eyebrows or eyes to show subtly through the bangs.
+
+- **BRP:** Works with the existing stencil settings as before.
+- **URP (including Stock URP such as WARUDO Pro):** Pressing **Bake** automatically splits masked stencil receivers into **4 submeshes (`Clear / Prepass / Overlay / Seal`)** with no manual setup required. That keeps expression parts hidden behind the face skin—such as eyes, eyebrows, and teeth—from showing through the bangs. **Unbake / Restore** automatically reverts to the original mesh.
+
+![Comparison of stencil overlay off vs on](/img/guides/character-04-stencil-overlay.png)
 
 ## Character height gradient {#캐릭터-높이-그라데이션}
 

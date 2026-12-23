@@ -43,8 +43,7 @@ MLC는 이 의존성을 자동 설치하지 않습니다.
 빨간 오류가 남아 있으면 [Play Mode와 업로드에서 확인할 것](#설치-확인)을 보세요.
 오류를 해결한 뒤 Play Mode에서 메뉴가 열리는지 확인하고 업로드합니다.
 
-![MLC 인스펙터의 예산·검증 패널에서 MLC 비용, 외부 비용, 합계와 생성 가능 여부가 보이는 화면](/img/placeholder.png)
-<!-- CAPTURE: guides/ming-light-controller-01-budget.png -->
+![MLC 인스펙터의 예산·검증 패널에서 MLC 비용, 외부 비용, 합계와 생성 가능 여부가 보이는 화면](/img/guides/ming-light-controller-01-budget.png)
 
 프리셋을 고르는 것과 **적용** 을 누르는 것은 다릅니다. 적용한 뒤에도 각 항목을 고칠 수 있고, Undo로 되돌릴 수 있습니다.
 

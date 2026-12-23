@@ -67,7 +67,7 @@ If it is off, neither tab draws.
 | **Pressure Contrast** | The size of the per-area thickness difference | Leave at default (2) | Raise it and thin areas get thinner; at 0 pressure is ignored |
 | **Far-Distance Minimum Pixels** | The minimum thickness the line keeps at a distance | Leave at default (0.95) | Raise it and the line survives at a distance; at 0 it looks broken up |
 | **Depth Bias** | How far the whole line is pushed forward or back | 0 | Raise it and buried lines emerge; raise it too far and it floats in front of the face |
-| **Protect Outline From DOF** | Keeps depth-of-field blur from erasing the line | Leave at default (on) | Turn it off and the line smears away in worlds with depth of field on |
+| **Protect Outline From DOF** | Keeps depth-of-field (DOF) blur from erasing the line | Leave at default (on) | Turn it off and the line smears away in worlds with depth-of-field (DOF) blur on |
 
 Every field and its range is in the [Outline reference](/reference/outline).
 

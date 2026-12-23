@@ -27,22 +27,28 @@ MingToon の VRChat ビルドフックは 2022.3 以上でのみコンパイル�
 2021.3 のプロジェクトにはアップロード時の自動最適化がまったくありません。
 1 つのプロジェクトで VRChat と Warudo の両方には対応できないので、分けてください。
 
-![Unity Hub のプロジェクト一覧でエディターバージョンが 2022.3.22f1 と表示された画面](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-01-unity-version.png -->
+![Unity Hub のプロジェクト一覧でエディターバージョンが 2022.3.22f1 と表示された画面](/img/getting-started/installation-01-unity-version.png)
 
 ## 2. Atelier Manager でインストールします
 
 MingToon のインストールと更新は、Unity 用の Atelier Manager だけで行います。
 
+Atelier から入手できるパッケージは 3 種類です。
+
+| パッケージ | 用途 |
+|---|---|
+| **MingToon コア（無料・非商用）** | 非商用 BRP 基本パッケージ |
+| **MingToon コア（商用）** | 収益化・配信・販売用 BRP パッケージ |
+| **MingToon URP アドオン（商用）** | Unity 2021.3 + URP 12.x / WARUDO Pro 用追加パッケージ（コアと同じバージョンを一緒にインストール） |
+
 1. [Atelier](https://atelier.io.kr/) にログインして、使う商品を入手します。非商用は [MingToon（無料・非商用）](https://atelier.io.kr/atelier/asset/raming/37)、商用は [MingToon Early Access ライセンス](https://atelier.io.kr/atelier/asset/raming/34) です。どちらが必要かは[ライセンスのご案内](/legal/beta-license#which-license)にあります。
 2. [Atelier Manager のインストールページ](https://atelier.io.kr/atelier-manager)から Unity 用のマネージャーファイルを入手し、Unity のウィンドウへドラッグして、表示されるダイアログで `Import` を押します。
 3. インポートが終わると Atelier Manager ウィンドウが開きます。開かない場合は `Window > Atelier Manager` で開きます。`Login` を押して Atelier アカウントでログインします。
-4. 入手した商品がマネージャーの一覧に表示されます。MingToon を選んでインストールします。
+4. 入手した商品がマネージャーの一覧に表示されます。MingToon を選んでインストールします。（URP / WARUDO Pro の場合は **URP アドオン** も同じバージョンでインストールしてください。）
 
 ファイルをドラッグする代わりに、`Package Manager > + > Add package from git URL`（Unity 6 は `Install package from git URL`）に `https://github.com/StudioRaming/Onairdeck-Unity-Manager.git` を入力しても構いません。PC に Git が必要です。
 
-![Unity が MingToon パッケージをインポートしてコンパイルを終えた直後の Project ウィンドウ](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-02-import-done.png -->
+![Unity が MingToon パッケージをインポートしてコンパイルを終えた直後の Project ウィンドウ](/img/getting-started/installation-02-import-done.png)
 
 更新も Atelier Manager で行います。新しいマネージャーのバージョンが出ると、マネージャーの上部にお知らせが表示されるので `Update` を押します。MingToon の新バージョンもマネージャーの一覧から更新します。
 Atelier Manager で更新するプロジェクトでは、`StudioRaming > MingToon > Update` メニューは表示されません。更新の確認とインストールはマネージャーが行います。
@@ -59,8 +65,7 @@ MingToon の初回追加や更新では、Unity がスクリプトを再コン�
 1. 新規インストール・更新のどちらも、前面に **MingToonウォームアップ**の進行バーが出ます。エディターは応答し続け、キャッシュ済みの処理はスキップします。`Cancel`はバーだけを閉じ、残りの準備は画面右下のBackground Tasksで続行します。
 2. 終了後にマテリアルを開きます。準備範囲外の組み合わせは初回描画時に追加コンパイルされる場合があります。
 
-![Unity 画面の中央に MingToon ウォームアップの進行バーが出た様子](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-02b-warmup-bar.png -->
+![Unity 画面の中央に MingToon ウォームアップの進行バーが出た様子](/img/getting-started/installation-02b-warmup-bar.png)
 
 この作業が始まるのは次の 2 つのうちどれかのときです。
 
@@ -75,20 +80,17 @@ MingToon の初回追加や更新では、Unity がスクリプトを再コン�
 進行バーの **Cancel** はバーを閉じるだけです。コンパイルは Unity の Progress の項目に移って続き、進行と中止はエディター右下のステータスバーで見ます。そこで中止すると、それまでに終えた分は記録に残ります。
 残りのバリアントは、そのシェーダーをはじめて描画するときに Unity がコンパイルするため、エディターが一瞬止まることがあります。
 
-:::note[かかる時間は約束しません]
-コンパイル時間は PC と Unity のシェーダーコンパイラーの数によって大きく変わるため、このページでは時間を書きません。
-開発版でのキャッシュ検証と、公開パッケージの新規インストール・更新の受け入れ検証は別の段階です。
-コンパイルが一切ないことや、初回インストール時間が一定割合で短くなることは保証しません。
+:::note[かかる時間は環境によって異なります]
+シェーダーのコンパイル時間は PC のスペックや並列コンパイラー数によって大きく変わります。ウォームアップが完了するとキャッシュが保存されるため、次回からはずっと速く開きます。
 :::
 
 ## 4. シェーダーが入ったか確認します
 
 マテリアルを 1 つ選び、Inspector 最上部のシェーダー一覧を開きます。
 `StudioRaming/MingToon/MingToon BRP` が見えれば正常です。
-URP シェーダーは BRP コアには含まれていません。商用ライセンスをお持ちの方に先行提供される URP アドオンに含まれます。
+URP プロジェクトでは **MingToon URP アドオン** をインストールすると `StudioRaming/MingToon/MingToon URP` が追加されます。
 
-![Inspector のシェーダードロップダウンに MingToon BRP 項目が見える画面](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-03-shader-list.png -->
+![Inspector のシェーダードロップダウンに MingToon BRP 項目が見える画面](/img/getting-started/installation-03-shader-list.png)
 
 ## 5. VRChat 連携を確認します
 
@@ -99,8 +101,7 @@ VRChat が対象の場合のみ該当します。0.1.16 以降ではスクリプ
 [MingToon] final check: ...
 ```
 
-![Console ウィンドウに MingToon のビルドフック最適化ログが出た画面](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-04-hook-log.png -->
+![Console ウィンドウに MingToon のビルドフック最適化ログが出た画面](/img/getting-started/installation-04-hook-log.png)
 
 :::danger[アップロード時にログが一切出ない場合]
 Unity バージョン（2022.3.22f1）と VRChat SDK の導入状態を確認し、`StudioRaming > MingToon > Validate Project` を実行してください。
@@ -113,9 +114,6 @@ Unity バージョン（2022.3.22f1）と VRChat SDK の導入状態を確認し
 その状態で進めると、マテリアルがマゼンタ（ピンク色）になります。
 エディターが 2021.3 で VRC SDK がある場合は `MING-VRC-UNITY-VERSION` 警告が出ます。
 
-![Validate Project の実行結果ウィンドウ](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-05-validate.png -->
-
 ## うまくいったかの確認
 
 - Console に赤いエラーがありません。
@@ -126,8 +124,6 @@ Unity バージョン（2022.3.22f1）と VRChat SDK の導入状態を確認し
 4 つのうち 1 つでも合わなければ[トラブルシューティング](/troubleshooting#install)へ進んでください。
 
 ## 以前のバージョンから上げた場合 {#이전-버전에서-올라왔다면}
-
-0.1.11から更新を開始するときに「置き換えるファイルを削除できません」と表示された場合は、[旧バージョンの更新エラーへの対処](/troubleshooting#update-011-file-replace)に従って状態を確認してから再試行してください。同じエラーが続く場合はインストールを繰り返さないでください。
 
 更新の直後は、上の[最初のコンパイル](#first-compile)の進行バーがもう一度出ることがあります。
 すでに Manager が付いたアバターでは、更新しても[変換ウィザード](/workflow/setup-wizard)は自動では開きません。

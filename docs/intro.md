@@ -46,25 +46,24 @@ MingToon은 VRChat과 Warudo 아바타를 위한 캐릭터 툰 셰이더입니�
 VRC SDK 업로드나 WARUDO 모드 빌드를 실행하면 쓰는 기능만 남깁니다.
 자세한 것은 [빌드 시 자동 최적화](/workflow/build-optimization)를 보세요.
 
-## 인스펙터 그룹과 문서
+## 인스펙터 8개 탭과 문서
 
-전체 설정의 그룹 순서는 다음과 같습니다. 간단 모드에서 시작하는 방법은 [인스펙터 사용법](/guides/inspector)을 참고하세요.
+전체 설정은 자주 만지는 순서대로 **8개 탭**으로 정리되어 있습니다. 간단 모드에서 시작하는 방법은 [인스펙터 사용법](/guides/inspector)을 참고하세요.
 
-| 인스펙터 그룹 | 문서 |
-|---|---|
-| 기본 설정 | [기본 설정 가이드](/guides/basics) · [레퍼런스](/reference/basics) |
-| 기본 색상과 투명도 | [기본 설정 가이드](/guides/basics) · [레퍼런스](/reference/basics) |
-| 그림자 | [조명과 그림자](/guides/light-and-shadow) · [레퍼런스](/reference/light-and-shadow) |
-| 발광과 특수 효과 | [디테일 맵](/guides/detail-maps) · [레퍼런스](/reference/detail-maps) |
-| 재질과 광택 | [디테일 맵](/guides/detail-maps) · [레퍼런스](/reference/detail-maps) |
-| 림과 보조광 | [림](/guides/rim) · [레퍼런스](/reference/rim) |
-| 얼굴과 외곽선 | [캐릭터 표현](/guides/character) · [아웃라인](/guides/outline) |
-| 화면 공간 효과 | [깊이 기반 효과](/guides/depth-effects) · [레퍼런스](/reference/depth-effects) |
-| 고급 렌더링 | [인스펙터 사용법](/guides/inspector) · [레퍼런스](/reference/basics) |
+| 인스펙터 탭 | 담기는 기능 | 문서 |
+|---|---|---|
+| **기본** | 기본 표면 · 추가 텍스처 · 알파 · 표면 렌더링 · 라이팅 · 마스터 조정 | [기본 설정 가이드](/guides/basics) · [레퍼런스](/reference/basics) |
+| **그림자** | 형태 그림자 · 캐스트 섀도우 · 그림자 색 · 스크린톤 패턴 | [조명과 그림자](/guides/light-and-shadow) · [레퍼런스](/reference/light-and-shadow) |
+| **재질** | 노멀맵 · 매트캡(밝기 경계·흐리게 포함) · PBR · 툰 스페큘러 · 영역 마스크 · 털(퍼) | [재질 · 디테일 맵](/guides/detail-maps) · [털 (퍼)](/guides/fur) · [레퍼런스](/reference/detail-maps) |
+| **림** | 림 라이트 · 엣지 림 · 역광 · 앞광 · 그림자 반사광 | [림](/guides/rim) · [레퍼런스](/reference/rim) |
+| **효과** | **디테일 맵(0.1.18)** · 발광 · 글리터 | [디테일 맵](/guides/detail-maps#디테일-맵-0118) · [레퍼런스](/reference/detail-maps) |
+| **캐릭터** | 페이스 셰이딩 · 얼굴 SDF · **헤어 하이라이트** · **앞머리 스텐실 투과** · 노멀 아웃라인 · 높이 그라데이션 | [캐릭터 표현](/guides/character) · [아웃라인](/guides/outline) |
+| **화면** | 깊이 림라이트 · 깊이 그림자 · SSAO(반경·바이어스 상단 노출) · 이너 아웃라인 | [깊이 기반 효과](/guides/depth-effects) · [레퍼런스](/reference/depth-effects) |
+| **고급** | 전체 효과 · 렌더 비활성화 · 스텐실 · 렌더 상태 | [인스펙터 사용법](/guides/inspector) · [레퍼런스](/reference/basics) |
 
 :::info[개발 중인 Early Access 제품입니다]
 정식 출시 전까지 기능, 화면, 렌더 결과가 바뀌거나 추가·제거될 수 있습니다. 변경은 패치노트로 알립니다.
-비상업 사용은 무료이고, 수익화 방송·영상이나 판매에는 상업 라이선스가 필요합니다.
+Unity Atelier Manager에서 **Core (무료, BRP)** · **Core (상업, BRP)** · **URP Addon** 세 가지 패키지로 배포됩니다. 비상업 사용은 무료이고, 수익화 방송·영상이나 판매에는 상업 라이선스가 필요합니다.
 [현재 제한과 릴리스](/limitations)와 [라이선스 안내](/legal/beta-license)를 먼저 읽어 주세요.
 :::
 

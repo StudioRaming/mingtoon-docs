@@ -8,7 +8,7 @@ sidebar_position: 90
 
 Look up your symptom as it is. Most of the time there is one cause. If a higher value is 0 or off, every value below it is ignored.
 
-[Installation](#install) · [Conversion](#conversion) · [Setup Wizard](#wizard) · [Shadows](#shadow) · [Depth effects](#depth) · [Outline](#outline) · [Face](#face) · [VRChat](#vrchat) · [WARUDO](#warudo) · [Performance](#performance) · [Bake and restore](#bake)
+[Installation](#install) · [Conversion](#conversion) · [Conversion Wizard](#wizard) · [Shadows](#shadow) · [Depth effects](#depth) · [Detail · Hair · Stencil](#detail-hair-stencil) · [Outline](#outline) · [Face](#face) · [VRChat](#vrchat) · [WARUDO](#warudo) · [Performance](#performance) · [Bake and restore](#bake)
 
 ![The All Effects switch at the top of the inspector with a section master toggle below it](/img/troubleshooting/troubleshooting-01-master-chain.png)
 
@@ -24,7 +24,7 @@ Check in order from the top.
 |---|---|
 | Base tint | **Tint Blend Strength** |
 | The whole surface is too transparent or too opaque | **Base Map Opacity** |
-| Depth Rim Light · Depth Shadow | **Master Width**, then each module's intensity |
+| Depth Rim Light · Depth Shadow | **Overall Width**, then each module's intensity |
 | PBR highlights and environment reflections | **Specular Intensity** |
 | Extra texture layers | **Surface Stack Layer Count** |
 | Normal map layers | **Normal Layer Count** |
@@ -72,11 +72,9 @@ MingToon is precompiling shader variants. It is not an error. → [Wait for the 
 | The editor stalls for a moment the first time a material is drawn after cancelling | Unity compiles the remaining variants at the moment that shader is first drawn |
 | The compile starts again | The shader source, the Unity version, or the graphics API changed, or you deleted the project's `Library` folder. The record is in `Library/StudioRaming/MingToon.warmup` |
 
-### A file replacement error appears when starting an update from 0.1.11 {#update-011-file-replace}
+### A file replacement error appears when updating {#update-011-file-replace}
 
-If “Unable to remove the file to be replaced” appears when starting an update from 0.1.11, click **Check Installation State**, then **Check for Updates** to query again, and retry the installation. If the same error persists, do not keep repeating the installation. Back up the project and contact support with a screenshot of the error. Publishing a new version alone cannot be guaranteed to eliminate this intermittent error in the older version.
-
-The button sequence above applies to the 0.1.11 update window.
+If “Unable to remove the file to be replaced” appears when starting an update from an older version (such as 0.1.11), run **Check Installation State → Check for Updates** in Atelier Manager and retry. If the same error keeps happening, back up your project and contact support with a screenshot of the error.
 
 ### The update window has only one button {#업데이트-창}
 
@@ -98,7 +96,7 @@ Materials in closed scenes and AssetBundles cannot be inspected. Open them separ
 
 ### A Factory look reports incompatible properties {#팩토리-프리셋-오류}
 
-Version 0.1.12 removes 105 obsolete mask-channel entries from 15 Factory looks to fix blocked application. Check that the installed presets and current version belong to the same package. This does not ignore unknown custom-preset properties and apply only part of a preset.
+Check that your installed MingToon core, URP add-on, and factory presets are all on the same version. Re-syncing to the latest version in Atelier Manager clears obsolete channel-data errors.
 
 ### The look differs from the source after conversion
 
@@ -194,19 +192,20 @@ Raise **Preserve Base Map Color**, **Minimum Final Brightness**, **Indirect Ligh
 | Cause | Action |
 |---|---|
 | **All Effects** or **Depth Effects** is off | The inspector shows a button to turn it on |
-| **Master Width** is 0 | Raise it |
+| **Overall Width** is 0 | Raise it |
 | Each module's intensity is 0 | Raise it |
 | The surface mode is **Transparent (3000)** | Change it to **Semi-Transparent (2499)** |
 | **Camera Depth Contribution** is off | Turn it on |
 | The ordinary VRChat screen | An avatar cannot force it → [VRChat](/platforms/vrchat#깊이-효과가-어디까지-보장되나) |
 | URP | Install the Renderer Feature and enable Depth Texture |
-| WARUDO | Install the Depth Bridge → [Warudo](/platforms/warudo#warudo-depth-bridge) |
+| Basic WARUDO (BRP) | Install the Depth Bridge → [Warudo](/platforms/warudo#warudo-depth-bridge) |
+| WARUDO Pro (URP) | Check that `MingToonWarudoCloseFitHost` is attached to the character |
 
-If the inspector says the depth texture is not ready, follow that guidance. If raising **SSAO Radius** does not widen it, you have hit the limit. The range is 0.001 to 0.05 m.
+If the inspector says the depth texture is not ready, follow that guidance. **SSAO Radius** ranges from 0.001 to 0.05 m; if you see noise or bleeding, adjust **SSAO Bias** at the top of the `Screen` tab along with it.
 
 ### Only the inner outline disappeared
 
-**Enable Inner Depth Edge** is in the `Inner Outline` section. That section is inside the `Screen-space Effects` group.
+**Enable Inner Depth Edge** is in the `Inner Outline` section on the `Screen` tab.
 
 | Cause | Action |
 |---|---|
@@ -221,6 +220,21 @@ The normal outline is drawn without depth. If only the normal outline is visible
 Change the surface mode to **Semi-Transparent (2499)**. This mode blends alpha while still writing depth.
 
 **Transparent Depth Prepass** is for **Transparent (3000)** only. Turning it on in Semi-Transparent (2499) changes nothing.
+
+## Detail · Hair · Stencil (0.1.18) {#detail-hair-stencil}
+
+### A detail map isn't visible or only misses the spot I want
+
+- Turn on a **Detail Map** slot on the `Effects` tab and its settings expand right away. Each slot shares **one mask texture**, so after assigning the mask, check its **visibility conditions (Fresnel / Light / MatCap Brightness / Distance Fade)**.
+- When masking by MatCap brightness, adjust **Brightness Threshold** and **Softness** while checking the region in the preview on the left of the inspector. → [Detail Maps](/guides/detail-maps)
+
+### Hair highlights don't follow the head or disappear when turning the camera
+
+- Check **Align to Face** on the `Character` tab and your Head bone link (`rootBone = Head`). In 0.1.18, head orientation updates every frame to reduce wobbling and snapping away. → [Character · Face · Hair](/guides/character)
+
+### Back hair or hidden expression parts show through the bangs
+
+- In 0.1.18, both BRP and URP use an **automatic 4-submesh stencil split** so only face skin shows through. If a character or material was built on an earlier version, re-bake it or rebuild the WARUDO mod.
 
 ## Outline {#outline}
 
@@ -293,7 +307,12 @@ Check that the pipeline (BRP for basic WARUDO, URP for WARUDO Pro) matches the p
 
 ### Every depth effect is empty in WARUDO
 
-The Depth Bridge is not installed. Check the Playground path, the `.cs` extension, and the `installed` log. → [WARUDO Depth Bridge](/platforms/warudo#warudo-depth-bridge)
+- **Basic WARUDO (BRP)**: The Depth Bridge is not installed. Check the Playground path, the `.cs` extension, and the `installed` log. → [WARUDO Depth Bridge](/platforms/warudo#warudo-depth-bridge)
+- **WARUDO Pro (URP)**: Check that `MingToonWarudoCloseFitHost` is attached to the character, and rebuild the mod after updating.
+
+### `System.Reflection` security error in WARUDO Mod SDK 0.15.2
+
+This occurred in URP add-on versions before 0.1.17. Update both the core and the URP add-on to **0.1.18 or later**.
 
 If only the main screen is correct and the Spout or NDI output differs, check that camera's `depth enabled for camera=` log. No log means the camera was not processed.
 

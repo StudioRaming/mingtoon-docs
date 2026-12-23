@@ -15,20 +15,25 @@ sidebar_position: 3
 | 항목 | 값 |
 |---|---|
 | Unity | **2021.3.45f2** |
-| WARUDO Mod SDK | **0.14.3.10** |
+| WARUDO Mod SDK | **0.15.2** |
 | 렌더 파이프라인 | 기본 WARUDO: Built-in (BRP) · WARUDO Pro: URP 12.x (URP 애드온 필요) |
 
 :::danger[VRChat 프로젝트와 겸할 수 없습니다]
 VRChat은 Unity 2022.3.22f1, WARUDO는 2021.3.45f2를 씁니다. 대상별로 프로젝트를 나누세요.
 :::
 
+:::note[BRP와 URP는 깊이 공급 방식이 다릅니다]
+- **기본 WARUDO (BRP)**: 아래 **WARUDO Depth Bridge**를 WARUDO 본체 `Playground` 폴더에 설치합니다.
+- **WARUDO Pro (URP)**: Depth Bridge가 필요 없습니다. 캐릭터에 자동으로 붙는 **WARUDO Close Fit Host**(`MingToonWarudoCloseFitHost`)와 `MingToonUrpDepthEffectsRendererFeature`가 카메라 깊이를 요청합니다. 0.1.18부터 Mod SDK 0.15.2 보안 검사를 통과하도록 `System.Reflection` 없이 직접 연결합니다.
+:::
+
 ---
 
-## 카메라 깊이 설치 — WARUDO Depth Bridge {#warudo-depth-bridge}
+## 카메라 깊이 설치 — WARUDO Depth Bridge (BRP 전용) {#warudo-depth-bridge}
 
-뎁스 림라이트·뎁스 그림자·이너 아웃라인·SSAO는 WARUDO 카메라의 깊이 텍스처가 필요합니다.
+깊이 림라이트·깊이 그림자·이너 아웃라인·SSAO는 WARUDO 카메라의 깊이 텍스처가 필요합니다.
 
-패키지에 그 깊이를 공급하는 독립 플러그인 소스가 들어 있습니다.
+기본 WARUDO (BRP)에서는 패키지에 들어 있는 독립 플러그인 소스로 그 깊이를 공급합니다. WARUDO Pro (URP)에서는 이 단계를 건너뛰고 **WARUDO Close Fit Host**가 붙어 있는지 확인하세요.
 
 ### 이건 캐릭터가 아니라 WARUDO 본체에 설치합니다
 
@@ -46,8 +51,7 @@ VRChat은 Unity 2022.3.22f1, WARUDO는 2021.3.45f2를 씁니다. 대상별로 �
 
 플러그인 목록에 `MingToon Warudo Depth Bridge`가 보이면 성공입니다.
 
-![WARUDO 설치 폴더의 Warudo_Data/StreamingAssets/Playground 안에 MingToonWarudoDepthBridge.cs 파일이 놓인 탐색기 화면](/img/placeholder.png)
-<!-- CAPTURE: platforms/warudo-01-playground-folder.png -->
+![WARUDO 설치 폴더의 Warudo_Data/StreamingAssets/Playground 안에 MingToonWarudoDepthBridge.cs 파일이 놓인 탐색기 화면](/img/platforms/warudo-01-playground-folder.png)
 
 ### 무엇을 공급하나
 
@@ -74,15 +78,12 @@ VRChat은 Unity 2022.3.22f1, WARUDO는 2021.3.45f2를 씁니다. 대상별로 �
 
 ## WARUDO로 빌드 {#build-for-warudo}
 
-MingToon이 들어간 오브젝트를 WARUDO 캐릭터·소품 모드(`.warudo`)로 바로 빌드합니다. `MingToon Manager`의 `시작` 항목 `WARUDO로 빌드` 섹션에서 `캐릭터로 빌드...` 또는 `소품으로 빌드...`를 누르거나, `GameObject > MingToon > Build for WARUDO (Character)`·`(Prop)` 메뉴(Hierarchy 우클릭에도 나옵니다)를 씁니다. 창이 열리면 오브젝트마다 카드가 한 장씩 나오고, 여러 개를 한 번에 빌드할 수 있습니다.
+MingToon이 들어간 오브젝트를 WARUDO 캐릭터·소품 모드(`.warudo`)로 바로 빌드하는 방법입니다. 단계별 화면과 Mod Mate·SDK 단독 빌드 비교는 [WARUDO 캐릭터 만들기](/platforms/warudo-build-guide)에 정리되어 있습니다.
 
-- 모드 이름은 오브젝트 이름이고, 완성된 모드는 Steam WARUDO의 `Characters`·`Props` 폴더에 들어갑니다. 출력 폴더, 버전, 제작자, 이름 규칙(씬 이름 앞붙임, 날짜, 자동 번호)은 창에서 정합니다.
-- 카드마다 `종류`(소품/캐릭터)를 골라 한 창에서 캐릭터와 소품을 함께 빌드합니다. 모드 아이콘은 Scene 뷰를 찍어 넣고, 카드의 `아이콘 다시 찍기`로 그 오브젝트만 다시 찍습니다.
-- 준비물: WARUDO Mod Tool이 들어 있는 프로젝트, Steam에 설치된 WARUDO, Mod Tool Security 설정의 `Allow Scripts In Mods` 켜기, 활성 빌드 타깃을 Windows 64-bit로 맞추기(`File > Build Settings`에서 `PC, Mac & Linux Standalone`, Target Platform `Windows`, Architecture `Intel 64-bit`을 고르고 `Switch Platform`). 다른 타깃이면 안내 메시지를 보여 주고 아무것도 쓰기 전에 멈춥니다. 오류 상자의 `지금 전환`을 누르면 한 번 확인한 뒤 바로 전환합니다. Mod Tool이 없는 프로젝트에는 메뉴와 섹션이 나타나지 않습니다.
-- WARUDO를 다른 Steam 라이브러리로 옮긴 경우에도 `Managed` 폴더가 있는 실제 설치를 찾습니다. 기본 Steam 폴더에 빈 폴더가 남아 있으면 Console 경고로 알립니다.
-- 오브젝트가 쓰는 MingToon 런타임 스크립트가 모드에 자동으로 들어갑니다. 씬과 머티리얼은 바뀌지 않고, 빌드 뒤 Mod Tool의 `ExportSettings.asset`을 원래대로 되돌립니다.
-- 같은 모드 이름의 파일이 이미 있으면 새 빌드로 덮어쓸 파일을 나열한 창이 뜨고, `덮어쓰기`를 눌러야 빌드가 시작됩니다. `같은 이름이 있으면 번호 붙이기 (_2, _3)`를 켜 두면 덮어쓰지 않고 이름 뒤에 `_2`처럼 번호를 붙입니다.
-- Mod Tool이 빌드 중에 저장하지 않은 씬과 에셋을 저장하므로, 저장하지 않은 변경이 있으면 빌드 전에 `저장하고 빌드` 창이 뜹니다.
+- `MingToon Manager`의 `시작` 탭 **WARUDO로 빌드** 섹션 또는 Hierarchy 우클릭 `MingToon > Build for WARUDO (Character)`·`(Prop)` 메뉴에서 빌드 창을 엽니다.
+- Windows 64-bit 빌드 타깃과 Steam WARUDO 설치가 필요하며, 오브젝트가 쓰는 MingToon 런타임 스크립트(`MingToonWarudoCloseFitHost` 등)가 모드에 자동으로 들어갑니다.
+- **앞머리·얼굴 스텐실 투과(URP)**: 빌드 시 얼굴을 가리는 앞머리 머티리얼을 4개의 서브메시로 자동 분할해 표정 파츠나 뒷머리 안쪽이 뚫려 보이지 않도록 처리합니다. 사용자가 스텐실 큐를 직접 맞출 필요는 없습니다.
+- **Mod SDK 0.15.2 보안 검사 호환(0.1.18)**: `StudioRaming.MingToon.URP.Warudo` 어셈블리에서 `System.Reflection` 호출을 제거해 UMod 코드 보안 검증을 오류 없이 통과합니다.
 
 ---
 
@@ -137,10 +138,10 @@ WARUDO Built-in에서 추가광이 만드는 그림자 내부 반사에는 필�
 
 ## 내보내기 체크리스트
 
-1. Unity 2021.3.45f2를 쓰고, 기본 WARUDO는 BRP, WARUDO Pro는 URP(URP 애드온 포함)로 맞춥니다.
-2. `MingToonWarudoDepthBridge.cs`가 Playground에 설치돼 있습니다.
-3. `Warudo > Build Mod` Console에 최적화·복원 오류가 없습니다.
-4. 메인 화면과 실제 송출 카메라에서 깊이 효과를 확인합니다.
+1. Unity 2021.3.45f2와 WARUDO Mod SDK 0.15.2를 쓰고, 기본 WARUDO는 BRP, WARUDO Pro는 URP(URP 애드온 포함)로 맞춥니다.
+2. 기본 WARUDO (BRP)라면 `MingToonWarudoDepthBridge.cs`가 Playground에 설치돼 있고, WARUDO Pro (URP)라면 캐릭터에 `MingToonWarudoCloseFitHost`가 붙어 있습니다.
+3. `Warudo > Build Mod` 또는 `WARUDO로 빌드` Console에 최적화·복원·보안 검증 오류가 없습니다.
+4. 메인 화면과 실제 송출 카메라에서 깊이 효과와 앞머리 스텐실 투과를 확인합니다.
 5. 씬 조명을 통제하기 어려우면 **베이스 색 유지** 와 **최종 최소 밝기** 를 조정합니다.
 
 ## 다음

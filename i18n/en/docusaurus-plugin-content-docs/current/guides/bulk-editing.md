@@ -82,6 +82,8 @@ While searching, the matching group expands automatically.
 
 ## Material presets {#머티리얼-프리셋}
 
+Starting in 0.1.18, in addition to full-material presets, **each inspector tab (`Basic` / `Shadow` / `Material` / `Rim` / `Effects` / `Character` / `Screen`, etc.)** provides its own preset dropdown and save button. You can switch right away between factory presets (5 detail map presets, 5 hair highlight presets, and more) and presets you saved yourself.
+
 Save a set of values as an asset and reuse it on another avatar.
 
 1. Expand **Preset Capture & Management**.

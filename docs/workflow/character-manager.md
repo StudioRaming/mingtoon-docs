@@ -7,12 +7,14 @@ sidebar_position: 1
 # MingToon Manager
 
 아바타의 재질 선택, 룩, 메시 준비와 업로드 설정을 모아 둔 컴포넌트입니다.
-변환 후에도 아바타 루트에 둡니다. 처음 변환은 [설정 마법사](/workflow/setup-wizard)에서 시작하세요.
+변환 후에도 아바타 루트에 둡니다. 처음 변환은 [변환 마법사](/workflow/setup-wizard)에서 시작하세요.
+
+![MingToon Manager의 시작 탭 전체 화면](/img/workflow/character-manager-01-overview.png)
 
 ## 30초 만에 켜 보기
 
 1. Hierarchy에서 아바타 루트를 선택합니다.
-2. `GameObject > MingToon > Add MingToon Manager`를 누릅니다. 설정 마법사가 열립니다.
+2. `GameObject > MingToon > Add MingToon Manager`를 누릅니다. 변환 마법사가 열립니다.
 3. 마법사의 안내에 따라 원본을 보관하고 MingToon 복사본을 만듭니다.
 4. 복사본 루트의 Manager에서 **시작** 탭과 슬롯 수를 확인합니다.
 
@@ -110,4 +112,4 @@ Manager는 표현 메뉴·파라미터·FX를 직접 설치하지 않습니다.
 새 옷이 범위에서 빠졌다면 Renderer 목록을 갱신하고 추가 대상 카드를 확인하세요.
 Manager를 제거하면 캐시된 Renderer 범위가 사라지므로 업로드 전 범위를 다시 준비해야 합니다.
 
-[lilToon 재질 변환](/workflow/liltoon-conversion) · [설정 마법사](/workflow/setup-wizard) · [여러 재질 한 번에](/guides/bulk-editing) · [자동 최적화](/workflow/build-optimization)
+[lilToon 재질 변환](/workflow/liltoon-conversion) · [변환 마법사](/workflow/setup-wizard) · [여러 재질 한 번에](/guides/bulk-editing) · [자동 최적화](/workflow/build-optimization)

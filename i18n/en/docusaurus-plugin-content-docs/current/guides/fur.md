@@ -32,7 +32,7 @@ URP fur shaders ship in the **URP Add-on** package. Running Fur conversion in a 
 
 You can bake a 3D Card Coat onto any plain MingToon material in one click.
 
-1. Open the **Fur** section in the material Inspector (Simple mode or Full mode → **Materials & Gloss**).
+1. Open the **Fur** section in the material Inspector (**Material** tab).
 2. Pick a preset from the **Add fur** dropdown (`Pick a look...`).
 3. MingToon immediately creates the `FurCoat` child object and bakes the coat meshes for that recipe.
 
@@ -50,7 +50,7 @@ Baking card coats requires readable mesh geometry. If the model's Read/Write set
 ### Card Coat controls you will touch often {#자주-만지는-카드-코트-항목}
 
 - **Length (cm)** / **Tuft size (cm)** · **Density** · **Thickness** — Re-bakes the coat automatically after you pause dragging. Expanding **Advanced** widens the slider ranges.
-- **Length mask** & **Vertex Paint Length/Comb** — Black hides fur and gray bakes shorter strands. You can also paint strand length and comb direction directly in Scene view, or attach `MingToonFurContactPress` so overlapping clothing automatically presses strands shorter.
+- **Length mask** & **Vertex Paint Length/Comb** — Black hides fur and gray bakes shorter strands. You can also paint strand length and comb direction directly in Scene view, or attach Contact Press (`MingToonFurContactPress`) so overlapping clothing automatically presses strands shorter.
 - **Tuft shape** · **Shape mix** — On toon looks, choose `Round`, `Spiky`, `Flame`, `Stubby`, or `Pompom` and blend in spiky tips.
 - **Shadow follows fur** — `0` follows the base mesh normal; `1` follows individual fur tufts and strands.
 - **Root darkening** · **Variation** · **Fur gradient** · **Gradient amount** — Controls coat depth, per-strand brightness variation, and root-to-tip ramps.

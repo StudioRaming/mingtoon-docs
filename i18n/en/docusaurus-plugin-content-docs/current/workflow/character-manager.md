@@ -7,12 +7,14 @@ sidebar_position: 1
 # MingToon Manager
 
 This component collects avatar material selection, looks, mesh setup and upload settings.
-Keep it on the avatar root after conversion. Begin a first conversion with the [Setup Wizard](/workflow/setup-wizard).
+Keep it on the avatar root after conversion. Begin a first conversion with the [Conversion Wizard](/workflow/setup-wizard).
+
+![Full view of the MingToon Manager's Start tab](/img/workflow/character-manager-01-overview.png)
 
 ## Try it in 30 seconds
 
 1. Select the avatar root in the Hierarchy.
-2. Use `GameObject > MingToon > Add MingToon Manager`. This opens the Setup Wizard.
+2. Use `GameObject > MingToon > Add MingToon Manager`. This opens the Conversion Wizard.
 3. Follow the wizard to keep the original and create a MingToon copy.
 4. Check the **Start** tab and slot counts on the copy's root.
 
@@ -110,4 +112,4 @@ If face shading matches the body, check the Face role and face-material settings
 If new clothes are missing from scope, rescan Renderers and check the new-items card.
 Removing the Manager loses its cached Renderer scope; prepare that scope again before uploading.
 
-[lilToon Material Conversion](/workflow/liltoon-conversion) · [Setup Wizard](/workflow/setup-wizard) · [Editing Multiple Materials](/guides/bulk-editing) · [Automatic Optimization](/workflow/build-optimization)
+[lilToon Material Conversion](/workflow/liltoon-conversion) · [Conversion Wizard](/workflow/setup-wizard) · [Editing Multiple Materials](/guides/bulk-editing) · [Automatic Optimization](/workflow/build-optimization)

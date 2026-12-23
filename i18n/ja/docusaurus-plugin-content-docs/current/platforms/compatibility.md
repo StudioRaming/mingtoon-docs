@@ -23,7 +23,7 @@ sidebar_position: 2
 | 対象 | Unity | 理由 |
 |---|---|---|
 | **VRChat PC** | **2022.3.22f1** | 現行のVRChat SDKに準拠します。VRChat連携コードは2022.3ストリームでのみコンパイルされます |
-| **WARUDO** | **2021.3.45f2** | WARUDO Mod SDK 0.14.3.10に準拠します |
+| **WARUDO** | **2021.3.45f2** | WARUDO Mod SDK 0.15.2に準拠します |
 | 一般のUnity | 2021.3または2022.3 | どちらもサポート対象のストリームです |
 
 :::caution[1つのプロジェクトで2つの対象を兼ねることはできません]
@@ -62,15 +62,16 @@ MingToonのすべてのパスはシェーダーモデル4.5を宣言します。
 状態表記の意味は次のとおりです。
 
 - **主対象** — 開発と回帰検証をこの環境で行います。
-- **検証待ち** — 動作するように作ってありますが、実機での確認が終わっていません。
+- **検証済み** — 主な機能とビルド・セキュリティ検証を完了しています。
+- **検証待ち** — 動作するように作ってありますが、すべての実機組み合わせでの確認が終わっていません。
 - **非対応** — 動作を保証しません。
 
 | 環境 | 状態 | 必要な対応 |
 |---|---|---|
 | **VRChat PC**（2022.3.22f1 · BRP） | 主対象 | → [VRChat](/platforms/vrchat) |
-| **WARUDO 0.14.3.10**（2021.3.45f2 · 通常版WARUDOはBRP、WARUDO ProはURP） | 検証待ち | → [WARUDOキャラクターの作り方](/platforms/warudo-build-guide) · [Warudo](/platforms/warudo) |
+| **WARUDO 0.15.2**（2021.3.45f2 · 通常版WARUDOはBRP、WARUDO ProはURP） | 検証済み | → [WARUDOキャラクターの作り方](/platforms/warudo-build-guide) · [Warudo](/platforms/warudo) |
 | 一般のUnity **BRP** | 検証待ち | 深度エフェクトを使う場合はカメラのDepth Textureをオンにします |
-| Unity 2021.3 **URP 12.x** | 検証待ち | URP アドオン(商用ライセンスをお持ちの方に先行してプレリリースで提供)と Renderer Feature のインストール |
+| Unity 2021.3 **URP 12.x** | 検証待ち | **MingToon URP アドオン**（`com.studioraming.mingtoon.urp`、商用ライセンス）と Renderer Feature のインストール |
 | **VRChat Quest** | 非対応 | 下記を参照 |
 | VRChat + URP | 非対応 | BRPの制作物へ切り替え |
 

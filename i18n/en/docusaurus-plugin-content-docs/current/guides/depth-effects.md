@@ -12,7 +12,7 @@ sidebar_position: 6
 ## What is this
 
 The depth texture is the camera's measurement of what is how far in front.
-Four effects drawn from that information live in the **Screen-space Effects** group.
+Four effects drawn from that information live in the **Screen** tab.
 
 | Inspector section | What it draws |
 |---|---|
@@ -38,7 +38,8 @@ The inspector tells you directly what is missing at that point.
 | VRChat | Turn on the Photo Camera, or have the world enable Screen Camera depth. Check that Manager's **Remove depth light on build** is off |
 | General Unity (BRP) | The MingToon Manager in the scene supplies it automatically in the editor. There is no component to add |
 | URP 12 | Run `StudioRaming > MingToon > URP > Install Depth Effects Renderer Feature` |
-| Warudo | You need a Warudo camera with Depth on |
+| WARUDO (default BRP) | Install Depth Bridge → [Warudo](/platforms/warudo#warudo-depth-bridge) |
+| WARUDO Pro (URP) | No manual setup required — `MingToonWarudoCloseFitHost` in character mode automatically enables depth and close-fit shadows |
 
 On URP you must also enable Depth Texture on the Renderer Data you use.
 An avatar cannot force depth on the ordinary VRChat player screen.
@@ -69,7 +70,7 @@ Black is no depth, red is not this screen's buffer, and yellow is normal.
 
 1. Select a converted face material.
 2. Turn on **Depth Effects**.
-3. Check that **Master Width** is 1.
+3. Check that **Overall Width** is 1.
 4. Turn on **Depth Shadow**.
 
 You succeeded when a bang shadow appears on the forehead.
@@ -82,7 +83,7 @@ The switch that turns all four modules on and off, plus their shared values, liv
 | Inspector label | What it changes | Suggested starting value | Raise it / lower it |
 |---|---|---|---|
 | **Depth Effects** | The master switch of all four modules | On | Off turns all four modules off |
-| **Master Width** | The shared multiplier of Depth Rim Light and Depth Shadow | Leave at the default (1) | At 0, raising each module's width shows nothing |
+| **Overall Width** | The shared multiplier of Depth Rim Light and Depth Shadow | Leave at the default (1) | At 0, raising each module's width shows nothing |
 | **Master Bias** | The smallest depth difference accepted as a front-back boundary | Leave at the default (0.02) | Lowering it attaches lines to shallow curvature and looks messy |
 | **Master Softness** | The transition width of the depth boundary decision | Leave at the default (0.08) | Lowering it gives a hard ink line, and raising it gives a bled boundary |
 | **Width Mode** | What the thickness is measured against | Leave at the default (Distance Stable) | Screen Pixels thickens the line as you move away |
@@ -104,7 +105,7 @@ You succeeded when an even line of light follows the silhouette.
 | Inspector label | What it changes | Suggested starting value | Raise it / lower it |
 |---|---|---|---|
 | **Rim Intensity** | The brightness multiplier of the line | Leave at the default (1) | At 0, changing color and width shows nothing |
-| **Rim Coverage Multiplier** | The dedicated multiplier applied to Master Width | Leave at the default (2) | If Master Width is 0, raising this is useless |
+| **Rim Coverage Multiplier** | The dedicated multiplier applied to Overall Width | Leave at the default (2) | If Overall Width is 0, raising this is useless |
 | **Rim Direction Lock** | Whether the rim follows the light or wraps the whole silhouette | Leave at the default (0.3) | At 0 it follows the light direction, and at 1 it wraps the whole silhouette regardless of the light |
 | **Scene Light Influence** | How closely it follows the scene brightness | Leave at the default (1) | At 0 the line stays even in dark worlds |
 | **Rim Sample Quality** | How many depth samples are read per pixel | Leave at the default (Standard) | Low catches eyes, nose, and mouth as rim too |
@@ -145,12 +146,14 @@ Turning Depth Shadow off or returning the value to 0 restores the original setti
 
 ## SSAO (Screen Space Occlusion) {#ssao-화면-공간-차폐}
 
-Uses `2x2` sub-texel bilinear blending and a continuous penumbra curve to softly darken folds and contact areas without halftone grain or banding. Contact shadows stay steady without camera-motion sizzle, keeping thin hair tips and skin boundaries smooth.
+Softly darkens overlapping screen boundaries and folds. Contact shadows stay steady without jitter or sizzle as the camera or character moves, and thin hair tips and skin edges blend smoothly.
 
-1. Turn on **SSAO Enabled** on the body material.
+Starting in 0.1.18, the two controls you adjust most often in practice—**SSAO Radius** and **SSAO Bias**—are exposed at the top outside the foldout, making it much easier to tune the look or clean up stray shading.
+
+1. Turn on **SSAO Enabled** in the **Screen** tab of the body material.
 2. Set **SSAO Intensity** to 1.
-3. Set **SSAO Radius** to 0.005.
-4. Set **SSAO Contrast** to 1.
+3. Adjust **SSAO Radius** and **SSAO Bias** to tune the reach of contact shading and remove awkward marks.
+4. Refine the darkness with **SSAO Contrast**.
 
 You succeeded when the place where clothing meets the body darkens.
 
@@ -159,8 +162,9 @@ You succeeded when the place where clothing meets the body darkens.
 | Inspector label | What it changes | Suggested starting value | Raise it / lower it |
 |---|---|---|---|
 | **SSAO Intensity** | The strength of the effect | Leave at the default (1) | 0 removes the effect; disable the module when it is not needed |
-| **SSAO Radius** | The distance over which occlusion is searched | Leave at the default (0.005) | Growing it makes contact shading wider and softer |
-| **SSAO Contrast** | The contrast of the occlusion | Leave at the default (1) | Raising it leaves only deeply carved places |
+| **SSAO Radius** | The distance over which occlusion is searched (exposed at top) | Leave at the default (0.018) | Growing it makes contact shading wider and softer |
+| **SSAO Bias** | Margin that reduces self-occlusion and noise (exposed at top) | Leave at the default (0.35) | Raising it clears messy shading on shallow surfaces; lowering it catches finer crevices |
+| **SSAO Contrast** | The contrast of the occlusion | Leave at the default (2.15) | Raising it leaves only deeply carved places |
 | **Shared Quality** | The depth sample step that Depth Shadow and SSAO read together | Leave at the default (Low) | Low 4 · Standard 8 · High 16 |
 | **SSAO Tint** | The color multiplied only into occluded places | White | White leaves the existing shadow color alone |
 
@@ -187,7 +191,7 @@ You succeeded when lines appear on collars and under the chin.
 ### No depth effect is visible at all
 
 1. Check that the **All Effects** master and **Depth Effects** are on.
-2. Check that **Master Width** is not 0.
+2. Check that **Overall Width** is not 0.
 3. Check that each module's intensity is not 0.
 4. Review [Secure depth first](#플랫폼별-깊이-확보) above.
 

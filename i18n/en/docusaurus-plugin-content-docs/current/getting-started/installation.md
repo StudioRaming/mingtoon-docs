@@ -27,22 +27,28 @@ The MingToon VRChat build hook only compiles on 2022.3 or later.
 A 2021.3 project has no upload optimization at all.
 One project cannot cover both VRChat and Warudo, so split them.
 
-![Unity Hub project list showing editor version 2022.3.22f1](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-01-unity-version.png -->
+![Unity Hub project list showing editor version 2022.3.22f1](/img/getting-started/installation-01-unity-version.png)
 
 ## 2. Install with the Atelier Manager
 
 MingToon is installed and updated only through the Atelier Manager for Unity.
 
+There are three packages available on Atelier:
+
+| Package | Purpose |
+|---|---|
+| **MingToon Core (free, non-commercial)** | Base BRP package for non-commercial use |
+| **MingToon Core (commercial)** | BRP package for monetized streams, videos, and sales |
+| **MingToon URP Add-on (commercial)** | Extra package for Unity 2021.3 + URP 12.x / WARUDO Pro (install at the same version as Core) |
+
 1. Sign in to [Atelier](https://atelier.io.kr/) and get the product you need. Non-commercial use is [MingToon (free, non-commercial)](https://atelier.io.kr/atelier/asset/raming/37); commercial use is the [MingToon Early Access licence](https://atelier.io.kr/atelier/asset/raming/34). Which one you need is explained in the [licence guide](/legal/beta-license#which-license).
 2. Download the Unity manager file from the [Atelier Manager install page](https://atelier.io.kr/atelier-manager), drag it into the Unity window and press `Import` in the dialog.
 3. When the import finishes, the Atelier Manager window opens. If it does not, open `Window > Atelier Manager`. Press `Login` and sign in with your Atelier account.
-4. The products you got appear in the manager list. Pick MingToon and install it.
+4. The products you got appear in the manager list. Pick MingToon and install it. (For URP / WARUDO Pro, also install the **URP Add-on** at the same version.)
 
 Instead of dragging the file, you can use `Package Manager > + > Add package from git URL` (`Install package from git URL` in Unity 6) with `https://github.com/StudioRaming/Onairdeck-Unity-Manager.git`. Git must be installed on the PC.
 
-![The Project window right after Unity imported the MingToon package and finished compiling](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-02-import-done.png -->
+![The Project window right after Unity imported the MingToon package and finished compiling](/img/getting-started/installation-02-import-done.png)
 
 Updates also go through the Atelier Manager. When a new manager version is out, a notice appears at the top of the manager; press `Update`. New MingToon versions are also updated from the manager list.
 In a project updated through the Atelier Manager, the `StudioRaming > MingToon > Update` menu is not shown. The manager handles the update check and installation.
@@ -59,8 +65,7 @@ This does not compile every lighting, shadow, instancing, or upload variant.
 1. Both new installations and updates show a **MingToon warm-up** progress bar in front. The editor keeps responding, and cached work is skipped. `Cancel` closes only the bar, and the remaining preparation continues in Background Tasks at the bottom right.
 2. Open a material after it finishes. Combinations outside the prepared set may still compile on their first draw.
 
-![The MingToon warm-up progress bar in the middle of the Unity screen](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-02b-warmup-bar.png -->
+![The MingToon warm-up progress bar in the middle of the Unity screen](/img/getting-started/installation-02b-warmup-bar.png)
 
 This work starts in one of two cases.
 
@@ -75,20 +80,17 @@ This cache belongs to the current project. It does not remove the first compile 
 **Cancel** on the progress bar closes only the bar. The compile moves to a Unity Progress item and keeps going, and you see its progress and cancel in the status bar at the bottom right of the editor. If you cancel there, what was finished until then stays recorded.
 The remaining variants are compiled by Unity the first time that shader is drawn, so the editor can stall for a moment.
 
-:::note[No compile time is promised]
-Compile time varies a lot with the PC and the number of Unity shader compilers, so this page gives no time.
-Cache verification in a development build and new-install/update acceptance of a public package are separate steps.
-We do not promise zero compilation or a fixed percentage reduction in first-install time.
+:::note[Compile time varies by environment]
+Shader compile time depends heavily on your PC specs and the number of parallel compilers. Once warm-up finishes, the cache is saved so subsequent opens are much faster.
 :::
 
 ## 4. Check that the shader arrived
 
 Select one material and open the shader list at the top of the Inspector.
 You are fine if `StudioRaming/MingToon/MingToon BRP` is there.
-The URP shader is not in the BRP core. It is in the URP add-on, which is offered first as a pre-release to commercial licence holders.
+For URP projects, installing the **MingToon URP Add-on** adds `StudioRaming/MingToon/MingToon URP`.
 
-![The Inspector shader dropdown showing the MingToon BRP entry](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-03-shader-list.png -->
+![The Inspector shader dropdown showing the MingToon BRP entry](/img/getting-started/installation-03-shader-list.png)
 
 ## 5. Check the VRChat integration
 
@@ -99,8 +101,7 @@ This applies only to VRChat targets. Starting from 0.1.16, MingToon no longer pr
 [MingToon] final check: ...
 ```
 
-![The Console window showing MingToon build hook optimization logs](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-04-hook-log.png -->
+![The Console window showing MingToon build hook optimization logs](/img/getting-started/installation-04-hook-log.png)
 
 :::danger[If no log appears during upload]
 Check your Unity version (2022.3.22f1) and VRChat SDK installation, then run `StudioRaming > MingToon > Validate Project`.
@@ -113,9 +114,6 @@ If the build target cannot meet shader model 4.5, you get a `MING-ENV-BUILD-TARG
 Continuing in that state makes materials render magenta (pink).
 If the editor is 2021.3 and the VRC SDK is present, you get a `MING-VRC-UNITY-VERSION` warning.
 
-![The result window after running Validate Project](/img/placeholder.png)
-<!-- CAPTURE: getting-started/installation-05-validate.png -->
-
 ## Check that it worked
 
 - The Console has no red errors.
@@ -126,8 +124,6 @@ If the editor is 2021.3 and the VRC SDK is present, you get a `MING-VRC-UNITY-VE
 If any of the four does not match, go to [Troubleshooting](/troubleshooting#install).
 
 ## If you upgraded from an earlier version {#이전-버전에서-올라왔다면}
-
-If “Unable to remove the file to be replaced” appears when starting an update from 0.1.11, follow the [older-version update error guidance](/troubleshooting#update-011-file-replace) to check the state and retry. Do not keep repeating the installation if the same error persists.
 
 Right after the update, the [first compile](#first-compile) progress bar can appear again.
 On an avatar that already has Manager, the [Setup Wizard](/workflow/setup-wizard) does not open by itself after an update.

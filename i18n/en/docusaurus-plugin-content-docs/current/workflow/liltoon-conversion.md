@@ -96,11 +96,9 @@ If some materials fail, the rest are still processed.
 Do not read the presence of successful materials as overall success.
 Failed slots keep their source materials attached.
 
-### Converting again in 0.1.12 {#0112-재변환}
-
-New lilToon conversions apply 0.5 times the previous corrected toon specular blend opacity. Existing edited MingToon values and PBR environment reflection opacity are not changed automatically.
-
-After updating, create a new copy from the original materials and compare it with the previous result. Materials whose toon specular was too strong may look different. Removing 105 obsolete mask-channel entries from 15 Factory looks also fixes blocked preset application without changing valid look values. This does not partially apply or automatically migrate custom presets.
+:::tip[When converting again from an earlier version]
+After updating, create a new copy from the original materials and compare it with the previous result. Toon specular blend strength uses a calibrated default so it does not blow out too brightly.
+:::
 
 ## Recovery conversion for Missing Shader materials {#missing-shader}
 

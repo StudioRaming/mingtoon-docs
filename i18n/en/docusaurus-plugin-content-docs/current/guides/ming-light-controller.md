@@ -45,8 +45,7 @@ If red errors remain, see [what to check in Play Mode and on upload](#설치-확
 
 After resolving the errors, confirm the menu opens in Play Mode and then upload.
 
-![The MLC inspector's Budget & Validation panel showing MLC cost, external cost, total and whether generation is possible](/img/placeholder.png)
-<!-- CAPTURE: guides/ming-light-controller-01-budget.png -->
+![The MLC inspector's Budget & Validation panel showing MLC cost, external cost, total and whether generation is possible](/img/guides/ming-light-controller-01-budget.png)
 
 Choosing a preset and pressing **Apply** are two different things. After applying you can still edit each item, and Undo reverses it.
 

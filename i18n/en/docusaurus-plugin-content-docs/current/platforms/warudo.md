@@ -15,20 +15,25 @@ sidebar_position: 3
 | Item | Value |
 |---|---|
 | Unity | **2021.3.45f2** |
-| WARUDO Mod SDK | **0.14.3.10** |
+| WARUDO Mod SDK | **0.15.2** |
 | Render pipeline | Basic WARUDO: Built-in (BRP) · WARUDO Pro: URP 12.x (URP add-on required) |
 
 :::danger[It cannot share a project with VRChat]
 VRChat uses Unity 2022.3.22f1 and WARUDO uses 2021.3.45f2. Split the projects by target.
 :::
 
+:::note[BRP and URP supply depth differently]
+- **Basic WARUDO (BRP)**: Install the **WARUDO Depth Bridge** below into the WARUDO application's `Playground` folder.
+- **WARUDO Pro (URP)**: Depth Bridge is not needed. **WARUDO Close Fit Host** (`MingToonWarudoCloseFitHost`, attached automatically to the character) and `MingToonUrpDepthEffectsRendererFeature` request camera depth. Starting from 0.1.18, they connect directly without `System.Reflection` so they pass Mod SDK 0.15.2 security checks.
+:::
+
 ---
 
-## Installing camera depth — WARUDO Depth Bridge {#warudo-depth-bridge}
+## Installing camera depth — WARUDO Depth Bridge (BRP only) {#warudo-depth-bridge}
 
 Depth rim light, depth shadow, the inner outline and SSAO need the WARUDO camera's depth texture.
 
-The package includes the source of a standalone plugin that supplies that depth.
+On Basic WARUDO (BRP), a standalone plugin source included in the package supplies that depth. On WARUDO Pro (URP), skip this step and verify that **WARUDO Close Fit Host** is attached.
 
 ### This installs into WARUDO itself, not into the character
 
@@ -46,8 +51,7 @@ Do not put it in the character mod folder or add it to a prefab as a component.
 
 If `MingToon Warudo Depth Bridge` shows in the plugin list, it worked.
 
-![File Explorer with MingToonWarudoDepthBridge.cs inside Warudo_Data/StreamingAssets/Playground in the WARUDO install folder](/img/placeholder.png)
-<!-- CAPTURE: platforms/warudo-01-playground-folder.png -->
+![File Explorer with MingToonWarudoDepthBridge.cs inside Warudo_Data/StreamingAssets/Playground in the WARUDO install folder](/img/platforms/warudo-01-playground-folder.png)
 
 ### What it supplies
 
@@ -74,15 +78,12 @@ The plugin does not depend on the MingToon runtime assembly. That is why it ship
 
 ## Build for WARUDO {#build-for-warudo}
 
-Build an object that contains MingToon straight into a WARUDO character or prop mod (`.warudo`). In the `Start` item of the `MingToon Manager`, press `Build as Character...` or `Build as Prop...` in the `Build for WARUDO` section, or use the `GameObject > MingToon > Build for WARUDO (Character)` or `(Prop)` menu (also in the Hierarchy right-click menu). A window opens with one card per object, and you can build several at once.
+How to build an object containing MingToon straight into a WARUDO character or prop mod (`.warudo`). Step-by-step screenshots and a comparison with Mod Mate and standalone SDK builds are covered in [Build a WARUDO character](/platforms/warudo-build-guide).
 
-- The mod name is the object name, and the finished mod goes into the `Characters` or `Props` folder of the Steam WARUDO. You set the output folder, version, author and naming rule (scene-name prefix, date, automatic number) in the window.
-- Pick a `Type` (prop or character) on each card to build characters and props together in one window. The mod icon is a Scene view capture; `Recapture icon` on a card retakes only that object.
-- What you need: a project with the WARUDO Mod Tool, WARUDO installed through Steam, `Allow Scripts In Mods` turned on in the Mod Tool Security settings, and the active build target set to Windows 64-bit (in `File > Build Settings` choose `PC, Mac & Linux Standalone`, Target Platform `Windows`, Architecture `Intel 64-bit`, then `Switch Platform`). With any other target it shows a message and stops before writing anything. `Switch now` in the error box switches after one confirmation. A project without the Mod Tool shows neither the menu nor the section.
-- If you moved WARUDO to another Steam library, it still finds the real install that has a `Managed` folder. A leftover empty folder in the default Steam folder is reported as a Console warning.
-- The MingToon runtime scripts the object uses are put into the mod automatically. The scene and materials are not changed, and the Mod Tool's `ExportSettings.asset` is restored after the build.
-- If a file with the same mod name already exists, a window lists the files that the new build will replace, and the build starts only after you press `Replace`. With `Number the name when it exists (_2, _3)` on, the clash gets a number such as `_2` instead of replacing the file.
-- The Mod Tool saves unsaved scenes and assets during the build, so when there are unsaved changes a `Save and build` window appears first.
+- Open the build window from the **Build for WARUDO** section of the `Start` tab in `MingToon Manager`, or by right-clicking in the Hierarchy and choosing `MingToon > Build for WARUDO (Character)` / `(Prop)`.
+- Requires the Windows 64-bit build target and a Steam installation of WARUDO. The MingToon runtime scripts used by the object (such as `MingToonWarudoCloseFitHost`) are included in the mod automatically.
+- **Bangs & face stencil see-through (URP)**: During build, bangs materials covering the face are automatically split into 4 submeshes so hidden expression parts and back hair never show through. You do not need to tune render queues or stencil values by hand.
+- **Mod SDK 0.15.2 security check compatibility (0.1.18)**: `System.Reflection` calls were removed from `StudioRaming.MingToon.URP.Warudo`, so mods pass UMod code security checks without errors.
 
 ---
 
@@ -137,10 +138,10 @@ For the detailed conditions, see the [Rim reference](/reference/rim).
 
 ## Export checklist
 
-1. Use Unity 2021.3.45f2 and match the pipeline: BRP for basic WARUDO, URP (with the URP add-on) for WARUDO Pro.
-2. `MingToonWarudoDepthBridge.cs` is installed in Playground.
-3. The `Warudo > Build Mod` Console has no optimization or restore errors.
-4. Check depth effects on the main screen and on the actual output camera.
+1. Use Unity 2021.3.45f2 and WARUDO Mod SDK 0.15.2, matching the pipeline: BRP for basic WARUDO, URP (with the URP add-on) for WARUDO Pro.
+2. For Basic WARUDO (BRP), `MingToonWarudoDepthBridge.cs` is installed in Playground; for WARUDO Pro (URP), `MingToonWarudoCloseFitHost` is attached to the character.
+3. The `Warudo > Build Mod` or `Build for WARUDO` Console has no optimization, restore, or security-check errors.
+4. Check depth effects and bangs stencil see-through on the main screen and on the actual output camera.
 5. If the scene lighting is hard to control, adjust **Preserve Base Map Color** and **Minimum Final Brightness**.
 
 ## Next

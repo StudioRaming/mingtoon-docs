@@ -51,6 +51,10 @@ Pass 6 being alive, this surface entering camera depth, and this surface casting
 A surface does not enter camera depth just because the pass exists.
 Camera depth participation decides whether another material's depth effects read this surface as an occluder.
 
+### Bangs & face stencil see-through (0.1.18)
+
+In both BRP and URP, bangs materials are **automatically split into 4 submeshes** during build and bake so only face skin shows through, preventing hidden expression parts or back hair from bleeding through. You do not need to combine render queues or stencil values manually.
+
 ## What surface mode actually changes {#표면-모드가-실제로-바꾸는-값}
 
 | Surface mode | RenderType | Queue | Blend | ZWrite | Depth prepass |

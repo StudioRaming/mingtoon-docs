@@ -46,7 +46,7 @@ MingToon conversion: success; 12 slot(s) replaced; 8 material(s) created; 0 excl
 | ShadowApproximation | Lossy | 影の式が異なります | [形状シャドウの境界](/guides/light-and-shadow#1-형태-그림자-경계--가장-먼저) |
 | SourceDefaultsReplaced | Lossy | 元の既定値がMingToonの既定値に変わりました | 元が既定値に依存したルックだった場合は変わります |
 | SourceExcluded | Information | 変換除外ルールに該当した元マテリアルです | メッセージの除外根拠 |
-| SpecialSurfaceUnsupported | Unsupported | ファー・ジェリーのような特殊表面には対応がありません | 代替手段なし |
+| SpecialSurfaceUnsupported | Unsupported | ジェリーなど対応ルールがない特殊表面です（ファー効果は `質感` タブで別途設定可能 → [ファー（毛）](/guides/fur)） | 手動調整または代替手段を使用 |
 | UvApproximation | Lossy | UV変形が異なります | テクスチャのTilingとOffset |
 | ValueClamped | Lossy | 値がMingToonの範囲に丸められました | 元が範囲を超える値を使っていました |
 

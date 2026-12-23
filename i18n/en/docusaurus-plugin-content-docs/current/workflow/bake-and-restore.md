@@ -54,6 +54,7 @@ Expand the **Lightweight Shader Bake (Editor Only)** section in the Manager's **
 
 - Shaders, materials, textures and a manifest are created under `Assets/StudioRaming/MingToonGenerated`.
 - The Renderer's current slots are changed to the baked materials.
+- **Bangs & face stencil see-through (including URP)**: During Bake, bangs are automatically split into 4 submeshes so only face skin shows through, and **Restore Editable Material** reverts the original mesh alongside the materials.
 - If you cancel or it fails partway, the assets and slot changes that run created are reverted.
 - Check the number of materials processed in the Console's `MingToon bake:` summary.
 

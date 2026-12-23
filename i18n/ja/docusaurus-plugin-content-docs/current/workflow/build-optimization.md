@@ -26,8 +26,7 @@ sidebar_position: 2
 
 VRChat プロジェクトでは、アバターのアップロードまたは Build & Test 実行時に Console に `[MingToon] Build optimization over ...` および `[MingToon] final check: ...` が出力されます。
 
-![MingToon Manager の軽量化タブでアップロード時の自動最適化の設定カードが見える画面](/img/placeholder.png)
-<!-- CAPTURE: workflow/build-optimization-01-optimize-tab.png -->
+![MingToon Manager の軽量化タブでアップロード時の自動最適化の設定カードが見える画面](/img/workflow/build-optimization-01-optimize-tab.png)
 
 ## どこでオン・オフを切り替えるか
 
@@ -61,7 +60,7 @@ MingToon Manager の **軽量化** タブの **アップロード時の自動最
 5. プラットフォーム別の追加処理を実行します。
 6. 終了・失敗・ドメインリロードのいずれかが起きたら、元の状態に戻します。
 
-生成シェーダーは編集用と同じプロパティ契約を維持します。
+生成シェーダーは編集用とまったく同じプロパティ構造を維持するため、マテリアルの値がそのまま互換性を持って保たれます。
 
 ビルド中だけ変わる値は定数へ畳みません。
 成功したビルドは生成プロファイルとソースキャッシュを記憶し、同じアバターの次回ビルドで再利用します。
@@ -95,7 +94,7 @@ MingToon Manager の **軽量化** タブの **アップロード時の自動最
 
 オプトインは切り替えの余地を残す代わりに、関連するコードも残します。実際に変更するマテリアルにだけオンにしてください。
 
-### VRChat深度のAuto契約 {#vrchat-깊이-자동-승격}
+### VRChat深度のAuto動作 {#vrchat-깊이-자동-승격}
 
 `Auto` はカメラごとに深度テクスチャとPhoto Cameraの状態を直接読み取ります。アップロードフックはこの値を書き換えないため、AutoはAutoのまま出荷されます。
 

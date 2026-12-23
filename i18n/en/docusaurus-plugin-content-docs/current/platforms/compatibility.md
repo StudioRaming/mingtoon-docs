@@ -23,7 +23,7 @@ If any of them is not, find that row in the tables below.
 | Target | Unity | Why |
 |---|---|---|
 | **VRChat PC** | **2022.3.22f1** | It matches the current VRChat SDK. The VRChat integration code only compiles on the 2022.3 stream |
-| **WARUDO** | **2021.3.45f2** | It matches WARUDO Mod SDK 0.14.3.10 |
+| **WARUDO** | **2021.3.45f2** | It matches WARUDO Mod SDK 0.15.2 |
 | General Unity | 2021.3 or 2022.3 | Both are supported streams |
 
 :::caution[One project cannot serve both targets]
@@ -62,15 +62,16 @@ If the current build target does not meet the requirement, a `MING-ENV-BUILD-TAR
 The status labels mean the following.
 
 - **Main target** — development and regression testing happen in this environment.
-- **Awaiting verification** — it was built to work, but on-device confirmation is not finished.
+- **Verified** — core features, builds, and security checks have been completed.
+- **Awaiting verification** — built to work, though not every device combination has been confirmed yet.
 - **Not supported** — behavior is not guaranteed.
 
 | Environment | Status | What you need to do |
 |---|---|---|
 | **VRChat PC** (2022.3.22f1 · BRP) | Main target | → [VRChat](/platforms/vrchat) |
-| **WARUDO 0.14.3.10** (2021.3.45f2 · BRP for basic WARUDO, URP for WARUDO Pro) | Awaiting verification | → [Building a WARUDO character](/platforms/warudo-build-guide) · [Warudo](/platforms/warudo) |
+| **WARUDO 0.15.2** (2021.3.45f2 · BRP for basic WARUDO, URP for WARUDO Pro) | Verified | → [Building a WARUDO character](/platforms/warudo-build-guide) · [Warudo](/platforms/warudo) |
 | General Unity **BRP** | Awaiting verification | Turn on the camera Depth Texture if you use depth effects |
-| Unity 2021.3 **URP 12.x** | Awaiting verification | Install the URP add-on (offered first as a pre-release to commercial licence holders) and the Renderer Features |
+| Unity 2021.3 **URP 12.x** | Awaiting verification | Install **MingToon URP Add-on** (`com.studioraming.mingtoon.urp`, commercial licence) and the Renderer Features |
 | **VRChat Quest** | Not supported | See below |
 | VRChat + URP | Not supported | Switch to a BRP build |
 

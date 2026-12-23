@@ -34,8 +34,9 @@ All three methods include the MingToon runtime scripts and depth-effect hooks du
 | **WARUDO Pro** | **URP** (Universal Render Pipeline 12.x) | MingToon base package + **MingToon URP add-on** |
 | **Basic WARUDO** | **BRP** (Built-in Render Pipeline) | MingToon base package |
 
-- We use **2021.3.45f2** for Unity and **0.14.3.10** for the WARUDO Mod SDK.
+- We use **2021.3.45f2** for Unity and **0.15.2** for the WARUDO Mod SDK.
 - The URP add-on must be the **same version** as the base package. If they differ, the Unity Console shows a one-line notice.
+- Starting from 0.1.18, the `StudioRaming.MingToon.URP.Warudo` assembly connects directly without `System.Reflection`, passing WARUDO Mod SDK 0.15.2's UMod code security checks with no errors.
 - The URP add-on is available under a commercial license (Streaming/Creator). For which license you need, see the [License guide](/legal/beta-license#which-license).
 - You cannot use the same project for VRChat. Create a separate project only for WARUDO. → [Installation](/getting-started/installation)
 
@@ -85,7 +86,8 @@ If the menu does not appear, see [Troubleshooting](#troubleshooting).
 
 ### 2-3. What the tool does for you
 
-- The MingToon scripts the character needs are added to the mod automatically.
+- The MingToon scripts the character needs (such as `MingToonWarudoCloseFitHost`) are added to the mod automatically.
+- In URP, bangs and face stencil see-through automatically splits submeshes into 4 at build time so hidden expression parts and back hair never show through. You do not need to tune render queues by hand.
 - The scene and materials do not change. When the build finishes, the Mod Tool settings also return to their original values.
 - Characters whose outfits have their own skeleton (armature) are also loaded as humanoids in the build copy, matched to the body bones with the same names. (From 0.1.16-hotfix.10.)
 - If Atelier Manager creates a protection file (`.srlock`), it moves the file right next to the mod file.
@@ -157,8 +159,7 @@ When you run `Warudo > Build Mod`, MingToon compiles the character’s runtime a
 - The character should look like MingToon (shading steps, outline), not magenta (pink) or transparent.
 - The character should not stand in a T-pose. It should move as a WARUDO humanoid.
 
-![MingToon character loaded in WARUDO](/img/placeholder.png)
-<!-- CAPTURE: warudo-build/08-in-warudo.png -->
+![MingToon character loaded in WARUDO](/img/warudo-build/08-in-warudo.png)
 
 ### 6-2. Lighting settings in WARUDO Environment
 
