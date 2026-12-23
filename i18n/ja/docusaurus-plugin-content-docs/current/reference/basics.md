@@ -15,26 +15,6 @@ sidebar_position: 1
 マップとマスクのスロット内の項目は、すべてのスロットで共通です。
 チャンネル・リマップ・フェザー・マスクUVは [テクスチャスロット共通UI](/guides/texture-modules) に一度だけ記載しています。
 
-## サーフェス描画 {#표면-렌더링}
-
-| インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
-|---|---|---|---|---|---|
-| **サーフェスモード** | `_MingSurfaceMode` | 実数 | - | 0 | - |
-| **カリングモード** | `_Cull` | 選択 | Off / Front / Back | Back | - |
-| **アウトラインカリングモード** | `_OutlineHullCull` | 選択 | Off / Front / Back | Front | - |
-| **背面ライティング法線を反転** | `_FlipBackfaceNormal` | オン/オフ | - | オン | - |
-| **深度書き込み** | `_ZWrite` | 実数 | - | 1 | 描画時に表面の深度を深度バッファへ書き込みます |
-| **ブレンドプリセット** | `_MingBlendPreset` | 実数 | - | 0 | - |
-| **ソースブレンド** | `_SrcBlend` | 実数 | - | 1 | - |
-| **デスティネーションブレンド** | `_DstBlend` | 実数 | - | 0 | - |
-| **ブレンド演算** | `_BlendOp` | 選択 | Add / Subtract / ReverseSubtract / Min / Max | Add | - |
-| **ツーパスモード** | `_TwoSidedDualPass` | オン/オフ | - | オフ | - |
-| **透明深度プリパス** | `_TransparentDepthPrepass` | オン/オフ | - | オフ | - |
-| **深度テスト** | `_ZTest` | 選択 | Disabled / Never / Less / Equal / LessEqual / Greater / NotEqual / GreaterEqual / Always | LessEqual | - |
-| **カラーマスク** | `_ColorMask` | 整数 | 0 ~ 15 | 15 | - |
-| **アウトライン・ソースブレンド** | `_OutlineHullSrcBlend` | 実数 | - | 5 | - |
-| **アウトライン・デスティネーションブレンド** | `_OutlineHullDstBlend` | 実数 | - | 10 | - |
-
 ## 基本サーフェス {#기본-표면}
 
 
@@ -121,6 +101,26 @@ sidebar_position: 1
 | **正面の不透明度** | `_AlphaFresnelFacing` | 実数 | 0 ~ 1 | 1 | カメラを正面から向いている面の不透明度です |
 | **輪郭の不透明度** | `_AlphaFresnelEdge` | 実数 | 0 ~ 1 | 0 | シルエット部分の不透明度です |
 | **輪郭の幅** | `_AlphaFresnelPower` | 実数 | 0.1 ~ 10 | 3 | 正面から輪郭へ移り変わる速さです |
+
+## サーフェス描画 {#표면-렌더링}
+
+| インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
+|---|---|---|---|---|---|
+| **サーフェスモード** | `_MingSurfaceMode` | 実数 | - | 0 | - |
+| **カリングモード** | `_Cull` | 選択 | Off / Front / Back | Back | - |
+| **アウトラインカリングモード** | `_OutlineHullCull` | 選択 | Off / Front / Back | Front | - |
+| **背面ライティング法線を反転** | `_FlipBackfaceNormal` | オン/オフ | - | オン | - |
+| **深度書き込み** | `_ZWrite` | 実数 | - | 1 | 描画時に表面の深度を深度バッファへ書き込みます |
+| **ブレンドプリセット** | `_MingBlendPreset` | 実数 | - | 0 | - |
+| **ソースブレンド** | `_SrcBlend` | 実数 | - | 1 | - |
+| **デスティネーションブレンド** | `_DstBlend` | 実数 | - | 0 | - |
+| **ブレンド演算** | `_BlendOp` | 選択 | Add / Subtract / ReverseSubtract / Min / Max | Add | - |
+| **ツーパスモード** | `_TwoSidedDualPass` | オン/オフ | - | オフ | - |
+| **透明深度プリパス** | `_TransparentDepthPrepass` | オン/オフ | - | オフ | - |
+| **深度テスト** | `_ZTest` | 選択 | Disabled / Never / Less / Equal / LessEqual / Greater / NotEqual / GreaterEqual / Always | LessEqual | - |
+| **カラーマスク** | `_ColorMask` | 整数 | 0 ~ 15 | 15 | - |
+| **アウトライン・ソースブレンド** | `_OutlineHullSrcBlend` | 実数 | - | 5 | - |
+| **アウトライン・デスティネーションブレンド** | `_OutlineHullDstBlend` | 実数 | - | 10 | - |
 
 ## ステンシル設定 {#스텐실-설정}
 

@@ -15,39 +15,6 @@ sidebar_position: 2
 맵과 마스크 슬롯 안의 항목은 모든 슬롯이 같습니다.
 채널·리맵·페더·마스크 UV는 [텍스처 슬롯 공통 UI](/guides/texture-modules)에 한 번만 적었습니다.
 
-## 마스터 조정 {#마스터-조정}
-
-| 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
-|---|---|---|---|---|---|
-| **성능 거리 사용** | `_PerfDistanceEnabled` | 켜기/끄기 | - | 꺼짐 | 켜면 카메라와의 거리에 따라 무거운 모듈을 줄여 부하를 낮춥니다 |
-| **성능 거리 배율** | `_PerfDistanceScale` | 실수 | 0 ~ 2 | 1 | 성능 거리 (m)에 곱하는 배율입니다 |
-| **성능 거리 (m)** | `_PerfDistanceMax` | 실수 | 1 ~ 50 | 5 | 카메라가 이 거리 안에 있으면 무거운 모듈이 더 많이 켜집니다 |
-| **밝기 배수** | `_RimMasterIntensity` | 실수 | 0 ~ 4 | 1 | 빛을 더하는 레이어 전부(엣지 림·프런트라이트·프레넬 림·그림자 내부반사·뎁스 림라이트)의 밝기를 한 번에… 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **기본 색** | `_RimMasterTint` | 색상 | - | 흰색 | 빛을 더하는 레이어 전부에 곱해지는 색입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **팔레트 색 적용량** | `_RimMasterTintAmount` | 실수 | 0 ~ 1 | 1 | 공유 팔레트 색이 하이라이트 계열에 섞이는 양입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **색상 패드 X** | `_RimMasterColorX` | 실수 | -1 ~ 1 | 0 | 기본 색 위에 얹는 색상환 좌표입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **색상 패드 Y** | `_RimMasterColorY` | 실수 | -1 ~ 1 | 0 | 색상 패드 X와 한 쌍으로 색상환 위의 위치를 정합니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **밝기** | `_RimMasterColorValue` | 실수 | 0 ~ 1 | 1 | 색상 패드로 만든 색의 밝기입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **가장자리 림 배수** | `_EdgeRimMasterIntensity` | 실수 | 0 ~ 4 | 1 | 뎁스 림라이트 · 프레넬 림 · 엣지 림, 세 가지에만 추가로 곱해집니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **엣지 림 그룹 틴트** | `_EdgeRimMasterTint` | 색상 | - | 흰색 | 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **엣지 림 그룹 색 X** | `_EdgeRimMasterColorX` | 실수 | -1 ~ 1 | 0 | 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **엣지 림 그룹 색 Y** | `_EdgeRimMasterColorY` | 실수 | -1 ~ 1 | 0 | 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **엣지 림 그룹 색 밝기** | `_EdgeRimMasterColorValue` | 실수 | 0 ~ 1 | 1 | 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **밝기 배수** | `_ShadowMasterIntensity` | 실수 | 0 ~ 4 | 1 | 형태·AO·림 셰이드·캐스트·뎁스 그림자가 전부 합쳐진 뒤 그늘진 부분만 한 번 더 조절합니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **기본 색** | `_ShadowMasterTint` | 색상 | - | 흰색 | 그림자 영역 전체에 곱해지는 색입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **팔레트 색 적용량** | `_ShadowMasterTintAmount` | 실수 | 0 ~ 1 | 1 | 공유 팔레트 색이 그림자 영역에 섞이는 양입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **색상 패드 X** | `_ShadowMasterColorX` | 실수 | -1 ~ 1 | 0 | 그림자용 기본 색 위에 얹는 색상환 좌표입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **색상 패드 Y** | `_ShadowMasterColorY` | 실수 | -1 ~ 1 | 0 | 색상 패드 X와 한 쌍으로 색상환 위의 위치를 정합니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **밝기** | `_ShadowMasterColorValue` | 실수 | 0 ~ 1 | 1 | 색상 패드로 만든 색의 밝기입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **환경광 반영 배수** | `_EnvironmentMasterIntensity` | 실수 | 0 ~ 4 | 1 | 월드가 캐릭터에 주는 빛 전부를 한 번에 조절합니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **전체 밝기 배수** | `_OutputMasterIntensity` | 실수 | 0 ~ 4 | 1 | 모든 효과가 끝난 최종 캐릭터 전체의 밝기 배수입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **전체 채도** | `_OutputMasterSaturation` | 실수 | 0 ~ 10 | 1 | 모든 효과가 끝난 최종 캐릭터 전체의 채도입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **전체 색 보정** | `_OutputMasterTint` | 색상 | - | 흰색 | 최종 출력 전체에 곱해지는 색입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **팔레트 색 적용량** | `_OutputMasterTintAmount` | 실수 | 0 ~ 1 | 1 | 공유 팔레트 색이 최종 캐릭터 전체에 섞이는 양입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **색상 패드 X** | `_OutputMasterColorX` | 실수 | -1 ~ 1 | 0 | 최종 출력의 기본 색 위에 얹는 색상환 좌표입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **색상 패드 Y** | `_OutputMasterColorY` | 실수 | -1 ~ 1 | 0 | 색상 패드 X와 한 쌍으로 색상환 위의 위치를 정합니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-| **밝기** | `_OutputMasterColorValue` | 실수 | 0 ~ 1 | 1 | 색상 패드로 만든 색의 밝기입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
-
 ## 라이팅 {#라이팅}
 
 
@@ -80,7 +47,7 @@ sidebar_position: 2
 | **볼륨 스페큘러** | `_LightVolumesSpecularMode` | 선택 | Off / Dominant / Full | Off | 볼륨의 방향 성분으로 환경 하이라이트를 만듭니다 표시 조건: BRP 또는 URP 재질에서 표시됩니다. |
 | **볼륨 스페큘러 강도** | `_LightVolumesSpecularStrength` | 실수 | 0 ~ 4 | 1 | 볼륨 스페큘러의 세기입니다 표시 조건: BRP 또는 URP 재질에서 표시됩니다. |
 
-### 추가 광원 {#라이팅-additional_advanced}
+### 추가 광원 (고급) {#라이팅-additional_advanced}
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
@@ -128,6 +95,39 @@ sidebar_position: 2
 | **광원 밝기** | `_MingVirtualLightIntensity` | 실수 | 0 ~ 4 | 0.3 | 가상 광원의 밝기입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
 | **좌우 오프셋** | `_MingVirtualLightYawOffset` | 실수 | -180 ~ 180 | 0 | 위 좌우 각도에 더해집니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
 | **상하 오프셋** | `_MingVirtualLightPitchOffset` | 실수 | -89 ~ 89 | 0 | 위 상하 각도에 더해집니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+
+## 마스터 조정 {#마스터-조정}
+
+| 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
+|---|---|---|---|---|---|
+| **성능 거리 사용** | `_PerfDistanceEnabled` | 켜기/끄기 | - | 꺼짐 | 켜면 카메라와의 거리에 따라 무거운 모듈을 줄여 부하를 낮춥니다 |
+| **성능 거리 배율** | `_PerfDistanceScale` | 실수 | 0 ~ 2 | 1 | 성능 거리 (m)에 곱하는 배율입니다 |
+| **성능 거리 (m)** | `_PerfDistanceMax` | 실수 | 1 ~ 50 | 5 | 카메라가 이 거리 안에 있으면 무거운 모듈이 더 많이 켜집니다 |
+| **밝기 배수** | `_RimMasterIntensity` | 실수 | 0 ~ 4 | 1 | 빛을 더하는 레이어 전부(엣지 림·프런트라이트·프레넬 림·그림자 내부반사·뎁스 림라이트)의 밝기를 한 번에… 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **기본 색** | `_RimMasterTint` | 색상 | - | 흰색 | 빛을 더하는 레이어 전부에 곱해지는 색입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **팔레트 색 적용량** | `_RimMasterTintAmount` | 실수 | 0 ~ 1 | 1 | 공유 팔레트 색이 하이라이트 계열에 섞이는 양입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **색상 패드 X** | `_RimMasterColorX` | 실수 | -1 ~ 1 | 0 | 기본 색 위에 얹는 색상환 좌표입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **색상 패드 Y** | `_RimMasterColorY` | 실수 | -1 ~ 1 | 0 | 색상 패드 X와 한 쌍으로 색상환 위의 위치를 정합니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **밝기** | `_RimMasterColorValue` | 실수 | 0 ~ 1 | 1 | 색상 패드로 만든 색의 밝기입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **가장자리 림 배수** | `_EdgeRimMasterIntensity` | 실수 | 0 ~ 4 | 1 | 뎁스 림라이트 · 프레넬 림 · 엣지 림, 세 가지에만 추가로 곱해집니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **엣지 림 그룹 틴트** | `_EdgeRimMasterTint` | 색상 | - | 흰색 | 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **엣지 림 그룹 색 X** | `_EdgeRimMasterColorX` | 실수 | -1 ~ 1 | 0 | 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **엣지 림 그룹 색 Y** | `_EdgeRimMasterColorY` | 실수 | -1 ~ 1 | 0 | 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **엣지 림 그룹 색 밝기** | `_EdgeRimMasterColorValue` | 실수 | 0 ~ 1 | 1 | 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **밝기 배수** | `_ShadowMasterIntensity` | 실수 | 0 ~ 4 | 1 | 형태·AO·림 셰이드·캐스트·뎁스 그림자가 전부 합쳐진 뒤 그늘진 부분만 한 번 더 조절합니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **기본 색** | `_ShadowMasterTint` | 색상 | - | 흰색 | 그림자 영역 전체에 곱해지는 색입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **팔레트 색 적용량** | `_ShadowMasterTintAmount` | 실수 | 0 ~ 1 | 1 | 공유 팔레트 색이 그림자 영역에 섞이는 양입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **색상 패드 X** | `_ShadowMasterColorX` | 실수 | -1 ~ 1 | 0 | 그림자용 기본 색 위에 얹는 색상환 좌표입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **색상 패드 Y** | `_ShadowMasterColorY` | 실수 | -1 ~ 1 | 0 | 색상 패드 X와 한 쌍으로 색상환 위의 위치를 정합니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **밝기** | `_ShadowMasterColorValue` | 실수 | 0 ~ 1 | 1 | 색상 패드로 만든 색의 밝기입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **환경광 반영 배수** | `_EnvironmentMasterIntensity` | 실수 | 0 ~ 4 | 1 | 월드가 캐릭터에 주는 빛 전부를 한 번에 조절합니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **전체 밝기 배수** | `_OutputMasterIntensity` | 실수 | 0 ~ 4 | 1 | 모든 효과가 끝난 최종 캐릭터 전체의 밝기 배수입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **전체 채도** | `_OutputMasterSaturation` | 실수 | 0 ~ 10 | 1 | 모든 효과가 끝난 최종 캐릭터 전체의 채도입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **전체 색 보정** | `_OutputMasterTint` | 색상 | - | 흰색 | 최종 출력 전체에 곱해지는 색입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **팔레트 색 적용량** | `_OutputMasterTintAmount` | 실수 | 0 ~ 1 | 1 | 공유 팔레트 색이 최종 캐릭터 전체에 섞이는 양입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **색상 패드 X** | `_OutputMasterColorX` | 실수 | -1 ~ 1 | 0 | 최종 출력의 기본 색 위에 얹는 색상환 좌표입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **색상 패드 Y** | `_OutputMasterColorY` | 실수 | -1 ~ 1 | 0 | 색상 패드 X와 한 쌍으로 색상환 위의 위치를 정합니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
+| **밝기** | `_OutputMasterColorValue` | 실수 | 0 ~ 1 | 1 | 색상 패드로 만든 색의 밝기입니다 표시 조건: Ming Light Controller를 설치했을 때 표시됩니다. |
 
 ## 그림자 컬러 종합 {#그림자-컬러-종합}
 
@@ -186,6 +186,17 @@ sidebar_position: 2
 | **2차 그림자 범위** | `_FormShadow2ndMidPoint` | 실수 | -1 ~ 1 | -0.7 | 2차 그림자의 경계 위치입니다 표시 조건: 통합 그림자 사용을 껐을 때 표시됩니다. |
 | **2차 그림자 흐리게** | `_FormShadow2ndSoftness` | 실수 | 0.001 ~ 2 | 0.2 | 2차 그림자 경계의 번짐 폭입니다 표시 조건: 통합 그림자 사용을 껐을 때 표시됩니다. |
 
+### 마스크 {#형태-그림자-form_shadow_mask}
+
+| 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
+|---|---|---|---|---|---|
+| **형태 그림자 마스크 사용** | `_FormShadowMaskEnabled` | 켜기/끄기 | - | 꺼짐 | 부위별로 형태 그림자(1차·2차·경계선)의 적용 여부를 제어하는 마스크를 켭니다 |
+| **형태 그림자 마스크** | `_FormShadowMask` | 텍스처 | - | 없음 | 형태 그림자가 적용될 영역을 제한하는 흑백 마스크입니다 |
+| **형태 그림자 마스크 UV** | `_FormShadowMask_UVMode` | 선택 | UV0 / UV1 / UV2 / UV3 | UV0 | 형태 그림자 마스크를 샘플링할 UV 채널입니다 |
+| **채널** | `_FormShadowMaskChannel` | 선택 | R / G / B / A / Luminance | R | 형태 그림자 마스크에서 읽을 채널입니다 |
+| **반전** | `_FormShadowMaskInvert` | 켜기/끄기 | - | 꺼짐 | 형태 그림자 마스크의 흑백을 뒤집습니다 |
+| **형태 그림자 마스크 세기** | `_FormShadowMaskStrength` | 실수 | 0 ~ 1 | 1 | 형태 그림자 마스크가 적용되는 강도입니다 |
+
 ### 그림자 반응 {#형태-그림자-response}
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
@@ -227,12 +238,23 @@ sidebar_position: 2
 | **블렌드 불투명도** | `_CastShadowColorBlendOpacity` | 실수 | 0 ~ 1 | 1 | 캐스트 그림자 색이 결과에 섞이는 비율입니다 |
 | **캐스트 겹침 심도 (0 = 통합 그림자와 한 색)** | `_CastShadowUnifiedOverlap` | 실수 | 0 ~ 1 | 0 | 통합 그림자 모드에서 캐스트 섀도우가 형태 그림자와 겹칠 때 한 색으로 자연스럽게 합칠지(0), 더 진하게… |
 | **수신 강도** | `_CastShadowReceiveStrength` | 실수 | 0 ~ 1 | 1 | 다른 물체와 자기 자신이 드리우는 실시간 그림자를 얼마나 받을지 정합니다 |
+| **PBR / 툰 혼합** | `_CastShadowToonBlend` | 실수 | 0 ~ 1 | 0 | 0이면 유니티 기본 그림자처럼 부드럽게 감쇠하고, 1이면 툰 밴드로 딱 잘립니다 |
 | **셀프 캐스팅 방지 (같은 머티리얼)** | `_CastShadowIgnoreSameMaterial` | 켜기/끄기 | - | 켜짐 | 같은 머티리얼이 스스로에게 드리우는 클로즈핏 캐스트 그림자(눈구멍·코 등 오목한 부위 얼룩)를 깔끔히… |
 | **측광 억제 각도 (°)** | `_CastShadowMaxSideAngle` | 실수 | 15 ~ 90 | 35 | 옆에서 비추는 조명의 캐스트 섀도우 투영 각도를 캐릭터 정면/후면 기준으로 제한합니다(15°~90°) |
 | **상단광 억제 각도 (°)** | `_CastShadowMaxUpperAngle` | 실수 | 0 ~ 90 | 40 | 위에서 비추는 조명의 캐스트 섀도우 최대 하향 각도를 제한합니다(0°~90°) |
 | **하단광 억제 각도 (°)** | `_CastShadowMaxLowerAngle` | 실수 | 0 ~ 90 | 10 | 아래에서 올려 비추는 조명의 캐스트 섀도우 최대 각도를 제한합니다(0°~90°) |
-| **PBR / 툰 혼합** | `_CastShadowToonBlend` | 실수 | 0 ~ 1 | 0 | 0이면 유니티 기본 그림자처럼 부드럽게 감쇠하고, 1이면 툰 밴드로 딱 잘립니다 |
 | **캐스트 툰 밴드 흐리게** | `_CastShadowSoftness` | 실수 | 0.001 ~ 1 | 0.001 | 캐스트 그림자의 PBR/툰 전환 밴드 폭을 조정합니다 |
+
+### 마스크 {#그림자-투영-cast_shadow_mask}
+
+| 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
+|---|---|---|---|---|---|
+| **캐스트 섀도우 마스크 사용** | `_CastShadowMaskEnabled` | 켜기/끄기 | - | 꺼짐 | 부위별로 캐스트 섀도우(실시간 그림자 수신)의 적용 여부를 제어하는 마스크를 켭니다 |
+| **캐스트 섀도우 마스크** | `_CastShadowMask` | 텍스처 | - | 없음 | 캐스트 섀도우를 받을 영역을 제한하는 흑백 마스크입니다 |
+| **캐스트 섀도우 마스크 UV** | `_CastShadowMask_UVMode` | 선택 | UV0 / UV1 / UV2 / UV3 | UV0 | 캐스트 섀도우 마스크를 샘플링할 UV 채널입니다 |
+| **채널** | `_CastShadowMaskChannel` | 선택 | R / G / B / A / Luminance | R | 캐스트 섀도우 마스크에서 읽을 채널입니다 |
+| **반전** | `_CastShadowMaskInvert` | 켜기/끄기 | - | 꺼짐 | 캐스트 섀도우 마스크의 흑백을 뒤집습니다 |
+| **캐스트 섀도우 마스크 세기** | `_CastShadowMaskStrength` | 실수 | 0 ~ 1 | 1 | 캐스트 섀도우 마스크가 적용되는 강도입니다 |
 
 ### 경계 페더 {#그림자-투영-feather}
 

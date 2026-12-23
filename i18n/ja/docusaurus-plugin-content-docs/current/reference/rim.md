@@ -97,6 +97,14 @@ sidebar_position: 3
 | **色純度** | `_FresnelRimColorPurity` | 実数 | 0 ~ 10 | 1 | ベース色とFresnelリムティントを合成した後の彩度です |
 | **ベースカラー影響** | `_FresnelRimBaseColorInfluence` | 実数 | 0 ~ 1 | 0.5 | 0ではリム色をそのまま使い、1ではベースマップの色を掛けて素材ごとに異なるリム色になります |
 | **強度** | `_FresnelRimIntensity` | 実数 | 0 ~ 20 | 1 | フレネルリムの明るさ倍率で、0ではリムの色や幅を変えても画面に現れません |
+| **ベースアルファに追従** | `_FresnelRimFollowBaseAlpha` | オン/オフ | - | オフ | オフ（既定）では透明材質でもリムライトが残ります |
+
+### マスク {#림-라이트-fresnel_mask}
+
+| インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
+|---|---|---|---|---|---|
+| **リムライトマスクを使用** | `_FresnelRimMaskEnabled` | オン/オフ | - | オフ | - |
+| **フレネルリムマスク** | `_FresnelRimMask` | テクスチャ | - | なし | - |
 
 ### 形状と範囲 {#림-라이트-fresnel_shape}
 
@@ -105,13 +113,6 @@ sidebar_position: 3
 | **幅** | `_FresnelRimWidth` | 実数 | 0 ~ 1 | 0.5 | 0では領域なし、1ではフレネル領域全体を使います |
 | **反転** | `_FresnelRimAreaInvert` | オン/オフ | - | オフ | - |
 | **柔らかさ** | `_FresnelRimSoftness` | 実数 | 0 ~ 1 | 0.2 | 0は硬い境界、1は選択した幅全体を使う柔らかなグラデーションです |
-
-### マスク {#림-라이트-fresnel_mask}
-
-| インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
-|---|---|---|---|---|---|
-| **リムライトマスクを使用** | `_FresnelRimMaskEnabled` | オン/オフ | - | オフ | - |
-| **フレネルリムマスク** | `_FresnelRimMask` | テクスチャ | - | なし | - |
 
 ### 照明への反応 {#림-라이트-fresnel_response}
 
@@ -147,6 +148,7 @@ sidebar_position: 3
 | **マスク強度** | `_EdgeRimMaskStrength` | 実数 | 0 ~ 1 | 1 | フレネルリムのマスクマップをエッジリム・影内部反射・バックライトが共有します |
 | **ベースカラー影響** | `_EdgeRimBaseColorInfluence` | 実数 | 0 ~ 1 | 0.5 | 0はエッジリム色をそのまま使い、1はベースマップ色を完全に掛けます |
 | **強度** | `_EdgeRimStrength` | 実数 | 0 ~ 10 | 5 | エッジリムと逆光ブーストの明るさ倍率で、0では色や境界を変えても見えません |
+| **ベースアルファに追従** | `_EdgeRimFollowBaseAlpha` | オン/オフ | - | オフ | オフ（既定）では透明材質でもエッジリムが残ります |
 
 ### 形状と範囲 {#엣지-림-edge_shape}
 
@@ -190,6 +192,7 @@ sidebar_position: 3
 | **カラーマップ** | `_BacklightColorTex` | テクスチャ | - | なし | カラーマップのスイッチが有効なとき、逆光に使用する色テクスチャです |
 | **ベースカラー影響** | `_BacklightBaseColorInfluence` | 実数 | 0 ~ 1 | 0 | - |
 | **強度** | `_BacklightStrength` | 実数 | 0 ~ 10 | 1 | - |
+| **ベースアルファに追従** | `_BacklightFollowBaseAlpha` | オン/オフ | - | オフ | オフ（既定）では透明材質でもバックライトが残ります |
 
 ### 形状と範囲 {#백라이트-backlight_shape}
 
@@ -231,6 +234,7 @@ sidebar_position: 3
 | **ベースカラー影響** | `_FrontLightBaseColorInfluence` | 実数 | 0 ~ 1 | 0 | 0はアクセント色をそのまま使い、1はベースマップ色を完全に掛けます |
 | **強度** | `_FrontLightStrength` | 実数 | 0 ~ 10 | 0.3 | 正面アクセントの明るさ倍率で、0では領域や色の設定も画面に寄与しません |
 | **ハイライト中心強度** | `_FrontLightCoreIntensity` | 実数 | 0 ~ 2 | 1 | 中心部へ追加する明るさです |
+| **ベースアルファに追従** | `_FrontLightFollowBaseAlpha` | オン/オフ | - | オフ | オフ（既定）では透明材質でもフロントライトが残ります |
 
 ### 形状と範囲 {#프런트-라이트-front_shape}
 

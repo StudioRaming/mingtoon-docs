@@ -97,6 +97,14 @@ sidebar_position: 3
 | **색 순도** | `_FresnelRimColorPurity` | 실수 | 0 ~ 10 | 1 | 베이스 색과 Fresnel 림 틴트가 합쳐진 뒤의 색 순도입니다 |
 | **베이스 색상 영향** | `_FresnelRimBaseColorInfluence` | 실수 | 0 ~ 1 | 0.5 | 0이면 림 색만 그대로 쓰고, 1이면 베이스 맵 색을 곱해 재질별로 다른 림 색이 나옵니다 |
 | **강도** | `_FresnelRimIntensity` | 실수 | 0 ~ 20 | 1 | 프레넬 림의 밝기 배수이며 0이면 림 색과 폭을 바꿔도 화면에 나타나지 않습니다 |
+| **베이스 알파 따라가기** | `_FresnelRimFollowBaseAlpha` | 켜기/끄기 | - | 꺼짐 | 끄면(기본) 투명 재질에서도 림 라이트가 유지됩니다 |
+
+### 마스크 {#림-라이트-fresnel_mask}
+
+| 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
+|---|---|---|---|---|---|
+| **림 라이트 마스크 사용** | `_FresnelRimMaskEnabled` | 켜기/끄기 | - | 꺼짐 | - |
+| **프레넬 림 마스크** | `_FresnelRimMask` | 텍스처 | - | 없음 | - |
 
 ### 모양과 범위 {#림-라이트-fresnel_shape}
 
@@ -105,13 +113,6 @@ sidebar_position: 3
 | **폭** | `_FresnelRimWidth` | 실수 | 0 ~ 1 | 0.5 | 0이면 영역이 없고 1이면 전체 프레넬 영역을 사용합니다 |
 | **반전** | `_FresnelRimAreaInvert` | 켜기/끄기 | - | 꺼짐 | - |
 | **흐리게** | `_FresnelRimSoftness` | 실수 | 0 ~ 1 | 0.2 | 0은 딱딱한 경계, 1은 선택한 폭 안을 모두 쓰는 부드러운 그라데이션입니다 |
-
-### 마스크 {#림-라이트-fresnel_mask}
-
-| 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
-|---|---|---|---|---|---|
-| **림 라이트 마스크 사용** | `_FresnelRimMaskEnabled` | 켜기/끄기 | - | 꺼짐 | - |
-| **프레넬 림 마스크** | `_FresnelRimMask` | 텍스처 | - | 없음 | - |
 
 ### 조명 반응 {#림-라이트-fresnel_response}
 
@@ -147,6 +148,7 @@ sidebar_position: 3
 | **마스크 강도** | `_EdgeRimMaskStrength` | 실수 | 0 ~ 1 | 1 | 프레넬 림의 마스크 맵을 엣지림·그림자내부반사·백라이트가 함께 씁니다 |
 | **베이스 색상 영향** | `_EdgeRimBaseColorInfluence` | 실수 | 0 ~ 1 | 0.5 | 0은 엣지 림 색을 그대로 쓰고 1은 베이스 맵 색을 완전히 곱합니다 |
 | **강도** | `_EdgeRimStrength` | 실수 | 0 ~ 10 | 5 | 엣지 림과 역광 부스트의 밝기 배수이며 0이면 색·경계 설정을 바꿔도 보이지 않습니다 |
+| **베이스 알파 따라가기** | `_EdgeRimFollowBaseAlpha` | 켜기/끄기 | - | 꺼짐 | 끄면(기본) 투명 재질에서도 엣지 림이 유지됩니다 |
 
 ### 모양과 범위 {#엣지-림-edge_shape}
 
@@ -171,11 +173,11 @@ sidebar_position: 3
 | **역광 강도 부스트** | `_EdgeRimBacklightIntensityBoost` | 실수 | 0 ~ 4 | 2 | 깊이 림의 역광 부스트와 같은 |
 | **역광 폭 부스트** | `_EdgeRimBacklightWidthBoost` | 실수 | 0 ~ 4 | 0.5 | 역광일 때 강도만 올리면 |
 
-## 역광 {#백라이트}
+## 백라이트 {#백라이트}
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **역광** | `_BacklightEnabled` | 켜기/끄기 | - | 꺼짐 | - |
+| **백라이트** | `_BacklightEnabled` | 켜기/끄기 | - | 꺼짐 | - |
 
 ### 백라이트 핵심 {#백라이트-backlight_core}
 
@@ -190,6 +192,7 @@ sidebar_position: 3
 | **색상 맵** | `_BacklightColorTex` | 텍스처 | - | 없음 | 역광에 사용할 색상 텍스처입니다 |
 | **베이스 색상 영향** | `_BacklightBaseColorInfluence` | 실수 | 0 ~ 1 | 0 | - |
 | **강도** | `_BacklightStrength` | 실수 | 0 ~ 10 | 1 | - |
+| **베이스 알파 따라가기** | `_BacklightFollowBaseAlpha` | 켜기/끄기 | - | 꺼짐 | 끄면(기본) 투명 재질에서도 백라이트가 유지됩니다 |
 
 ### 모양과 범위 {#백라이트-backlight_shape}
 
@@ -231,6 +234,7 @@ sidebar_position: 3
 | **베이스 색상 영향** | `_FrontLightBaseColorInfluence` | 실수 | 0 ~ 1 | 0 | 0은 강조광 색을 그대로 쓰고 1은 베이스 맵 색을 완전히 곱합니다 |
 | **강도** | `_FrontLightStrength` | 실수 | 0 ~ 10 | 0.3 | 정면 강조광의 밝기 배수이며 0이면 영역·색 설정도 화면에 기여하지 않습니다 |
 | **하이라이트 중심 강도** | `_FrontLightCoreIntensity` | 실수 | 0 ~ 2 | 1 | 중심부에 추가하는 밝기입니다 |
+| **베이스 알파 따라가기** | `_FrontLightFollowBaseAlpha` | 켜기/끄기 | - | 꺼짐 | 끄면(기본) 투명 재질에서도 프런트 라이트가 유지됩니다 |
 
 ### 모양과 범위 {#프런트-라이트-front_shape}
 

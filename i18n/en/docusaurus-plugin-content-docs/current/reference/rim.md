@@ -98,6 +98,14 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Color Purity** | `_FresnelRimColorPurity` | Float | 0 ~ 10 | 1 | Saturation after the base color and Fresnel-rim tint are composed |
 | **Base Color Influence** | `_FresnelRimBaseColorInfluence` | Float | 0 ~ 1 | 0.5 | 0 uses the rim color as authored; 1 multiplies it by the Base Map so each… |
 | **Intensity** | `_FresnelRimIntensity` | Float | 0 ~ 20 | 1 | Range 0-20; default 1 |
+| **Follow Base Alpha** | `_FresnelRimFollowBaseAlpha` | Toggle | - | Off | Off (default) keeps rim light visible on transparent surfaces |
+
+### Mask {#림-라이트-fresnel_mask}
+
+| Inspector label | Property | Type | Range | Default | What it does |
+|---|---|---|---|---|---|
+| **Enable Fresnel Rim Mask** | `_FresnelRimMaskEnabled` | Toggle | - | Off | - |
+| **Fresnel Rim Mask** | `_FresnelRimMask` | Texture | - | None | - |
 
 ### Shape & Range {#림-라이트-fresnel_shape}
 
@@ -106,13 +114,6 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Width** | `_FresnelRimWidth` | Float | 0 ~ 1 | 0.5 | Range 0-1; default 0.5 |
 | **Fresnel Rim Area Invert** | `_FresnelRimAreaInvert` | Toggle | - | Off | - |
 | **Softness** | `_FresnelRimSoftness` | Float | 0 ~ 1 | 0.2 | Range 0-1; default 0.2 |
-
-### Mask {#림-라이트-fresnel_mask}
-
-| Inspector label | Property | Type | Range | Default | What it does |
-|---|---|---|---|---|---|
-| **Enable Fresnel Rim Mask** | `_FresnelRimMaskEnabled` | Toggle | - | Off | - |
-| **Fresnel Rim Mask** | `_FresnelRimMask` | Texture | - | None | - |
 
 ### Light Response {#림-라이트-fresnel_response}
 
@@ -148,6 +149,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Mask Strength** | `_EdgeRimMaskStrength` | Float | 0 ~ 1 | 1 | The Fresnel Rim's mask map is shared by the edge rim, the shadow interior |
 | **Base Color Influence** | `_EdgeRimBaseColorInfluence` | Float | 0 ~ 1 | 0.5 | Range 0-1; default 0.5 |
 | **Intensity** | `_EdgeRimStrength` | Float | 0 ~ 10 | 5 | Range 0-10; default 2 |
+| **Follow Base Alpha** | `_EdgeRimFollowBaseAlpha` | Toggle | - | Off | Off (default) keeps edge rim visible on transparent surfaces |
 
 ### Shape & Range {#엣지-림-edge_shape}
 
@@ -191,6 +193,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Color Map** | `_BacklightColorTex` | Texture | - | None | The color texture used by backlighting while its color-map switch is enabled |
 | **Base Color Influence** | `_BacklightBaseColorInfluence` | Float | 0 ~ 1 | 0 | - |
 | **Intensity** | `_BacklightStrength` | Float | 0 ~ 10 | 1 | - |
+| **Follow Base Alpha** | `_BacklightFollowBaseAlpha` | Toggle | - | Off | Off (default) keeps backlight visible on transparent surfaces |
 
 ### Shape & Range {#백라이트-backlight_shape}
 
@@ -232,6 +235,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Base Color Influence** | `_FrontLightBaseColorInfluence` | Float | 0 ~ 1 | 0 | Range 0-1; default 0 |
 | **Intensity** | `_FrontLightStrength` | Float | 0 ~ 10 | 0.3 | Range 0-10; default 0.3 |
 | **Highlight Core Intensity** | `_FrontLightCoreIntensity` | Float | 0 ~ 2 | 1 | Range 0-2; default 1 |
+| **Follow Base Alpha** | `_FrontLightFollowBaseAlpha` | Toggle | - | Off | Off (default) keeps front light visible on transparent surfaces |
 
 ### Shape & Range {#프런트-라이트-front_shape}
 

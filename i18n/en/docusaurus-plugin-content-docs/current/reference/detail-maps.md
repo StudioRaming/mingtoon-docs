@@ -40,72 +40,6 @@ Up to 10 surface layers. Adding a layer repeats the fields below once per layer.
 | **Occlusion Map** | `_OcclusionMap` | Texture | - | None | Grayscale map that darkens areas indirect light cannot reach |
 | **Occlusion Intensity** | `_OcclusionStrength` | Float | 0 ~ 1 | 1 | How much of the occlusion map is applied |
 
-## Emission {#이미션}
-
-| Inspector label | Property | Type | Range | Default | What it does |
-|---|---|---|---|---|---|
-| **Enable Emission** | `_EmissionEnabled` | Toggle | - | Off | Off by default |
-
-### Emission Core {#이미션-core}
-
-| Inspector label | Property | Type | Range | Default | What it does |
-|---|---|---|---|---|---|
-| **Emission Map** | `_EmissionMap` | Texture | - | None | Texture that marks the self-illuminated areas |
-| **Emission Color** | `_EmissionTint` | Color | - | White | The glow color |
-| **Emission Blend Mode** | `_EmissionBlendMode` | Enum | Normal / Add / Screen / Multiply | Add | How the glow is composited onto the surface beneath it, in one of four modes |
-| **Emission Blend Strength** | `_EmissionBlendOpacity` | Float | 0 ~ 1 | 1 | How much of the blend above is applied |
-| **Emission Blend Mask** | `_EmissionBlendMask` | Texture | - | None | - |
-| **Emission Blend Mask** | `_EmissionBlendMaskEnabled` | Float | - | 0 | - |
-| **Intensity** | `_EmissionIntensity` | Float | 0 ~ 16 | 1 | Multiplier on the glow brightness |
-| **Overall Emission Intensity** | `_EmissionMasterIntensity` | Float | 0 ~ 4 | 1 | Multiplies the final combined contribution of both emission layers and MatCap… Visibility: Shown when Ming Light Controller is installed. |
-| **Base Color Influence** | `_EmissionMainColorInfluence` | Float | 0 ~ 1 | 0 | Mixes the base map's colour into the glow |
-| **Emission Visibility In Shadow** | `_EmissionShadowVisibility` | Float | 0 ~ 1 | 1 | Range 0-1; default 1 |
-| **Emission Map Alpha Masks Intensity** | `_EmissionAlphaMask` | Toggle | - | On | - |
-
-### Layer 2 Emission {#이미션-layer2}
-
-| Inspector label | Property | Type | Range | Default | What it does |
-|---|---|---|---|---|---|
-| **Enable Emission Layer 2** | `_EmissionLayer2Enabled` | Toggle | - | Off | Turn on a second emission map when different areas need different glow colors |
-| **Emission Map** | `_EmissionMap02` | Texture | - | None | Texture that marks the self-illuminated areas Visibility: Shown when Enable Emission Layer 2 is on. |
-| **Emission Color** | `_EmissionTint02` | Color | - | White | The glow color Visibility: Shown when Enable Emission Layer 2 is on. |
-| **Emission Blend Mode (Layer 2)** | `_EmissionBlendMode02` | Enum | Normal / Add / Screen / Multiply | Add | How layer 2's glow is composited onto the surface beneath it Visibility: Shown when Enable Emission Layer 2 is on. |
-| **Emission Blend Strength (Layer 2)** | `_EmissionBlendOpacity02` | Float | 0 ~ 1 | 1 | How much of layer 2's blend is applied Visibility: Shown when Enable Emission Layer 2 is on. |
-| **Emission Layer 2 Blend Mask** | `_EmissionBlendMask02` | Texture | - | None | Visibility: Shown when Enable Emission Layer 2 is on. |
-| **Emission Layer 2 Blend Mask** | `_EmissionBlendMaskEnabled02` | Float | - | 0 | Visibility: Shown when Enable Emission Layer 2 is on. |
-| **Intensity** | `_EmissionIntensity02` | Float | 0 ~ 16 | 1 | Multiplier on the glow brightness Visibility: Shown when Enable Emission Layer 2 is on. |
-| **Base Color Influence (Layer 2)** | `_EmissionMainColorInfluence02` | Float | 0 ~ 1 | 0 | Mixes the base map's colour into layer 2's glow Visibility: Shown when Enable Emission Layer 2 is on. |
-| **Emission Visibility In Shadow** | `_EmissionShadowVisibility02` | Float | 0 ~ 1 | 1 | Range 0-1; default 1 Visibility: Shown when Enable Emission Layer 2 is on. |
-| **Emission Layer 2 Map Alpha Masks Intensity** | `_EmissionAlphaMask02` | Toggle | - | On | Visibility: Shown when Enable Emission Layer 2 is on. |
-| **Emission Scroll Speed (Layer 2)** | `_EmissionScroll02` | Float | Four values | 0, 0, 0, 0 | Scrolls emission layer 2 over time Visibility: Shown when Enable Emission Layer 2 is on. |
-
-### Animation {#이미션-animation}
-
-| Inspector label | Property | Type | Range | Default | What it does |
-|---|---|---|---|---|---|
-| **Emission Scroll Speed** | `_EmissionScroll` | Float | Four values | 0, 0, 0, 0 | Scrolls the emission map over time |
-
-### Blink Options {#이미션-blink_options}
-
-| Inspector label | Property | Type | Range | Default | What it does |
-|---|---|---|---|---|---|
-| **Emission Blink Mode** | `_EmissionBlinkMode` | Enum | Off / Smooth / Flashing | Off | - |
-| **Emission Blink Speed** | `_EmissionBlinkSpeed` | Float | 0 ~ 8 | 1 | - |
-| **Emission Blink On Ratio** | `_EmissionBlinkDuty` | Float | 0.05 ~ 0.95 | 0.5 | - |
-| **Emission Blink Minimum** | `_EmissionBlinkFloor` | Float | 0 ~ 1 | 0 | - |
-| **Emission Blink Phase Offset** | `_EmissionBlinkPhase` | Float | 0 ~ 1 | 0 | - |
-| **Emission Glow In Dark** | `_EmissionDarkGlow` | Float | 0 ~ 1 | 0 | - |
-| **Emission Glow In Dark Threshold** | `_EmissionDarkGlowThreshold` | Float | 0 ~ 1 | 0.5 | - |
-| **Emission Glow In Dark Softness** | `_EmissionDarkGlowSoftness` | Float | 0.01 ~ 1 | 0.25 | - |
-| **Emission Layer 2 Blink Mode** | `_EmissionBlinkMode02` | Enum | Off / Smooth / Flashing | Off | Visibility: Shown when Enable Emission Layer 2 is on. |
-| **Emission Layer 2 Blink Speed** | `_EmissionBlinkSpeed02` | Float | 0 ~ 8 | 1 | Visibility: Shown when Enable Emission Layer 2 is on. |
-| **Emission Layer 2 Blink On Ratio** | `_EmissionBlinkDuty02` | Float | 0.05 ~ 0.95 | 0.5 | Visibility: Shown when Enable Emission Layer 2 is on. |
-| **Emission Layer 2 Blink Minimum** | `_EmissionBlinkFloor02` | Float | 0 ~ 1 | 0 | Visibility: Shown when Enable Emission Layer 2 is on. |
-| **Emission Layer 2 Blink Phase Offset** | `_EmissionBlinkPhase02` | Float | 0 ~ 1 | 0 | Visibility: Shown when Enable Emission Layer 2 is on. |
-| **Emission Layer 2 Glow In Dark** | `_EmissionDarkGlow02` | Float | 0 ~ 1 | 0 | Visibility: Shown when Enable Emission Layer 2 is on. |
-| **Emission Layer 2 Glow In Dark Threshold** | `_EmissionDarkGlowThreshold02` | Float | 0 ~ 1 | 0.5 | Visibility: Shown when Enable Emission Layer 2 is on. |
-| **Emission Layer 2 Glow In Dark Softness** | `_EmissionDarkGlowSoftness02` | Float | 0.01 ~ 1 | 0.25 | Visibility: Shown when Enable Emission Layer 2 is on. |
-
 ## Normal Maps (up to 5) {#노말맵-최대-5장}
 
 Enable Normal Map Shadow inside these normal-map settings. Brighten Raised Relief appears only in Light mode; the two layer influence fields appear when Normal Map Shadow is enabled.
@@ -203,6 +137,7 @@ Up to 5 matcap layers. Adding a layer repeats the fields below once per layer.
 | **Enable MatCap Layers** | `_MatcapEnabled` | Toggle | - | Off | Off by default |
 | **MatCap Layer Count** | `_MatcapLayerCount` | Int | 0 ~ 5 | 0 | Range 0-5; default 0 |
 | **Metallic Areas Only** | `_MatcapMetallicOnly` | Toggle | - | Off | Off by default |
+| **Follow Base Alpha** | `_MatcapFollowBaseAlpha` | Toggle | - | Off | Off (default) keeps MatCap highlights visible on transparent surfaces |
 | **Reflection Desaturation** | `_MatcapDesaturation` | Float | 0 ~ 1 | 0 | Range 0-1; default 0 |
 | **MatCap Normal Map** | `_MatcapNormalMap` | Texture | - | None | MatCap Normal Map |
 | **MatCap Map** | `_MatcapMap01` | Texture | - | None | A lighting and material image painted on a sphere |
@@ -250,6 +185,7 @@ Up to 5 matcap layers. Adding a layer repeats the fields below once per layer.
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
 | **Environment Reflection Intensity** | `_PbrReflectionStrength` | Float | 0 ~ 4 | 0 | Range 0-4; default 0 |
+| **Follow Base Alpha** | `_ReflectionFollowBaseAlpha` | Toggle | - | Off | Off (default) keeps reflection highlights visible on transparent surfaces |
 
 ### Reflection Blur {#반사-blur}
 
@@ -293,6 +229,14 @@ Up to 5 matcap layers. Adding a layer repeats the fields below once per layer.
 | **Highlight Color Source** | `_ToonSpecularTintMode` | Enum | Single Color / Mask Texture Color | Single Color | Single Color uses only the color you set |
 | **Mask Color Amount** | `_ToonSpecularTintStrength` | Float | 0 ~ 1 | 1 | At 0 the highlight keeps the color you set; at 1 the mask color is applied in… |
 | **Intensity** | `_ToonSpecularStrength` | Float | 0 ~ 8 | 1 | Range 0-8; default 0.5 |
+| **Follow Base Alpha** | `_ToonSpecularFollowBaseAlpha` | Toggle | - | Off | Off (default) keeps toon specular highlights visible on transparent surfaces |
+
+### Mask {#툰-스페큘러-toon_mask}
+
+| Inspector label | Property | Type | Range | Default | What it does |
+|---|---|---|---|---|---|
+| **Enable Toon Specular Mask** | `_ToonSpecularMaskEnabled` | Toggle | - | Off | On by default |
+| **Toon Specular Mask** | `_ToonSpecularMask` | Texture | - | None | - |
 
 ### Shape & Range {#툰-스페큘러-toon_shape}
 
@@ -301,13 +245,6 @@ Up to 5 matcap layers. Adding a layer repeats the fields below once per layer.
 | **Smoothness** | `_ToonSpecularSmoothness` | Float | 0 ~ 1 | 0.5 | Range 0-1; default 0.5 |
 | **Threshold** | `_ToonSpecularThreshold` | Float | 0 ~ 1 | 0.5 | Range 0-1; default 0.5 |
 | **Softness** | `_ToonSpecularSoftness` | Float | 0.001 ~ 1 | 0.05 | Range 0.001-1; default 0.05 |
-
-### Mask {#툰-스페큘러-toon_mask}
-
-| Inspector label | Property | Type | Range | Default | What it does |
-|---|---|---|---|---|---|
-| **Enable Toon Specular Mask** | `_ToonSpecularMaskEnabled` | Toggle | - | Off | On by default |
-| **Toon Specular Mask** | `_ToonSpecularMask` | Texture | - | None | - |
 
 ### Light Response {#툰-스페큘러-toon_response}
 
@@ -322,6 +259,72 @@ Up to 5 matcap layers. Adding a layer repeats the fields below once per layer.
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
 | **Anisotropic Shift** | `_ToonSpecularAnisoShift` | Float | -1 ~ 1 | 0 | Range -1 to 1; default 0 |
+
+## Emission {#이미션}
+
+| Inspector label | Property | Type | Range | Default | What it does |
+|---|---|---|---|---|---|
+| **Enable Emission** | `_EmissionEnabled` | Toggle | - | Off | Off by default |
+
+### Emission Core {#이미션-core}
+
+| Inspector label | Property | Type | Range | Default | What it does |
+|---|---|---|---|---|---|
+| **Emission Map** | `_EmissionMap` | Texture | - | None | Texture that marks the self-illuminated areas |
+| **Emission Color** | `_EmissionTint` | Color | - | White | The glow color |
+| **Emission Blend Mode** | `_EmissionBlendMode` | Enum | Normal / Add / Screen / Multiply | Add | How the glow is composited onto the surface beneath it, in one of four modes |
+| **Emission Blend Strength** | `_EmissionBlendOpacity` | Float | 0 ~ 1 | 1 | How much of the blend above is applied |
+| **Emission Blend Mask** | `_EmissionBlendMask` | Texture | - | None | - |
+| **Emission Blend Mask** | `_EmissionBlendMaskEnabled` | Float | - | 0 | - |
+| **Intensity** | `_EmissionIntensity` | Float | 0 ~ 16 | 1 | Multiplier on the glow brightness |
+| **Overall Emission Intensity** | `_EmissionMasterIntensity` | Float | 0 ~ 4 | 1 | Multiplies the final combined contribution of both emission layers and MatCap… Visibility: Shown when Ming Light Controller is installed. |
+| **Base Color Influence** | `_EmissionMainColorInfluence` | Float | 0 ~ 1 | 0 | Mixes the base map's colour into the glow |
+| **Emission Visibility In Shadow** | `_EmissionShadowVisibility` | Float | 0 ~ 1 | 1 | Range 0-1; default 1 |
+| **Emission Map Alpha Masks Intensity** | `_EmissionAlphaMask` | Toggle | - | On | - |
+
+### Animation {#이미션-animation}
+
+| Inspector label | Property | Type | Range | Default | What it does |
+|---|---|---|---|---|---|
+| **Emission Scroll Speed** | `_EmissionScroll` | Float | Four values | 0, 0, 0, 0 | Scrolls the emission map over time |
+
+### Layer 2 Emission {#이미션-layer2}
+
+| Inspector label | Property | Type | Range | Default | What it does |
+|---|---|---|---|---|---|
+| **Enable Emission Layer 2** | `_EmissionLayer2Enabled` | Toggle | - | Off | Turn on a second emission map when different areas need different glow colors |
+| **Emission Map** | `_EmissionMap02` | Texture | - | None | Texture that marks the self-illuminated areas Visibility: Shown when Enable Emission Layer 2 is on. |
+| **Emission Color** | `_EmissionTint02` | Color | - | White | The glow color Visibility: Shown when Enable Emission Layer 2 is on. |
+| **Emission Blend Mode (Layer 2)** | `_EmissionBlendMode02` | Enum | Normal / Add / Screen / Multiply | Add | How layer 2's glow is composited onto the surface beneath it Visibility: Shown when Enable Emission Layer 2 is on. |
+| **Emission Blend Strength (Layer 2)** | `_EmissionBlendOpacity02` | Float | 0 ~ 1 | 1 | How much of layer 2's blend is applied Visibility: Shown when Enable Emission Layer 2 is on. |
+| **Emission Layer 2 Blend Mask** | `_EmissionBlendMask02` | Texture | - | None | Visibility: Shown when Enable Emission Layer 2 is on. |
+| **Emission Layer 2 Blend Mask** | `_EmissionBlendMaskEnabled02` | Float | - | 0 | Visibility: Shown when Enable Emission Layer 2 is on. |
+| **Intensity** | `_EmissionIntensity02` | Float | 0 ~ 16 | 1 | Multiplier on the glow brightness Visibility: Shown when Enable Emission Layer 2 is on. |
+| **Base Color Influence (Layer 2)** | `_EmissionMainColorInfluence02` | Float | 0 ~ 1 | 0 | Mixes the base map's colour into layer 2's glow Visibility: Shown when Enable Emission Layer 2 is on. |
+| **Emission Visibility In Shadow** | `_EmissionShadowVisibility02` | Float | 0 ~ 1 | 1 | Range 0-1; default 1 Visibility: Shown when Enable Emission Layer 2 is on. |
+| **Emission Layer 2 Map Alpha Masks Intensity** | `_EmissionAlphaMask02` | Toggle | - | On | Visibility: Shown when Enable Emission Layer 2 is on. |
+| **Emission Scroll Speed (Layer 2)** | `_EmissionScroll02` | Float | Four values | 0, 0, 0, 0 | Scrolls emission layer 2 over time Visibility: Shown when Enable Emission Layer 2 is on. |
+
+### Blink Options {#이미션-blink_options}
+
+| Inspector label | Property | Type | Range | Default | What it does |
+|---|---|---|---|---|---|
+| **Emission Blink Mode** | `_EmissionBlinkMode` | Enum | Off / Smooth / Flashing | Off | - |
+| **Emission Blink Speed** | `_EmissionBlinkSpeed` | Float | 0 ~ 8 | 1 | - |
+| **Emission Blink On Ratio** | `_EmissionBlinkDuty` | Float | 0.05 ~ 0.95 | 0.5 | - |
+| **Emission Blink Minimum** | `_EmissionBlinkFloor` | Float | 0 ~ 1 | 0 | - |
+| **Emission Blink Phase Offset** | `_EmissionBlinkPhase` | Float | 0 ~ 1 | 0 | - |
+| **Emission Glow In Dark** | `_EmissionDarkGlow` | Float | 0 ~ 1 | 0 | - |
+| **Emission Glow In Dark Threshold** | `_EmissionDarkGlowThreshold` | Float | 0 ~ 1 | 0.5 | - |
+| **Emission Glow In Dark Softness** | `_EmissionDarkGlowSoftness` | Float | 0.01 ~ 1 | 0.25 | - |
+| **Emission Layer 2 Blink Mode** | `_EmissionBlinkMode02` | Enum | Off / Smooth / Flashing | Off | Visibility: Shown when Enable Emission Layer 2 is on. |
+| **Emission Layer 2 Blink Speed** | `_EmissionBlinkSpeed02` | Float | 0 ~ 8 | 1 | Visibility: Shown when Enable Emission Layer 2 is on. |
+| **Emission Layer 2 Blink On Ratio** | `_EmissionBlinkDuty02` | Float | 0.05 ~ 0.95 | 0.5 | Visibility: Shown when Enable Emission Layer 2 is on. |
+| **Emission Layer 2 Blink Minimum** | `_EmissionBlinkFloor02` | Float | 0 ~ 1 | 0 | Visibility: Shown when Enable Emission Layer 2 is on. |
+| **Emission Layer 2 Blink Phase Offset** | `_EmissionBlinkPhase02` | Float | 0 ~ 1 | 0 | Visibility: Shown when Enable Emission Layer 2 is on. |
+| **Emission Layer 2 Glow In Dark** | `_EmissionDarkGlow02` | Float | 0 ~ 1 | 0 | Visibility: Shown when Enable Emission Layer 2 is on. |
+| **Emission Layer 2 Glow In Dark Threshold** | `_EmissionDarkGlowThreshold02` | Float | 0 ~ 1 | 0.5 | Visibility: Shown when Enable Emission Layer 2 is on. |
+| **Emission Layer 2 Glow In Dark Softness** | `_EmissionDarkGlowSoftness02` | Float | 0.01 ~ 1 | 0.25 | Visibility: Shown when Enable Emission Layer 2 is on. |
 
 ## Glitter {#글리터}
 
@@ -339,6 +342,14 @@ Up to 5 matcap layers. Adding a layer repeats the fields below once per layer.
 | **Shape Channel** | `_GlitterShapeChannel` | Enum | R / G / B / A / Luma | A | Default is A |
 | **Base Color Influence** | `_GlitterBaseColorInfluence` | Float | 0 ~ 1 | 0 | Range 0-1; default 0 |
 | **Intensity** | `_GlitterStrength` | Float | 0 ~ 16 | 8 | Range 0-16; default 8 |
+| **Follow Base Alpha** | `_GlitterFollowBaseAlpha` | Toggle | - | Off | Off (default) keeps glitter visible on transparent surfaces |
+
+### Mask {#글리터-glitter_mask}
+
+| Inspector label | Property | Type | Range | Default | What it does |
+|---|---|---|---|---|---|
+| **Enable Glitter Mask** | `_GlitterMaskEnabled` | Toggle | - | Off | Off by default |
+| **Glitter Mask** | `_GlitterMask` | Texture | - | None | - |
 
 ### Shape & Range {#글리터-glitter_shape}
 
@@ -363,13 +374,6 @@ Up to 5 matcap layers. Adding a layer repeats the fields below once per layer.
 | **Light Direction** | `_GlitterLightDirection` | Float | 0 ~ 1 | 1 | Range 0-1; default 1 |
 | **Scene Light Influence** | `_GlitterSceneLightInfluence` | Float | 0 ~ 1 | 1 | Range 0-1; default 1 |
 | **Shadow Visibility** | `_GlitterShadowVisibility` | Float | 0 ~ 1 | 0.54 | Range 0-1; default 0.54 |
-
-### Mask {#글리터-glitter_mask}
-
-| Inspector label | Property | Type | Range | Default | What it does |
-|---|---|---|---|---|---|
-| **Enable Glitter Mask** | `_GlitterMaskEnabled` | Toggle | - | Off | Off by default |
-| **Glitter Mask** | `_GlitterMask` | Texture | - | None | - |
 
 ### Random & MatCap {#글리터-glitter_detail}
 
@@ -399,7 +403,9 @@ The 30 layer, depth and rim mask slots are stored in up to ten RGB packs, withou
 | `_MingDepthMaskPack` | `_DepthEffectMask` | `_DepthRimMask` | `_DepthShadowMask` |
 | `_MingRimMaskPack` | `_FresnelRimMask` | `_RimShadeMask` | `_ShadowReflectionMask` |
 | `_MingSurfaceMaskPack7` | `_AlphaMask` | `_OcclusionMap` | `_OutlineInnerEdgeMask` |
-| `_MingSurfaceMaskPack8` | `_SsaoMask` |
+| `_MingSurfaceMaskPack8` | `_SsaoMask` | `_StencilOverlayMask` | `_HairHighlightMask` |
+| `_MingSurfaceMaskPack9` | `_ToonSpecularMask` | `_FaceSdfMask` | `_FormShadowMask` |
+| `_MingSurfaceMaskPack10` | `_CastShadowMask` | `_DetailMask01` |
 
 ## Related pages
 

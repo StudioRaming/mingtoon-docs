@@ -16,26 +16,6 @@ The fields inside map and mask slots are the same in every slot.
 
 Channel, remap, feather and mask UV are written once in the [Shared Texture Slot UI](/guides/texture-modules).
 
-## Surface Rendering {#표면-렌더링}
-
-| Inspector label | Property | Type | Range | Default | What it does |
-|---|---|---|---|---|---|
-| **Surface Mode** | `_MingSurfaceMode` | Float | - | 0 | - |
-| **Cull Mode** | `_Cull` | Enum | Off / Front / Back | Back | - |
-| **Outline Cull Mode** | `_OutlineHullCull` | Enum | Off / Front / Back | Front | - |
-| **Flip Backface Lighting Normal** | `_FlipBackfaceNormal` | Toggle | - | On | - |
-| **Depth Write** | `_ZWrite` | Float | - | 1 | Writes the surface depth to the depth buffer while drawing |
-| **Blend Preset** | `_MingBlendPreset` | Float | - | 0 | - |
-| **Source Blend** | `_SrcBlend` | Float | - | 1 | - |
-| **Destination Blend** | `_DstBlend` | Float | - | 0 | - |
-| **Blend Operation** | `_BlendOp` | Enum | Add / Subtract / ReverseSubtract / Min / Max | Add | - |
-| **Two-Pass Mode** | `_TwoSidedDualPass` | Toggle | - | Off | - |
-| **Transparent Depth Prepass** | `_TransparentDepthPrepass` | Toggle | - | Off | - |
-| **Depth Test** | `_ZTest` | Enum | Disabled / Never / Less / Equal / LessEqual / Greater / NotEqual / GreaterEqual / Always | LessEqual | - |
-| **Color Mask** | `_ColorMask` | Int | 0 ~ 15 | 15 | - |
-| **Outline Source Blend** | `_OutlineHullSrcBlend` | Float | - | 5 | - |
-| **Outline Destination Blend** | `_OutlineHullDstBlend` | Float | - | 10 | - |
-
 ## Base Surface {#기본-표면}
 
 
@@ -122,6 +102,26 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Opacity Facing Camera** | `_AlphaFresnelFacing` | Float | 0 ~ 1 | 1 | Opacity where the surface faces the camera head on |
 | **Opacity At Silhouette** | `_AlphaFresnelEdge` | Float | 0 ~ 1 | 0 | Opacity at the silhouette edge |
 | **Edge Falloff** | `_AlphaFresnelPower` | Float | 0.1 ~ 10 | 3 | How fast the value travels from facing to edge |
+
+## Surface Rendering {#표면-렌더링}
+
+| Inspector label | Property | Type | Range | Default | What it does |
+|---|---|---|---|---|---|
+| **Surface Mode** | `_MingSurfaceMode` | Float | - | 0 | - |
+| **Cull Mode** | `_Cull` | Enum | Off / Front / Back | Back | - |
+| **Outline Cull Mode** | `_OutlineHullCull` | Enum | Off / Front / Back | Front | - |
+| **Flip Backface Lighting Normal** | `_FlipBackfaceNormal` | Toggle | - | On | - |
+| **Depth Write** | `_ZWrite` | Float | - | 1 | Writes the surface depth to the depth buffer while drawing |
+| **Blend Preset** | `_MingBlendPreset` | Float | - | 0 | - |
+| **Source Blend** | `_SrcBlend` | Float | - | 1 | - |
+| **Destination Blend** | `_DstBlend` | Float | - | 0 | - |
+| **Blend Operation** | `_BlendOp` | Enum | Add / Subtract / ReverseSubtract / Min / Max | Add | - |
+| **Two-Pass Mode** | `_TwoSidedDualPass` | Toggle | - | Off | - |
+| **Transparent Depth Prepass** | `_TransparentDepthPrepass` | Toggle | - | Off | - |
+| **Depth Test** | `_ZTest` | Enum | Disabled / Never / Less / Equal / LessEqual / Greater / NotEqual / GreaterEqual / Always | LessEqual | - |
+| **Color Mask** | `_ColorMask` | Int | 0 ~ 15 | 15 | - |
+| **Outline Source Blend** | `_OutlineHullSrcBlend` | Float | - | 5 | - |
+| **Outline Destination Blend** | `_OutlineHullDstBlend` | Float | - | 10 | - |
 
 ## Stencil Settings {#스텐실-설정}
 

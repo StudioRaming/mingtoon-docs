@@ -16,39 +16,6 @@ The fields inside map and mask slots are the same in every slot.
 
 Channel, remap, feather and mask UV are written once in the [Shared Texture Slot UI](/guides/texture-modules).
 
-## Master Adjust {#마스터-조정}
-
-| Inspector label | Property | Type | Range | Default | What it does |
-|---|---|---|---|---|---|
-| **Use Performance Distance** | `_PerfDistanceEnabled` | Toggle | - | Off | When on, heavy modules are reduced with camera distance to lower rendering cost |
-| **Performance Distance Scale** | `_PerfDistanceScale` | Float | 0 ~ 2 | 1 | Multiplier on Performance Distance (m) |
-| **Performance Distance (m)** | `_PerfDistanceMax` | Float | 1 ~ 50 | 5 | Inside this distance from the camera more of the heavy modules run |
-| **Intensity** | `_RimMasterIntensity` | Float | 0 ~ 4 | 1 | Scales every light-adding layer at once - edge rim, front light, fresnel rim… Visibility: Shown when Ming Light Controller is installed. |
-| **Base Color** | `_RimMasterTint` | Color | - | White | Color multiplied into every light-adding layer Visibility: Shown when Ming Light Controller is installed. |
-| **Palette Tint Amount** | `_RimMasterTintAmount` | Float | 0 ~ 1 | 1 | How much Shared Palette color reaches the highlight group Visibility: Shown when Ming Light Controller is installed. |
-| **Color Pad X** | `_RimMasterColorX` | Float | -1 ~ 1 | 0 | Color-wheel coordinate laid over Base Color Visibility: Shown when Ming Light Controller is installed. |
-| **Color Pad Y** | `_RimMasterColorY` | Float | -1 ~ 1 | 0 | Pairs with Color Pad X to pick a spot on the color wheel Visibility: Shown when Ming Light Controller is installed. |
-| **Brightness** | `_RimMasterColorValue` | Float | 0 ~ 1 | 1 | Brightness of the color-pad tint Visibility: Shown when Ming Light Controller is installed. |
-| **Edge Rim Multiplier** | `_EdgeRimMasterIntensity` | Float | 0 ~ 4 | 1 | Multiplies only the three layers that draw on the silhouette: Depth Rim Light… Visibility: Shown when Ming Light Controller is installed. |
-| **Edge Rim Group Tint** | `_EdgeRimMasterTint` | Color | - | White | Visibility: Shown when Ming Light Controller is installed. |
-| **Edge Rim Group Color X** | `_EdgeRimMasterColorX` | Float | -1 ~ 1 | 0 | Visibility: Shown when Ming Light Controller is installed. |
-| **Edge Rim Group Color Y** | `_EdgeRimMasterColorY` | Float | -1 ~ 1 | 0 | Visibility: Shown when Ming Light Controller is installed. |
-| **Edge Rim Group Color Brightness** | `_EdgeRimMasterColorValue` | Float | 0 ~ 1 | 1 | Visibility: Shown when Ming Light Controller is installed. |
-| **Intensity** | `_ShadowMasterIntensity` | Float | 0 ~ 4 | 1 | One more multiply on the shadowed area after form, AO, rim shade, cast and depth… Visibility: Shown when Ming Light Controller is installed. |
-| **Base Color** | `_ShadowMasterTint` | Color | - | White | Color multiplied over the whole shadowed area Visibility: Shown when Ming Light Controller is installed. |
-| **Palette Tint Amount** | `_ShadowMasterTintAmount` | Float | 0 ~ 1 | 1 | How much Shared Palette color reaches the shadowed area Visibility: Shown when Ming Light Controller is installed. |
-| **Color Pad X** | `_ShadowMasterColorX` | Float | -1 ~ 1 | 0 | Color-wheel coordinate laid over the shadow Base Color Visibility: Shown when Ming Light Controller is installed. |
-| **Color Pad Y** | `_ShadowMasterColorY` | Float | -1 ~ 1 | 0 | Pairs with Color Pad X to pick a spot on the color wheel Visibility: Shown when Ming Light Controller is installed. |
-| **Brightness** | `_ShadowMasterColorValue` | Float | 0 ~ 1 | 1 | Brightness of the color-pad tint Visibility: Shown when Ming Light Controller is installed. |
-| **Environment Intensity** | `_EnvironmentMasterIntensity` | Float | 0 ~ 4 | 1 | Scales everything the world contributes to the character at once - Environment… Visibility: Shown when Ming Light Controller is installed. |
-| **Overall Intensity** | `_OutputMasterIntensity` | Float | 0 ~ 4 | 1 | Brightness multiplier on the finished character after every effect Visibility: Shown when Ming Light Controller is installed. |
-| **Overall Saturation** | `_OutputMasterSaturation` | Float | 0 ~ 10 | 1 | Saturation of the finished character after every effect Visibility: Shown when Ming Light Controller is installed. |
-| **Overall Tint** | `_OutputMasterTint` | Color | - | White | Color multiplied into the final output Visibility: Shown when Ming Light Controller is installed. |
-| **Palette Tint Amount** | `_OutputMasterTintAmount` | Float | 0 ~ 1 | 1 | How much Shared Palette color reaches the finished character Visibility: Shown when Ming Light Controller is installed. |
-| **Color Pad X** | `_OutputMasterColorX` | Float | -1 ~ 1 | 0 | Color-wheel coordinate laid over the output Base Color Visibility: Shown when Ming Light Controller is installed. |
-| **Color Pad Y** | `_OutputMasterColorY` | Float | -1 ~ 1 | 0 | Pairs with Color Pad X to pick a spot on the color wheel Visibility: Shown when Ming Light Controller is installed. |
-| **Brightness** | `_OutputMasterColorValue` | Float | 0 ~ 1 | 1 | Brightness of the color-pad tint Visibility: Shown when Ming Light Controller is installed. |
-
 ## Lighting {#라이팅}
 
 
@@ -81,7 +48,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Volume Specular** | `_LightVolumesSpecularMode` | Enum | Off / Dominant / Full | Off | Builds an environment highlight out of the volume's directional component Visibility: Shown for BRP or URP materials. |
 | **Volume Specular Intensity** | `_LightVolumesSpecularStrength` | Float | 0 ~ 4 | 1 | How strong the volume specular is Visibility: Shown for BRP or URP materials. |
 
-### Additional Light {#라이팅-additional_advanced}
+### Additional Light (Advanced) {#라이팅-additional_advanced}
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
@@ -129,6 +96,39 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Light Intensity** | `_MingVirtualLightIntensity` | Float | 0 ~ 4 | 0.3 | Brightness of the virtual key light Visibility: Shown when Ming Light Controller is installed. |
 | **Yaw Offset** | `_MingVirtualLightYawOffset` | Float | -180 ~ 180 | 0 | Added on top of the yaw above Visibility: Shown when Ming Light Controller is installed. |
 | **Pitch Offset** | `_MingVirtualLightPitchOffset` | Float | -89 ~ 89 | 0 | Added on top of the pitch above Visibility: Shown when Ming Light Controller is installed. |
+
+## Master Adjust {#마스터-조정}
+
+| Inspector label | Property | Type | Range | Default | What it does |
+|---|---|---|---|---|---|
+| **Use Performance Distance** | `_PerfDistanceEnabled` | Toggle | - | Off | When on, heavy modules are reduced with camera distance to lower rendering cost |
+| **Performance Distance Scale** | `_PerfDistanceScale` | Float | 0 ~ 2 | 1 | Multiplier on Performance Distance (m) |
+| **Performance Distance (m)** | `_PerfDistanceMax` | Float | 1 ~ 50 | 5 | Inside this distance from the camera more of the heavy modules run |
+| **Intensity** | `_RimMasterIntensity` | Float | 0 ~ 4 | 1 | Scales every light-adding layer at once - edge rim, front light, fresnel rim… Visibility: Shown when Ming Light Controller is installed. |
+| **Base Color** | `_RimMasterTint` | Color | - | White | Color multiplied into every light-adding layer Visibility: Shown when Ming Light Controller is installed. |
+| **Palette Tint Amount** | `_RimMasterTintAmount` | Float | 0 ~ 1 | 1 | How much Shared Palette color reaches the highlight group Visibility: Shown when Ming Light Controller is installed. |
+| **Color Pad X** | `_RimMasterColorX` | Float | -1 ~ 1 | 0 | Color-wheel coordinate laid over Base Color Visibility: Shown when Ming Light Controller is installed. |
+| **Color Pad Y** | `_RimMasterColorY` | Float | -1 ~ 1 | 0 | Pairs with Color Pad X to pick a spot on the color wheel Visibility: Shown when Ming Light Controller is installed. |
+| **Brightness** | `_RimMasterColorValue` | Float | 0 ~ 1 | 1 | Brightness of the color-pad tint Visibility: Shown when Ming Light Controller is installed. |
+| **Edge Rim Multiplier** | `_EdgeRimMasterIntensity` | Float | 0 ~ 4 | 1 | Multiplies only the three layers that draw on the silhouette: Depth Rim Light… Visibility: Shown when Ming Light Controller is installed. |
+| **Edge Rim Group Tint** | `_EdgeRimMasterTint` | Color | - | White | Visibility: Shown when Ming Light Controller is installed. |
+| **Edge Rim Group Color X** | `_EdgeRimMasterColorX` | Float | -1 ~ 1 | 0 | Visibility: Shown when Ming Light Controller is installed. |
+| **Edge Rim Group Color Y** | `_EdgeRimMasterColorY` | Float | -1 ~ 1 | 0 | Visibility: Shown when Ming Light Controller is installed. |
+| **Edge Rim Group Color Brightness** | `_EdgeRimMasterColorValue` | Float | 0 ~ 1 | 1 | Visibility: Shown when Ming Light Controller is installed. |
+| **Intensity** | `_ShadowMasterIntensity` | Float | 0 ~ 4 | 1 | One more multiply on the shadowed area after form, AO, rim shade, cast and depth… Visibility: Shown when Ming Light Controller is installed. |
+| **Base Color** | `_ShadowMasterTint` | Color | - | White | Color multiplied over the whole shadowed area Visibility: Shown when Ming Light Controller is installed. |
+| **Palette Tint Amount** | `_ShadowMasterTintAmount` | Float | 0 ~ 1 | 1 | How much Shared Palette color reaches the shadowed area Visibility: Shown when Ming Light Controller is installed. |
+| **Color Pad X** | `_ShadowMasterColorX` | Float | -1 ~ 1 | 0 | Color-wheel coordinate laid over the shadow Base Color Visibility: Shown when Ming Light Controller is installed. |
+| **Color Pad Y** | `_ShadowMasterColorY` | Float | -1 ~ 1 | 0 | Pairs with Color Pad X to pick a spot on the color wheel Visibility: Shown when Ming Light Controller is installed. |
+| **Brightness** | `_ShadowMasterColorValue` | Float | 0 ~ 1 | 1 | Brightness of the color-pad tint Visibility: Shown when Ming Light Controller is installed. |
+| **Environment Intensity** | `_EnvironmentMasterIntensity` | Float | 0 ~ 4 | 1 | Scales everything the world contributes to the character at once - Environment… Visibility: Shown when Ming Light Controller is installed. |
+| **Overall Intensity** | `_OutputMasterIntensity` | Float | 0 ~ 4 | 1 | Brightness multiplier on the finished character after every effect Visibility: Shown when Ming Light Controller is installed. |
+| **Overall Saturation** | `_OutputMasterSaturation` | Float | 0 ~ 10 | 1 | Saturation of the finished character after every effect Visibility: Shown when Ming Light Controller is installed. |
+| **Overall Tint** | `_OutputMasterTint` | Color | - | White | Color multiplied into the final output Visibility: Shown when Ming Light Controller is installed. |
+| **Palette Tint Amount** | `_OutputMasterTintAmount` | Float | 0 ~ 1 | 1 | How much Shared Palette color reaches the finished character Visibility: Shown when Ming Light Controller is installed. |
+| **Color Pad X** | `_OutputMasterColorX` | Float | -1 ~ 1 | 0 | Color-wheel coordinate laid over the output Base Color Visibility: Shown when Ming Light Controller is installed. |
+| **Color Pad Y** | `_OutputMasterColorY` | Float | -1 ~ 1 | 0 | Pairs with Color Pad X to pick a spot on the color wheel Visibility: Shown when Ming Light Controller is installed. |
+| **Brightness** | `_OutputMasterColorValue` | Float | 0 ~ 1 | 1 | Brightness of the color-pad tint Visibility: Shown when Ming Light Controller is installed. |
 
 ## Shadow Color Overview {#그림자-컬러-종합}
 
@@ -187,6 +187,17 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **2nd Shadow Coverage** | `_FormShadow2ndMidPoint` | Float | -1 ~ 1 | -0.7 | Boundary of the 2nd shadow Visibility: Shown while Unified Shadow is off. |
 | **2nd Shadow Blur** | `_FormShadow2ndSoftness` | Float | 0.001 ~ 2 | 0.2 | Width of the second shadow's edge blur Visibility: Shown while Unified Shadow is off. |
 
+### Mask {#형태-그림자-form_shadow_mask}
+
+| Inspector label | Property | Type | Range | Default | What it does |
+|---|---|---|---|---|---|
+| **Enable Form Shadow Mask** | `_FormShadowMaskEnabled` | Toggle | - | Off | Enables the Form Shadow Mask to selectively hide or soften form shadow (1st, 2nd… |
+| **Form Shadow Mask** | `_FormShadowMask` | Texture | - | None | Grayscale mask controlling where Form Shadow applies |
+| **Form Shadow Mask UV** | `_FormShadowMask_UVMode` | Enum | UV0 / UV1 / UV2 / UV3 | UV0 | UV channel used to sample the Form Shadow mask |
+| **Channel** | `_FormShadowMaskChannel` | Enum | R / G / B / A / Luminance | R | Channel to read from the Form Shadow mask |
+| **Invert** | `_FormShadowMaskInvert` | Toggle | - | Off | Inverts the Form Shadow mask |
+| **Form Shadow Mask Intensity** | `_FormShadowMaskStrength` | Float | 0 ~ 1 | 1 | How strongly the Form Shadow Mask suppresses form shadows |
+
 ### Shadow Response {#형태-그림자-response}
 
 | Inspector label | Property | Type | Range | Default | What it does |
@@ -228,12 +239,23 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Blend Opacity** | `_CastShadowColorBlendOpacity` | Float | 0 ~ 1 | 1 | How strongly the cast shadow tint blends into the result |
 | **Cast Overlap Depth (0 = flat unified)** | `_CastShadowUnifiedOverlap` | Float | 0 ~ 1 | 0 | Under Unified Shadow, controls whether Cast Shadow overlapping Form Shadow… |
 | **Receive Intensity** | `_CastShadowReceiveStrength` | Float | 0 ~ 1 | 1 | How much real-time cast shadow this surface receives |
+| **PBR / Toon Blend** | `_CastShadowToonBlend` | Float | 0 ~ 1 | 0 | 0 keeps Unity's soft shadow falloff; 1 snaps it into a hard toon band |
 | **Suppress Self Cast (Same Material)** | `_CastShadowIgnoreSameMaterial` | Toggle | - | On | Suppresses close-fit self-cast shadows within the same material (eye sockets… |
 | **Side-Light Suppression Angle (°)** | `_CastShadowMaxSideAngle` | Float | 15 ~ 90 | 35 | Clamps horizontal side-light cast-shadow projection around the character's… |
 | **Upper-Light Suppression Angle (°)** | `_CastShadowMaxUpperAngle` | Float | 0 ~ 90 | 40 | Clamps upward light elevation for cast-shadow projection (0°-90°) to avoid… |
 | **Lower-Light Suppression Angle (°)** | `_CastShadowMaxLowerAngle` | Float | 0 ~ 90 | 10 | Clamps under-lighting cast-shadow projection angle (0°-90°) to prevent unnatural… |
-| **PBR / Toon Blend** | `_CastShadowToonBlend` | Float | 0 ~ 1 | 0 | 0 keeps Unity's soft shadow falloff; 1 snaps it into a hard toon band |
 | **Cast Toon Band Softness** | `_CastShadowSoftness` | Float | 0.001 ~ 1 | 0.001 | Adjusts the PBR-to-toon transition width of the cast-shadow band |
+
+### Mask {#그림자-투영-cast_shadow_mask}
+
+| Inspector label | Property | Type | Range | Default | What it does |
+|---|---|---|---|---|---|
+| **Enable Cast Shadow Mask** | `_CastShadowMaskEnabled` | Toggle | - | Off | Enables the Cast Shadow Mask to selectively hide or soften received cast shadows… |
+| **Cast Shadow Mask** | `_CastShadowMask` | Texture | - | None | Grayscale mask controlling where Cast Shadows are received |
+| **Cast Shadow Mask UV** | `_CastShadowMask_UVMode` | Enum | UV0 / UV1 / UV2 / UV3 | UV0 | UV channel used to sample the Cast Shadow mask |
+| **Channel** | `_CastShadowMaskChannel` | Enum | R / G / B / A / Luminance | R | Channel to read from the Cast Shadow mask |
+| **Invert** | `_CastShadowMaskInvert` | Toggle | - | Off | Inverts the Cast Shadow mask |
+| **Cast Shadow Mask Intensity** | `_CastShadowMaskStrength` | Float | 0 ~ 1 | 1 | How strongly the Cast Shadow Mask suppresses received cast shadows |
 
 ### Boundary Feather {#그림자-투영-feather}
 

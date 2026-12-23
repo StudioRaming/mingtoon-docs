@@ -15,39 +15,6 @@ sidebar_position: 2
 マップとマスクのスロット内の項目は、すべてのスロットで共通です。
 チャンネル・リマップ・フェザー・マスクUVは [テクスチャスロット共通UI](/guides/texture-modules) に一度だけ記載しています。
 
-## マスター調整 {#마스터-조정}
-
-| インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
-|---|---|---|---|---|---|
-| **パフォーマンス距離を使う** | `_PerfDistanceEnabled` | オン/オフ | - | オフ | オンにすると、カメラとの距離に応じて重いモジュールを減らして負荷を下げます |
-| **パフォーマンス距離倍率** | `_PerfDistanceScale` | 実数 | 0 ~ 2 | 1 | パフォーマンス距離 (m)に掛ける倍率です |
-| **パフォーマンス距離 (m)** | `_PerfDistanceMax` | 実数 | 1 ~ 50 | 5 | カメラがこの距離の内側にあると、重いモジュールがより多く動作します |
-| **明るさ倍率** | `_RimMasterIntensity` | 実数 | 0 ~ 4 | 1 | 光を足すレイヤー全部（エッジリム・フロントライト・フレネルリム・影の内部反射… 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **基本色** | `_RimMasterTint` | 色 | - | 白 | 光を足すレイヤー全部に乗算される色です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **パレット色の適用量** | `_RimMasterTintAmount` | 実数 | 0 ~ 1 | 1 | 共有パレット色をハイライト系に混ぜる量です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **カラーパッド X** | `_RimMasterColorX` | 実数 | -1 ~ 1 | 0 | 基本色の上に重ねるカラーホイール座標です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **カラーパッド Y** | `_RimMasterColorY` | 実数 | -1 ~ 1 | 0 | カラーパッド Xと対でカラーホイール上の位置を決めます 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **明るさ** | `_RimMasterColorValue` | 実数 | 0 ~ 1 | 1 | カラーパッドで作った色の明るさです 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **輪郭リム倍率** | `_EdgeRimMasterIntensity` | 実数 | 0 ~ 4 | 1 | デプスリムライト・フレネルリム・エッジリム、この3つにだけ追加で乗算します 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **エッジリムグループティント** | `_EdgeRimMasterTint` | 色 | - | 白 | 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **エッジリムグループ色X** | `_EdgeRimMasterColorX` | 実数 | -1 ~ 1 | 0 | 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **エッジリムグループ色Y** | `_EdgeRimMasterColorY` | 実数 | -1 ~ 1 | 0 | 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **エッジリムグループ色の明るさ** | `_EdgeRimMasterColorValue` | 実数 | 0 ~ 1 | 1 | 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **明るさ倍率** | `_ShadowMasterIntensity` | 実数 | 0 ~ 4 | 1 | フォーム・AO・リムシェード・キャスト・デプス影がすべて合成された後、影の部分だけをもう一度調整します 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **基本色** | `_ShadowMasterTint` | 色 | - | 白 | 影の領域全体に乗算される色です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **パレット色の適用量** | `_ShadowMasterTintAmount` | 実数 | 0 ~ 1 | 1 | 共有パレット色を影の領域に混ぜる量です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **カラーパッド X** | `_ShadowMasterColorX` | 実数 | -1 ~ 1 | 0 | 影用の基本色の上に重ねるカラーホイール座標です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **カラーパッド Y** | `_ShadowMasterColorY` | 実数 | -1 ~ 1 | 0 | カラーパッド Xと対でカラーホイール上の位置を決めます 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **明るさ** | `_ShadowMasterColorValue` | 実数 | 0 ~ 1 | 1 | カラーパッドで作った色の明るさです 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **環境光の反映倍率** | `_EnvironmentMasterIntensity` | 実数 | 0 ~ 4 | 1 | ワールドがキャラクターに与える光全部を一度に調整します 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **全体の明るさ倍率** | `_OutputMasterIntensity` | 実数 | 0 ~ 4 | 1 | 全エフェクト適用後の最終的なキャラクター全体の明るさ倍率です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **全体の彩度** | `_OutputMasterSaturation` | 実数 | 0 ~ 10 | 1 | 全エフェクト適用後の最終的なキャラクター全体の彩度です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **全体の色補正** | `_OutputMasterTint` | 色 | - | 白 | 最終出力全体に乗算される色です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **パレット色の適用量** | `_OutputMasterTintAmount` | 実数 | 0 ~ 1 | 1 | 共有パレット色を最終キャラクター全体に混ぜる量です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **カラーパッド X** | `_OutputMasterColorX` | 実数 | -1 ~ 1 | 0 | 最終出力の基本色の上に重ねるカラーホイール座標です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **カラーパッド Y** | `_OutputMasterColorY` | 実数 | -1 ~ 1 | 0 | カラーパッド Xと対でカラーホイール上の位置を決めます 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-| **明るさ** | `_OutputMasterColorValue` | 実数 | 0 ~ 1 | 1 | カラーパッドで作った色の明るさです 表示条件：Ming Light Controllerをインストールすると表示されます。 |
-
 ## ライティング {#라이팅}
 
 
@@ -80,7 +47,7 @@ sidebar_position: 2
 | **ボリュームスペキュラー** | `_LightVolumesSpecularMode` | 選択 | Off / Dominant / Full | Off | ボリュームの方向成分から環境ハイライトを作ります 表示条件：BRPまたはURPマテリアルで表示されます。 |
 | **ボリュームスペキュラー強度** | `_LightVolumesSpecularStrength` | 実数 | 0 ~ 4 | 1 | ボリュームスペキュラーの強さです 表示条件：BRPまたはURPマテリアルで表示されます。 |
 
-### 追加ライト {#라이팅-additional_advanced}
+### 追加ライト（詳細） {#라이팅-additional_advanced}
 
 | インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
 |---|---|---|---|---|---|
@@ -128,6 +95,39 @@ sidebar_position: 2
 | **光源の明るさ** | `_MingVirtualLightIntensity` | 実数 | 0 ~ 4 | 0.3 | 仮想ライトの明るさです 表示条件：Ming Light Controllerをインストールすると表示されます。 |
 | **左右オフセット** | `_MingVirtualLightYawOffset` | 実数 | -180 ~ 180 | 0 | 上の左右角度に加算されます 表示条件：Ming Light Controllerをインストールすると表示されます。 |
 | **上下オフセット** | `_MingVirtualLightPitchOffset` | 実数 | -89 ~ 89 | 0 | 上の上下角度に加算されます 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+
+## マスター調整 {#마스터-조정}
+
+| インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
+|---|---|---|---|---|---|
+| **パフォーマンス距離を使う** | `_PerfDistanceEnabled` | オン/オフ | - | オフ | オンにすると、カメラとの距離に応じて重いモジュールを減らして負荷を下げます |
+| **パフォーマンス距離倍率** | `_PerfDistanceScale` | 実数 | 0 ~ 2 | 1 | パフォーマンス距離 (m)に掛ける倍率です |
+| **パフォーマンス距離 (m)** | `_PerfDistanceMax` | 実数 | 1 ~ 50 | 5 | カメラがこの距離の内側にあると、重いモジュールがより多く動作します |
+| **明るさ倍率** | `_RimMasterIntensity` | 実数 | 0 ~ 4 | 1 | 光を足すレイヤー全部（エッジリム・フロントライト・フレネルリム・影の内部反射… 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **基本色** | `_RimMasterTint` | 色 | - | 白 | 光を足すレイヤー全部に乗算される色です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **パレット色の適用量** | `_RimMasterTintAmount` | 実数 | 0 ~ 1 | 1 | 共有パレット色をハイライト系に混ぜる量です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **カラーパッド X** | `_RimMasterColorX` | 実数 | -1 ~ 1 | 0 | 基本色の上に重ねるカラーホイール座標です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **カラーパッド Y** | `_RimMasterColorY` | 実数 | -1 ~ 1 | 0 | カラーパッド Xと対でカラーホイール上の位置を決めます 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **明るさ** | `_RimMasterColorValue` | 実数 | 0 ~ 1 | 1 | カラーパッドで作った色の明るさです 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **輪郭リム倍率** | `_EdgeRimMasterIntensity` | 実数 | 0 ~ 4 | 1 | デプスリムライト・フレネルリム・エッジリム、この3つにだけ追加で乗算します 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **エッジリムグループティント** | `_EdgeRimMasterTint` | 色 | - | 白 | 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **エッジリムグループ色X** | `_EdgeRimMasterColorX` | 実数 | -1 ~ 1 | 0 | 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **エッジリムグループ色Y** | `_EdgeRimMasterColorY` | 実数 | -1 ~ 1 | 0 | 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **エッジリムグループ色の明るさ** | `_EdgeRimMasterColorValue` | 実数 | 0 ~ 1 | 1 | 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **明るさ倍率** | `_ShadowMasterIntensity` | 実数 | 0 ~ 4 | 1 | フォーム・AO・リムシェード・キャスト・デプス影がすべて合成された後、影の部分だけをもう一度調整します 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **基本色** | `_ShadowMasterTint` | 色 | - | 白 | 影の領域全体に乗算される色です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **パレット色の適用量** | `_ShadowMasterTintAmount` | 実数 | 0 ~ 1 | 1 | 共有パレット色を影の領域に混ぜる量です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **カラーパッド X** | `_ShadowMasterColorX` | 実数 | -1 ~ 1 | 0 | 影用の基本色の上に重ねるカラーホイール座標です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **カラーパッド Y** | `_ShadowMasterColorY` | 実数 | -1 ~ 1 | 0 | カラーパッド Xと対でカラーホイール上の位置を決めます 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **明るさ** | `_ShadowMasterColorValue` | 実数 | 0 ~ 1 | 1 | カラーパッドで作った色の明るさです 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **環境光の反映倍率** | `_EnvironmentMasterIntensity` | 実数 | 0 ~ 4 | 1 | ワールドがキャラクターに与える光全部を一度に調整します 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **全体の明るさ倍率** | `_OutputMasterIntensity` | 実数 | 0 ~ 4 | 1 | 全エフェクト適用後の最終的なキャラクター全体の明るさ倍率です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **全体の彩度** | `_OutputMasterSaturation` | 実数 | 0 ~ 10 | 1 | 全エフェクト適用後の最終的なキャラクター全体の彩度です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **全体の色補正** | `_OutputMasterTint` | 色 | - | 白 | 最終出力全体に乗算される色です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **パレット色の適用量** | `_OutputMasterTintAmount` | 実数 | 0 ~ 1 | 1 | 共有パレット色を最終キャラクター全体に混ぜる量です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **カラーパッド X** | `_OutputMasterColorX` | 実数 | -1 ~ 1 | 0 | 最終出力の基本色の上に重ねるカラーホイール座標です 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **カラーパッド Y** | `_OutputMasterColorY` | 実数 | -1 ~ 1 | 0 | カラーパッド Xと対でカラーホイール上の位置を決めます 表示条件：Ming Light Controllerをインストールすると表示されます。 |
+| **明るさ** | `_OutputMasterColorValue` | 実数 | 0 ~ 1 | 1 | カラーパッドで作った色の明るさです 表示条件：Ming Light Controllerをインストールすると表示されます。 |
 
 ## 影カラー総合 {#그림자-컬러-종합}
 
@@ -186,6 +186,17 @@ sidebar_position: 2
 | **第2シャドウ範囲** | `_FormShadow2ndMidPoint` | 実数 | -1 ~ 1 | -0.7 | 第2シャドウの境界位置です 表示条件：統合シャドウがオフの場合に表示されます。 |
 | **2段目の影のぼかし** | `_FormShadow2ndSoftness` | 実数 | 0.001 ~ 2 | 0.2 | 2段目の影の境界のぼかし幅です 表示条件：統合シャドウがオフの場合に表示されます。 |
 
+### マスク {#형태-그림자-form_shadow_mask}
+
+| インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
+|---|---|---|---|---|---|
+| **フォームシャドウマスクを使用** | `_FormShadowMaskEnabled` | オン/オフ | - | オフ | 部位ごとにフォームシャドウ(第1・第2・境界線)の適用を制御するマスクを有効にします |
+| **フォームシャドウマスク** | `_FormShadowMask` | テクスチャ | - | なし | フォームシャドウの適用範囲を制限するグレースケールマスクです |
+| **フォームシャドウマスク UV** | `_FormShadowMask_UVMode` | 選択 | UV0 / UV1 / UV2 / UV3 | UV0 | フォームシャドウマスクのサンプリングに使うUVチャンネルです |
+| **チャンネル** | `_FormShadowMaskChannel` | 選択 | R / G / B / A / Luminance | R | フォームシャドウマスクから読み取るチャンネルです |
+| **反転** | `_FormShadowMaskInvert` | オン/オフ | - | オフ | フォームシャドウマスクの白黒を反転します |
+| **フォームシャドウマスク強度** | `_FormShadowMaskStrength` | 実数 | 0 ~ 1 | 1 | フォームシャドウマスクが効く強さです |
+
 ### シャドウ応答 {#형태-그림자-response}
 
 | インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
@@ -227,12 +238,23 @@ sidebar_position: 2
 | **ブレンド不透明度** | `_CastShadowColorBlendOpacity` | 実数 | 0 ~ 1 | 1 | キャストシャドウ色が結果に混ざる割合です |
 | **キャスト重なり深度 (0 = 統合影と同色)** | `_CastShadowUnifiedOverlap` | 実数 | 0 ~ 1 | 0 | 統合シャドウ時にキャスト影がフォーム影と重なった際、同色で馴染ませる(0)か濃く重ねる(1)かを決めます |
 | **受信強度** | `_CastShadowReceiveStrength` | 実数 | 0 ~ 1 | 1 | 他のオブジェクトや自分自身が落とすリアルタイム影をどれだけ受けるかを決めます |
+| **PBR / トゥーン合成** | `_CastShadowToonBlend` | 実数 | 0 ~ 1 | 0 | 0ではUnity標準の影のように滑らかに減衰し、1ではトゥーンの帯にはっきり分かれます |
 | **セルフキャスト防止（同一マテリアル）** | `_CastShadowIgnoreSameMaterial` | オン/オフ | - | オン | 同じマテリアル同士の近接キャスト自己影（目元・鼻などのくぼみ）を除外し… |
 | **側光抑制角度 (°)** | `_CastShadowMaxSideAngle` | 実数 | 15 ~ 90 | 35 | 横からのライトによるキャスト影の投影角度をキャラクターの前後軸基準で制限します（15°〜90°） |
 | **上方光抑制角度 (°)** | `_CastShadowMaxUpperAngle` | 実数 | 0 ~ 90 | 40 | 頭上からのライトによるキャスト影の最大角度を制限します（0°〜90°） |
 | **下方光抑制角度 (°)** | `_CastShadowMaxLowerAngle` | 実数 | 0 ~ 90 | 10 | 下からのライトによるキャスト影の最大角度を制限します（0°〜90°） |
-| **PBR / トゥーン合成** | `_CastShadowToonBlend` | 実数 | 0 ~ 1 | 0 | 0ではUnity標準の影のように滑らかに減衰し、1ではトゥーンの帯にはっきり分かれます |
 | **キャストトゥーン帯の柔らかさ** | `_CastShadowSoftness` | 実数 | 0.001 ~ 1 | 0.001 | キャストシャドウのPBR/トゥーン遷移幅を調整します |
+
+### マスク {#그림자-투영-cast_shadow_mask}
+
+| インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
+|---|---|---|---|---|---|
+| **キャストシャドウマスクを使用** | `_CastShadowMaskEnabled` | オン/オフ | - | オフ | 部位ごとにキャストシャドウ(リアルタイム影の受け)の適用を制御するマスクを有効にします |
+| **キャストシャドウマスク** | `_CastShadowMask` | テクスチャ | - | なし | キャストシャドウを受ける範囲を制限するグレースケールマスクです |
+| **キャストシャドウマスク UV** | `_CastShadowMask_UVMode` | 選択 | UV0 / UV1 / UV2 / UV3 | UV0 | キャストシャドウマスクのサンプリングに使うUVチャンネルです |
+| **チャンネル** | `_CastShadowMaskChannel` | 選択 | R / G / B / A / Luminance | R | キャストシャドウマスクから読み取るチャンネルです |
+| **反転** | `_CastShadowMaskInvert` | オン/オフ | - | オフ | キャストシャドウマスクの白黒を反転します |
+| **キャストシャドウマスク強度** | `_CastShadowMaskStrength` | 実数 | 0 ~ 1 | 1 | キャストシャドウマスクが効く強さです |
 
 ### 境界フェザー {#그림자-투영-feather}
 

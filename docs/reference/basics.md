@@ -15,26 +15,6 @@ sidebar_position: 1
 맵과 마스크 슬롯 안의 항목은 모든 슬롯이 같습니다.
 채널·리맵·페더·마스크 UV는 [텍스처 슬롯 공통 UI](/guides/texture-modules)에 한 번만 적었습니다.
 
-## 표면 렌더링 {#표면-렌더링}
-
-| 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
-|---|---|---|---|---|---|
-| **표면 모드** | `_MingSurfaceMode` | 실수 | - | 0 | - |
-| **컬링** | `_Cull` | 선택 | Off / Front / Back | Back | - |
-| **아웃라인 컬링** | `_OutlineHullCull` | 선택 | Off / Front / Back | Front | - |
-| **뒷면 라이팅 노멀 뒤집기** | `_FlipBackfaceNormal` | 켜기/끄기 | - | 켜짐 | - |
-| **깊이 기록** | `_ZWrite` | 실수 | - | 1 | 표면을 그릴 때 깊이 버퍼에 깊이를 기록합니다 |
-| **블렌드 프리셋** | `_MingBlendPreset` | 실수 | - | 0 | - |
-| **소스 합성** | `_SrcBlend` | 실수 | - | 1 | - |
-| **대상 합성** | `_DstBlend` | 실수 | - | 0 | - |
-| **합성 연산** | `_BlendOp` | 선택 | Add / Subtract / ReverseSubtract / Min / Max | Add | - |
-| **투 패스 모드** | `_TwoSidedDualPass` | 켜기/끄기 | - | 꺼짐 | - |
-| **투명 깊이 선기록** | `_TransparentDepthPrepass` | 켜기/끄기 | - | 꺼짐 | - |
-| **깊이 비교** | `_ZTest` | 선택 | Disabled / Never / Less / Equal / LessEqual / Greater / NotEqual / GreaterEqual / Always | LessEqual | - |
-| **컬러 마스크** | `_ColorMask` | 정수 | 0 ~ 15 | 15 | - |
-| **아웃라인 소스 합성** | `_OutlineHullSrcBlend` | 실수 | - | 5 | - |
-| **아웃라인 대상 합성** | `_OutlineHullDstBlend` | 실수 | - | 10 | - |
-
 ## 기본 표면 {#기본-표면}
 
 
@@ -121,6 +101,26 @@ sidebar_position: 1
 | **정면 불투명도** | `_AlphaFresnelFacing` | 실수 | 0 ~ 1 | 1 | 카메라를 똑바로 마주 본 면의 불투명도입니다 |
 | **가장자리 불투명도** | `_AlphaFresnelEdge` | 실수 | 0 ~ 1 | 0 | 실루엣 가장자리의 불투명도입니다 |
 | **가장자리 폭** | `_AlphaFresnelPower` | 실수 | 0.1 ~ 10 | 3 | 정면에서 가장자리로 넘어가는 속도입니다 |
+
+## 표면 렌더링 {#표면-렌더링}
+
+| 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
+|---|---|---|---|---|---|
+| **표면 모드** | `_MingSurfaceMode` | 실수 | - | 0 | - |
+| **컬링** | `_Cull` | 선택 | Off / Front / Back | Back | - |
+| **아웃라인 컬링** | `_OutlineHullCull` | 선택 | Off / Front / Back | Front | - |
+| **뒷면 라이팅 노멀 뒤집기** | `_FlipBackfaceNormal` | 켜기/끄기 | - | 켜짐 | - |
+| **깊이 기록** | `_ZWrite` | 실수 | - | 1 | 표면을 그릴 때 깊이 버퍼에 깊이를 기록합니다 |
+| **블렌드 프리셋** | `_MingBlendPreset` | 실수 | - | 0 | - |
+| **소스 합성** | `_SrcBlend` | 실수 | - | 1 | - |
+| **대상 합성** | `_DstBlend` | 실수 | - | 0 | - |
+| **합성 연산** | `_BlendOp` | 선택 | Add / Subtract / ReverseSubtract / Min / Max | Add | - |
+| **투 패스 모드** | `_TwoSidedDualPass` | 켜기/끄기 | - | 꺼짐 | - |
+| **투명 깊이 선기록** | `_TransparentDepthPrepass` | 켜기/끄기 | - | 꺼짐 | - |
+| **깊이 비교** | `_ZTest` | 선택 | Disabled / Never / Less / Equal / LessEqual / Greater / NotEqual / GreaterEqual / Always | LessEqual | - |
+| **컬러 마스크** | `_ColorMask` | 정수 | 0 ~ 15 | 15 | - |
+| **아웃라인 소스 합성** | `_OutlineHullSrcBlend` | 실수 | - | 5 | - |
+| **아웃라인 대상 합성** | `_OutlineHullDstBlend` | 실수 | - | 10 | - |
 
 ## 스텐실 설정 {#스텐실-설정}
 

@@ -130,7 +130,7 @@ sidebar_position: 4
 | **スクリーンスペース影の重なり深度** | `_DepthShadowColorBlendOpacity` | 実数 | 0 ~ 1 | 0 | デプスシャドウまたはSSAOが別の影と重なる部分だけを追加で濃くする量です |
 | **影の明るさ** | `_DepthShadowBrightness` | 実数 | 0 ~ 1 | 1 | デプスシャドウ色の明るさ倍率です |
 | **デプスシャドウ強度** | `_DepthShadowStrength` | 実数 | 0 ~ 1 | 1 | - |
-| **セルフキャストバイアス** | `_DepthShadowSelfReject` | 実数 | 0 ~ 1 | 0.1 | 遮蔽物と判定用受信面の間に必要な最小間隔です |
+| **セルフキャストバイアス** | `_DepthShadowSelfReject` | 実数 | 0 ~ 1 | 0.15 | 遮蔽物と判定用受信面の間に必要な最小間隔です |
 | **受信面プッシュバック** | `_DepthShadowReceiverPushback` | 実数 | 0 ~ 0.1 | 0 | デプスシャドウがオンのとき、このマテリアルのカメラ深度記録とデプス影の判定用受信面を一緒に奥へ押します |
 
 ### マスク {#뎁스-그림자-depth_shadow_mask}
@@ -166,13 +166,13 @@ sidebar_position: 4
 | **デプスシャドウ方向** | `_DepthShadowDirection` | 実数 | -1 ~ 1 | 1 | - |
 | **逆光デプスシルエット抑制** | `_DepthShadowBackfaceSuppression` | オン/オフ | - | オフ | - |
 
-### 位置・安定化 {#뎁스-그림자-depth_shadow_placement}
+### 位置 {#뎁스-그림자-depth_shadow_placement}
 
 | インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
 |---|---|---|---|---|---|
 | **手動垂直オフセット（下が+）** | `_DepthShadowVerticalOffset` | 実数 | -4 ~ 4 | 0 | - |
 
-### 品質・安定化 {#뎁스-그림자-depth_shadow_detail}
+### 品質 {#뎁스-그림자-depth_shadow_detail}
 
 | インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
 |---|---|---|---|---|---|
@@ -183,21 +183,21 @@ sidebar_position: 4
 | インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
 |---|---|---|---|---|---|
 | **SSAOを使用** | `_SsaoEnabled` | オン/オフ | - | オフ | カメラ深度テクスチャを放射状に読み、折れ目や接触部を柔らかく暗くします |
+| **SSAO ティント** | `_SsaoColor` | 色 | - | 白 | 遮蔽が入った箇所にのみ乗算される色です |
+| **色純度** | `_SsaoColorPurity` | 実数 | 0 ~ 10 | 1.56 | SSAOが継承した影色にティントを掛けた後の彩度です |
+| **カラー明るさ** | `_SsaoColorBrightness` | 実数 | 0 ~ 4 | 1 | 純度を適用した後のSSAO色の明るさ倍率です |
+| **カラーガンマ** | `_SsaoColorGamma` | 実数 | 0.1 ~ 3 | 1 | 純度と明るさの後に適用するSSAO色のガンマです |
+| **SSAO 重なり深度 (0 = 統合影と同色)** | `_SsaoUnifiedOverlap` | 実数 | 0 ~ 1 | 0 | 統合シャドウ時に既存影の上へSSAOが重なった際、同色に保つ(0)かさらに深く落とす(1)かを調整します |
 | **SSAO マスクを使用** | `_SsaoMaskEnabled` | オン/オフ | - | オフ | デプスシャドウマスクとは独立したSSAO専用マスクを有効にし、特定部位だけSSAOを抜いたり弱めたりできます |
 | **SSAO マスク** | `_SsaoMask` | テクスチャ | - | なし | SSAOの適用範囲を制限するグレースケールマスクです |
 | **SSAO マスク UV** | `_SsaoMask_UVMode` | 選択 | UV0 / UV1 / UV2 / UV3 | UV0 | SSAOマスクのサンプリングに使うUVチャンネルです |
 | **チャンネル** | `_SsaoMaskChannel` | 選択 | R / G / B / A / Luminance | R | SSAOマスクから読み取るチャンネルです |
 | **反転** | `_SsaoMaskInvert` | オン/オフ | - | オフ | SSAOマスクの白黒を反転します |
 | **SSAO マスク強度** | `_SsaoMaskStrength` | 実数 | 0 ~ 1 | 0 | 独立したSSAOマスクが遮蔽を抜く強さです |
-| **SSAO ティント** | `_SsaoColor` | 色 | - | 白 | 遮蔽が入った箇所にのみ乗算される色です |
-| **色純度** | `_SsaoColorPurity` | 実数 | 0 ~ 10 | 1.56 | SSAOが継承した影色にティントを掛けた後の彩度です |
-| **カラー明るさ** | `_SsaoColorBrightness` | 実数 | 0 ~ 4 | 1 | 純度を適用した後のSSAO色の明るさ倍率です |
-| **カラーガンマ** | `_SsaoColorGamma` | 実数 | 0.1 ~ 3 | 1 | 純度と明るさの後に適用するSSAO色のガンマです |
-| **SSAO 重なり深度 (0 = 統合影と同色)** | `_SsaoUnifiedOverlap` | 実数 | 0 ~ 1 | 0 | 統合シャドウ時に既存影の上へSSAOが重なった際、同色に保つ(0)かさらに深く落とす(1)かを調整します |
 | **SSAO 強度** | `_SsaoIntensity` | 実数 | 0 ~ 2 | 2 | 効果の強さです |
 | **SSAO バイアス** | `_SsaoBias` | 実数 | 0 ~ 1 | 0.35 | 自己面を遮蔽と誤認しないための余裕を、SSAO半径の比率で指定します（0.4 = 半径の40%） |
-| **SSAO コントラスト** | `_SsaoPower` | 実数 | 0.5 ~ 4 | 2.15 | 遮蔽のコントラストです |
 | **SSAO 半径** | `_SsaoRadius` | 実数 | 0.001 ~ 0.15 | 0.018 | 遮蔽を探すワールド半径（0.001〜0.15m）です |
+| **SSAO コントラスト** | `_SsaoPower` | 実数 | 0.5 ~ 4 | 2.15 | 遮蔽のコントラストです |
 | **接触減衰** | `_SsaoFadeRange` | 実数 | 0.25 ~ 4 | 4 | 手前を遮るものがどれだけ近ければ遮蔽と認めるかを、`SSAO 半径`の倍数で指定します |
 | **SSAO ブラー** | `_SsaoBlur` | 実数 | 0 ~ 1 | 0.55 | SSAOサンプルをピクセルごとに回転・分散し、段差状の輪郭リングを消して滑らかなグラデーションにぼかします |
 | **SSAO ノーマルマップ影響** | `_SsaoNormalInfluence` | 実数 | 0 ~ 1 | 0.35 | ノーマルマップで描かれた服のシワや縫い目のくぼみにもSSAOの陰影が乗るようにします |
@@ -218,6 +218,7 @@ sidebar_position: 4
 | **インナーエッジ合成モード** | `_OutlineInnerEdgeColorBlendMode` | 選択 | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
 | **ブレンド不透明度** | `_OutlineInnerEdgeColorBlendOpacity` | 実数 | 0 ~ 1 | 0.7 | 内側エッジ色が混ざる割合です |
 | **幅** | `_OutlineInnerEdgeWidth` | 実数 | 0 ~ 10 | 0.3 | Inner Depth Edgeの太さです |
+| **柔らかさ** | `_OutlineInnerEdgeSoftness` | 実数 | 0.0001 ~ 1 | 0.02 | 内側エッジの空間グラデーション幅です |
 
 ### マスク {#이너-아웃라인-mask}
 
@@ -240,7 +241,6 @@ sidebar_position: 4
 
 | インスペクターのラベル | プロパティ | 形式 | 範囲 | 既定値 | 役割 |
 |---|---|---|---|---|---|
-| **柔らかさ** | `_OutlineInnerEdgeSoftness` | 実数 | 0.0001 ~ 1 | 0.02 | 内側エッジの空間グラデーション幅です |
 | **深度バイアス** | `_OutlineInnerEdgeBias` | 実数 | 0 ~ 1 | 0.02 | この値より大きい深度差だけを境界と認めます |
 | **インナーエッジカメラ安定性** | `_OutlineInnerEdgeCameraStabilization` | 実数 | 0 ~ 1 | 1 | - |
 

@@ -130,7 +130,7 @@ sidebar_position: 4
 | **화면 공간 그림자 겹침 심도** | `_DepthShadowColorBlendOpacity` | 실수 | 0 ~ 1 | 0 | 뎁스 그림자와 SSAO가 다른 그림자와 겹친 부분만 추가로 진하게 하는 양입니다 |
 | **그림자 밝기** | `_DepthShadowBrightness` | 실수 | 0 ~ 1 | 1 | 뎁스 그림자 색의 밝기 배수입니다 |
 | **깊이 그림자 강도** | `_DepthShadowStrength` | 실수 | 0 ~ 1 | 1 | - |
-| **셀프 캐스팅 바이어스** | `_DepthShadowSelfReject` | 실수 | 0 ~ 1 | 0.1 | 앞 물체와 판정용 수신면 사이에 필요한 최소 간격입니다 |
+| **셀프 캐스팅 바이어스** | `_DepthShadowSelfReject` | 실수 | 0 ~ 1 | 0.15 | 앞 물체와 판정용 수신면 사이에 필요한 최소 간격입니다 |
 | **수신면 밀기** | `_DepthShadowReceiverPushback` | 실수 | 0 ~ 0.1 | 0 | 깊이 그림자가 켜져 있을 때 이 재질의 카메라 깊이 기록과 깊이 그림자 판정용 수신면을 함께 뒤로 밉니다 |
 
 ### 마스크 {#뎁스-그림자-depth_shadow_mask}
@@ -166,13 +166,13 @@ sidebar_position: 4
 | **깊이 그림자 방향** | `_DepthShadowDirection` | 실수 | -1 ~ 1 | 1 | - |
 | **역광 깊이 실루엣 억제** | `_DepthShadowBackfaceSuppression` | 켜기/끄기 | - | 꺼짐 | - |
 
-### 위치·안정화 {#뎁스-그림자-depth_shadow_placement}
+### 위치 {#뎁스-그림자-depth_shadow_placement}
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
 | **수동 세로 오프셋 (아래 +)** | `_DepthShadowVerticalOffset` | 실수 | -4 ~ 4 | 0 | - |
 
-### 품질·안정화 {#뎁스-그림자-depth_shadow_detail}
+### 품질 {#뎁스-그림자-depth_shadow_detail}
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
@@ -183,21 +183,21 @@ sidebar_position: 4
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
 | **SSAO 사용** | `_SsaoEnabled` | 켜기/끄기 | - | 꺼짐 | 카메라 깊이 텍스처를 방사형으로 읽어 접히는 곳과 맞닿는 자리를 부드럽게 어둡게 합니다 |
+| **SSAO 틴트** | `_SsaoColor` | 색상 | - | 흰색 | 차폐가 들어간 자리에만 곱해지는 색입니다 |
+| **색 순도** | `_SsaoColorPurity` | 실수 | 0 ~ 10 | 1.56 | SSAO가 상속한 그림자 색에 틴트를 곱한 뒤의 색 순도입니다 |
+| **색상 밝기** | `_SsaoColorBrightness` | 실수 | 0 ~ 4 | 1 | 순도를 적용한 뒤의 SSAO 색 밝기 배수입니다 |
+| **색상 감마** | `_SsaoColorGamma` | 실수 | 0.1 ~ 3 | 1 | 순도와 밝기 뒤에 적용하는 SSAO 색의 감마입니다 |
+| **SSAO 겹침 심도 (0 = 통합 그림자와 한 색)** | `_SsaoUnifiedOverlap` | 실수 | 0 ~ 1 | 0 | 통합 그림자 모드에서 기존 그림자 위에 SSAO가 겹칠 때 같은 색으로 머물지(0), 더 진하게… |
 | **SSAO 마스크 사용** | `_SsaoMaskEnabled` | 켜기/끄기 | - | 꺼짐 | 깊이 그림자 마스크와 분리된 독립 SSAO 마스크를 켭니다 |
 | **SSAO 마스크** | `_SsaoMask` | 텍스처 | - | 없음 | SSAO가 적용될 영역을 제한하는 흑백 마스크입니다 |
 | **SSAO 마스크 UV** | `_SsaoMask_UVMode` | 선택 | UV0 / UV1 / UV2 / UV3 | UV0 | SSAO 마스크를 샘플링할 UV 채널입니다 |
 | **채널** | `_SsaoMaskChannel` | 선택 | R / G / B / A / Luminance | R | SSAO 마스크에서 읽을 채널입니다 |
 | **반전** | `_SsaoMaskInvert` | 켜기/끄기 | - | 꺼짐 | SSAO 마스크의 흑백을 뒤집습니다 |
 | **SSAO 마스크 세기** | `_SsaoMaskStrength` | 실수 | 0 ~ 1 | 0 | 독립 SSAO 마스크가 차폐를 빼는 강도입니다 |
-| **SSAO 틴트** | `_SsaoColor` | 색상 | - | 흰색 | 차폐가 들어간 자리에만 곱해지는 색입니다 |
-| **색 순도** | `_SsaoColorPurity` | 실수 | 0 ~ 10 | 1.56 | SSAO가 상속한 그림자 색에 틴트를 곱한 뒤의 색 순도입니다 |
-| **색상 밝기** | `_SsaoColorBrightness` | 실수 | 0 ~ 4 | 1 | 순도를 적용한 뒤의 SSAO 색 밝기 배수입니다 |
-| **색상 감마** | `_SsaoColorGamma` | 실수 | 0.1 ~ 3 | 1 | 순도와 밝기 뒤에 적용하는 SSAO 색의 감마입니다 |
-| **SSAO 겹침 심도 (0 = 통합 그림자와 한 색)** | `_SsaoUnifiedOverlap` | 실수 | 0 ~ 1 | 0 | 통합 그림자 모드에서 기존 그림자 위에 SSAO가 겹칠 때 같은 색으로 머물지(0), 더 진하게… |
 | **SSAO 강도** | `_SsaoIntensity` | 실수 | 0 ~ 2 | 2 | 효과의 세기입니다 |
 | **SSAO 바이어스** | `_SsaoBias` | 실수 | 0 ~ 1 | 0.35 | 자기면을 차폐로 오인하지 않게 하는 여유값을 SSAO 반경의 비율로 지정합니다(0.4 = 반경의 40%) |
-| **SSAO 대비** | `_SsaoPower` | 실수 | 0.5 ~ 4 | 2.15 | 차폐의 대비입니다 |
 | **SSAO 반경** | `_SsaoRadius` | 실수 | 0.001 ~ 0.15 | 0.018 | 차폐를 찾는 월드 반경입니다(0.001~0.15m) |
+| **SSAO 대비** | `_SsaoPower` | 실수 | 0.5 ~ 4 | 2.15 | 차폐의 대비입니다 |
 | **접촉 감쇠** | `_SsaoFadeRange` | 실수 | 0.25 ~ 4 | 4 | 앞을 가로막은 것이 얼마나 가까워야 차폐로 인정할지를 `SSAO 반경`의 배수로 지정합니다 |
 | **SSAO 블러** | `_SsaoBlur` | 실수 | 0 ~ 1 | 0.55 | SSAO 샘플을 픽셀마다 회전·분산해 계단식 경계(링)를 없애고 부드러운 그라데이션으로 퍼뜨립니다 |
 | **SSAO 노멀맵 영향** | `_SsaoNormalInfluence` | 실수 | 0 ~ 1 | 0.35 | 노멀맵으로 표현된 옷 주름·재봉선·장식 홈에도 SSAO 음영이 따라 맺히게 합니다 |
@@ -218,6 +218,7 @@ sidebar_position: 4
 | **이너 아웃라인 합성 모드** | `_OutlineInnerEdgeColorBlendMode` | 선택 | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
 | **블렌드 불투명도** | `_OutlineInnerEdgeColorBlendOpacity` | 실수 | 0 ~ 1 | 0.7 | 내부 경계 색이 섞이는 비율입니다 |
 | **폭** | `_OutlineInnerEdgeWidth` | 실수 | 0 ~ 10 | 0.3 | Inner Depth Edge의 굵기입니다 |
+| **흐리게** | `_OutlineInnerEdgeSoftness` | 실수 | 0.0001 ~ 1 | 0.02 | 안쪽 경계선의 공간 그라데이션 폭입니다 |
 
 ### 마스크 {#이너-아웃라인-mask}
 
@@ -240,7 +241,6 @@ sidebar_position: 4
 
 | 인스펙터 라벨 | 프로퍼티 | 형식 | 범위 | 기본값 | 하는 일 |
 |---|---|---|---|---|---|
-| **흐리게** | `_OutlineInnerEdgeSoftness` | 실수 | 0.0001 ~ 1 | 0.02 | 안쪽 경계선의 공간 그라데이션 폭입니다 |
 | **깊이 바이어스** | `_OutlineInnerEdgeBias` | 실수 | 0 ~ 1 | 0.02 | 이 값보다 큰 깊이 차이만 경계로 인정합니다 |
 | **이너 아웃라인 카메라 안정성** | `_OutlineInnerEdgeCameraStabilization` | 실수 | 0 ~ 1 | 1 | - |
 

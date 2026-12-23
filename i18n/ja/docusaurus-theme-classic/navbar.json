@@ -23,8 +23,8 @@
     "message": "Atelier",
     "description": "Navbar link to the Atelier store page"
   },
-  "item.label.v0.1.17": {
-    "message": "v0.1.17",
-    "description": "Navbar item with label v0.1.17"
+  "item.label.v0.1.18": {
+    "message": "v0.1.18",
+    "description": "Navbar item with label v0.1.18"
   }
 }

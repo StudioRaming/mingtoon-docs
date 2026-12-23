@@ -131,7 +131,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Screen-Space Shadow Overlap Depth** | `_DepthShadowColorBlendOpacity` | Float | 0 ~ 1 | 0 | Extra depth applied only where Depth Shadow or SSAO overlaps another shadow |
 | **Shadow Brightness** | `_DepthShadowBrightness` | Float | 0 ~ 1 | 1 | Brightness multiplier on the depth shadow color; lower is darker |
 | **Depth Shadow Strength** | `_DepthShadowStrength` | Float | 0 ~ 1 | 1 | - |
-| **Depth Shadow Self Bias** | `_DepthShadowSelfReject` | Float | 0 ~ 1 | 0.1 | Minimum gap between a blocker and the comparison receiver: 1 is 10 cm and 0.03… |
+| **Depth Shadow Self Bias** | `_DepthShadowSelfReject` | Float | 0 ~ 1 | 0.15 | Minimum gap between a blocker and the comparison receiver: 1 is 10 cm and 0.03… |
 | **Receiver Depth Pushback** | `_DepthShadowReceiverPushback` | Float | 0 ~ 0.1 | 0 | While Depth Shadow is enabled, pushes back both this material's camera-depth… |
 
 ### Mask {#뎁스-그림자-depth_shadow_mask}
@@ -167,13 +167,13 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Depth Shadow Direction** | `_DepthShadowDirection` | Float | -1 ~ 1 | 1 | - |
 | **Suppress Backlit Depth Silhouette** | `_DepthShadowBackfaceSuppression` | Toggle | - | Off | - |
 
-### Placement & Stability {#뎁스-그림자-depth_shadow_placement}
+### Placement {#뎁스-그림자-depth_shadow_placement}
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
 | **Manual Vertical Offset (Down +)** | `_DepthShadowVerticalOffset` | Float | -4 ~ 4 | 0 | - |
 
-### Quality & Stability {#뎁스-그림자-depth_shadow_detail}
+### Quality {#뎁스-그림자-depth_shadow_detail}
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
@@ -184,21 +184,21 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
 | **SSAO Enabled** | `_SsaoEnabled` | Toggle | - | Off | Reads the camera depth texture radially to soften creases and contact areas |
+| **SSAO Tint** | `_SsaoColor` | Color | - | White | A color multiplied into the occluded areas only |
+| **Color Purity** | `_SsaoColorPurity` | Float | 0 ~ 10 | 1.56 | Saturation of the shadow color SSAO inherits, taken after the tint is multiplied… |
+| **Color Brightness** | `_SsaoColorBrightness` | Float | 0 ~ 4 | 1 | Brightness multiplier for the SSAO color after Purity |
+| **Color Gamma** | `_SsaoColorGamma` | Float | 0.1 ~ 3 | 1 | Gamma applied to the SSAO color after Purity and Brightness |
+| **SSAO Overlap Depth (0 = flat unified)** | `_SsaoUnifiedOverlap` | Float | 0 ~ 1 | 0 | Under Unified Shadow, controls whether SSAO overlapping an existing shadow stays… |
 | **Enable SSAO Mask** | `_SsaoMaskEnabled` | Toggle | - | Off | Enables the standalone SSAO Mask (separate from Depth Shadow Mask) to… |
 | **SSAO Mask** | `_SsaoMask` | Texture | - | None | Grayscale mask controlling where SSAO applies |
 | **SSAO Mask UV** | `_SsaoMask_UVMode` | Enum | UV0 / UV1 / UV2 / UV3 | UV0 | UV channel used to sample the SSAO mask |
 | **Channel** | `_SsaoMaskChannel` | Enum | R / G / B / A / Luminance | R | Channel to read from the SSAO mask |
 | **Invert** | `_SsaoMaskInvert` | Toggle | - | Off | Inverts the SSAO mask |
 | **SSAO Mask Intensity** | `_SsaoMaskStrength` | Float | 0 ~ 1 | 0 | How strongly the standalone SSAO Mask removes occlusion |
-| **SSAO Tint** | `_SsaoColor` | Color | - | White | A color multiplied into the occluded areas only |
-| **Color Purity** | `_SsaoColorPurity` | Float | 0 ~ 10 | 1.56 | Saturation of the shadow color SSAO inherits, taken after the tint is multiplied… |
-| **Color Brightness** | `_SsaoColorBrightness` | Float | 0 ~ 4 | 1 | Brightness multiplier for the SSAO color after Purity |
-| **Color Gamma** | `_SsaoColorGamma` | Float | 0.1 ~ 3 | 1 | Gamma applied to the SSAO color after Purity and Brightness |
-| **SSAO Overlap Depth (0 = flat unified)** | `_SsaoUnifiedOverlap` | Float | 0 ~ 1 | 0 | Under Unified Shadow, controls whether SSAO overlapping an existing shadow stays… |
 | **SSAO Intensity** | `_SsaoIntensity` | Float | 0 ~ 2 | 2 | How strong the effect is |
 | **SSAO Bias** | `_SsaoBias` | Float | 0 ~ 1 | 0.35 | Slack that keeps the receiver's own surface from counting as occlusion, as a… |
-| **SSAO Contrast** | `_SsaoPower` | Float | 0.5 ~ 4 | 2.15 | Contrast of the occlusion |
 | **SSAO Radius** | `_SsaoRadius` | Float | 0.001 ~ 0.15 | 0.018 | World-space search radius (0.001-0.15 m) |
+| **SSAO Contrast** | `_SsaoPower` | Float | 0.5 ~ 4 | 2.15 | Contrast of the occlusion |
 | **Contact Falloff** | `_SsaoFadeRange` | Float | 0.25 ~ 4 | 4 | How close an occluder has to be to count, given as a MULTIPLE of `SSAO Radius` |
 | **SSAO Blur** | `_SsaoBlur` | Float | 0 ~ 1 | 0.55 | Spreads and jitters SSAO taps across pixels to remove stepped contour rings and… |
 | **SSAO Normal Map Influence** | `_SsaoNormalInfluence` | Float | 0 ~ 1 | 0.35 | Lets SSAO react to creases and wrinkles authored in the normal map |
@@ -219,6 +219,7 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 | **Inner Depth Edge Blend Mode** | `_OutlineInnerEdgeColorBlendMode` | Enum | Normal / Multiply / Add / Screen / Color / Overlay | Multiply | - |
 | **Blend Opacity** | `_OutlineInnerEdgeColorBlendOpacity` | Float | 0 ~ 1 | 0.7 | How strongly the inner edge color blends in |
 | **Width** | `_OutlineInnerEdgeWidth` | Float | 0 ~ 10 | 0.3 | Width of the inner depth edge |
+| **Softness** | `_OutlineInnerEdgeSoftness` | Float | 0.0001 ~ 1 | 0.02 | Spatial feather across the inner edge |
 
 ### Mask {#이너-아웃라인-mask}
 
@@ -241,7 +242,6 @@ Channel, remap, feather and mask UV are written once in the [Shared Texture Slot
 
 | Inspector label | Property | Type | Range | Default | What it does |
 |---|---|---|---|---|---|
-| **Softness** | `_OutlineInnerEdgeSoftness` | Float | 0.0001 ~ 1 | 0.02 | Spatial feather across the inner edge |
 | **Depth Bias** | `_OutlineInnerEdgeBias` | Float | 0 ~ 1 | 0.02 | Only depth differences larger than this count as an edge |
 | **Inner Edge Camera Stabilization** | `_OutlineInnerEdgeCameraStabilization` | Float | 0 ~ 1 | 1 | - |
 
